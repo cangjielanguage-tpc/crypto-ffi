@@ -1,0 +1,1100 @@
+# cryptocj 核心 API 介绍
+
+## MD5 库
+
+### 介绍
+MD5 算法，是一种被广泛使用的哈希算法，它可以产生出一个 128 位（16 字节）的散列值，用于确保信息传输完整一致性。MD5 代替了 MD2、MD4 算法。MD5 算法的应用领域非常广泛，包括数据加密、数据校验、数字签名等。在 Linux 系统中，主要应用 MD5 对明文进行加密，在文件的上传和下载中为了校验文件是否被改动过，需要提供文件的 MD5 散列值，而在数字签名中先要利用 MD5 计算报文。1996年后该算法被证实存在弱点，可以被加以破解，对于需要高度安全性的数据，专家一般建议改用其他算法，如 SHA-2。2004年，证实 MD5 算法无法防止碰撞，因此不适用于安全性认证，如 SSL 公开密钥认证或是数字签名等用途。
+
+### 主要接口
+
+#### class MD5CTX
+
+MD5 初始化
+
+```cangjie
+public class MD5CTX {
+    /*
+     * 初始化 md5 
+     */
+    public init()
+```
+#### func md5Update
+
+```cangjie
+    /*
+     * 循环调用此函数,可以将不同的数据加在一起计算 MD5,成功返回 1,失败返回 0
+     * 
+     * 参数 c - 初始化 MD5CTX
+     * 参数 data - 需要加密的数据
+     * 参数 len - 加密数据的长度
+     *
+     * 返回值 Int32 - 成功返回 1, 失败返回 0
+     */
+    public func md5Update(c: MD5CTX, data: String, len: Int32): Int32 
+
+```
+#### func md5Final
+
+```cangjie
+    /*
+     * 输出 MD5 加密结果数据,成功返回1,失败返回0
+     * 
+     * 参数 md - 加密后的数据，若转 string 该字符限制为 32 位
+     * 参数 c - 初始化 MD5CTX
+     *
+     * 返回值 Int32 - 成功返回 1, 失败返回 0
+     */
+    public func md5Final(md: Array<UInt8>, c: MD5CTX): Int32
+```
+
+#### func md5
+
+```cangjie
+    /*
+     * 总的加密算法，可直接使用
+     * 
+     * 参数 data - 需要加密的数据
+     * 参数 n - 加密数据的长度
+     * 参数 md - 加密后的数据，最终结果需要调用 toHexString 转为字符输出，该字符限制为 32 位
+     *
+     * 返回值 Array<UInt8> - 加密后的数据，最终结果需要调用 toHexString 转为字符输出，该字符限制为 32 位
+     */
+    public func md5(data: String, n: Int32, md: Array<UInt8>): Array<UInt8>
+```
+#### func md5HexToString
+
+```cangjie
+    /*
+     * 总的加密算法，可直接使用
+     * 
+     * 参数 md - 需要转换的数组
+     *
+     * 返回值 String - 转换后的32位字符串
+     */
+    public func md5HexToString(md: Array<UInt8>): String
+```
+
+
+### 示例
+
+#### md5使用
+
+代码如下：
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import md5cj.*
+from encoding import hex.*
+
+main() {    
+    //存储md5的hex结果
+    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
+    //存储hex对应的字符串结果
+    var result: String = String(Array<Char>(33, item: '0'))
+    
+    var str: String = "helloworld"
+    var ret = md5(str, Int32(str.size), md)
+    println(md)
+    result = md5HexToString(ret)
+    println(result)
+    if(result != "fc5e038d38a57032085441e7fe7010b0") {
+        return -1
+    }
+    return 0
+}
+```
+
+运行结果如下：
+
+```cangjie
+fc5e038d38a57032085441e7fe7010b0
+```
+#### MD5CTX()、md5Update、cj_MD5_Final 结合使用
+
+代码如下：
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import md5cj.*
+from std import convert.*
+from encoding import hex.*
+
+main() {   
+    var ret: Int32 = -1
+    var md: Array<UInt8> = Array<UInt8>(MD5_DIGEST_LENGTH, item: 0)
+    var buf: String = String(Array<Char>((MD5_DIGEST_LENGTH * 2 + 1), item: '0'))
+    var data1: String = "微信运动"
+    var data2: String = "helloworld2"
+   
+    // 初始化 
+    var c = MD5CTX()
+    
+    // 添加数据
+    md5Update(c, data1, Int32(data1.size))
+    md5Update(c, data2, Int32(data2.size))
+    
+    // 计算结果
+    cj_MD5_Final(md, c)
+
+    buf = md5HexToString(md)
+    println(buf)
+    
+    if(buf != "39064f955169198ebe6d1aec5949d45f") {
+        return -1
+    }
+    return 0
+}
+
+```
+
+运行结果如下：
+
+```cangjie
+39064f955169198ebe6d1aec5949d45f
+```
+
+## RC2 库
+
+### 介绍
+RC2 是一种对称加密算法，所见到的安全解决方案中，使用 RC2 的算法不多，从资料上看，RC2 算法可以替代 DES 算法，而且计算速度快，能在 16 位计算机上实现，密钥长度从 1 到 128 字节都可以。一般采用 16 字节，计算的数据块为 8 字节。
+
+**<font color='red'> 注意： </font>**
+- RC2 一般采用 16 字节，计算的数据块为 8 字节，不足位补 `\0`
+- 偏移量每次加解密操作需要重新赋值
+- 密码和偏移量采用16字节
+
+### 主要接口
+
+#### struct RC2KEY
+
+RC2KEY 初始化
+
+```cangjie
+public struct RC2KEY {
+    /*
+     * 初始化 RC2KEY
+     */
+    public init()
+```
+#### func rc2SetKey
+
+```cangjie
+    /*
+     * 设置密钥
+     * 
+     * 参数 key - RC2 的密钥对象
+     * 参数 len - 密钥长度
+     * 参数 data - 密钥数据
+     * 参数 bits - BSAFE使用的密钥数据的位数，如果不对 key 做修改，此数据设定为 1024
+     *
+     * 返回值 Unit
+     */
+    public func rc2SetKey(key: RC2KEY, len: Int32, data: Array<UInt8>, bits: Int32): Unit 
+
+```
+#### func rc2EcbEncrypt
+
+```cangjie
+    /*
+     * RC2 ecb 加解密计算
+     * 
+     * 参数 inside - 输入数据
+     * 参数 out - 输出数据
+     * 参数 key - RC2 的密钥对象
+     * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
+     *
+     * 返回值 Unit
+     */
+    public func rc2EcbEncrypt(inside: Array<UInt8>, out: Array<UInt8>, key: RC2KEY, enc: Int32): Unit
+```
+#### func rc2Encrypt
+
+```cangjie
+    /*
+     * RC2加密计算，此函数是被其他库函数调用的底层函数；
+     * 
+     * 参数 data - 输入/输出数据
+     * 参数 key - RC2 密钥对象
+     *
+     * 返回值 Unit
+     */
+    public func rc2Encrypt(data: UInt64, key: RC2KEY): Unit
+```
+#### func rc2Decrypt
+
+```cangjie
+    /*
+     * RC2 解密计算，此函数被其他函数调用的底层函数；
+     * 
+     * 参数 data - 输入/输出数据
+     * 参数 key - RC2 密钥对象
+     *
+     * 返回值 Unit
+     */
+    public func rc2Decrypt(data: UInt64, key: RC2KEY): Unit
+```
+#### func rc2CbcEncrypt
+
+```cangjie
+    /*
+     * RC2 cbc加密/解密计算；
+     * 
+     * 参数 inside - 输入数据
+     * 参数 out - 输出数据
+     * 参数 length - 数据长度
+     * 参数 ks - RC2 的密钥对象
+     * 参数 iv - 初始化向量
+     * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
+     *
+     * 返回值 Unit
+     */
+    public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, ks: RC2KEY, iv: Array<UInt8>, enc: Int32): Unit
+```
+
+#### func rc2Cfb64Encrypt
+
+```cangjie
+    /*
+     * RC2的cfb64 加密/解密计算
+     * 
+     * 参数 inside - 输入数据
+     * 参数 out - 输出数据
+     * 参数 length - 数据长度
+     * 参数 schedule - RC2 的密钥对象
+     * 参数 ivec - 初始化向量
+     * 参数 num - 参与计算的向量数据的字节个数
+     * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
+     *
+     * 返回值 Unit
+     */
+    public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit
+```
+
+#### func rc2Ofb64Encrypt
+
+```cangjie
+    /*
+     * RC2的ofb64 加密
+     * 
+     * 参数 inside - 输入数据
+     * 参数 out - 输出数据
+     * 参数 length - 数据长度
+     * 参数 schedule - RC2 的密钥对象
+     * 参数 ivec - 初始化向量
+     * 参数 num - 参与计算的向量数据的字节个数
+     *
+     * 返回值 Unit
+     */
+    public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32): Unit
+```
+
+### 示例
+
+#### RC2 使用
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import rc2cj.*
+from cryptocj import utils.*
+from encoding import base64.*
+from encoding import hex.*
+from std import collection.*
+from std import math.*
+
+main() {    
+    var rc2key = RC2KEY()
+    var keys: String = "1234567896465451"
+
+    var datas: String = "helloword"
+    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+
+    rc2SetKey(rc2key, Int32(keys.size), keys.toUtf8Array(), 0)
+
+    // 编码
+    var inside: Array<UInt8> = datas.toUtf8Array()
+    var insides2: ArrayList<Array<UInt8>> = arrayTo2Array(inside, 8)
+    var a: ArrayList<UInt8> = ArrayList<UInt8>()
+    for(i in 0..insides2.size) { 
+        rc2EcbEncrypt(insides2[i], res, rc2key, RC2_ENCRYPT)
+        var b = res
+        a.appendAll(b)
+    }
+    var resultE = toHexString(a.toArray())
+    println("encrypt: ${resultE}")
+    if(resultE != "97d61c569253660da654fb13588f9c84") {
+        return -1
+    }
+
+    // 解码
+    var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var deData = fromHexString(resultE).getOrThrow()
+    var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
+    var c: ArrayList<UInt8> = ArrayList<UInt8>() 
+    for(i in 0..insides3.size) { 
+        rc2EcbEncrypt(insides3[i], deRes, rc2key, RC2_DECRYPT)
+        var b = deRes
+        c.appendAll(b)
+    }
+
+    var decryptRes = String.fromUtf8(c.toArray())
+    println("decrypt:${decryptRes}")
+    if(!decryptRes.contains(datas)) {
+        return -1
+    }
+    return 0
+}
+
+```
+
+
+## RC4 库
+
+### 介绍
+RC4（Ron Rivest Cipher 4）是一种流加密算法，密钥长度可变。它加解密使用相同的密钥，属于对称加密算法，是使用最广泛的序列密码。RC4 是一种基于非线性数据表变换的序列密码。它以一个足够大的数据表（S盒）为基础，对表进行非线性变换，产生非线性的密钥流序列。它是一个可变密钥长度、面向字节操作的序列密码，该算法以随机置换作为基础。
+
+
+### 主要接口
+
+#### struct RC4KEY
+
+RC4KEY 初始化
+
+```cangjie
+public struct RC4KEY {
+    /*
+     * 初始化 RC4KEY
+     */
+    public init()
+```
+#### func rc4SetKey
+
+```cangjie
+    /*
+     * 设置密钥
+     * 
+     * 参数 key - RC4 的密钥对象
+     * 参数 len - 密钥长度
+     * 参数 data - 密钥数据
+     *
+     * 返回值 Unit
+     */
+    public func rc4SetKey(key: RC4KEY, len: Int32, data: Array<UInt8>): Unit 
+
+```
+#### func rc4
+
+```cangjie
+    /*
+     * RC4 加解密计算
+     * 
+     * 参数 key - key 值
+     * 参数 len - 输出数据长度
+     * 参数 indata - 加密的数据
+     * 参数 outdata - 加解密后的数据
+     *
+     * 返回值 Unit
+     */
+    public func rc4(key: RC4KEY, len: Int32, indata: Array<UInt8>, outdata: Array<UInt8>): Unit
+```
+
+
+### 示例
+
+#### RC4 使用
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import rc4cj.*
+from encoding import base64.*
+from std import collection.*
+from std import math.*
+
+main() {    
+    var keys: Array<UInt8> = "1234567891111111".toUtf8Array()
+    var indata: Array<UInt8> = "helloword".toUtf8Array()
+    var encodeRes = rc4Encode(indata, keys)
+    println(toBase64String(encodeRes))
+    var decodeRes = rc4Decode(encodeRes, keys)
+    println(String.fromUtf8(decodeRes))
+    if(toBase64String(encodeRes) != "Dqd7cGrLT0a7" || String.fromUtf8(decodeRes) != "helloword") {
+        return -1
+    }
+    return 0
+}
+
+func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var indataLen: Int32 = Int32(indata.size)
+    var keysLen: Int32 = Int32(keys.size)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
+
+    if(indataLen == 0 || keysLen == 0) {
+        return outdata
+    }
+
+    var key = RC4KEY()
+    rc4SetKey(key, keysLen, keys)
+    rc4(key, indataLen, indata, outdata)
+    return outdata
+}
+
+func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var indataLen: Int32 = Int32(indata.size)
+    var keysLen: Int32 = Int32(keys.size)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
+
+    if(indataLen == 0 || keysLen == 0) {
+        return outdata
+    }
+
+    var key = RC4KEY()
+    rc4SetKey(key, keysLen, keys)
+    rc4(key, indataLen, indata, outdata)
+    return outdata
+}
+```
+
+## SHA1 库
+
+### 介绍
+
+SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是一种密码散列函数，美国国家安全局设计，并由美国国家标准技术研究所（NIST）发布为联邦数据处理标准（FIPS）。SHA-1可以生成一个被称为消息摘要的160位（20字节）散列值，散列值通常的呈现形式为40个十六进制数。SHA1算法，是对MD5的升级，计算结果长度20个字节；推荐用户使用此算法，SHA384，SHA512是对SHA1的升级。
+
+### 主要接口
+
+#### class SHACTX
+
+```
+/*
+ * 初始化 SHACTX 
+ */
+public init()
+```
+
+#### func sha1Update
+
+```
+/*
+ * 内部进行加密运算
+ * 
+ * 参数 c - 初始化 MD5CTX
+ * 参数 data - 加密的数据
+ * 参数 len - 加密的数据长度
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha1Update(c: SHACTX, data: String, len: Int32): Int32
+```
+
+#### func sha1Final
+
+```
+/*
+ * 输出加密后的数据
+ * 
+ * 参数 md - 加密后数据
+ * 参数 c - 初始化 MD5CTX
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha1Final(md: Array<UInt8>, c: SHACTX): Int32
+```
+
+#### func sha1
+
+```
+/*
+ * 加密数据
+ * 
+ * 参数 data - 加密的数据
+ * 参数 n - 加密数据的长度
+ * 参数 md - 加密后的数据
+ *
+ * 返回值 Array<UInt8> - 加密后的数据，以 md 为准
+ */
+public func sha1(data: String, n: Int32, md: Array<UInt8>): Array<UInt8>
+```
+#### sha1示例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import sha1cj.*
+from encoding import hex.*
+
+main() {    
+
+    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
+
+    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0'))
+    
+    var str: String = "helloworld"
+    sha1(str, Int32(str.size), md)
+    result = toHexString(md)
+    println(result)
+    if(result != "6adfb183a4a2c94a2f92dab5ade762a47889a5a1") {
+        return -1
+    }
+    return 0
+}
+
+
+```
+
+## SHA224 库
+
+### 介绍
+
+SHA1的升级。
+
+### 主要接口
+
+#### class SHA256CTX
+
+```
+/*
+ * 初始化 SHA256CTX 
+ */
+public init()
+```
+
+#### func sha224Update
+
+```
+/*
+ * 内部进行加密运算
+ * 
+ * 参数 c - 初始化 MD5CTX
+ * 参数 data - 加密的数据
+ * 参数 len - 加密的数据长度
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha224Update(c: SHA256CTX, data: String, len: Int32): Int32
+```
+
+#### func sha224Final
+
+```
+/*
+ * 输出加密后的数据
+ * 
+ * 参数 md - 加密后数据
+ * 参数 c - 初始化 MD5CTX
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha224Final(md: Array<UInt8>, c: SHA256CTX): Int32
+```
+
+#### func sha224
+
+```
+/*
+ * 加密数据
+ * 
+ * 参数 data - 加密的数据
+ * 参数 n - 加密数据的长度
+ * 参数 md - 加密后的数据
+ *
+ * 返回值 Array<UInt8> - 加密后的数据，以 md 为准
+ */
+public func sha224(data: String, n: Int32, md: Array<UInt8>): Array<UInt8>
+```
+
+#### sha224 示例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import sha224cj.*
+from encoding import hex.*
+
+main() {    
+
+    var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, item: 0)
+
+    var result: String = String(Array<Char>(SHA224_DIGEST_LENGTH * 2 + 1, item: '0'))
+    
+    var str: String = "helloworld"
+    sha224(str, Int32(str.size), md)
+    result = toHexString(md)
+    println(result)
+    if(result != "b033d770602994efa135c5248af300d81567ad5b59cec4bccbf15bcc") {
+        return -1
+    }
+    return 0
+}
+
+
+```
+
+## SHA256 库
+
+### 介绍
+
+SHA1的升级。
+
+### 主要接口
+
+#### class SHA256CTX
+
+```
+/*
+ * 初始化 SHA256CTX 
+ */
+public init()
+```
+
+#### func sha256Update
+
+```
+/*
+ * 内部进行加密运算
+ * 
+ * 参数 c - 初始化 MD5CTX
+ * 参数 data - 加密的数据
+ * 参数 len - 加密的数据长度
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha256Update(c: SHA256CTX, data: String, len: Int32): Int32
+```
+
+#### func sha256Final
+
+```
+/*
+ * 输出加密后的数据
+ * 
+ * 参数 md - 加密后数据
+ * 参数 c - 初始化 MD5CTX
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha256Final(md: Array<UInt8>, c: SHA256CTX): Int32
+```
+
+#### func sha256
+
+```
+/*
+ * 加密数据
+ * 
+ * 参数 data - 加密的数据
+ * 参数 n - 加密数据的长度
+ * 参数 md - 加密后的数据
+ *
+ * 返回值 Array<UInt8> - 加密后的数据，以 md 为准
+ */
+public func sha256(data: String, n: Int32, md: Array<UInt8>): Array<UInt8>
+```
+
+#### sha256 示例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import sha256cj.*
+from encoding import hex.*
+
+main() {    
+
+    var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
+
+    var result: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, item: '0'))
+    
+    var str: String = "helloworld"
+    sha256(str, Int32(str.size), md)
+    result = toHexString(md)
+    println(result)
+    if(result != "936a185caaa266bb9cbe981e9e05cb78cd732b0b3280eb944412bb6f8f8f07af") {
+        return -1
+    }
+    return 0
+}
+
+
+```
+## SHA384 库
+
+### 介绍
+
+SHA1的升级。
+
+### 主要接口
+
+#### class SHA512CTX
+
+```
+/*
+ * 初始化 SHA512CTX 
+ */
+public init()
+```
+
+#### func sha384Update
+
+```
+/*
+ * 内部进行加密运算
+ * 
+ * 参数 c - 初始化 MD5CTX
+ * 参数 data - 加密的数据
+ * 参数 len - 加密的数据长度
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha384Update(c: SHA512CTX, data: String, len: Int32): Int32
+```
+
+#### func sha384Final
+
+```
+/*
+ * 输出加密后的数据
+ * 
+ * 参数 md - 加密后数据
+ * 参数 c - 初始化 MD5CTX
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha384Final(md: Array<UInt8>, c: SHA512CTX): Int32
+```
+
+#### func sha384
+
+```
+/*
+ * 加密数据
+ * 
+ * 参数 data - 加密的数据
+ * 参数 n - 加密数据的长度
+ * 参数 md - 加密后的数据
+ *
+ * 返回值 Array<UInt8> - 加密后的数据，以 md 为准
+ */
+public func sha384(data: String, n: Int32, md: Array<UInt8>): Array<UInt8>
+```
+
+#### sha384 示例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import sha384cj.*
+from encoding import hex.*
+
+main() {    
+
+    var md: Array<UInt8> = Array<UInt8>(SHA384_DIGEST_LENGTH, item: 0)
+
+    var result: String = String(Array<Char>(SHA384_DIGEST_LENGTH * 2 + 1, item: '0'))
+    
+    var str: String = "helloworld"
+    sha384(str, Int32(str.size), md)
+    result = toHexString(md)
+    println(result)
+    if(result != "97982a5b1414b9078103a1c008c4e3526c27b41cdbcf80790560a40f2a9bf2ed4427ab1428789915ed4b3dc07c454bd9") {
+        return -1
+    }
+    return 0
+}
+
+
+```
+
+## SHA512 库
+
+### 介绍
+
+SHA1的升级。
+
+### 主要接口
+
+#### class SHA512CTX
+
+```
+/*
+ * 初始化 SHA512CTX 
+ */
+public init()
+```
+
+#### func sha512Update
+
+```
+/*
+ * 内部进行加密运算
+ * 
+ * 参数 c - 初始化 MD5CTX
+ * 参数 data - 加密的数据
+ * 参数 len - 加密的数据长度
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha512Update(c: SHA512CTX, data: String, len: Int32): Int32 
+```
+
+#### func sha512Final
+
+```
+/*
+ * 输出加密后的数据
+ * 
+ * 参数 md - 加密后数据
+ * 参数 c - 初始化 MD5CTX
+ *
+ * 返回值 Int32 - 成功返回 1, 失败返回 0
+ */
+public func sha512Final(md: Array<UInt8>, c: SHA512CTX): Int32
+```
+
+#### func sha512
+
+```
+/*
+ * 加密数据
+ * 
+ * 参数 data - 加密的数据
+ * 参数 n - 加密数据的长度
+ * 参数 md - 加密后的数据
+ *
+ * 返回值 Array<UInt8> - 加密后的数据，以 md 为准
+ */
+public func sha512(data: String, n: Int32, md: Array<UInt8>): Array<UInt8>
+```
+
+#### sha512 示例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import sha512cj.*
+from encoding import hex.*
+
+main() {    
+
+    var md: Array<UInt8> = Array<UInt8>(SHA512_DIGEST_LENGTH, item: 0)
+
+    var result: String = String(Array<Char>(SHA512_DIGEST_LENGTH * 2 + 1, item: '0'))
+    
+    var str: String = "helloworld"
+    sha512(str, Int32(str.size), md)
+    result = toHexString(md)
+    println(result)
+    if(result != "1594244d52f2d8c12b142bb61f47bc2eaf503d6d9ca8480cae9fcf112f66e4967dc5e8fa98285e36db8af1b8ffa8b84cb15e0fbcf836c3deb803c13f37659a60") {
+        return -1
+    }
+    return 0
+}
+```
+
+## AES 库
+
+### 介绍
+
+密码学中的高级加密标准（Advanced Encryption Standard，AES），又称 Rijndael加密法，是美国联邦政府采用的一种区块加密标准。这个标准用来替代原先的DES，已经被多方分析且广为全世界所使用。经过五年的甄选流程，高级加密标准由美国国家标准与技术研究院（NIST）于2001年11月26日发布于FIPS PUB 197，并在2002年5月26日成为有效的标准。2006年，高级加密标准已然成为对称密钥加密中最流行的算法之一。
+
+
+**<font color='red'> 注意： </font>**
+- AES 计算的数据块为 16 字节，不足位补 `\0`
+
+### 主要接口
+
+#### class AESKEY
+
+```
+/*
+ * 初始化 AESKEY 
+ */
+public init()
+```
+
+#### func aesSetEncryptKey
+
+```
+/*
+ * 设置加密密钥
+ * 
+ * 参数 userKey - 密钥，必须为 16、24、32
+ * 参数 bits - 密钥位数，与 userKey ，对应为 128、192、256
+ * 参数 key - 加密的数据长度
+ *
+ * 返回值 Int32 - 成功返回 0
+ *                userKey 或 key 为空返回 -1
+ *                bits 不是 128、192、256 返回 -2
+ */
+public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Int32
+```
+
+#### func aesSetDecryptKey
+
+```
+/*
+ * 设置解密密钥（加解密的参数需一致）
+ * 
+ * 参数 userKey - 密钥，必须为 16、24、32
+ * 参数 bits - 密钥位数，与 userKey ，对应为 128、192、256
+ * 参数 key - 加密的数据长度
+ *
+ * 返回值 Int32 - 成功返回 0
+ *                userKey 或 key 为空返回 -1
+ *                bits 不是 128、192、256 返回 -2
+ */
+public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Int32
+```
+
+#### func aesEncrypt
+
+```
+/*
+ * 加密数据
+ * 
+ * 参数 inside - 加密数据
+ * 参数 outside - 加密后的数据
+ * 参数 key - AESKEY
+ *
+ * 返回值 Unit 
+ */
+public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit
+```
+#### func aesDecrypt
+
+```
+/*
+ * 解密数据
+ * 
+ * 参数 inside - 解密数据
+ * 参数 outside - 解密后的数据
+ * 参数 key - AESKEY
+ *
+ * 返回值 Unit 
+ */
+public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit
+```
+
+#### func aesEcbEncrypt
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 inside - 输入数据
+ * 参数 outside - 解密后的数据
+ * 参数 key - AESKEY
+ * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
+ *
+ * 返回值 Unit 
+ */
+public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, enc: Int32): Unit
+```
+
+#### func aesCbcEncrypt
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 inside - 输入数据
+ * 参数 outside - 解密后的数据
+ * 参数 length - 输入数据长度
+ * 参数 key - AESKEY
+ * 参数 ivec - 初始向量
+ * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
+ *
+ * 返回值 Unit 
+ */
+public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, length: Int32, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
+```
+
+#### 示例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import aescj.*
+from cryptocj import utils.*
+from encoding import hex.*
+from std import collection.*
+from std import unicode.*
+
+main() {    
+    var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalg".toUtf8Array()
+    var encodeRes = aesEncode(inside, keys)
+    println(toHexString(encodeRes))
+    if(toHexString(encodeRes) != "7da4e06948c190ecf633625517c1e7cbd40afb1fbe2dd55438c8f806c1c549d5") {
+        return -1
+    }
+
+    var decodeRes = aesDecode(encodeRes, keys)
+    println(decodeRes)
+    println(String.fromUtf8(decodeRes))
+
+    if(!String.fromUtf8(decodeRes).contains("skfhafahglkahglahglkahgalg")) {
+        return -1
+    }
+    return 0
+}
+
+func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+
+    var keyRet = aesSetEncryptKey(keys, 128, key)
+
+    var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
+    var res: ArrayList<UInt8> = ArrayList<UInt8>()
+    for( i in 0..data.size ) {
+        aesEncrypt(data[i], outside, key)
+        res.appendAll(outside)
+    }   
+    return res.toArray()
+}
+
+func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+
+    var keyRet = aesSetDecryptKey(keys, 128, key)
+
+    var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
+    var res: ArrayList<UInt8> = ArrayList<UInt8>()
+    for( i in 0..data.size ) {
+        aesDecrypt(data[i], outside, key)
+        res.appendAll(outside)
+    }   
+    return res.toArray()
+}
+
+```
+
+## utils
+
+### func arrayTo2Array
+
+```
+/*
+ * 一维数组根据 bits 变二位数组
+ * 
+ * 参数 arr - 数组
+ * 参数 bits - 位数
+ *
+ * 返回值 ArrayList<Array<UInt8>>
+ */
+public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8>>
+```
