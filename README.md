@@ -1,147 +1,110 @@
 <div align="center">
-<h1>库名</h1>
+<h1>cryptocj</h1>
 </div>
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.30.4-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-50%25-red" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.32.5-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
+cryptocj 是对 C 语言的 openSSL 封装的仓颉加密算法 
+地址：https://www.openssl.org/
 
-介绍库或者框架符合的标准，应用领域，解决什么问题。有哪些主要的特点，与同类库相比有哪些优点。
+**特性**：
 
-### 特性
+- 🚀  MD5、RC2、RC4、SHA(SHA1、SHA224、SHA256、SHA384、SHA512)、AES 算法
 
-- 🚀 特性1
-
-- 🚀 特性2
-
-- 💪 特性3
-
-- 🛠️ 特性4
-
-- 🌍 特性5
-
-- 💡  特性6
-
-### 路线
-
-<p align="center">
-<img src="./doc/assets/milestone.png" width="100%" >
-</p>
-路线图roadmap在 doc/framework-roadmap-logo.pptx 中有源文件。
-
-
-## <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 软件架构
-
-### 架构图
-
-<p align="center">
-<img src="./doc/assets/framework.png" width="60%" >
-</p>
-
-架构图文字说明，包括模块说明、架构层次等详细说明。
+##    <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
 ### 源码目录
 
 ```shell
 .
-├── README.md
 ├── doc
-│   ├── assets
-│   ├── cjcov
-│   ├── design.md
-│   ├── proposal.md
-│   └── xxx_lib.md
+├── gitee_gate.cfg
+├── lib
+│   └── crypto.so
+├── module.json
+├── README.md
+├── CHANGELOG.md
+├── LICENSE
+├── LICENSE.txt
 ├── src
-│   └── Template.cj
+│   └── aescj
+│   └── md5cj
+│   └── rc2cj
+│   └── rc4cj
+│   └── sha1cj
+│   └── sha224
+│   └── sha256
+│   └── sha384
+│   └── sha512
 └── test
     ├── HLT
     ├── LLT
     └── UT
 ```
 
-- `doc` 是库的设计文档、提案、库的使用文档、LLT 用例覆盖报告（小于 90%，在此说明）
-- `src` 是库源码目录
-- `test` 是存放测试用例，包括 HLT 用例、LLT 用例和 UT 用例
+- `doc`是库的设计文档、提案、库的使用文档、LLT 用例覆盖报告
+- `src`是库源码目录
+- `test`是存放测试用例，包括 HLT 用例、LLT 用例和 UT 用例
+- `lib`是存放 `copenssl` 的 `crypto`源码动态库
 
 ### 接口说明
 
-主要是核心类和成员函数说明
+主要是核心类和成员函数说明,详情见 [API](./doc/api.md)
 
-#### class xxx
-
-##### func yyy
-
-成员函数功能描述
-
-```cangjie
-func yyy(): Unit
-```
-
-##### func zzz
-
-成员函数功能描述
-
-```cangjie
-func zzz(): Unit
-```
-
-#### class xxx
-
-##### func yyy
-
-成员函数功能描述
-
-```cangjie
-func yyy(): Unit
-```
-
-##### func zzz
-
-成员函数功能描述
-
-```cangjie
-func zzz(): Unit
-```
-
-#### func xxxx
-
-Top level函数功能描述
-
-```cangjie
-func xxxx(): Unit
-```
-
-## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 编译执行
+## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>使用说明
 
 ### 编译
 
-编译描述和具体shell命令
+引入 testJekins 包,保持原目录结构
 
-```shell
+地址：https://gitee.com/HW-PLLab/testJekins 将 src 下 ci_test 放入 cryptocj 根目录下
+
+```
+cpm clean
 cpm update
-cpm build
+git clone https://gitee.com/HW-PLLab/testJekins
+apt-get install python3
+python3 ci_test/main.py build
+python3 ci_test/main.py test
 ```
 
-### xx示例
+### 示例
+各种算法示例见 test/LLT
 
-示例描述
+####  MD5加密样例
 
-```cangjie
-import xxx.*
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import md5cj.*
+from encoding import hex.*
+
+main() {    
+    //存储md5的hex结果
+    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
+    //存储hex对应的字符串结果
+    var result: String = String(Array<Char>(33, item: '0'))
+    
+    var str: String = "helloworld"
+    var ret = md5(str, Int32(str.size), md)
+    result = md5HexToString(md)
+    println(result)
+    if(result != "fc5e038d38a57032085441e7fe7010b0") {
+        return -1
+    }
+    return 0
+}
 
 ```
 
-执行结果如下：
+## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 
-```shell
-xxx
-```
-## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 参与贡献
-
-欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。
+[@guo_tingtingtekla](https://gitee.com/guo_tingtingtekla)
