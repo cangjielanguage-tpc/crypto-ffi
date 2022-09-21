@@ -111,7 +111,7 @@ main() {
 ```cangjie
 fc5e038d38a57032085441e7fe7010b0
 ```
-#### MD5CTX()、md5Update、cj_MD5_Final 结合使用
+#### MD5CTX()、md5Update、cjMd5Final 结合使用
 
 代码如下：
 
@@ -138,7 +138,7 @@ main() {
     md5Update(c, data2, Int32(data2.size))
     
     // 计算结果
-    cj_MD5_Final(md, c)
+    cjMd5Final(md, c)
 
     buf = md5HexToString(md)
     println(buf)
