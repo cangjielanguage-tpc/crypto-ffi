@@ -910,7 +910,11 @@ main() {
 
 
 **<font color='red'> 注意： </font>**
-- AES 计算的数据块为 16 字节，不足位补 `\0`
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+- 调用加密函数之前，必须先设置加密key:aesSetEncryptKey
+- 调用解密函数之前，必须先设置解密key:aesSetDecryptKey
+- 对于 aesCbcEncrypt 加密解密，每次调用前必须先初始化 ivec 向量, ivec 一般为 16 字节
+- 密码长度支持 128/192/256 bits
 
 ### 主要接口
 
