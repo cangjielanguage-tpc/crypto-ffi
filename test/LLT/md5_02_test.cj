@@ -20,7 +20,7 @@ main() {
     md5Update(c, data2, Int32(data2.size))
     
     // 计算结果
-    cjMd5Final(md, c)
+    md5Final(md, c)
 
     buf = md5HexToString(md)
     println(buf)
