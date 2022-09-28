@@ -36,3 +36,24 @@ public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8
     return newArr
 }
 
+/*
+ * The class is Crypto exception handling
+ * @since 0.32.5
+ */
+public class CryptoException <: Exception {
+    private var messages: String = ""
+    public init() {
+        super()
+    }
+    public init(messages: String) {
+        super(messages)
+        this.messages = messages
+    }
+    public func getMessage(): String {
+        return messages
+    }
+    public override func toString(): String {
+        return "CryptoException: ${messages}"
+    }
+}
+
