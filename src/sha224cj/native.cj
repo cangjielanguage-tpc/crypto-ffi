@@ -104,7 +104,7 @@ foreign func SHA224(d: CString, n: Int32, md: CPointer<UInt8>): CString
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-public func cjSha224Update(c: SHA256CTX, data: Array<UInt8>, len: Int32): Int32 {    
+public func cjSha224Update(c: SHA224CTX, data: Array<UInt8>, len: Int32): Int32 {    
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let ret = unsafe { SHA224_Update(c.ptr, p.pointer, len) }
     unsafe { releaseArrayRawData(p) }
@@ -112,7 +112,7 @@ public func cjSha224Update(c: SHA256CTX, data: Array<UInt8>, len: Int32): Int32 
     return ret
 }
 
-public func cjSha224Final(md: Array<UInt8>, c: SHA256CTX): Int32 {
+public func cjSha224Final(md: Array<UInt8>, c: SHA224CTX): Int32 {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     var ret = unsafe { SHA224_Final(p1.pointer, c.ptr) }
     return ret

@@ -484,7 +484,7 @@ public init()
 /*
  * 内部进行加密运算
  * 
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHACTX
  * 参数 data - 加密的数据
  * 参数 len - 加密的数据长度
  *
@@ -500,7 +500,7 @@ public func sha1Update(c: SHACTX, data: String, len: Int32): Int32
  * 输出加密后的数据
  * 
  * 参数 md - 加密后数据
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHACTX
  *
  * 返回值 Int32 - 成功返回 1, 失败返回 0
  */
@@ -557,11 +557,11 @@ SHA1的升级。
 
 ### 主要接口
 
-#### class SHA256CTX
+#### class SHA224CTX
 
 ```
 /*
- * 初始化 SHA256CTX 
+ * 初始化 SHA224CTX 
  */
 public init()
 ```
@@ -572,13 +572,13 @@ public init()
 /*
  * 内部进行加密运算
  * 
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHA224CTX
  * 参数 data - 加密的数据
  * 参数 len - 加密的数据长度
  *
  * 返回值 Int32 - 成功返回 1, 失败返回 0
  */
-public func sha224Update(c: SHA256CTX, data: String, len: Int32): Int32
+public func sha224Update(c: SHA224CTX, data: String, len: Int32): Int32
 ```
 
 #### func sha224Final
@@ -588,11 +588,11 @@ public func sha224Update(c: SHA256CTX, data: String, len: Int32): Int32
  * 输出加密后的数据
  * 
  * 参数 md - 加密后数据
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHA224CTX
  *
  * 返回值 Int32 - 成功返回 1, 失败返回 0
  */
-public func sha224Final(md: Array<UInt8>, c: SHA256CTX): Int32
+public func sha224Final(md: Array<UInt8>, c: SHA224CTX): Int32
 ```
 
 #### func sha224
@@ -661,7 +661,7 @@ public init()
 /*
  * 内部进行加密运算
  * 
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHA256CTX
  * 参数 data - 加密的数据
  * 参数 len - 加密的数据长度
  *
@@ -677,7 +677,7 @@ public func sha256Update(c: SHA256CTX, data: String, len: Int32): Int32
  * 输出加密后的数据
  * 
  * 参数 md - 加密后数据
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHA256CTX
  *
  * 返回值 Int32 - 成功返回 1, 失败返回 0
  */
@@ -734,11 +734,11 @@ SHA1的升级。
 
 ### 主要接口
 
-#### class SHA512CTX
+#### class SHA384CTX
 
 ```
 /*
- * 初始化 SHA512CTX 
+ * 初始化 SHA384CTX 
  */
 public init()
 ```
@@ -749,13 +749,13 @@ public init()
 /*
  * 内部进行加密运算
  * 
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHA384CTX
  * 参数 data - 加密的数据
  * 参数 len - 加密的数据长度
  *
  * 返回值 Int32 - 成功返回 1, 失败返回 0
  */
-public func sha384Update(c: SHA512CTX, data: String, len: Int32): Int32
+public func sha384Update(c: SHA384CTX, data: String, len: Int32): Int32
 ```
 
 #### func sha384Final
@@ -765,11 +765,11 @@ public func sha384Update(c: SHA512CTX, data: String, len: Int32): Int32
  * 输出加密后的数据
  * 
  * 参数 md - 加密后数据
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHA384CTX
  *
  * 返回值 Int32 - 成功返回 1, 失败返回 0
  */
-public func sha384Final(md: Array<UInt8>, c: SHA512CTX): Int32
+public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Int32
 ```
 
 #### func sha384
@@ -838,7 +838,7 @@ public init()
 /*
  * 内部进行加密运算
  * 
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHA512CTX
  * 参数 data - 加密的数据
  * 参数 len - 加密的数据长度
  *
@@ -854,7 +854,7 @@ public func sha512Update(c: SHA512CTX, data: String, len: Int32): Int32
  * 输出加密后的数据
  * 
  * 参数 md - 加密后数据
- * 参数 c - 初始化 MD5CTX
+ * 参数 c - 初始化 SHA512CTX
  *
  * 返回值 Int32 - 成功返回 1, 失败返回 0
  */

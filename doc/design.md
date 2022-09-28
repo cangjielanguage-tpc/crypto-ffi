@@ -127,22 +127,47 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 | sha1Final  | md: String <br> c: SHACTX | Int32 | 输出SHA1的数据, 返回值： 1 成功，0失败|
 | sha1  | d: String <br> n: Int32 <br> md: String | String | sha1Init,sha1Update,sha1Final 三个函数的组合；直接计算出sha1数值 |
 
+💡 SHA224CTX 结构体
+
+| 成员变量 | 类型 | 作用描述 |
+| --- | --- | --- |
+|  ini  | / | 初始化 |
+
+💡 SHA224 函数分析
+
+| 成员函数 | 入参 | 返回值 | 作用描述 |
+| --- | --- | --- | ---  |
+| sha224Update  | c: SHA224CTX <br> data: String <br> len: Int32| Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
+| sha224Final  | md: String <br> c: SHA224CTX | Int32 | 输出SHA224的数据, 返回值： 1 成功，0失败|
+| sha224  | d: String <br> n: Int32 <br> md: String | String | sha224Init,sha224Update,sha224Final 三个函数的组合；直接计算出sha224数值 |
+
 💡 SHA256CTX 结构体
 
 | 成员变量 | 类型 | 作用描述 |
 | --- | --- | --- |
 |  ini  | / | 初始化 |
 
-💡 SHA224、SHA256 函数分析
+💡 SHA256 函数分析
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| sha224Update  | c: SHA256CTX <br> data: String <br> len: Int32| Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
-| sha224Final  | md: String <br> c: SHA256CTX | Int32 | 输出SHA224的数据, 返回值： 1 成功，0失败|
 | sha256Update  | c: SHA256CTX <br> data: String <br> len: Int32| Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
 | sha256Final  | md: String <br> c: SHA256CTX | Int32 | 输出SHA256的数据, 返回值： 1 成功，0失败 |
-| sha224  | d: String <br> n: Int32 <br> md: String | String | sha224Init,sha224Update,sha224Final 三个函数的组合；直接计算出sha224数值 |
 | sha256  | d: String <br> n: Int32 <br> md: String | String | sha256Init,sha256Update,sha256Final 三个函数的组合；直接计算出sha256数值 |
+
+💡 SHA384CTX 结构体
+
+| 成员变量 | 类型 | 作用描述 |
+| --- | --- | --- |
+|  ini  | / | 初始化 |
+
+💡 SHA384 函数分析
+
+| 成员函数 | 入参 | 返回值 | 作用描述 |
+| --- | --- | --- | ---  |
+| sha384Update  | c: SHA384CTX <br> data: String <br> len: Int32| Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
+| sha384Final  | md: String <br> c: SHA384CTX | Int32 | 输出SHA384的数据, 返回值： 1 成功，0失败|
+| sha384  | d: String <br> n: Int32 <br> md: String | String | sha384Init,sha384Update,sha384Final 三个函数的组合；直接计算出sha384数值 |
 
 💡 SHA512CTX 结构体
 
@@ -150,17 +175,12 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 | --- | --- | --- |
 |  ini  | / | 初始化 |
 
-💡 u 结构体
-
-💡 SHA384、SHA512 函数分析
+💡 SHA512 函数分析
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| sha384Update  | c: SHA512CTX <br> data: String <br> len: Int32| Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
-| sha384Final  | md: String <br> c: SHA512CTX | Int32 | 输出SHA384的数据, 返回值： 1 成功，0失败|
 | sha512Update  | c: SHA512CTX <br> data: String <br> len: Int32| Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
 | sha512Final  | md: String <br> c: SHA512CTX | Int32 | 输出SHA512的数据, 返回值： 1 成功，0失败 |
-| sha384  | d: String <br> n: Int32 <br> md: String | String | sha384Init,sha384Update,sha384Final 三个函数的组合；直接计算出sha384数值 |
 | sha512  | d: String <br> n: Int32 <br> md: String | String | sha512Init,sha512Update,sha512Final 三个函数的组合；直接计算出sha512数值 |
 
 ##### 5.5 AES 
