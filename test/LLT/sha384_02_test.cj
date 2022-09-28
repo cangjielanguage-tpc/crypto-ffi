@@ -11,7 +11,7 @@ main() {
     var data1: String = "helloworld"
    
     // 初始化 
-    var c = SHA512CTX()
+    var c = SHA384CTX()
     
     // 添加数据
     sha384Update(c, data1, Int32(data1.size))

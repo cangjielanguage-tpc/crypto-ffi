@@ -11,7 +11,7 @@ main() {
     var data1: String = "helloworld"
    
     // 初始化 
-    var c = SHA256CTX()
+    var c = SHA224CTX()
     
     // 添加数据
     sha224Update(c, data1, Int32(data1.size))

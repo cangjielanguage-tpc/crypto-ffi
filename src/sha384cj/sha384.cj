@@ -14,15 +14,15 @@ from encoding import hex.*
 public let SHA384_DIGEST_LENGTH: Int64 = 48
 
 /**
- * The class is SHA512CTX
+ * The class is SHA384CTX
  * @author guo_tingtingtekla
  * @since 0.32.5
  */
-public class SHA512CTX {
+public class SHA384CTX {
     let ptr: CPointer<SHA512_CTX>
 
     /**
-     * The Function is init SHA512CTX
+     * The Function is init SHA384CTX
      *
      * @since 0.32.5
      */
@@ -37,14 +37,14 @@ public class SHA512CTX {
 /**
  * The Function is sha384Update
  *
- * @param c - SHA512CTX
+ * @param c - SHA384CTX
  * @param data - input data
  * @param len - input data length
  *
  * @return Int32
  * @since 0.32.5
  */
-public func sha384Update(c: SHA512CTX, data: String, len: Int32): Int32 {
+public func sha384Update(c: SHA384CTX, data: String, len: Int32): Int32 {
     return cjSha384Update(c, data.toUtf8Array(), len)
 }
 
@@ -52,12 +52,12 @@ public func sha384Update(c: SHA512CTX, data: String, len: Int32): Int32 {
  * The Function is sha384Final
  *
  * @param md - output data
- * @param c - SHA512CTX
+ * @param c - SHA384CTX
  *
  * @return Int32
  * @since 0.32.5
  */
-public func sha384Final(md: Array<UInt8>, c: SHA512CTX): Int32 {
+public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Int32 {
     return cjSha384Final(md, c)
 }
 
