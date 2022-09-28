@@ -7,7 +7,10 @@
  * This file is md5.
  */
 package md5cj
+
+from cryptocj import utils.*
 from encoding import hex.*
+from std import io.*
 
 public let MD5_DIGEST_LENGTH: Int64 = 16
 
@@ -43,6 +46,9 @@ public class MD5CTX {
  * @since 0.32.5
  */
 public func md5Update(c: MD5CTX, data: String, len: Int32): Int32 {
+    if(len != Int32(data.size)) {
+        throw CryptoException("len should be ${data.size}.")
+    }
     return cjMd5Update(c, data.toUtf8Array(), len)
 }
 
@@ -56,6 +62,9 @@ public func md5Update(c: MD5CTX, data: String, len: Int32): Int32 {
  * @since 0.32.5
  */
 public func md5Final(md: Array<UInt8>, c: MD5CTX): Int32 {
+    if(md.size < 16) {
+        throw CryptoException("The length of md is greater than or equal to 16.")
+    }
     return cjMd5Final(md, c)
 }
 
@@ -70,6 +79,12 @@ public func md5Final(md: Array<UInt8>, c: MD5CTX): Int32 {
  * @since 0.32.5
  */
 public func md5(data: String, n: Int32, md: Array<UInt8>): Array<UInt8> {
+    if(md.size < 16) {
+        throw CryptoException("The length of md is greater than or equal to 16.")
+    }
+    if(n != Int32(data.size)) {
+        throw CryptoException("n should be ${data.size}.")
+    }
     var res = cjMd5(data, n, md)
     return res.toUtf8Array()
 }

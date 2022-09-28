@@ -7,3 +7,4 @@ module-resolve.json
 ci_test/
 ci_lib/
 bin/
+test2/
