@@ -29,8 +29,8 @@ func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     }
 
     var key = RC4KEY()
-    rc4SetKey(key, keysLen, keys)
-    rc4(key, indataLen, indata, outdata)
+    rc4SetKey(key, keys)
+    rc4(key, indata, outdata)
     return outdata
 }
 
@@ -44,7 +44,7 @@ func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     }
 
     var key = RC4KEY()
-    rc4SetKey(key, keysLen, keys)
-    rc4(key, indataLen, indata, outdata)
+    rc4SetKey(key, keys)
+    rc4(key, indata, outdata)
     return outdata
 }

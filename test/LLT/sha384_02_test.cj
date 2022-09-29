@@ -14,7 +14,7 @@ main() {
     var c = SHA384CTX()
     
     // 添加数据
-    sha384Update(c, data1, Int32(data1.size))
+    sha384Update(c, data1)
     
     // 计算结果
     sha384Final(md, c)

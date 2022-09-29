@@ -11,7 +11,7 @@ main() {
     var result: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, item: '0'))
     
     var str: String = "helloworld"
-    sha256(str, Int32(str.size), md)
+    sha256(str, md)
     result = toHexString(md)
     println(result)
     if(result != "936a185caaa266bb9cbe981e9e05cb78cd732b0b3280eb944412bb6f8f8f07af") {

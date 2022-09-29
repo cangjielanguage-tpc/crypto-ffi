@@ -44,8 +44,8 @@ public class SHA256CTX {
  * @return Int32
  * @since 0.32.5
  */
-public func sha256Update(c: SHA256CTX, data: String, len: Int32): Int32 {
-    return cjSha256Update(c, data.toUtf8Array(), len)
+public func sha256Update(c: SHA256CTX, data: String): Int32 {
+    return cjSha256Update(c, data.toUtf8Array(), Int32(data.size))
 }
 
 /**
@@ -71,7 +71,7 @@ public func sha256Final(md: Array<UInt8>, c: SHA256CTX): Int32 {
  * @return Array<UInt8>
  * @since 0.32.5
  */
-public func sha256(data: String, n: Int32, md: Array<UInt8>): Array<UInt8> {
-    var res = cjSha256(data, n, md)
+public func sha256(data: String, md: Array<UInt8>): Array<UInt8> {
+    var res = cjSha256(data, Int32(data.size), md)
     return res.toUtf8Array()
 }

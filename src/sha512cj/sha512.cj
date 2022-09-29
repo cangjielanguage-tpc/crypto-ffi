@@ -44,8 +44,8 @@ public class SHA512CTX {
  * @return Int32
  * @since 0.32.5
  */
-public func sha512Update(c: SHA512CTX, data: String, len: Int32): Int32 {
-    return cjSha512Update(c, data.toUtf8Array(), len)
+public func sha512Update(c: SHA512CTX, data: String): Int32 {
+    return cjSha512Update(c, data.toUtf8Array(), Int32(data.size))
 }
 
 /**
@@ -71,7 +71,7 @@ public func sha512Final(md: Array<UInt8>, c: SHA512CTX): Int32 {
  * @return Array<UInt8>
  * @since 0.32.5
  */
-public func sha512(data: String, n: Int32, md: Array<UInt8>): Array<UInt8> {
-    var res = cjSha512(data, n, md)
+public func sha512(data: String, md: Array<UInt8>): Array<UInt8> {
+    var res = cjSha512(data, Int32(data.size), md)
     return res.toUtf8Array()
 }

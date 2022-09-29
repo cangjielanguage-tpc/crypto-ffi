@@ -14,7 +14,7 @@ main() {
     var c = SHA512CTX()
     
     // 添加数据
-    sha512Update(c, data1, Int32(data1.size))
+    sha512Update(c, data1)
     
     // 计算结果
     sha512Final(md, c)

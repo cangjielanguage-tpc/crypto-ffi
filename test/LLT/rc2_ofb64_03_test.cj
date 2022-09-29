@@ -16,7 +16,7 @@ main() {
     var iv: Array<UInt8> = "12134567".toUtf8Array()
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
 
-    rc2SetKey(rc2key, Int32(keys.size), keys.toUtf8Array(), 0)
+    rc2SetKey(rc2key, keys.toUtf8Array(), 0)
 
     // 编码
     var inside: Array<UInt8> = datas.toUtf8Array()
@@ -24,7 +24,7 @@ main() {
     var a: ArrayList<UInt8> = ArrayList<UInt8>()
 
     for(i in 0..insides2.size) { 
-        rc2Ofb64Encrypt(insides2[i], res, insides2[i].size, rc2key, iv, Int32(iv.size))
+        rc2Ofb64Encrypt(insides2[i], res, rc2key, iv)
         var b = res
         a.appendAll(b)
     }
@@ -42,7 +42,7 @@ main() {
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 
     iv = "12134567".toUtf8Array()
     for(i in 0..insides3.size) { 
-        rc2Ofb64Encrypt(insides3[i], deRes, insides3[i].size, rc2key, iv, Int32(iv.size))
+        rc2Ofb64Encrypt(insides3[i], deRes, rc2key, iv)
         var b = deRes
         c.appendAll(b)
     }

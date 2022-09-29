@@ -14,7 +14,7 @@ main() {
     var c = SHACTX()
     
     // 添加数据
-    sha1Update(c, data1, Int32(data1.size))
+    sha1Update(c, data1)
     
     // 计算结果
     sha1Final(md, c)
