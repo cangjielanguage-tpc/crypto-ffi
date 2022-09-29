@@ -117,6 +117,6 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  * @return Type of Unit
  * @since 0.32.5
  */
-public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, length: Int32, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
-    return cjAesCbcEncrypt(inside, outside, length, key, ivec, enc)
+public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
+    return cjAesCbcEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
 }

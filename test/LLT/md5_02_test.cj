@@ -16,8 +16,8 @@ main() {
     var c = MD5CTX()
     
     // 添加数据
-    md5Update(c, data1, Int32(data1.size))
-    md5Update(c, data2, Int32(data2.size))
+    md5Update(c, data1)
+    md5Update(c, data2)
     
     // 计算结果
     md5Final(md, c)

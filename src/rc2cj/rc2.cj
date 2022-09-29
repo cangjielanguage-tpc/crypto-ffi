@@ -45,8 +45,8 @@ public class RC2KEY {
  * @return Unit
  * @since 0.32.5
  */
-public func rc2SetKey(key: RC2KEY, len: Int32, data: Array<UInt8>, bits: Int32): Unit {
-    return cjRc2SetKey(key, len, data, bits)
+public func rc2SetKey(key: RC2KEY, data: Array<UInt8>, bits: Int32): Unit {
+    return cjRc2SetKey(key, Int32(data.size), data, bits)
 }
 
 /**
@@ -103,8 +103,8 @@ public func rc2Decrypt(data: UInt64, key: RC2KEY): Unit {
  * @return Unit
  * @since 0.32.5
  */
-public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, ks: RC2KEY, iv: Array<UInt8>, enc: Int32): Unit {
-    return cjRc2CbcEncrypt(inside, out, length, ks, iv, enc)
+public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, ks: RC2KEY, iv: Array<UInt8>, enc: Int32): Unit {
+    return cjRc2CbcEncrypt(inside, out, inside.size, ks, iv, enc)
 }
 
 /**
@@ -120,6 +120,6 @@ public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64
  * @return Unit
  * @since 0.32.5
  */
-public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32): Unit {
-    return cjRc2Ofb64Encrypt(inside, out, length, schedule, ivec, num)
+public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>): Unit {
+    return cjRc2Ofb64Encrypt(inside, out, inside.size, schedule, ivec, Int32(ivec.size))
 }

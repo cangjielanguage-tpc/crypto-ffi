@@ -14,7 +14,7 @@ main() {
     var c = SHA224CTX()
     
     // 添加数据
-    sha224Update(c, data1, Int32(data1.size))
+    sha224Update(c, data1)
     
     // 计算结果
     sha224Final(md, c)

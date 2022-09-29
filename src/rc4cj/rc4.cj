@@ -41,8 +41,8 @@ public class RC4KEY {
  * @return Type of Unit
  * @since 0.32.5
  */
-public func rc4SetKey(key: RC4KEY, len: Int32, data: Array<UInt8>): Unit {
-    return cjRc4SetKey(key, len, data)
+public func rc4SetKey(key: RC4KEY, data: Array<UInt8>): Unit {
+    return cjRc4SetKey(key, Int32(data.size), data)
 }
 
 /**
@@ -56,7 +56,7 @@ public func rc4SetKey(key: RC4KEY, len: Int32, data: Array<UInt8>): Unit {
  * @return Type of Unit
  * @since 0.32.5
  */
-public func rc4(key: RC4KEY, len: Int32, indata: Array<UInt8>, outdata: Array<UInt8>): Unit {
-    return cjRc4(key, len, indata, outdata)
+public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit {
+    return cjRc4(key, Int32(indata.size), indata, outdata)
 }
 
