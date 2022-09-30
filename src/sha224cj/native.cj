@@ -17,79 +17,79 @@ public struct SHA256_CTX {
     var num: UInt32 = 0
     var md_len: UInt32 = 0
 
-    var data_0: UInt32 = 0
-    var data_1: UInt32 = 0
-    var data_2: UInt32 = 0
-    var data_3: UInt32 = 0
-    var data_4: UInt32 = 0
-    var data_5: UInt32 = 0
-    var data_6: UInt32 = 0
-    var data_7: UInt32 = 0
-    var data_8: UInt32 = 0
-    var data_9: UInt32 = 0
-    var data_10: UInt32 = 0
-    var data_11: UInt32 = 0
-    var data_12: UInt32 = 0
-    var data_13: UInt32 = 0
-    var data_14: UInt32 = 0
-    var data_15: UInt32 = 0
+    var sha224_data_0: UInt32 = 0
+    var sha224_data_1: UInt32 = 0
+    var sha224_data_2: UInt32 = 0
+    var sha224_data_3: UInt32 = 0
+    var sha224_data_4: UInt32 = 0
+    var sha224_data_5: UInt32 = 0
+    var sha224_data_6: UInt32 = 0
+    var sha224_data_7: UInt32 = 0
+    var sha224_data_8: UInt32 = 0
+    var sha224_data_9: UInt32 = 0
+    var sha224_data_10: UInt32 = 0
+    var sha224_data_11: UInt32 = 0
+    var sha224_data_12: UInt32 = 0
+    var sha224_data_13: UInt32 = 0
+    var sha224_data_14: UInt32 = 0
+    var sha224_data_15: UInt32 = 0
 
-    var h_0: UInt32 = 0
-    var h_1: UInt32 = 0
-    var h_2: UInt32 = 0
-    var h_3: UInt32 = 0
-    var h_4: UInt32 = 0
-    var h_5: UInt32 = 0
-    var h_6: UInt32 = 0
-    var h_7: UInt32 = 0
+    var sha224_h_0: UInt32 = 0
+    var sha224_h_1: UInt32 = 0
+    var sha224_h_2: UInt32 = 0
+    var sha224_h_3: UInt32 = 0
+    var sha224_h_4: UInt32 = 0
+    var sha224_h_5: UInt32 = 0
+    var sha224_h_6: UInt32 = 0
+    var sha224_h_7: UInt32 = 0
 
 
     public prop var data: Array<UInt32> {
         get() {
-            [data_0, data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, 
-            data_9, data_10, data_11, data_12, data_13, data_14, data_15]
+            [sha224_data_0, sha224_data_1, sha224_data_2, sha224_data_3, sha224_data_4, sha224_data_5, sha224_data_6, sha224_data_7, sha224_data_8, 
+            sha224_data_9, sha224_data_10, sha224_data_11, sha224_data_12, sha224_data_13, sha224_data_14, sha224_data_15]
         }
         set(value) {
             if (value.size < 16) {
                 println("value.size = ${value.size}")
                 return
             }
-            data_0 = value[0]
-            data_1 = value[1]
-            data_2 = value[2]
-            data_3 = value[3]
-            data_4 = value[4]
-            data_5 = value[5]
-            data_6 = value[6]
-            data_7 = value[7]
-            data_8 = value[8]
-            data_9 = value[9] 
-            data_10 = value[10] 
-            data_11 = value[11] 
-            data_12 = value[12] 
-            data_13 = value[13] 
-            data_14 = value[14] 
-            data_15 = value[15]
+            sha224_data_0 = value[0]
+            sha224_data_1 = value[1]
+            sha224_data_2 = value[2]
+            sha224_data_3 = value[3]
+            sha224_data_4 = value[4]
+            sha224_data_5 = value[5]
+            sha224_data_6 = value[6]
+            sha224_data_7 = value[7]
+            sha224_data_8 = value[8]
+            sha224_data_9 = value[9] 
+            sha224_data_10 = value[10] 
+            sha224_data_11 = value[11] 
+            sha224_data_12 = value[12] 
+            sha224_data_13 = value[13] 
+            sha224_data_14 = value[14] 
+            sha224_data_15 = value[15]
         }
     }
 
     public prop var h: Array<UInt32> {
         get() {
-            [h_0, h_1, h_2, h_3, h_4, h_5, h_6, h_7]
+            [sha224_h_0, sha224_h_1, sha224_h_2, sha224_h_3, sha224_h_4, sha224_h_5, sha224_h_6, sha224_h_7]
         }
         set(value) {
             if (value.size < 8) {
                 println("value.size = ${value.size}")
                 return
             }
-            h_0 = value[0]
-            h_1 = value[1]
-            h_2 = value[2]
-            h_3 = value[3]
-            h_4 = value[4]
-            h_5 = value[5]
-            h_6 = value[6]
-            h_7 = value[7]
+            sha224_h_0 = value[0]
+            sha224_h_1 = value[1]
+            sha224_h_2 = value[2]
+            sha224_h_3 = value[3]
+            sha224_h_4 = value[4]
+            sha224_h_5 = value[5]
+            sha224_h_6 = value[6]
+            sha224_h_7 = value[7]
         }
     }
 }
