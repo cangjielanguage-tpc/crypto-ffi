@@ -22,50 +22,50 @@ public struct MD5_CTX {
     var Nl: UInt32 = 0
     var Nh: UInt32 = 0
 
-    var data_0: UInt32 = 0
-    var data_1: UInt32 = 0
-    var data_2: UInt32 = 0
-    var data_3: UInt32 = 0
-    var data_4: UInt32 = 0
-    var data_5: UInt32 = 0
-    var data_6: UInt32 = 0
-    var data_7: UInt32 = 0
-    var data_8: UInt32 = 0
-    var data_9: UInt32 = 0
-    var data_10: UInt32 = 0
-    var data_11: UInt32 = 0
-    var data_12: UInt32 = 0
-    var data_13: UInt32 = 0
-    var data_14: UInt32 = 0
-    var data_15: UInt32 = 0
+    var md5_data_0: UInt32 = 0
+    var md5_data_1: UInt32 = 0
+    var md5_data_2: UInt32 = 0
+    var md5_data_3: UInt32 = 0
+    var md5_data_4: UInt32 = 0
+    var md5_data_5: UInt32 = 0
+    var md5_data_6: UInt32 = 0
+    var md5_data_7: UInt32 = 0
+    var md5_data_8: UInt32 = 0
+    var md5_data_9: UInt32 = 0
+    var md5_data_10: UInt32 = 0
+    var md5_data_11: UInt32 = 0
+    var md5_data_12: UInt32 = 0
+    var md5_data_13: UInt32 = 0
+    var md5_data_14: UInt32 = 0
+    var md5_data_15: UInt32 = 0
     var num: UInt32 = 0
 
     public prop var data: Array<UInt32> {
         get() {
-            [data_0, data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, 
-            data_9, data_10, data_11, data_12, data_13, data_14, data_15]
+            [md5_data_0, md5_data_1, md5_data_2, md5_data_3, md5_data_4, md5_data_5, md5_data_6, md5_data_7, md5_data_8, 
+            md5_data_9, md5_data_10, md5_data_11, md5_data_12, md5_data_13, md5_data_14, md5_data_15]
         }
         set(value) {
             if (value.size < 16) {
                 println("value.size = ${value.size}")
                 return
             }
-            data_0 = value[0]
-            data_1 = value[1]
-            data_2 = value[2]
-            data_3 = value[3]
-            data_4 = value[4]
-            data_5 = value[5]
-            data_6 = value[6]
-            data_7 = value[7]
-            data_8 = value[8]
-            data_9 = value[9] 
-            data_10 = value[10] 
-            data_11 = value[11] 
-            data_12 = value[12] 
-            data_13 = value[13] 
-            data_14 = value[14] 
-            data_15 = value[15] 
+            md5_data_0 = value[0]
+            md5_data_1 = value[1]
+            md5_data_2 = value[2]
+            md5_data_3 = value[3]
+            md5_data_4 = value[4]
+            md5_data_5 = value[5]
+            md5_data_6 = value[6]
+            md5_data_7 = value[7]
+            md5_data_8 = value[8]
+            md5_data_9 = value[9] 
+            md5_data_10 = value[10] 
+            md5_data_11 = value[11] 
+            md5_data_12 = value[12] 
+            md5_data_13 = value[13] 
+            md5_data_14 = value[14] 
+            md5_data_15 = value[15] 
         }
     }
 

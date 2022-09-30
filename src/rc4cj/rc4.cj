@@ -9,6 +9,7 @@
  */
 
 package rc4cj
+from cryptocj import utils.*
 
 /**
  * The class is RC4KEY
@@ -42,6 +43,9 @@ public class RC4KEY {
  * @since 0.32.5
  */
 public func rc4SetKey(key: RC4KEY, data: Array<UInt8>): Unit {
+    if(data.size <= 0) {
+        throw CryptoException("Key length is greater than 0!")
+    }
     return cjRc4SetKey(key, Int32(data.size), data)
 }
 

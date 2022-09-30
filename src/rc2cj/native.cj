@@ -12,152 +12,152 @@ from std import ffi.c.*
 
 @c
 public struct RC2_KEY {
-    var data_0: UInt32 = 0
-    var data_1: UInt32 = 0
-    var data_2: UInt32 = 0
-    var data_3: UInt32 = 0
-    var data_4: UInt32 = 0
-    var data_5: UInt32 = 0
-    var data_6: UInt32 = 0
-    var data_7: UInt32 = 0
-    var data_8: UInt32 = 0
-    var data_9: UInt32 = 0
-    var data_10: UInt32 = 0
-    var data_11: UInt32 = 0
-    var data_12: UInt32 = 0
-    var data_13: UInt32 = 0
-    var data_14: UInt32 = 0
-    var data_15: UInt32 = 0
-    var data_16: UInt32 = 0
-    var data_17: UInt32 = 0
-    var data_18: UInt32 = 0
-    var data_19: UInt32 = 0
-    var data_20: UInt32 = 0
-    var data_21: UInt32 = 0
-    var data_22: UInt32 = 0
-    var data_23: UInt32 = 0
-    var data_24: UInt32 = 0
-    var data_25: UInt32 = 0
-    var data_26: UInt32 = 0
-    var data_27: UInt32 = 0
-    var data_28: UInt32 = 0
-    var data_29: UInt32 = 0
-    var data_30: UInt32 = 0
-    var data_31: UInt32 = 0
-    var data_32: UInt32 = 0
-    var data_33: UInt32 = 0
-    var data_34: UInt32 = 0
-    var data_35: UInt32 = 0
-    var data_36: UInt32 = 0
-    var data_37: UInt32 = 0
-    var data_38: UInt32 = 0
-    var data_39: UInt32 = 0
-    var data_40: UInt32 = 0
-    var data_41: UInt32 = 0
-    var data_42: UInt32 = 0
-    var data_43: UInt32 = 0
-    var data_44: UInt32 = 0
-    var data_45: UInt32 = 0
-    var data_46: UInt32 = 0
-    var data_47: UInt32 = 0
-    var data_48: UInt32 = 0
-    var data_49: UInt32 = 0
-    var data_50: UInt32 = 0
-    var data_51: UInt32 = 0
-    var data_52: UInt32 = 0
-    var data_53: UInt32 = 0
-    var data_54: UInt32 = 0
-    var data_55: UInt32 = 0
-    var data_56: UInt32 = 0
-    var data_57: UInt32 = 0
-    var data_58: UInt32 = 0
-    var data_59: UInt32 = 0
-    var data_60: UInt32 = 0
-    var data_61: UInt32 = 0
-    var data_62: UInt32 = 0
-    var data_63: UInt32 = 0
+    var rc2_data_0: UInt32 = 0
+    var rc2_data_1: UInt32 = 0
+    var rc2_data_2: UInt32 = 0
+    var rc2_data_3: UInt32 = 0
+    var rc2_data_4: UInt32 = 0
+    var rc2_data_5: UInt32 = 0
+    var rc2_data_6: UInt32 = 0
+    var rc2_data_7: UInt32 = 0
+    var rc2_data_8: UInt32 = 0
+    var rc2_data_9: UInt32 = 0
+    var rc2_data_10: UInt32 = 0
+    var rc2_data_11: UInt32 = 0
+    var rc2_data_12: UInt32 = 0
+    var rc2_data_13: UInt32 = 0
+    var rc2_data_14: UInt32 = 0
+    var rc2_data_15: UInt32 = 0
+    var rc2_data_16: UInt32 = 0
+    var rc2_data_17: UInt32 = 0
+    var rc2_data_18: UInt32 = 0
+    var rc2_data_19: UInt32 = 0
+    var rc2_data_20: UInt32 = 0
+    var rc2_data_21: UInt32 = 0
+    var rc2_data_22: UInt32 = 0
+    var rc2_data_23: UInt32 = 0
+    var rc2_data_24: UInt32 = 0
+    var rc2_data_25: UInt32 = 0
+    var rc2_data_26: UInt32 = 0
+    var rc2_data_27: UInt32 = 0
+    var rc2_data_28: UInt32 = 0
+    var rc2_data_29: UInt32 = 0
+    var rc2_data_30: UInt32 = 0
+    var rc2_data_31: UInt32 = 0
+    var rc2_data_32: UInt32 = 0
+    var rc2_data_33: UInt32 = 0
+    var rc2_data_34: UInt32 = 0
+    var rc2_data_35: UInt32 = 0
+    var rc2_data_36: UInt32 = 0
+    var rc2_data_37: UInt32 = 0
+    var rc2_data_38: UInt32 = 0
+    var rc2_data_39: UInt32 = 0
+    var rc2_data_40: UInt32 = 0
+    var rc2_data_41: UInt32 = 0
+    var rc2_data_42: UInt32 = 0
+    var rc2_data_43: UInt32 = 0
+    var rc2_data_44: UInt32 = 0
+    var rc2_data_45: UInt32 = 0
+    var rc2_data_46: UInt32 = 0
+    var rc2_data_47: UInt32 = 0
+    var rc2_data_48: UInt32 = 0
+    var rc2_data_49: UInt32 = 0
+    var rc2_data_50: UInt32 = 0
+    var rc2_data_51: UInt32 = 0
+    var rc2_data_52: UInt32 = 0
+    var rc2_data_53: UInt32 = 0
+    var rc2_data_54: UInt32 = 0
+    var rc2_data_55: UInt32 = 0
+    var rc2_data_56: UInt32 = 0
+    var rc2_data_57: UInt32 = 0
+    var rc2_data_58: UInt32 = 0
+    var rc2_data_59: UInt32 = 0
+    var rc2_data_60: UInt32 = 0
+    var rc2_data_61: UInt32 = 0
+    var rc2_data_62: UInt32 = 0
+    var rc2_data_63: UInt32 = 0
 
 
     public prop var data: Array<UInt32> {
         get() {
-            [data_0, data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, 
-            data_9, data_10, data_11, data_12, data_13, data_14, data_15, data_16, data_17,
-            data_18, data_19, data_20, data_21, data_22, data_23, data_24, data_25, data_26,
-            data_27, data_28, data_29, data_30, data_31, data_32, data_33, data_34, data_35,
-            data_36, data_37, data_38, data_39, data_40, data_41, data_42, data_43, data_44,
-            data_45, data_46, data_47, data_48, data_49, data_50, data_51, data_52, data_53,
-            data_54, data_55, data_56, data_57, data_58, data_59, data_60, data_61, data_62,
-            data_63]
+            [rc2_data_0, rc2_data_1, rc2_data_2, rc2_data_3, rc2_data_4, rc2_data_5, rc2_data_6, rc2_data_7, rc2_data_8, 
+            rc2_data_9, rc2_data_10, rc2_data_11, rc2_data_12, rc2_data_13, rc2_data_14, rc2_data_15, rc2_data_16, rc2_data_17,
+            rc2_data_18, rc2_data_19, rc2_data_20, rc2_data_21, rc2_data_22, rc2_data_23, rc2_data_24, rc2_data_25, rc2_data_26,
+            rc2_data_27, rc2_data_28, rc2_data_29, rc2_data_30, rc2_data_31, rc2_data_32, rc2_data_33, rc2_data_34, rc2_data_35,
+            rc2_data_36, rc2_data_37, rc2_data_38, rc2_data_39, rc2_data_40, rc2_data_41, rc2_data_42, rc2_data_43, rc2_data_44,
+            rc2_data_45, rc2_data_46, rc2_data_47, rc2_data_48, rc2_data_49, rc2_data_50, rc2_data_51, rc2_data_52, rc2_data_53,
+            rc2_data_54, rc2_data_55, rc2_data_56, rc2_data_57, rc2_data_58, rc2_data_59, rc2_data_60, rc2_data_61, rc2_data_62,
+            rc2_data_63]
         }
         set(value) {
             if (value.size < 64) {
                 println("value.size = ${value.size}")
                 return
             }
-            data_0 = value[0]
-            data_1 = value[1]
-            data_2 = value[2]
-            data_3 = value[3]
-            data_4 = value[4]
-            data_5 = value[5]
-            data_6 = value[6]
-            data_7 = value[7]
-            data_8 = value[8]
-            data_9 = value[9] 
-            data_10 = value[10] 
-            data_11 = value[11] 
-            data_12 = value[12] 
-            data_13 = value[13] 
-            data_14 = value[14] 
-            data_15 = value[15] 
-            data_16 = value[16]
-            data_17 = value[17]
-            data_18 = value[18]
-            data_19 = value[19]
-            data_20 = value[20]
-            data_21 = value[21]
-            data_22 = value[22]
-            data_23 = value[23]
-            data_24 = value[24]
-            data_25 = value[25]
-            data_26 = value[26]
-            data_27 = value[27]
-            data_28 = value[28]
-            data_29 = value[29]
-            data_30 = value[30]
-            data_31 = value[31]
-            data_32 = value[32]
-            data_33 = value[33]
-            data_34 = value[34]
-            data_35 = value[35]
-            data_36 = value[36]
-            data_37 = value[37]
-            data_38 = value[38]
-            data_39 = value[39]
-            data_40 = value[40]
-            data_41 = value[41]
-            data_42 = value[42]
-            data_43 = value[43]
-            data_44 = value[44]
-            data_45 = value[45]
-            data_46 = value[46]
-            data_47 = value[47]
-            data_48 = value[48]
-            data_49 = value[49]
-            data_50 = value[50]
-            data_51 = value[51]
-            data_52 = value[52]
-            data_53 = value[53]
-            data_54 = value[54]
-            data_55 = value[55]
-            data_56 = value[56]
-            data_57 = value[57]
-            data_58 = value[58]
-            data_59 = value[59]
-            data_60 = value[60]
-            data_61 = value[61]
-            data_62 = value[62]
-            data_63 = value[63]
+            rc2_data_0 = value[0]
+            rc2_data_1 = value[1]
+            rc2_data_2 = value[2]
+            rc2_data_3 = value[3]
+            rc2_data_4 = value[4]
+            rc2_data_5 = value[5]
+            rc2_data_6 = value[6]
+            rc2_data_7 = value[7]
+            rc2_data_8 = value[8]
+            rc2_data_9 = value[9] 
+            rc2_data_10 = value[10] 
+            rc2_data_11 = value[11] 
+            rc2_data_12 = value[12] 
+            rc2_data_13 = value[13] 
+            rc2_data_14 = value[14] 
+            rc2_data_15 = value[15] 
+            rc2_data_16 = value[16]
+            rc2_data_17 = value[17]
+            rc2_data_18 = value[18]
+            rc2_data_19 = value[19]
+            rc2_data_20 = value[20]
+            rc2_data_21 = value[21]
+            rc2_data_22 = value[22]
+            rc2_data_23 = value[23]
+            rc2_data_24 = value[24]
+            rc2_data_25 = value[25]
+            rc2_data_26 = value[26]
+            rc2_data_27 = value[27]
+            rc2_data_28 = value[28]
+            rc2_data_29 = value[29]
+            rc2_data_30 = value[30]
+            rc2_data_31 = value[31]
+            rc2_data_32 = value[32]
+            rc2_data_33 = value[33]
+            rc2_data_34 = value[34]
+            rc2_data_35 = value[35]
+            rc2_data_36 = value[36]
+            rc2_data_37 = value[37]
+            rc2_data_38 = value[38]
+            rc2_data_39 = value[39]
+            rc2_data_40 = value[40]
+            rc2_data_41 = value[41]
+            rc2_data_42 = value[42]
+            rc2_data_43 = value[43]
+            rc2_data_44 = value[44]
+            rc2_data_45 = value[45]
+            rc2_data_46 = value[46]
+            rc2_data_47 = value[47]
+            rc2_data_48 = value[48]
+            rc2_data_49 = value[49]
+            rc2_data_50 = value[50]
+            rc2_data_51 = value[51]
+            rc2_data_52 = value[52]
+            rc2_data_53 = value[53]
+            rc2_data_54 = value[54]
+            rc2_data_55 = value[55]
+            rc2_data_56 = value[56]
+            rc2_data_57 = value[57]
+            rc2_data_58 = value[58]
+            rc2_data_59 = value[59]
+            rc2_data_60 = value[60]
+            rc2_data_61 = value[61]
+            rc2_data_62 = value[62]
+            rc2_data_63 = value[63]
         }
     }
 }
