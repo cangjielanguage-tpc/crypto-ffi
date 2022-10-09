@@ -25,8 +25,14 @@ public class RC4KEY {
      * @since 0.32.5
      */
     public init() {
-        var ptr = unsafe { malloc(120) }
-        var p = unsafe { CPointer<RC4_KEY>(ptr) }
+        /*
+         * struct RC4_KEY: 
+         * UInt32: 4 * 256 = 1024
+         * Int32: 4 * 2 = 8
+         * plus: 1032
+         */
+        var ptr = unsafe { malloc(1032) }
+        var p = CPointer<RC4_KEY>(ptr)
         this.rcptr = p
     }
 

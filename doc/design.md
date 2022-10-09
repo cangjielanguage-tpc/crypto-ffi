@@ -40,9 +40,9 @@ MD5 算法，是一种被广泛使用的哈希算法，它可以产生出一个 
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| md5Update  | c: MD5CTX<br> data: String | Int32 | 循环调用此函数,可以将不同的数据加在一起计算MD5,成功返回1,失败返回0 |
-| md5Final  | md: Array<UInt8><br> c: MD5CTX| Int32 | 输出MD5结果数据,成功返回1,失败返回0 |
-| md5  | d: String <br> md: Array<UInt8> | String |直接计算出MD5的值 |
+| md5Update  | c: MD5CTX<br> data: String | / | 循环调用此函数,可以将不同的数据加在一起计算MD5 |
+| md5Final  | md: Array<UInt8><br> c: MD5CTX| / | 输出MD5结果数据|
+| md5  | d: String <br> md: Array<UInt8> | / |直接计算出MD5的值 |
 
 ##### 5.2 RC2 
 
@@ -97,8 +97,8 @@ RC4（Ron Rivest Cipher 4）是一种流加密算法，密钥长度可变。它�
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| rc4SetKey  | key: RC4KEY <br> data: String | String | 生成key |
-| rc4  | key: RC4KEY  <br> indata: String <br> outdata: String | String | 加解密 |
+| rc4SetKey  | key: RC4KEY <br> data: String | / | 生成key |
+| rc4  | key: RC4KEY  <br> indata: String <br> outdata: String | / | 加解密 |
 
 ##### 5.4 SHA
 
@@ -123,9 +123,9 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| sha1Update  | c: SHACTX <br> data: String | Int32 | 用户调用此函数，计算SHA1的值,返回值： 1 成功，0失败 |
-| sha1Final  | md: String <br> c: SHACTX | Int32 | 输出SHA1的数据, 返回值： 1 成功，0失败|
-| sha1  | d: String  <br> md: String | String | sha1Init,sha1Update,sha1Final 三个函数的组合；直接计算出sha1数值 |
+| sha1Update  | c: SHACTX <br> data: String | / | 用户调用此函数，计算SHA1的值 |
+| sha1Final  | md: String <br> c: SHACTX | / | 输出SHA1的数据|
+| sha1  | d: String  <br> md: String | / | sha1Init,sha1Update,sha1Final 三个函数的组合；直接计算出sha1数值 |
 
 💡 SHA224CTX 结构体
 
@@ -137,9 +137,9 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| sha224Update  | c: SHA224CTX <br> data: String | Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
-| sha224Final  | md: String <br> c: SHA224CTX | Int32 | 输出SHA224的数据, 返回值： 1 成功，0失败|
-| sha224  | d: String <br> md: String | String | sha224Init,sha224Update,sha224Final 三个函数的组合；直接计算出sha224数值 |
+| sha224Update  | c: SHA224CTX <br> data: String | / | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值|
+| sha224Final  | md: String <br> c: SHA224CTX | / | 输出SHA224的数据|
+| sha224  | d: String <br> md: String | / | sha224Init,sha224Update,sha224Final 三个函数的组合；直接计算出sha224数值 |
 
 💡 SHA256CTX 结构体
 
@@ -151,9 +151,9 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| sha256Update  | c: SHA256CTX <br> data: String | Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
-| sha256Final  | md: String <br> c: SHA256CTX | Int32 | 输出SHA256的数据, 返回值： 1 成功，0失败 |
-| sha256  | d: String <br> md: String | String | sha256Init,sha256Update,sha256Final 三个函数的组合；直接计算出sha256数值 |
+| sha256Update  | c: SHA256CTX <br> data: String | / | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值 |
+| sha256Final  | md: String <br> c: SHA256CTX | / | 输出SHA256的数据|
+| sha256  | d: String <br> md: String | / | sha256Init,sha256Update,sha256Final 三个函数的组合；直接计算出sha256数值 |
 
 💡 SHA384CTX 结构体
 
@@ -165,9 +165,9 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| sha384Update  | c: SHA384CTX <br> data: String| Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
-| sha384Final  | md: String <br> c: SHA384CTX | Int32 | 输出SHA384的数据, 返回值： 1 成功，0失败|
-| sha384  | d: String <br> md: String | String | sha384Init,sha384Update,sha384Final 三个函数的组合；直接计算出sha384数值 |
+| sha384Update  | c: SHA384CTX <br> data: String| / | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值|
+| sha384Final  | md: String <br> c: SHA384CTX | / | 输出SHA384的数据|
+| sha384  | d: String <br> md: String | / | sha384Init,sha384Update,sha384Final 三个函数的组合；直接计算出sha384数值 |
 
 💡 SHA512CTX 结构体
 
@@ -179,9 +179,9 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| sha512Update  | c: SHA512CTX <br> data: String | Int32 | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值,返回值： 1 成功，0失败 |
-| sha512Final  | md: String <br> c: SHA512CTX | Int32 | 输出SHA512的数据, 返回值： 1 成功，0失败 |
-| sha512  | d: String <br> md: String | String | sha512Init,sha512Update,sha512Final 三个函数的组合；直接计算出sha512数值 |
+| sha512Update  | c: SHA512CTX <br> data: String | / | 用户循环调用此函数，可以将不同数据加在一起计算SHA1的值 |
+| sha512Final  | md: String <br> c: SHA512CTX | / | 输出SHA512的数据|
+| sha512  | d: String <br> md: String | / | sha512Init,sha512Update,sha512Final 三个函数的组合；直接计算出sha512数值 |
 
 ##### 5.5 AES 
 
@@ -205,8 +205,8 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 | 成员函数 | 入参 | 返回值 | 作用描述 |
 | --- | --- | --- | ---  |
-| aesSetEncryptKey  |userKey: String <br> bits: Int32 <br> key: AESKEY   | Int32 | 生成加密的key |
-| aesSetDecryptKey  |userKey: String <br> bits: Int32 <br> key: AESKEY   | Int32 | 生成解密的key |
+| aesSetEncryptKey  |userKey: String <br> bits: Int32 <br> key: AESKEY   | / | 生成加密的key |
+| aesSetDecryptKey  |userKey: String <br> bits: Int32 <br> key: AESKEY   | / | 生成解密的key |
 | aesEncrypt  |in: String <br> out: String <br> key: AESKEY   | / |使用AES加密key |
 | aesDecrypt  |in: String <br> out: String <br> key: AESKEY |   /    | 使用AES解密key   |
 | aesEcbEncrypt  | in: String <br> out: String <br> key: AESKEY <br> enc: Int32 |/| AES算法ECB模式  |

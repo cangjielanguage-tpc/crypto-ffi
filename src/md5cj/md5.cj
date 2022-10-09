@@ -28,8 +28,13 @@ public class MD5CTX {
      * @since 0.32.5
      */
     public init() {
-        var ptr = unsafe { malloc(120) }
-        var p = unsafe { CPointer<MD5_CTX>(ptr) }
+        /*
+         * struct MD5_CTX: 
+         * UInt32: 4 * 23 = 92
+         * plus: 92
+         */
+        var ptr = unsafe { malloc(92) }
+        var p = CPointer<MD5_CTX>(ptr) 
         this.md5ptr = p
         unsafe { MD5_Init(p) }
     }
@@ -45,7 +50,10 @@ public class MD5CTX {
  * @return Int32 - success: 1, failure: 0
  * @since 0.32.5
  */
-public func md5Update(c: MD5CTX, data: String): Int32 {
+public func md5Update(c: MD5CTX, data: String): Unit {
+    if(data.size <= 0) {
+        throw CryptoException("The data cannot be empty!")
+    }
     return cjMd5Update(c, data.toUtf8Array(), Int32(data.size))
 }
 
@@ -58,7 +66,7 @@ public func md5Update(c: MD5CTX, data: String): Int32 {
  * @return Int32 - success: 1, failure: 0
  * @since 0.32.5
  */
-public func md5Final(md: Array<UInt8>, c: MD5CTX): Int32 {
+public func md5Final(md: Array<UInt8>, c: MD5CTX): Unit {
     if(md.size < 16) {
         throw CryptoException("md5Final: The length of md is greater than or equal to 16.")
     }
@@ -75,12 +83,14 @@ public func md5Final(md: Array<UInt8>, c: MD5CTX): Int32 {
  * @return Type of Array<UInt8>
  * @since 0.32.5
  */
-public func md5(data: String, md: Array<UInt8>): Array<UInt8> {
+public func md5(data: String, md: Array<UInt8>): Unit {
+    if(data.size <= 0) {
+        throw CryptoException("The data cannot be empty!")
+    }
     if(md.size < 16) {
         throw CryptoException("md5: The length of md is greater than or equal to 16.")
     }
-    var res = cjMd5(data, Int32(data.size), md)
-    return res.toUtf8Array()
+    return cjMd5(data, Int32(data.size), md)
 }
 
 /**

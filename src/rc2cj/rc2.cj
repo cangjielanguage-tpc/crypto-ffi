@@ -28,8 +28,13 @@ public class RC2KEY {
      * @since 0.32.5
      */
     public init() {
-        var ptr = unsafe { malloc(120) }
-        var p = unsafe { CPointer<RC2_KEY>(ptr) }
+        /*
+         * struct RC2_KEY: 
+         * UInt32: 4 * 64 = 256
+         * plus: 256
+         */
+        var ptr = unsafe { malloc(256) }
+        var p = CPointer<RC2_KEY>(ptr)
         this.rc2ptr = p
     }
 }

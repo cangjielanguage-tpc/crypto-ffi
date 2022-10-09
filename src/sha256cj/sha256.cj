@@ -9,6 +9,7 @@
  */
 
 package sha256cj
+from cryptocj import utils.*
 from encoding import hex.*
 
 public let SHA256_DIGEST_LENGTH: Int64 = 32
@@ -27,8 +28,13 @@ public class SHA256CTX {
      * @since 0.32.5
      */
     public init() {
-        var ptr = unsafe { malloc(120) }
-        var p = unsafe { CPointer<SHA256_CTX>(ptr) }
+        /*
+         * struct SHA256_CTX: 
+         * UInt32: 4 * 28 = 112
+         * plus: 112
+         */
+        var ptr = unsafe { malloc(112) }
+        var p = CPointer<SHA256_CTX>(ptr)
         this.ptr = p
         unsafe { SHA256_Init(p) }
     }
@@ -41,10 +47,13 @@ public class SHA256CTX {
  * @param data - input data
  * @param len - input data len
  *
- * @return Int32
+ * @return Unit
  * @since 0.32.5
  */
-public func sha256Update(c: SHA256CTX, data: String): Int32 {
+public func sha256Update(c: SHA256CTX, data: String): Unit {
+    if(data.size <= 0) {
+        throw CryptoException("The data can not be empty!")
+    }
     return cjSha256Update(c, data.toUtf8Array(), Int32(data.size))
 }
 
@@ -54,10 +63,13 @@ public func sha256Update(c: SHA256CTX, data: String): Int32 {
  * @param md - output data
  * @param c - SHA256CTX
  *
- * @return Type of Int32
+ * @return Unit
  * @since 0.32.5
  */
-public func sha256Final(md: Array<UInt8>, c: SHA256CTX): Int32 {
+public func sha256Final(md: Array<UInt8>, c: SHA256CTX): Unit {
+    if(md.size < 32) {
+        throw CryptoException("sha256Final: The length of md is greater than or equal to 32.")
+    }
     return cjSha256Final(md, c)
 }
 
@@ -68,10 +80,15 @@ public func sha256Final(md: Array<UInt8>, c: SHA256CTX): Int32 {
  * @param n - input data len
  * @param md - output data
  *
- * @return Array<UInt8>
+ * @return Unit
  * @since 0.32.5
  */
-public func sha256(data: String, md: Array<UInt8>): Array<UInt8> {
-    var res = cjSha256(data, Int32(data.size), md)
-    return res.toUtf8Array()
+public func sha256(data: String, md: Array<UInt8>): Unit {
+    if(data.size <= 0) {
+        throw CryptoException("The data cannot be empty!")
+    }
+    if(md.size < 32) {
+        throw CryptoException("sha256: The length of md is greater than or equal to 32.")
+    }
+    return cjSha256(data, Int32(data.size), md)
 }
