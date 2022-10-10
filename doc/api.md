@@ -186,7 +186,7 @@ public struct RC2KEY {
      * 
      * 参数 key - RC2 的密钥对象
      * 参数 data - 密钥数据
-     * 参数 bits - BSAFE使用的密钥数据的位数，如果不对 key 做修改，此数据设定为 1024
+     * 参数 bits - 密钥数据的位数
      *
      * 返回值 Unit
      */
