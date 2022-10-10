@@ -13,7 +13,6 @@ from cryptocj import utils.*
 public let AES_ENCRYPT: Int32 = 1
 public let AES_DECRYPT: Int32 = 0
 public let AES_BLOCK_SIZE: Int32 = 16 
-var flag: Bool = false
 
 /**
  * The class is AESKEY
@@ -29,12 +28,21 @@ public class AESKEY {
      * @since 0.32.5
      */
     public init() {
-        var ptr = unsafe { malloc(120) }
-        var p = unsafe { CPointer<AES_KEY>(ptr) }
+        /*
+         * struct AES_KEY: 
+         * UInt32: 4 * 60 = 240
+         * Int32: 4 
+         * plus: 244
+         */
+        var point = unsafe { malloc(244) }
+        var p = CPointer<AES_KEY>(point) 
         this.ptr = p
     }
 }
 
+var enFlag: Int32 = 0
+var deFlag: Int32 = 0
+
 /**
  * set key
  *
@@ -45,9 +53,9 @@ public class AESKEY {
  * @return Int32
  * @since 0.32.5
  */
-public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Int32 {
-    flag = true
-    return cjAesSetEncryptKey(userKey, bits, key)
+public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
+    enFlag = 1
+    cjAesSetEncryptKey(userKey, bits, key)
 }
 
 /**
@@ -60,9 +68,9 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): I
  * @return Int32
  * @since 0.32.5
  */
-public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Int32 {
-    flag = true
-    return cjAesSetDecryptKey(userKey, bits, key)
+public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
+    deFlag = 1
+    cjAesSetDecryptKey(userKey, bits, key)
 }
 
 /**
@@ -76,6 +84,9 @@ public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): I
  * @since 0.32.5
  */
 public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit {
+    if(inside.size <= 0 || outside.size <= 0) {
+        throw CryptoException("The aesEncrypt of inside or outside length is greater than 0")
+    }
     return cjAesEncrypt(inside, outside, key)
 }
 
@@ -90,6 +101,9 @@ public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
  * @since 0.32.5
  */
 public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit {
+    if(inside.size <= 0 || outside.size <= 0) {
+        throw CryptoException("The inside or outside length of aesDecrypt is greater than 0")
+    }
     return cjAesDecrypt(inside, outside, key)
 }
 
@@ -105,6 +119,9 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
  * @since 0.32.5
  */
 public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, enc: Int32): Unit {
+    if(inside.size <= 0 || outside.size <= 0) {
+        throw CryptoException("The inside or outside length of aesEcbEncrypt is greater than 0")
+    }
     return cjAesEcbEncrypt(inside, outside, key, enc)
 }
 
@@ -122,8 +139,14 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  * @since 0.32.5
  */
 public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
-    if(!flag) {
-        throw CryptoException("Please set the key first.")
+    if(inside.size <= 0 || outside.size <= 0 || ivec.size <= 0) {
+        throw CryptoException("The inside or outside or ivec length of aesCbcEncrypt is greater than 0")
+    }
+    if(enFlag == 0 && enc == AES_ENCRYPT) {
+        throw CryptoException("Please set the encrypto key first")
+    }
+    if(deFlag == 0 && enc == AES_DECRYPT) {
+        throw CryptoException("Please set the decrypto key first")
     }
     return cjAesCbcEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
 }

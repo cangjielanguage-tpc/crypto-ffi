@@ -9,6 +9,7 @@
  */
 
 package sha384cj
+from cryptocj import utils.*
 from encoding import hex.*
 
 public let SHA384_DIGEST_LENGTH: Int64 = 48
@@ -27,8 +28,15 @@ public class SHA384CTX {
      * @since 0.32.5
      */
     public init() {
-        var ptr = unsafe { malloc(120) }
-        var p = unsafe { CPointer<SHA512_CTX>(ptr) }
+        /*
+         * struct SHA256_CTX: 
+         * UInt64: 8 * 26 = 112
+         * UInt8: 1 * 128 = 128
+         * UInt32: 4 * 2 = 8
+         * plus: 248
+         */
+        var ptr = unsafe { malloc(248) }
+        var p = CPointer<SHA512_CTX>(ptr)
         this.ptr = p
         unsafe { SHA384_Init(p) }
     }
@@ -41,10 +49,13 @@ public class SHA384CTX {
  * @param data - input data
  * @param len - input data length
  *
- * @return Int32
+ * @return Unit
  * @since 0.32.5
  */
-public func sha384Update(c: SHA384CTX, data: String): Int32 {
+public func sha384Update(c: SHA384CTX, data: String): Unit {
+    if(data.size <= 0) {
+        throw CryptoException("The data can not be empty!")
+    }
     return cjSha384Update(c, data.toUtf8Array(), Int32(data.size))
 }
 
@@ -54,10 +65,13 @@ public func sha384Update(c: SHA384CTX, data: String): Int32 {
  * @param md - output data
  * @param c - SHA384CTX
  *
- * @return Int32
+ * @return Unit
  * @since 0.32.5
  */
-public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Int32 {
+public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Unit {
+    if(md.size < 48) {
+        throw CryptoException("sha384Final: The length of md is greater than or equal to 48.")
+    }
     return cjSha384Final(md, c)
 }
 
@@ -68,10 +82,15 @@ public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Int32 {
  * @param n - input data len
  * @param md - output data
  *
- * @return Array<UInt8>
+ * @return Unit
  * @since 0.32.5
  */
-public func sha384(data: String, md: Array<UInt8>): Array<UInt8> {
-    var res = cjSha384(data, Int32(data.size), md)
-    return res.toUtf8Array()
+public func sha384(data: String, md: Array<UInt8>): Unit {
+    if(data.size <= 0) {
+        throw CryptoException("The data cannot be empty!")
+    }
+    if(md.size < 48) {
+        throw CryptoException("sha384: The length of md is greater than or equal to 48.")
+    }
+    return cjSha384(data, Int32(data.size), md)
 }
