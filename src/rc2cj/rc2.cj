@@ -8,6 +8,7 @@
  */
 
 package rc2cj
+from cryptocj import utils.*
 
 public let RC2_ENCRYPT: Int32 = 1
 public let RC2_DECRYPT: Int32 = 0
@@ -43,14 +44,16 @@ public class RC2KEY {
  * Set Key
  *
  * @param key - RC2KEY
- * @param len - key len
- * @param data - key
- * @param bits - bits
+ * @param data - key value
+ * @param bits - Number of bits of key data used
  *
  * @return Unit
  * @since 0.32.5
  */
 public func rc2SetKey(key: RC2KEY, data: Array<UInt8>, bits: Int32): Unit {
+    if(data.size <= 0) {
+        throw CryptoException("The key cannot be empty!")
+    }
     return cjRc2SetKey(key, Int32(data.size), data, bits)
 }
 
@@ -66,6 +69,9 @@ public func rc2SetKey(key: RC2KEY, data: Array<UInt8>, bits: Int32): Unit {
  * @since 0.32.5
  */
 public func rc2EcbEncrypt(inside: Array<UInt8>, out: Array<UInt8>, key: RC2KEY, enc: Int32): Unit {
+    if(inside.size <= 0 || out.size <= 0) {
+        throw CryptoException("The inside or out cannot be empty!")
+    }
     return cjRc2EcbEncrypt(inside, out, key, enc)
 }
 /*
@@ -109,6 +115,9 @@ public func rc2Decrypt(data: UInt64, key: RC2KEY): Unit {
  * @since 0.32.5
  */
 public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, ks: RC2KEY, iv: Array<UInt8>, enc: Int32): Unit {
+    if(inside.size <= 0 || out.size <= 0 || iv.size <= 0) {
+        throw CryptoException("The inside or out or iv cannot be empty!")
+    }
     return cjRc2CbcEncrypt(inside, out, inside.size, ks, iv, enc)
 }
 
@@ -126,5 +135,29 @@ public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, ks: RC2KEY, i
  * @since 0.32.5
  */
 public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>): Unit {
+    if(inside.size <= 0 || out.size <= 0 || ivec.size <= 0) {
+        throw CryptoException("The inside or out or iv cannot be empty!")
+    }
     return cjRc2Ofb64Encrypt(inside, out, inside.size, schedule, ivec, Int32(ivec.size))
+}
+
+/**
+ * The Function is rc2Cfb64Encrypt
+ *
+ * @param inside - input data
+ * @param out - output data
+ * @param length - inpute data len
+ * @param schedule - RC2KEY
+ * @param ivec - Offset
+ * @param num - Offset len
+ * @param enc - RC2_ENCRYPT / RC2_DECRYPT
+ *
+ * @return Unit
+ * @since 0.32.5
+ */
+public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit {
+    if(inside.size <= 0 || out.size <= 0 || ivec.size <= 0) {
+        throw CryptoException("The inside or out or iv cannot be empty!")
+    }
+    return cjRc2Cfb64Encrypt(inside, out, inside.size, schedule, ivec, num, enc)
 }

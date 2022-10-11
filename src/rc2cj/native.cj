@@ -135,7 +135,7 @@ public func cjRc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: I
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
     let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
 
-    let ptr = unsafe { malloc(120) }
+    let ptr = unsafe { malloc(4) }
     let p4 = unsafe {CPointer<Int32>(ptr)}
 
     unsafe { p4.write(num)}
@@ -145,7 +145,6 @@ public func cjRc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: I
     unsafe { releaseArrayRawData(p1) }
     unsafe { releaseArrayRawData(p2) }
     unsafe { releaseArrayRawData(p3) }
-
 }
 
 public func cjRc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32): Unit {

@@ -67,6 +67,9 @@ public func rc4SetKey(key: RC4KEY, data: Array<UInt8>): Unit {
  * @since 0.32.5
  */
 public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit {
+    if(indata.size <= 0 || outdata.size <= 0) {
+        throw CryptoException("The indata or outdata cannot be empty!")
+    }
     return cjRc4(key, Int32(indata.size), indata, outdata)
 }
 
