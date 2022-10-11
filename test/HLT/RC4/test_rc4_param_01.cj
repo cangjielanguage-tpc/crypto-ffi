@@ -15,6 +15,13 @@ main(){
     //加密,data.size==0
     var indata: Array<UInt8> = "".toUtf8Array()
     var outdata: Array<UInt8> = Array<UInt8>(indata.size , item: 0)
-    rc4(rc401_en, indata, outdata)
-    return 0
+    try{
+        rc4(rc401_en, indata, outdata) 
+    }catch(e:CryptoException){
+        if(e.toString().contains("The indata or outdata cannot be empty.")){
+            return 0
+        }  
+        return 1
+    }
+    return 2
 }

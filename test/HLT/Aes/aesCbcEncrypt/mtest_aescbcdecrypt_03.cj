@@ -17,7 +17,7 @@ main(){
     try{
         var res_en= cbcEnNokey(inside.toUtf8Array(),keys.toUtf8Array(),ivec.toUtf8Array() )  
     }catch(e:CryptoException){
-        if(e.toString().contains("Please set the key first.")){
+        if(e.toString().contains("Please set the encrypto key first.")){
             return 0
         }
          return 1

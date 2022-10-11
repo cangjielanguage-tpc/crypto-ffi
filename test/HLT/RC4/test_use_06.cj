@@ -11,17 +11,13 @@ main(){
     //加密
     var indata: Array<UInt8> = "helloword".toUtf8Array()
     var outdata: Array<UInt8> = Array<UInt8>(Int64(indata.size) , item: 0)
-    rc4(rc401_en, indata, outdata)
-    var res_en=toBase64String(outdata)
-    if(res_en!="aGVsbG93b3Jk"){
+    try{
+        rc4(rc401_en, indata, outdata)  
+    }catch(e:CryptoException){
+        if(e.toString().contains("Please set the key first.")){
+            return 0
+        }  
         return 1
     }
-    var rc401_de=RC4KEY()
-    var outdata02: Array<UInt8> = Array<UInt8>(Int64(indata.size) , item: 0)
-    rc4(rc401_de,outdata, outdata02)
-    var res_de=String.fromUtf8(outdata02)
-    if(res_de!="helloword"){
-        return 2
-    }
-    return 0
+    return 2
 }

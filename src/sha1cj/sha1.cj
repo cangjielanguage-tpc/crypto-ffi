@@ -52,7 +52,7 @@ public class SHACTX {
  */
 public func sha1Update(c: SHACTX, data: String): Unit {
     if(data.size <= 0) {
-        throw CryptoException("The data can not be empty!")
+        throw CryptoException("The data can not be empty.")
     }
     return cjSha1Update(c, data.toUtf8Array(), Int32(data.size))
 }
@@ -68,7 +68,7 @@ public func sha1Update(c: SHACTX, data: String): Unit {
  */
 public func sha1Final(md: Array<UInt8>, c: SHACTX): Unit {
     if(md.size < 20) {
-        throw CryptoException("sha1Final: The length of md is greater than or equal to 20.")
+        throw CryptoException("sha1Final: The length of md is greater than or equal to ${SHA_DIGEST_LENGTH}.")
     }
     return cjSha1Final(md, c)
 }
@@ -85,10 +85,10 @@ public func sha1Final(md: Array<UInt8>, c: SHACTX): Unit {
  */
 public func sha1(data: String, md: Array<UInt8>): Unit {
     if(data.size <= 0) {
-        throw CryptoException("The data cannot be empty!")
+        throw CryptoException("The data cannot be empty.")
     }
     if(md.size < 20) {
-        throw CryptoException("sha1: The length of md is greater than or equal to 20.")
+        throw CryptoException("sha1: The length of md is greater than or equal to ${SHA_DIGEST_LENGTH}.")
     }
     return cjSha1(data, Int32(data.size), md)
 }

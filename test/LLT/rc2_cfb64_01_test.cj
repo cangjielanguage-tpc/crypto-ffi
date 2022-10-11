@@ -24,7 +24,7 @@ main() {
     var a: ArrayList<UInt8> = ArrayList<UInt8>()
 
     for(i in 0..insides2.size) { 
-        rc2Cfb64Encrypt(insides2[i], res,insides2[i].size, rc2key, iv, 0, RC2_ENCRYPT)
+        rc2Cfb64Encrypt(insides2[i], res, rc2key, iv, 0, RC2_ENCRYPT)
         var b = res
         a.appendAll(b)
     }
@@ -42,7 +42,7 @@ main() {
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 
     iv = "12134567".toUtf8Array()
     for(i in 0..insides3.size) { 
-        rc2Cfb64Encrypt(insides3[i], deRes, insides3[i].size, rc2key, iv, 0, RC2_DECRYPT)
+        rc2Cfb64Encrypt(insides3[i], deRes, rc2key, iv, 0, RC2_DECRYPT)
         var b = deRes
         c.appendAll(b)
     }

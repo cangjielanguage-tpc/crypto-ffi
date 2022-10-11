@@ -18,7 +18,7 @@ main() {
     rc2SetKey(rc2key, keys.toUtf8Array(), 0)
     var inside: Array<UInt8> = datas.toUtf8Array()
     try {
-        rc2Cfb64Encrypt(inside, res, inside.size, rc2key, iv, 0, RC2_ENCRYPT)
+        rc2Cfb64Encrypt(inside, res, rc2key, iv, 0, RC2_ENCRYPT)
     }catch(e: Exception) {
         println(e.toString())
         return 0

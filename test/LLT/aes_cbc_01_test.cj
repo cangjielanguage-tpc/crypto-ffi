@@ -7,7 +7,7 @@ from encoding import base64.*
 from std import collection.*
 from std import unicode.*
 
-main() {    
+main() { 
     var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
     var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssffe".toUtf8Array()
     var ivec: Array<UInt8> = "0000000000000000".toUtf8Array()

@@ -85,7 +85,7 @@ public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
  */
 public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit {
     if(inside.size <= 0 || outside.size <= 0) {
-        throw CryptoException("The aesEncrypt of inside or outside length is greater than 0")
+        throw CryptoException("The aesEncrypt of inside or outside length is greater than 0.")
     }
     return cjAesEncrypt(inside, outside, key)
 }
@@ -102,7 +102,7 @@ public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
  */
 public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit {
     if(inside.size <= 0 || outside.size <= 0) {
-        throw CryptoException("The inside or outside length of aesDecrypt is greater than 0")
+        throw CryptoException("The inside or outside length of aesDecrypt is greater than 0.")
     }
     return cjAesDecrypt(inside, outside, key)
 }
@@ -120,7 +120,7 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
  */
 public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, enc: Int32): Unit {
     if(inside.size <= 0 || outside.size <= 0) {
-        throw CryptoException("The inside or outside length of aesEcbEncrypt is greater than 0")
+        throw CryptoException("The inside or outside length of aesEcbEncrypt is greater than 0.")
     }
     return cjAesEcbEncrypt(inside, outside, key, enc)
 }
@@ -140,13 +140,13 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  */
 public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
     if(inside.size <= 0 || outside.size <= 0 || ivec.size <= 0) {
-        throw CryptoException("The inside or outside or ivec length of aesCbcEncrypt is greater than 0")
+        throw CryptoException("The inside or outside or ivec length of aesCbcEncrypt is greater than 0.")
     }
     if(enFlag == 0 && enc == AES_ENCRYPT) {
-        throw CryptoException("Please set the encrypto key first")
+        throw CryptoException("Please set the encrypto key first.")
     }
     if(deFlag == 0 && enc == AES_DECRYPT) {
-        throw CryptoException("Please set the decrypto key first")
+        throw CryptoException("Please set the decrypto key first.")
     }
     return cjAesCbcEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
 }
