@@ -14,7 +14,7 @@ main(){
     try{
         rc4SetKey(rc401_en,data_key)
     }catch(e:CryptoException){
-        if(e.toString().contains("Key length is greater than 0!")){
+        if(e.toString().contains("Key length is greater than 0.")){
             return 0
         }
         return 1

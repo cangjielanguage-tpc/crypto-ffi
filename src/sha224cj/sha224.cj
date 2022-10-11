@@ -52,7 +52,7 @@ public class SHA224CTX {
  */
 public func sha224Update(c: SHA224CTX, data: String): Unit {
     if(data.size <= 0) {
-        throw CryptoException("The data can not be empty!")
+        throw CryptoException("The data can not be empty.")
     }
     return cjSha224Update(c, data.toUtf8Array(), Int32(data.size))
 }
@@ -68,7 +68,7 @@ public func sha224Update(c: SHA224CTX, data: String): Unit {
  */
 public func sha224Final(md: Array<UInt8>, c: SHA224CTX): Unit {
     if(md.size < 28) {
-        throw CryptoException("sha224Final: The length of md is greater than or equal to 28.")
+        throw CryptoException("sha224Final: The length of md is greater than or equal to ${SHA224_DIGEST_LENGTH}.")
     }
     return cjSha224Final(md, c)
 }
@@ -85,10 +85,10 @@ public func sha224Final(md: Array<UInt8>, c: SHA224CTX): Unit {
  */
 public func sha224(data: String, md: Array<UInt8>): Unit {
     if(data.size <= 0) {
-        throw CryptoException("The data cannot be empty!")
+        throw CryptoException("The data cannot be empty.")
     }
     if(md.size < 28) {
-        throw CryptoException("sha224: The length of md is greater than or equal to 20.")
+        throw CryptoException("sha224: The length of md is greater than or equal to ${SHA224_DIGEST_LENGTH}.")
     }
     return cj_SHA224(data, Int32(data.size), md)
 }

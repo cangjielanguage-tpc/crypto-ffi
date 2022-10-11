@@ -54,7 +54,7 @@ public class SHA384CTX {
  */
 public func sha384Update(c: SHA384CTX, data: String): Unit {
     if(data.size <= 0) {
-        throw CryptoException("The data can not be empty!")
+        throw CryptoException("The data can not be empty.")
     }
     return cjSha384Update(c, data.toUtf8Array(), Int32(data.size))
 }
@@ -70,7 +70,7 @@ public func sha384Update(c: SHA384CTX, data: String): Unit {
  */
 public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Unit {
     if(md.size < 48) {
-        throw CryptoException("sha384Final: The length of md is greater than or equal to 48.")
+        throw CryptoException("sha384Final: The length of md is greater than or equal to ${SHA384_DIGEST_LENGTH}.")
     }
     return cjSha384Final(md, c)
 }
@@ -87,10 +87,10 @@ public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Unit {
  */
 public func sha384(data: String, md: Array<UInt8>): Unit {
     if(data.size <= 0) {
-        throw CryptoException("The data cannot be empty!")
+        throw CryptoException("The data cannot be empty.")
     }
     if(md.size < 48) {
-        throw CryptoException("sha384: The length of md is greater than or equal to 48.")
+        throw CryptoException("sha384: The length of md is greater than or equal to ${SHA384_DIGEST_LENGTH}.")
     }
     return cjSha384(data, Int32(data.size), md)
 }

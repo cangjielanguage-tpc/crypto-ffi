@@ -7,7 +7,8 @@ from encoding import base64.*
 from std import collection.*
 from std import unicode.*
 
-main() {    
+main() { 
+    // 未设置加密密钥   
     var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssffe".toUtf8Array()
     var ivec: Array<UInt8> = "0000000000000000".toUtf8Array()
     var key = AESKEY()
