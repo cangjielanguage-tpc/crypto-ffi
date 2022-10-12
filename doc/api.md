@@ -911,6 +911,11 @@ public init()
 
 #### func aesSetEncryptKey
 
+**<font color='red'> 注意： </font>**
+- userKey 长度 16、24、32
+- bits 长度 对应为 128、192、256
+- 加解密密钥需相同
+
 ```
 /*
  * 设置加密密钥
@@ -925,6 +930,11 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
 ```
 
 #### func aesSetDecryptKey
+
+**<font color='red'> 注意： </font>**
+- userKey 长度 16、24、32
+- bits 长度 对应为 128、192、256
+- 加解密密钥需相同
 
 ```
 /*
@@ -941,6 +951,9 @@ public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
 
 #### func aesEncrypt
 
+**<font color='red'> 注意： </font>**
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+
 ```
 /*
  * 加密数据
@@ -954,6 +967,10 @@ public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
 public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit
 ```
 #### func aesDecrypt
+
+**<font color='red'> 注意： </font>**
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+
 
 ```
 /*
@@ -969,6 +986,10 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
 ```
 
 #### func aesEcbEncrypt
+
+**<font color='red'> 注意： </font>**
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+
 
 ```
 /*
@@ -986,6 +1007,10 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
 
 #### func aesCbcEncrypt
 
+**<font color='red'> 注意： </font>**
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+
 ```
 /*
  * 加解密数据
@@ -999,6 +1024,181 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  * 返回值 Unit 
  */
 public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
+```
+#### func aesCfb128Encrypt
+
+**<font color='red'> 注意： </font>**
+- CFB128 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
+- CFB128 模式可一次性加解密。
+- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 inside - 输入数据，长度任意
+ * 参数 outside - 输出数据，长度与输入数据相等
+ * 参数 key - AESKEY
+ * 参数 ivec - 可读写的一块内存。长度必须是16字节。
+ * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
+ *
+ * 返回值 Unit 
+ */
+public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
+```
+
+#### func aesCfb1Encrypt
+
+**<font color='red'> 注意： </font>**
+- CFB1 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
+- CFB1 模式可一次性加解密。
+- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 inside - 输入数据，长度任意
+ * 参数 outside - 输出数据，长度与输入数据相等
+ * 参数 key - AESKEY
+ * 参数 ivec - 可读写的一块内存。长度必须是16字节。
+ * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
+ *
+ * 返回值 Unit 
+ */
+public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
+```
+
+#### func aesCfb8Encrypt
+
+**<font color='red'> 注意： </font>**
+- CFB8 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
+- CFB8 模式可一次性加解密。
+- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 inside - 输入数据，长度任意
+ * 参数 outside - 输出数据，长度与输入数据相等
+ * 参数 key - AESKEY
+ * 参数 ivec - 可读写的一块内存。长度必须是16字节。
+ * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
+ *
+ * 返回值 Unit 
+ */
+public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
+```
+
+#### func aesOfb128Encrypt
+
+**<font color='red'> 注意： </font>**
+- OFB128 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
+- OFB128 模式可一次性加解密。
+- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节。
+- aesOfb128Encrypt函数既是加密，又是解密。当 inside 为明文时，执行的是加密操作；当 inside 为密文时，执行的是解密操作。
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 inside - 输入数据，长度任意
+ * 参数 outside - 输出数据，长度与输入数据相等
+ * 参数 key - AESKEY
+ * 参数 ivec - 可读写的一块内存。长度必须是16字节。
+ *
+ * 返回值 Unit 
+ */
+public func aesOfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>): Unit
+```
+
+#### func aesIgeEncrypt
+
+**<font color='red'> 注意： </font>**
+- 可一次性加解密。
+- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 32(加密数据块的 2 倍) 字节。
+- 输入数据长度必须是 16 的整数倍
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 inside - 输入数据，长度必须是 16 的整数倍
+ * 参数 outside - 输出数据，长度与输入数据相等
+ * 参数 key - AESKEY
+ * 参数 ivec - 可读写的一块内存。长度必须是 32 字节（加密数据块的 2 倍）。
+ * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
+ *
+ * 返回值 Unit 
+ */
+public func aesIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
+```
+
+#### func aesBiIgeEncrypt
+
+**<font color='red'> 注意： </font>**
+- 可一次性加解密。
+- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 64(加密数据块的 4 倍) 字节。
+- 输入数据长度必须是 16 的整数倍
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 inside - 输入数据，长度必须是 16 的整数倍
+ * 参数 outside - 输出数据，长度与输入数据相等
+ * 参数 key - AESKEY
+ * 参数 ivec - 可读写的一块内存。长度必须是 64 字节（加密数据块的 4 倍）。
+ * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
+ *
+ * 返回值 Unit 
+ */
+public func aesBiIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
+```
+
+#### func aesWrapEncrypt
+
+**<font color='red'> 注意： </font>**
+- 需设置加密密钥
+- ivec 偏移量必须为 8 字节
+- 输入数据长度必须是 8 的整数倍，且 大于等于 16 位
+- 最小输出缓存区长度 = 输入数据长度 + 8
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 key - AESKEY
+ * 参数 ivec - 长度必须是 8 字节
+ * 参数 outside - 输出数据，等于 输入数据长度 + 8
+ * 参数 inside - 输入数据，长度必须是 8 的整数倍，且 大于等于 16 位
+ *
+ * 返回值 Unit 
+ */
+public func aesWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, inside: Array<UInt8>): Unit
+```
+
+#### func aesUnWrapEncrypt
+
+**<font color='red'> 注意： </font>**
+- 需设置解密密钥
+- ivec 偏移量必须为 8 字节
+- 输入数据长度必须是 8 的整数倍，且 大于等于 24 位
+- 最小输出缓存区长度 = 输入数据长度 - 8
+
+```
+/*
+ * 加解密数据
+ * 
+ * 参数 key - AESKEY
+ * 参数 ivec - 长度必须是 8 字节
+ * 参数 outside - 输出数据，等于 输入数据长度 + 8
+ * 参数 inside - 输入数据，长度必须是 8 的整数倍，且 大于等于 24 位
+ *
+ * 返回值 Unit 
+ */
+public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, inside: Array<UInt8>): Unit
 ```
 
 #### 示例

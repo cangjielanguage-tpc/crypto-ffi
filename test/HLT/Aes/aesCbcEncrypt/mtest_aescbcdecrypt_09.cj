@@ -13,11 +13,12 @@ main(){
     //8<ivec.size<=8
     var keys="1234567812345678"
     var inside ="skfhafahglkahglahglkahgalgfssffe"
-    var ivec="22222222" 
+    var ivec="2222222222222222" 
     var res_en= cbcEn(inside.toUtf8Array(),keys.toUtf8Array(),ivec.toUtf8Array() )  
     var str_en=toBase64String(res_en)
     var res_de=cbcDe(res_en,keys.toUtf8Array(),ivec.toUtf8Array())
     var str_de=String.fromUtf8(res_de)
+    println(str_en)
     if(str_de!=inside ){
         return 1
     }

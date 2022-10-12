@@ -284,11 +284,11 @@ pre
           </tr>
           <tr>
             <td class="headerName">Date:</td>
-            <td class="headerValue">2022-10-11 14:28:01</td>
+            <td class="headerValue">2022-10-13 16:38:23</td>
             <td></td>
             <td class="headerName">Lines:</td>
-            <td class="headerTableEntry">33</td>
-            <td class="headerTableEntry">33</td>
+            <td class="headerTableEntry">35</td>
+            <td class="headerTableEntry">35</td>
             <td class="headerTableEntry" style="background-color:LightGreen">100.0 %</td>
           </tr>
           <tr>
@@ -1338,7 +1338,7 @@ pre
 <td align="right" class="lineno"><pre>170</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>public func rc2Cfb64Encrypt(inside: Array&lt;UInt8&gt;, out: Array&lt;UInt8&gt;, length: Int64, schedule: RC2KEY, ivec: Array&lt;UInt8&gt;, num: Int32, enc: Int32): Unit {</pre></td>
+<td align="left" class="src coveredLine"><pre>public func rc2Cfb64Encrypt(inside: Array&lt;UInt8&gt;, out: Array&lt;UInt8&gt;, schedule: RC2KEY, ivec: Array&lt;UInt8&gt;, num: Int32, enc: Int32): Unit {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>171</pre></td>
@@ -1362,13 +1362,13 @@ pre
 <td align="right" class="lineno"><pre>174</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if(setKeyFlag != 1) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if(num &gt;= Int32(ivec.size) || num &lt; 0) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>175</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        throw CryptoException("Please set the key first.")</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("The num is not in the index of ivec.")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>176</pre></td>
@@ -1380,10 +1380,28 @@ pre
 <td align="right" class="lineno"><pre>177</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    return cjRc2Cfb64Encrypt(inside, out, inside.size, schedule, ivec, num, enc)</pre></td>
+<td align="left" class="src coveredLine"><pre>    if(setKeyFlag != 1) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>178</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("Please set the key first.")</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>179</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>    }</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>180</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
+<td align="left" class="src coveredLine"><pre>    return cjRc2Cfb64Encrypt(inside, out, inside.size, schedule, ivec, num, enc)</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>181</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
 <td align="left" class="src "><pre>}</pre></td>

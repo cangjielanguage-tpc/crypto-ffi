@@ -217,6 +217,6 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 | aesOfb128Encrypt|in: String <br> out: String  <br> key: AESKEY <br>ivec: String|/|AES算法OFB128模式|
 | aesIgeEncrypt|in: String <br> out: String <br> key: AESKEY <br>ivec: String<br>enc: Int32|/|AES算法IGE模式|
 | aesBiIgeEncrypt|in: String <br> out: String <br> key: AESKEY <br> key2: AESKEY<br>ivec: String<br>enc: Int32 |/|AES算法BI_IGE模式|
-| aesWrapKey|key:AESKEY<br> iv: String<br>out: String<br>in: String  |Int32||
-| aesUnWrapKey|key:AESKEY<br> iv: String<br>out: String<br>in: String |Int32||
+| aesWrapKey|key:AESKEY<br> iv: String<br>out: String<br>in: String  |/||
+| aesUnWrapKey|key:AESKEY<br> iv: String<br>out: String<br>in: String |/||
 

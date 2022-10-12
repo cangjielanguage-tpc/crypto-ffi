@@ -106,7 +106,10 @@ foreign func AES_wrap_key(key: CPointer<AES_KEY>, iv: CPointer<UInt8>, out: CPoi
 
 foreign func AES_unwrap_key(key: CPointer<AES_KEY>, iv: CPointer<UInt8>, out: CPointer<UInt8>, `in`: CPointer<UInt8>, inlen: UInt32): Int32
 
-foreign func malloc(size: Int32): CPointer<UInt8>
+foreign func malloc(size: UIntNative): CPointer<Unit>
+
+foreign func free(p: CPointer<Int32>): Unit
+
 
 public func cjAesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(userKey) } 
@@ -161,6 +164,114 @@ public func cjAesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, length:
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
     let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
     var ret = unsafe { AES_cbc_encrypt(p1.pointer, p2.pointer, length, key.ptr, p3.pointer, enc) }
+    unsafe { releaseArrayRawData(p1) }
+    unsafe { releaseArrayRawData(p2) }
+    unsafe { releaseArrayRawData(p3) }
+}
+
+public func cjAesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, length: Int32, key: AESKEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    
+    let ptr = unsafe { malloc(4) }
+    let p4 = unsafe {CPointer<Int32>(ptr)}
+    unsafe { p4.write(num)}
+
+    var ret = unsafe { AES_cfb128_encrypt(p1.pointer, p2.pointer, length, key.ptr, p3.pointer, p4, enc) }
+    unsafe { free(p4) }
+    unsafe { releaseArrayRawData(p1) }
+    unsafe { releaseArrayRawData(p2) }
+    unsafe { releaseArrayRawData(p3) }
+}
+
+public func cjAesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, length: Int32, key: AESKEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    
+    let ptr = unsafe { malloc(4) }
+    let p4 = unsafe {CPointer<Int32>(ptr)}
+    unsafe { p4.write(num)}
+
+    var ret = unsafe { AES_cfb1_encrypt(p1.pointer, p2.pointer, length, key.ptr, p3.pointer, p4, enc) }
+    unsafe { free(p4) }
+    unsafe { releaseArrayRawData(p1) }
+    unsafe { releaseArrayRawData(p2) }
+    unsafe { releaseArrayRawData(p3) }
+}
+
+public func cjAesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, length: Int32, key: AESKEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    
+    let ptr = unsafe { malloc(4) }
+    let p4 = unsafe {CPointer<Int32>(ptr)}
+    unsafe { p4.write(num)}
+
+    var ret = unsafe { AES_cfb8_encrypt(p1.pointer, p2.pointer, length, key.ptr, p3.pointer, p4, enc) }
+    unsafe { free(p4) }
+    unsafe { releaseArrayRawData(p1) }
+    unsafe { releaseArrayRawData(p2) }
+    unsafe { releaseArrayRawData(p3) }
+}
+
+public func cjAesOfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, length: Int32, key: AESKEY, ivec: Array<UInt8>, num: Int32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    
+    let ptr = unsafe { malloc(4) }
+    let p4 = unsafe {CPointer<Int32>(ptr)}
+    unsafe { p4.write(num)}
+
+    var ret = unsafe { AES_ofb128_encrypt(p1.pointer, p2.pointer, length, key.ptr, p3.pointer, p4) }
+    unsafe { free(p4) }
+    unsafe { releaseArrayRawData(p1) }
+    unsafe { releaseArrayRawData(p2) }
+    unsafe { releaseArrayRawData(p3) }
+}
+
+public func cjAesIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, length: Int32, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    
+    var ret = unsafe { AES_ige_encrypt(p1.pointer, p2.pointer, length, key.ptr, p3.pointer, enc) }
+    unsafe { releaseArrayRawData(p1) }
+    unsafe { releaseArrayRawData(p2) }
+    unsafe { releaseArrayRawData(p3) }
+}
+
+public func cjAesBiIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, length: Int32, key: AESKEY, key2: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    
+    var ret = unsafe { AES_bi_ige_encrypt(p1.pointer, p2.pointer, length, key.ptr, key2.ptr, p3.pointer, enc) }
+    unsafe { releaseArrayRawData(p1) }
+    unsafe { releaseArrayRawData(p2) }
+    unsafe { releaseArrayRawData(p3) }
+}
+
+public func cjAesWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, inside: Array<UInt8>, length: UInt32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) } 
+    
+    var ret = unsafe { AES_wrap_key(key.ptr, p1.pointer, p2.pointer, p3.pointer, length) }
+    unsafe { releaseArrayRawData(p1) }
+    unsafe { releaseArrayRawData(p2) }
+    unsafe { releaseArrayRawData(p3) }
+}
+
+public func cjAesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, inside: Array<UInt8>, length: UInt32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) } 
+    
+    var ret = unsafe { AES_unwrap_key(key.ptr, p1.pointer, p2.pointer, p3.pointer, length) }
     unsafe { releaseArrayRawData(p1) }
     unsafe { releaseArrayRawData(p2) }
     unsafe { releaseArrayRawData(p3) }
