@@ -5,7 +5,7 @@
 /**
  * @file
  *
- * This is a utils 
+ * This is a util
  */
 
 package utils
