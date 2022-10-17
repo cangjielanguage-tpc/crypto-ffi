@@ -123,6 +123,12 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
     if(inside.size <= 0 || outside.size <= 0) {
         throw CryptoException("The inside or outside length is greater than 0.")
     }
+    if(enFlag == 0 && enc == AES_ENCRYPT) {
+        throw CryptoException("Please set the encrypto key first.")
+    }
+    if(deFlag == 0 && enc == AES_DECRYPT) {
+        throw CryptoException("Please set the decrypto key first.")
+    }
     return cjAesEcbEncrypt(inside, outside, key, enc)
 }
 
