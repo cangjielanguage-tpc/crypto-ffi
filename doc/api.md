@@ -7,6 +7,11 @@ MD5 算法，是一种被广泛使用的哈希算法，它可以产生出一个 
 
 ### 主要接口
 
+```
+// 加密后数据长度
+public let MD5_DIGEST_LENGTH: Int64 = 16
+```
+
 #### class MD5CTX
 
 MD5 初始化
@@ -161,12 +166,23 @@ main() {
 RC2 是一种对称加密算法，所见到的安全解决方案中，使用 RC2 的算法不多，从资料上看，RC2 算法可以替代 DES 算法，而且计算速度快，能在 16 位计算机上实现，密钥长度从 1 到 128 字节都可以。一般采用 16 字节，计算的数据块为 8 字节。
 
 **<font color='red'> 注意： </font>**
-- RC2 一般采用 16 字节，计算的数据块为 8 字节，不足位补 `\0`
+- RC2 一般采用 16 字节，计算的数据块为 8 字节，不足位补 `\0`，输出缓存区为一个块长 8 字节
 - 偏移量每次加解密操作需要重新赋值
 - 密钥长度从 1 到 128 字节都可以，一般采用 16 字节。
 - 加解密必须设置密钥
 
 ### 主要接口
+
+```
+// 加密标识 true 或除 1 外的任何数
+public let RC2_ENCRYPT: Int32 = 1
+// 解密标识 false 或 0
+public let RC2_DECRYPT: Int32 = 0
+// 加密块长
+public let RC2_BLOCK: Int32 = 8
+// 密钥长度
+public let RC2_KEY_LENGTH: Int32 = 16
+```
 
 #### struct RC2KEY
 
@@ -186,7 +202,7 @@ public struct RC2KEY {
      * 设置密钥
      * 
      * 参数 key - RC2 的密钥对象
-     * 参数 data - 密钥数据
+     * 参数 data - 密钥数据，不能为空
      * 参数 bits - 密钥数据的位数
      *
      * 返回值 Unit
@@ -200,8 +216,8 @@ public struct RC2KEY {
     /*
      * RC2 ecb 加解密计算
      * 
-     * 参数 inside - 输入数据
-     * 参数 out - 输出数据
+     * 参数 inside - 输入数据，一个块的长度 8
+     * 参数 out - 输出缓存区，一个块的长度 8
      * 参数 key - RC2 的密钥对象
      * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
      *
@@ -209,40 +225,14 @@ public struct RC2KEY {
      */
     public func rc2EcbEncrypt(inside: Array<UInt8>, out: Array<UInt8>, key: RC2KEY, enc: Int32): Unit
 ```
-#### func rc2Encrypt
-
-```cangjie
-    /*
-     * RC2加密计算，此函数是被其他库函数调用的底层函数；
-     * 
-     * 参数 data - 输入/输出数据
-     * 参数 key - RC2 密钥对象
-     *
-     * 返回值 Unit
-     */
-    public func rc2Encrypt(data: UInt64, key: RC2KEY): Unit
-```
-#### func rc2Decrypt
-
-```cangjie
-    /*
-     * RC2 解密计算，此函数被其他函数调用的底层函数；
-     * 
-     * 参数 data - 输入/输出数据
-     * 参数 key - RC2 密钥对象
-     *
-     * 返回值 Unit
-     */
-    public func rc2Decrypt(data: UInt64, key: RC2KEY): Unit
-```
 #### func rc2CbcEncrypt
 
 ```cangjie
     /*
      * RC2 cbc加密/解密计算；
      * 
-     * 参数 inside - 输入数据
-     * 参数 out - 输出数据
+     * 参数 inside - 输入数据，一个块的长度 8
+     * 参数 out - 输出缓存区，一个块的长度 8
      * 参数 ks - RC2 的密钥对象
      * 参数 iv - 初始化向量
      * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
@@ -258,15 +248,16 @@ public struct RC2KEY {
     /*
      * RC2的cfb64 加密/解密计算
      * 
-     * 参数 inside - 输入数据
-     * 参数 out - 输出数据
+     * 参数 inside - 输入数据，一个块的长度 8
+     * 参数 out - 输出缓存区，一个块的长度 8
      * 参数 schedule - RC2 的密钥对象
      * 参数 ivec - 初始化向量
+     * 参数 num - ivec 索引
      * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
      *
      * 返回值 Unit
      */
-    public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>, enc: Int32): Unit
+    public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit
 ```
 
 #### func rc2Ofb64Encrypt
@@ -275,8 +266,8 @@ public struct RC2KEY {
     /*
      * RC2的ofb64 加密
      * 
-     * 参数 inside - 输入数据
-     * 参数 out - 输出数据
+     * 参数 inside - 输入数据，一个块的长度 8
+     * 参数 out - 输出缓存区，一个块的长度 8
      * 参数 schedule - RC2 的密钥对象
      * 参数 ivec - 初始化向量
      *
@@ -460,6 +451,11 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 ### 主要接口
 
+```
+// 加密后数据的长度
+public let SHA_DIGEST_LENGTH: Int64 = 20
+```
+
 #### class SHACTX
 
 ```
@@ -477,11 +473,10 @@ public init()
  * 
  * 参数 c - 初始化 SHACTX
  * 参数 data - 加密的数据
- * 参数 len - 加密的数据长度
  *
  * 返回值 Unit
  */
-public func sha1Update(c: SHACTX, data: String, len: Int32): Unit
+public func sha1Update(c: SHACTX, data: String): Unit
 ```
 
 #### func sha1Final
@@ -546,6 +541,11 @@ main() {
 SHA1的升级。
 
 ### 主要接口
+
+```
+// 加密后数据的长度
+public let SHA224_DIGEST_LENGTH: Int64 = 28
+```
 
 #### class SHA224CTX
 
@@ -634,6 +634,11 @@ SHA1的升级。
 
 ### 主要接口
 
+```
+// 加密后数据的长度
+public let SHA256_DIGEST_LENGTH: Int64 = 32
+```
+
 #### class SHA256CTX
 
 ```
@@ -719,6 +724,11 @@ main() {
 SHA1的升级。
 
 ### 主要接口
+
+```
+// 加密后数据的长度
+public let SHA384_DIGEST_LENGTH: Int64 = 48
+```
 
 #### class SHA384CTX
 
@@ -806,6 +816,11 @@ main() {
 SHA1的升级。
 
 ### 主要接口
+
+```
+// 加密后数据的长度
+public let SHA512_DIGEST_LENGTH: Int64 = 64
+```
 
 #### class SHA512CTX
 
@@ -900,6 +915,15 @@ main() {
 
 ### 主要接口
 
+```
+// 加密标识 true 或除 1 外的任何数
+public let AES_ENCRYPT: Int32 = 1
+// 解密标识 false 或 0
+public let AES_DECRYPT: Int32 = 0
+// 加密块长
+public let AES_BLOCK_SIZE: Int32 = 16
+```
+
 #### class AESKEY
 
 ```
@@ -922,7 +946,7 @@ public init()
  * 
  * 参数 userKey - 密钥，必须为 16、24、32
  * 参数 bits - 密钥位数，与 userKey ，对应为 128、192、256
- * 参数 key - 加密的数据长度
+ * 参数 key - AESKEY
  *
  * 返回值 Unit
  */
@@ -942,7 +966,7 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
  * 
  * 参数 userKey - 密钥，必须为 16、24、32
  * 参数 bits - 密钥位数，与 userKey ，对应为 128、192、256
- * 参数 key - 加密的数据长度
+ * 参数 key - AESKEY
  *
  * 返回值 Unit
  */
@@ -952,14 +976,14 @@ public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
 #### func aesEncrypt
 
 **<font color='red'> 注意： </font>**
-- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`, 输出缓存区为一个数据块长 16 字节
 
 ```
 /*
  * 加密数据
  * 
- * 参数 inside - 加密数据
- * 参数 outside - 加密后的数据
+ * 参数 inside - 加密数据,一个数据块长 16 字节
+ * 参数 outside - 输出缓存区,一个数据块长 16 字节
  * 参数 key - AESKEY
  *
  * 返回值 Unit 
@@ -969,15 +993,15 @@ public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
 #### func aesDecrypt
 
 **<font color='red'> 注意： </font>**
-- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`,输出缓存区为一个数据块长 16 字节
 
 
 ```
 /*
  * 解密数据
  * 
- * 参数 inside - 解密数据
- * 参数 outside - 解密后的数据
+ * 参数 inside - 解密数据,一个数据块长 16 字节
+ * 参数 outside - 输出缓存区,一个数据块长 16 字节
  * 参数 key - AESKEY
  *
  * 返回值 Unit 
@@ -988,15 +1012,15 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
 #### func aesEcbEncrypt
 
 **<font color='red'> 注意： </font>**
-- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`,输出缓存区为一个数据块长 16 字节
 
 
 ```
 /*
  * 加解密数据
  * 
- * 参数 inside - 输入数据
- * 参数 outside - 解密后的数据
+ * 参数 inside - 输入数据,一个数据块长 16 字节
+ * 参数 outside - 输出缓存区,一个数据块长 16 字节
  * 参数 key - AESKEY
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
  *
@@ -1008,15 +1032,15 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
 #### func aesCbcEncrypt
 
 **<font color='red'> 注意： </font>**
-- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`
+- AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`,输出缓存区为一个数据块长 16 字节
 - 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
 
 ```
 /*
  * 加解密数据
  * 
- * 参数 inside - 输入数据
- * 参数 outside - 解密后的数据
+ * 参数 inside - 输入数据,一个数据块长 16 字节
+ * 参数 outside - 输出缓存区,一个数据块长 16 字节
  * 参数 key - AESKEY
  * 参数 ivec - 初始向量
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
