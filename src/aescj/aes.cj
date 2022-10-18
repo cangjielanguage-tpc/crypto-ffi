@@ -77,16 +77,19 @@ public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
 /**
  * Encrypt
  *
- * @param inside - input data
- * @param outside - output data
+ * @param inside - input data, length of an encrypted block: 16
+ * @param outside - output buffer, length of an encrypted block: 16
  * @param key - AESKEY
  *
  * @return Unit
  * @since 0.32.5
  */
 public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit {
-    if(inside.size <= 0 || outside.size <= 0) {
-        throw CryptoException("The aesEncrypt of inside or outside length is greater than 0.")
+    if(inside.size <= 0) {
+        throw CryptoException("The aesEncrypt of inside length is greater than 0.")
+    }
+    if(outside.size != Int64(AES_BLOCK_SIZE)) {
+        throw CryptoException("outside length is ${AES_BLOCK_SIZE} byte.")
     }
     return cjAesEncrypt(inside, outside, key)
 }
@@ -94,16 +97,19 @@ public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
 /**
  * Decrypt
  *
- * @param inside - input data
- * @param outside - output data
+ * @param inside - input data, length of an encrypted block: 16
+ * @param outside - output buffer, length of an encrypted block: 16
  * @param key - AESKEY
  *
  * @return Unit
  * @since 0.32.5
  */
 public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit {
-    if(inside.size <= 0 || outside.size <= 0) {
-        throw CryptoException("The inside or outside length is greater than 0.")
+    if(inside.size <= 0) {
+        throw CryptoException("The inside length is greater than 0.")
+    }
+    if(outside.size != Int64(AES_BLOCK_SIZE)) {
+        throw CryptoException("outside length is ${AES_BLOCK_SIZE} byte.")
     }
     return cjAesDecrypt(inside, outside, key)
 }
@@ -111,8 +117,8 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
 /**
  * The Function is aesEcbEncrypt
  *
- * @param inside - input data
- * @param outside - output data
+ * @param inside - input data, length of an encrypted block: 16
+ * @param outside - output buffer, length of an encrypted block: 16
  * @param key - AESKEY
  * @param enc - AES_ENCRYPT/AES_DECRYPT
  *
@@ -120,8 +126,11 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
  * @since 0.32.5
  */
 public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, enc: Int32): Unit {
-    if(inside.size <= 0 || outside.size <= 0) {
-        throw CryptoException("The inside or outside length is greater than 0.")
+    if(inside.size <= 0) {
+        throw CryptoException("The inside length is greater than 0.")
+    }
+    if(outside.size != Int64(AES_BLOCK_SIZE)) {
+        throw CryptoException("outside length is ${AES_BLOCK_SIZE} byte.")
     }
     if(enFlag == 0 && enc == AES_ENCRYPT) {
         throw CryptoException("Please set the encrypto key first.")
@@ -135,8 +144,8 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
 /**
  * The Function is aesCbcEncrypt
  *
- * @param inside - input data
- * @param outside - output data
+ * @param inside - input data, length of an encrypted block: 16
+ * @param outside - output buffer, length of an encrypted block: 16
  * @param key - AESKEY
  * @param ivec - Array<UInt8>
  * @param enc - AES_ENCRYPT/AES_DECRYPT
@@ -145,8 +154,11 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  * @since 0.32.5
  */
 public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
-    if(inside.size <= 0 || outside.size <= 0) {
-        throw CryptoException("The inside or outside length is greater than 0.")
+    if(inside.size <= 0) {
+        throw CryptoException("The inside length is greater than 0.")
+    }
+    if(outside.size != Int64(AES_BLOCK_SIZE)) {
+        throw CryptoException("outside length is ${AES_BLOCK_SIZE} byte.")
     }
     if(ivec.size != Int64(AES_BLOCK_SIZE)) {
         throw CryptoException("The length of ivec must be ${AES_BLOCK_SIZE} bytes.")

@@ -64,7 +64,7 @@ public func rc2SetKey(key: RC2KEY, data: Array<UInt8>, bits: Int32): Unit {
  * Encryption and decryption
  *
  * @param inside - input data
- * @param out - output data
+ * @param out - output buffer, length of an encrypted block: 8
  * @param key - RC2KEY
  * @param enc - RC2_ENCRYPT / RC2_DECRYPT
  *
@@ -72,47 +72,22 @@ public func rc2SetKey(key: RC2KEY, data: Array<UInt8>, bits: Int32): Unit {
  * @since 0.32.5
  */
 public func rc2EcbEncrypt(inside: Array<UInt8>, out: Array<UInt8>, key: RC2KEY, enc: Int32): Unit {
-    if(inside.size <= 0 || out.size <= 0) {
+    if(inside.size <= 0) {
         throw CryptoException("The inside or out cannot be empty.")
+    }
+    if(out.size != Int64(RC2_BLOCK)) {
+        throw CryptoException("The out length should be ${RC2_BLOCK} byte.")
     }
     if(setKeyFlag != 1) {
         throw CryptoException("Please set the key first.")
     }
     return cjRc2EcbEncrypt(inside, out, key, enc)
 }
-/*
-/**
- * Encrypt
- *
- * @param data - input data
- * @param key - RC2KEY
- *
- * @return Unit
- * @since 0.32.5
- */
-public func rc2Encrypt(data: UInt64, key: RC2KEY): Unit {
-    return cjRc2Encrypt(data, key)
-}
-
-/**
- * Decrypt
- *
- * @param data - input data
- * @param key - RC2KEY
- *
- * @return Unit
- * @since 0.32.5
- */
-public func rc2Decrypt(data: UInt64, key: RC2KEY): Unit {
-    return cjRc2Decrypt(data, key)
-}
-*/
 /**
  * Encryption and decryption
  *
  * @param inside - input data
- * @param out - output data
- * @param length - inpute data len
+ * @param out - output buffer, length of an encrypted block: 8
  * @param ks - RC2KEY
  * @param iv - Offset
  * @param enc - RC2_ENCRYPT / RC2_DECRYPT
@@ -121,11 +96,14 @@ public func rc2Decrypt(data: UInt64, key: RC2KEY): Unit {
  * @since 0.32.5
  */
 public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, ks: RC2KEY, iv: Array<UInt8>, enc: Int32): Unit {
-    if(inside.size <= 0 || out.size <= 0 || iv.size <= 0) {
-        throw CryptoException("The inside or out or iv cannot be empty.")
+    if(inside.size <= 0 || iv.size <= 0) {
+        throw CryptoException("The inside or iv cannot be empty.")
     }
     if(setKeyFlag != 1) {
         throw CryptoException("Please set the key first.")
+    }
+    if(out.size != Int64(RC2_BLOCK)) {
+        throw CryptoException("The out length should be ${RC2_BLOCK} byte.")
     }
     return cjRc2CbcEncrypt(inside, out, inside.size, ks, iv, enc)
 }
@@ -134,18 +112,19 @@ public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, ks: RC2KEY, i
  * The Function is rc2Ofb64Encrypt
  *
  * @param inside - input data
- * @param out - output data
- * @param length - inpute data len
+ * @param out - output buffer, length of an encrypted block: 8
  * @param schedule - RC2KEY
  * @param ivec - Offset
- * @param num - Offset len
  *
  * @return Unit
  * @since 0.32.5
  */
 public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>): Unit {
-    if(inside.size <= 0 || out.size <= 0 || ivec.size <= 0) {
-        throw CryptoException("The inside or out or iv cannot be empty.")
+    if(inside.size <= 0 || ivec.size <= 0) {
+        throw CryptoException("The inside or iv cannot be empty.")
+    }
+    if(out.size != Int64(RC2_BLOCK)) {
+        throw CryptoException("The out length should be ${RC2_BLOCK} byte.")
     }
     if(setKeyFlag != 1) {
         throw CryptoException("Please set the key first.")
@@ -157,19 +136,21 @@ public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: R
  * The Function is rc2Cfb64Encrypt
  *
  * @param inside - input data
- * @param out - output data
- * @param length - inpute data len
+ * @param out - output buffer, length of an encrypted block: 8
  * @param schedule - RC2KEY
  * @param ivec - Offset
- * @param num - Offset len
+ * @param num - Offset index
  * @param enc - RC2_ENCRYPT / RC2_DECRYPT
  *
  * @return Unit
  * @since 0.32.5
  */
 public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit {
-    if(inside.size <= 0 || out.size <= 0 || ivec.size <= 0) {
-        throw CryptoException("The inside or out or iv cannot be empty.")
+    if(inside.size <= 0 || ivec.size <= 0) {
+        throw CryptoException("The inside or iv cannot be empty.")
+    }
+    if(out.size != Int64(RC2_BLOCK)) {
+        throw CryptoException("The out length should be ${RC2_BLOCK} byte.")
     }
     if(num >= Int32(ivec.size) || num < 0) {
         throw CryptoException("The num is not in the index of ivec.")
