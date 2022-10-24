@@ -220,3 +220,147 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 | aesWrapKey|key:AESKEY<br> iv: String<br>out: String<br>in: String  |/||
 | aesUnWrapKey|key:AESKEY<br> iv: String<br>out: String<br>in: String |/||
 
+##### 5.6 BIGNUM 
+
+###### 5.6.1 介绍
+
+大数一般指的是位数很多的数。计算机表示的数的大小是有限的，精度也是有限的，它不能支持大数运算。密码学中采用了很多大数计算，为了让计算机实现大数运算，用户需要定义自己的大数表示方式并及实现各种大数运算。Openssl为我们提供了这些功能，主要用于非对称算法。
+
+###### 5.6.2 特性
+
+- 生成随机的大数。
+
+###### 5.6.3 接口设计
+
+💡 BIGNUM
+
+| 成员函数 | 参数 | 返回值 | 备注          |
+| -------- | ---- | ------ | ------------- |
+| ini      | /    | /      | 初始化 BIGNUM |
+
+💡 主要函数
+
+| 成员函数    | 参数                                                         | 返回值 | 备注                                 |
+| ----------- | ------------------------------------------------------------ | ------ | ------------------------------------ |
+| bnRand      | rnd：BIGNUM<br />bits：Int32<br />top：Int32<br />bottom：Int32 | Int32  | 生成一个随机的大数。                 |
+| bnRandRange | rnd：BIGNUM<br />range：BIGNUM                               | Int32  | 生成随机数，但是给出了随机数的范围。 |
+| bnDup       | a：BIGNUM                                                    | BIGNUM | 大数复制。                           |
+| bnCmp       | a：BIGNUM<br />b：BIGNUM                                     | Int32  | 比较两个大数。                       |
+
+##### 5.7 DSA 
+
+###### 5.7.1 介绍
+
+DSA 算法是一种公钥算法。 DES算法为密码体制中的对称密码体制，又被称为美国数据加密标准，是1972年美国IBM公司研制的对称密码体制加密算法。 明文按64位进行分组，密钥长64位，密钥事实上是56位参与DES运算（第8、16、24、32、40、48、56、64位是校验位， 使得每个密钥都有奇数个1）分组后的明文组和56位的密钥按位替代或交换的方法形成密文组的加密方法。
+
+###### 5.7.2 特性
+
+实现签名功能
+
+###### 5.7.3 接口设计
+
+💡 DSA
+
+| 成员变量 | 类型   | 备注               |
+| -------- | ------ | ------------------ |
+| address  | UInt64 | 用于存放结构体地址 |
+
+💡 主要函数
+
+| 主要函数                | 参数                                                         | 返回值 | 备注                   |
+| ----------------------- | ------------------------------------------------------------ | ------ | ---------------------- |
+| dsaNew                  | /                                                            | DSA    | 生成一个DSA数据结构    |
+| dsaFree                 | r：DSA                                                       | /      | 释放DSA数据结构        |
+| dsaGenerateParametersEx | dsa：DSA<br />bits：Int32<br />seed：Array<UInt8><br />seed_len：Int32<br />counter_ret：Int32<br />h_ret：UInt64<br />cb：BN_GENCB | /      | 生成密钥参数           |
+| dsaGenerateKey          | a: DSA                                                       | /      | 根据密钥参数生成公私钥 |
+| DSA_sign                | type: Int32<br />dgst：Array<UInt8><br />dlen：Int32<br />sig：Array<UInt8><br />siglen：UInt32<br />dsa：DSA | /      | DSA签名                |
+| DSA_verify              | type: Int32<br />dgst：Array<UInt8><br />dgst_len：Int32<br />sigbuf：Array<UInt8><br />siglen：UInt32<br />dsa：DSA | /      | 签名验证               |
+
+##### 5.8 EC 
+
+###### 5.8.1 介绍
+
+椭圆曲线(ECC)算法是一种公钥算法，它比流行的RSA算法有很多优点：
+
+1）安全性能更高 ， 如160位ECC与1024位RSA、DSA有相同的安全强度。
+
+2）计算量小，处理速度快， 在私钥的处理速度上（解密和签名），ECC比RSA、DSA快得多。
+
+3）存储空间占用小 ECC的密钥尺寸和系统参数与RSA、DSA相比要小得多， 所以占用的存储空间小得多。
+
+4）带宽要求低。
+
+###### 5.8.2 特性
+
+- ECC算法(crypto/ec)
+- 椭圆曲线数字签名算法ECDSA (crypto/ecdsa)
+- 椭圆曲线密钥交换算法ECDH(crypto/dh)
+
+###### 5.8.3 接口设计
+
+💡  EcKey
+
+| 成员函数 | 参数 | 返回值 | 备注         |
+| -------- | ---- | ------ | ------------ |
+| ini      | /    | /      | 初始化 EcKey |
+
+💡  EcGroup
+
+| 成员函数 | 参数 | 返回值 | 备注           |
+| -------- | ---- | ------ | -------------- |
+| ini      | /    | /      | 初始化 EcGroup |
+
+💡  EcBuiltinCurve
+
+| 成员函数 | 参数 | 返回值 | 备注                  |
+| -------- | ---- | ------ | --------------------- |
+| ini      | /    | /      | 初始化 EcBuiltinCurve |
+
+💡  EcPoint
+
+| 成员函数 | 参数 | 返回值 | 备注           |
+| -------- | ---- | ------ | -------------- |
+| ini      | /    | /      | 初始化 EcPoint |
+
+💡  ECC
+
+| 主要函数              | 参数                                                         | 返回值  | 备注                               |
+| --------------------- | ------------------------------------------------------------ | ------- | ---------------------------------- |
+| ecKeyNew              | /                                                            | EcKey   | 生成一个 EcKey 数据结构            |
+| ecGetBuiltinCurves    | r：EcBuiltinCurve<br />nitems：Int32                         | Int32   | 获取椭圆曲线列表。                 |
+| ecGroupNewByCurveName | nid：Int32                                                   | EcGroup | 根据指定的椭圆曲线来生成密钥参数。 |
+| ecKetSetGroup         | key：EcKey<br />group：EcGroup                               | /       |                                    |
+| ecKeyGenerateKey      | key：EcKey                                                   | /       | 根据密钥参数生成ECC公私钥。        |
+| ecKeyCheckKey         | key：EcKey                                                   | /       | 检查ECC密钥。                      |
+| ecdsaSize             | eckey：EcKey                                                 | Int32   | 获取ECC密钥大小字节数。            |
+| ecdsaSign             | type：Int32<br />dgst：Array<UInt8><br />dgstlen：Int32<br />sig：Array<UInt8><br />siglen：UInt32<br />eckey：EcKey | /       | 签名                               |
+| ecdsaVerify           | type：Int32<br />dgst：Array<UInt8><br />dgstlen：Int32<br />sig：Array<UInt8><br />siglen：UInt32<br />eckey：EcKey | /       | 验签                               |
+| ecKeyGet0PublicKey    | key：EcKey                                                   | EcPoint | 获取公钥。                         |
+| ecdhComputeKey        | out：Unit<br />outlen：Int32<br />pub_key：EcPoint<br />ecdh：EcKey<br /> |         | 生成共享密钥                       |
+| ecKeyGet0PrivateKey   | key：EcKey<br />                                             | BIGNUM  | 获取私钥。                         |
+| ecKeyFree             | key：EC_KEY                                                  | /       | 释放 EcKey 数据结构                |
+
+##### 5.9 HMAC 
+
+###### 5.9.1 介绍
+
+HMAC 是密钥相关的 哈希运算消息认证码（Hash-based Message Authentication Code），HMAC 运算利用 哈希算法 (MD5、SHA1 等)，以 一个密钥 和 一个消息 为输入，生成一个 消息摘要 作为 输出。
+
+###### 5.9.2 特性
+
+数据加密
+
+###### 5.9.3 接口设计
+
+💡 EVPMD
+
+| 成员函数 | 参数 | 返回值 | 备注         |
+| -------- | ---- | ------ | ------------ |
+| ini      | /    | /      | 初始化 EVPMD |
+
+💡  主要函数
+
+| 主要函数 | 参数                                                         | 返回值       | 备注 |
+| -------- | ------------------------------------------------------------ | ------------ | ---- |
+| hmac     | evp_md：EVP_MD<br />key：Array<UInt8>key_len：Int32<br />data：Array<UInt8><br />data_len：Int32<br />md：Array<UInt8><br />md_len：UInt32 | Array<UInt8> |  加密    |
+
