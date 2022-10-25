@@ -1,0 +1,21 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import bignumcj.*
+from cryptocj import utils.*
+from std import collection.*
+
+main() {    
+    var pBNr: CPointer<BIGNUM> = bnNew()
+    try {
+        bnRand(pBNr, -1, -1, 0)
+    }catch(e: CryptoException) {
+        if (!e.toString().contains("Rand of bignum failed!")) {
+            return -1
+        }
+        return 0
+    }
+    bnFree(pBNr)
+    return -2
+}
+

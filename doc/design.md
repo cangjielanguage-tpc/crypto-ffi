@@ -232,20 +232,19 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 ###### 5.6.3 接口设计
 
-💡 BIGNUM
-
-| 成员函数 | 参数 | 返回值 | 备注          |
-| -------- | ---- | ------ | ------------- |
-| ini      | /    | /      | 初始化 BIGNUM |
-
 💡 主要函数
 
 | 成员函数    | 参数                                                         | 返回值 | 备注                                 |
 | ----------- | ------------------------------------------------------------ | ------ | ------------------------------------ |
-| bnRand      | rnd：BIGNUM<br />bits：Int32<br />top：Int32<br />bottom：Int32 | Int32  | 生成一个随机的大数。                 |
-| bnRandRange | rnd：BIGNUM<br />range：BIGNUM                               | Int32  | 生成随机数，但是给出了随机数的范围。 |
-| bnDup       | a：BIGNUM                                                    | BIGNUM | 大数复制。                           |
-| bnCmp       | a：BIGNUM<br />b：BIGNUM                                     | Int32  | 比较两个大数。                       |
+| bnNew      | / | CPointer&lt; BIGNUM&gt;   | 创建一个空的大数对象。                |
+| bnSetWord      | a: CPointer&lt; BIGNUM&gt; <br />  w: UInt64| Unit  | 将整数设置给大数对象                 |
+| bnAdd      | r: CPointer&lt; BIGNUM&gt; <br />  a: CPointer&lt; BIGNUM&gt; <br />  b: CPointer&lt; BIGNUM&gt;  | Unit  | 对大数执行整数加法操作                 |
+| bnGetWord | a: CPointer&lt; BIGNUM&gt;   | UInt64  | 从大数中提取整数 |
+| bnFree       | a: CPointer&lt; BIGNUM&gt;   | Unit | 释放大数对象，每个创建的大数对象都需要释放  |
+| bnRand       | rnd: CPointer&lt; BIGNUM&gt; <br /> bits：Int32<br /> top：Int32<br /> bottom：Int32  | Unit  | 生成指定位的强随机大数                      |
+| bnRandRange  | rnd: CPointer&lt; BIGNUM&gt; <br /> range: CPointer&lt; BIGNUM&gt;   | Unit  | 生成0 ~ range范围的大数      |
+| bnCmp       |a: CPointer&lt; BIGNUM&gt; <br /> b: CPointer&lt; BIGNUM&gt;                                     | Bool  | 比较两个大数。                       |
+| bnBn2dec       |a: CPointer&lt; BIGNUM&gt;  | String  | 从大数提取10进制字符串。                       |
 
 ##### 5.7 DSA 
 
