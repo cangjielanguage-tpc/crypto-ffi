@@ -1303,3 +1303,136 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
  */
 public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8>>
 ```
+
+## BIGNUM 库
+
+### 介绍
+
+大数一般指的是位数很多的数。计算机表示的数的大小是有限的，精度也是有限的，它不能支持大数运算。密码学中采用了很多大数计算，主要用于非对称算法。
+
+### 主要接口
+
+```
+/*
+ * 创建一个空的大数对象。
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func bnNew(): CPointer<BIGNUM>
+
+/*
+ * 将整数设置给大数对象
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数对象
+ * 参数 w: UInt64 - 整数
+ *
+ * 返回值 Unit
+ */
+public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit
+
+/*
+ * 对大数执行整数加法操作
+ * 
+ * 参数 r: CPointer<BIGNUM>  - 和
+ * 参数 a: CPointer<BIGNUM> - 加数
+ * 参数 b: CPointer<BIGNUM> - 加数
+ *
+ * 返回值 Unit
+ */
+public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
+
+/*
+ * 从大数中提取整数
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 UInt64 - 结果
+ */
+public func bnGetWord(a: CPointer<BIGNUM>): UInt64
+
+/*
+ * 释放大数对象，每个创建的大数对象都需要释放
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数对象
+ *
+ * 返回值 Unit
+ */
+public func bnFree(a: CPointer<BIGNUM>): Unit
+
+/*
+ * 生成指定位的强随机大数
+ * 
+ * 参数 rnd: CPointer<BIGNUM> - 随机大数
+ * 参数 bits: Int32 - 指定位数 ( > 0 )
+ * 参数 top: Int32 - 头部
+ *      BN_RAND_TOP_ANY = -1  头部位随机 
+ *      BN_RAND_TOP_ONE  = 0  头部一个置位 
+ *      BN_RAND_TOP_TWO  = 1  头部两个置位
+ * 参数 bottom: Int32 - 尾部
+ *      BN_RAND_BOTTOM_ANY = 0 尾部位随机
+ *      BN_RAND_BOTTOM_ODD  = 1 尾部位置1，表示奇数
+ *
+ * 返回值 Unit
+ */
+public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32): Unit
+
+/*
+ * 生成0 ~ range范围的大数
+ * 
+ * 参数 rnd: CPointer<BIGNUM> - 生成的随机大数
+ * 参数 range: CPointer<BIGNUM> - 范围( 0 ~ range)
+ *
+ * 返回值 Unit
+ */
+public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
+
+/*
+ * 比较两个大数
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ * 参数 b: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 Bool - true/false
+ */
+public func bnCmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Bool
+
+/*
+ * 从大数提取10进制字符串。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 String
+ */
+public func bnBn2dec(a: CPointer<BIGNUM>): String
+```
+
+#### 示例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import bignumcj.*
+from std import collection.*
+
+main() {    
+    var pBNa: CPointer<BIGNUM> = bnNew()
+    var pBNb: CPointer<BIGNUM> = bnNew()
+    var pBNr: CPointer<BIGNUM> = bnNew()
+    bnSetWord(pBNa, 1)
+    bnSetWord(pBNb, 2)
+    bnAdd(pBNr, pBNa, pBNb)
+    var res = bnGetWord(pBNr)
+    var ret = bnBn2dec(pBNr)
+    //println(ret)
+    //println(res)
+    bnFree(pBNa)
+    bnFree(pBNb)
+    bnFree(pBNr)
+    if(res != 3) {
+        return -1
+    }
+    return 0
+}
+```
+
