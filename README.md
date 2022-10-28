@@ -107,4 +107,4 @@ main() {
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 
-[@guo_tingtingtekla](https://gitee.com/guo_tingtingtekla)
+欢迎给我们提交 PR，欢迎给我们提交 issue，欢迎参与任何形式的贡献。

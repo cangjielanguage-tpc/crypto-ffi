@@ -10,7 +10,15 @@
 
 #### 3 License分析
 
-Apache License 2.0
+Apache-2.0 license
+
+|  Permissions   | Limitations  |
+|  ----  | ----  |
+| Commercial use | Trademark use |
+| Modification | Liability |
+| Distribution | Warranty |
+| Patent use |  |
+| Private use |  |
 
 #### 4 依赖分析 
 

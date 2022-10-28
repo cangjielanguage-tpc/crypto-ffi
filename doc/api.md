@@ -1090,7 +1090,7 @@ public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
  *
  * 返回值 Unit 
  */
-public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
+public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
 ```
 
 #### func aesCfb8Encrypt
