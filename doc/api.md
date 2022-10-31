@@ -174,7 +174,7 @@ RC2 是一种对称加密算法，所见到的安全解决方案中，使用 RC2
 ### 主要接口
 
 ```
-// 加密标识 true 或除 1 外的任何数
+// 加密标识 true 或 1
 public let RC2_ENCRYPT: Int32 = 1
 // 解密标识 false 或 0
 public let RC2_DECRYPT: Int32 = 0
@@ -916,7 +916,7 @@ main() {
 ### 主要接口
 
 ```
-// 加密标识 true 或除 1 外的任何数
+// 加密标识 true 或 1 
 public let AES_ENCRYPT: Int32 = 1
 // 解密标识 false 或 0
 public let AES_DECRYPT: Int32 = 0
