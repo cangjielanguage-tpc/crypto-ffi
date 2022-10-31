@@ -29,7 +29,7 @@ public func bnNew(): CPointer<BIGNUM> {
  * @return Unit
  */
 public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit {    
-    return cjBnSetWord(a, w)
+    cjBnSetWord(a, w)
 }
 
 /*
@@ -42,7 +42,7 @@ public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
  * @return Unit
  */
 public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit {    
-    return unsafe { cjBnAdd(r, a, b) }
+    unsafe { cjBnAdd(r, a, b) }
 }
 
 /*
@@ -64,7 +64,7 @@ public func bnGetWord(a: CPointer<BIGNUM>): UInt64 {
  * @return Unit
  */
 public func bnFree(a: CPointer<BIGNUM>): Unit {    
-    return unsafe { cjBnFree(a) }
+    unsafe { cjBnFree(a) }
 }
 
 /*
@@ -86,7 +86,7 @@ public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32
     if(bits < 0 || (bits == 1 && top > 0)) {
         throw CryptoException("Rand of bignum failed!")  
     }
-    return cjBnRand(rnd, bits, top, bottom)
+    cjBnRand(rnd, bits, top, bottom)
 }
 
 /*
@@ -98,7 +98,7 @@ public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32
  * @return Unit
  */
 public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit {
-    return cjBnRandRange(rnd, range)
+    cjBnRandRange(rnd, range)
 }
 
 /*
