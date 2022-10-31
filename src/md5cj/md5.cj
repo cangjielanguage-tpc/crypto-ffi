@@ -54,7 +54,7 @@ public func md5Update(c: MD5CTX, data: String): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data cannot be empty.")
     }
-    return cjMd5Update(c, data.toUtf8Array(), Int32(data.size))
+    cjMd5Update(c, data.toUtf8Array(), Int32(data.size))
 }
 
 /**
@@ -70,7 +70,7 @@ public func md5Final(md: Array<UInt8>, c: MD5CTX): Unit {
     if(md.size < 16) {
         throw CryptoException("md5Final: The length of md is greater than or equal to ${MD5_DIGEST_LENGTH}.")
     }
-    return cjMd5Final(md, c)
+    cjMd5Final(md, c)
 }
 
 /**
@@ -90,7 +90,7 @@ public func md5(data: String, md: Array<UInt8>): Unit {
     if(md.size < 16) {
         throw CryptoException("md5: The length of md is greater than or equal to ${MD5_DIGEST_LENGTH}.")
     }
-    return cjMd5(data, Int32(data.size), md)
+    cjMd5(data, Int32(data.size), md)
 }
 
 /**

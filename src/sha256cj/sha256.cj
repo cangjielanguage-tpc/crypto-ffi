@@ -54,7 +54,7 @@ public func sha256Update(c: SHA256CTX, data: String): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data can not be empty.")
     }
-    return cjSha256Update(c, data.toUtf8Array(), Int32(data.size))
+    cjSha256Update(c, data.toUtf8Array(), Int32(data.size))
 }
 
 /**
@@ -67,10 +67,10 @@ public func sha256Update(c: SHA256CTX, data: String): Unit {
  * @since 0.32.5
  */
 public func sha256Final(md: Array<UInt8>, c: SHA256CTX): Unit {
-    if(md.size < 32) {
-        throw CryptoException("sha256Final: The length of md is greater than or equal to ${SHA256_DIGEST_LENGTH}.")
+    if(md.size != SHA256_DIGEST_LENGTH) {
+        throw CryptoException("The length of md should be ${SHA256_DIGEST_LENGTH}.")
     }
-    return cjSha256Final(md, c)
+    cjSha256Final(md, c)
 }
 
 /**
@@ -87,8 +87,8 @@ public func sha256(data: String, md: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data cannot be empty.")
     }
-    if(md.size < 32) {
-        throw CryptoException("sha256: The length of md is greater than or equal to ${SHA256_DIGEST_LENGTH}.")
+    if(md.size != SHA256_DIGEST_LENGTH) {
+        throw CryptoException("The length of md should be ${SHA256_DIGEST_LENGTH}.")
     }
-    return cjSha256(data, Int32(data.size), md)
+    cjSha256(data, Int32(data.size), md)
 }

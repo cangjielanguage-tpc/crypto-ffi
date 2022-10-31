@@ -91,7 +91,7 @@ public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
     if(outside.size != Int64(AES_BLOCK_SIZE)) {
         throw CryptoException("outside length is ${AES_BLOCK_SIZE} byte.")
     }
-    return cjAesEncrypt(inside, outside, key)
+    cjAesEncrypt(inside, outside, key)
 }
 
 /**
@@ -111,7 +111,7 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
     if(outside.size != Int64(AES_BLOCK_SIZE)) {
         throw CryptoException("outside length is ${AES_BLOCK_SIZE} byte.")
     }
-    return cjAesDecrypt(inside, outside, key)
+    cjAesDecrypt(inside, outside, key)
 }
 
 /**
@@ -138,7 +138,7 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
     if(deFlag == 0 && enc == AES_DECRYPT) {
         throw CryptoException("Please set the decrypto key first.")
     }
-    return cjAesEcbEncrypt(inside, outside, key, enc)
+    cjAesEcbEncrypt(inside, outside, key, enc)
 }
 
 /**
@@ -169,7 +169,7 @@ public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
     if(deFlag == 0 && enc == AES_DECRYPT) {
         throw CryptoException("Please set the decrypto key first.")
     }
-    return cjAesCbcEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
+    cjAesCbcEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
 }
 
 /**
@@ -197,7 +197,7 @@ public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
     if(enFlag != 1) {
         throw CryptoException("Please set the encrypto key first.")
     }
-    return cjAesCfb128Encrypt(inside, outside, Int32(inside.size), key, ivec, 0, enc)
+    cjAesCfb128Encrypt(inside, outside, Int32(inside.size), key, ivec, 0, enc)
 }
 
 /**
@@ -225,7 +225,7 @@ public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
     if(enFlag != 1) {
         throw CryptoException("Please set the encrypto key first.")
     }
-    return cjAesCfb1Encrypt(inside, outside, Int32(inside.size) * 8, key, ivec, 0, enc)
+    cjAesCfb1Encrypt(inside, outside, Int32(inside.size) * 8, key, ivec, 0, enc)
 }
 
 /**
@@ -253,7 +253,7 @@ public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
     if(enFlag != 1) {
         throw CryptoException("Please set the encrypto key first.")
     }
-    return cjAesCfb8Encrypt(inside, outside, Int32(inside.size), key, ivec, 0, enc)
+    cjAesCfb8Encrypt(inside, outside, Int32(inside.size), key, ivec, 0, enc)
 }
 
 /**
@@ -280,7 +280,7 @@ public func aesOfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
     if(enFlag != 1) {
         throw CryptoException("Please set the encrypto key first.")
     }
-    return cjAesOfb128Encrypt(inside, outside, Int32(inside.size), key, ivec, 0)
+    cjAesOfb128Encrypt(inside, outside, Int32(inside.size), key, ivec, 0)
 }
 
 /**
@@ -310,7 +310,7 @@ public func aesIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
     if(deFlag == 0 && enc == AES_DECRYPT) {
         throw CryptoException("Please set the decrypto key first.")
     }
-    return cjAesIgeEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
+    cjAesIgeEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
 }
 
 /**
@@ -340,7 +340,7 @@ public func aesBiIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AE
     if(deFlag == 0 && enc == AES_DECRYPT) {
         throw CryptoException("Please set the decrypto key first.")
     }
-    return cjAesBiIgeEncrypt(inside, outside, Int32(inside.size), key, key, ivec, enc)
+    cjAesBiIgeEncrypt(inside, outside, Int32(inside.size), key, key, ivec, enc)
 }
 
 /**
@@ -368,9 +368,9 @@ public func aesWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8
         throw CryptoException("Please set the encrypto key first.")
     }
     if(ivec.size == 0) {
-        return cjAesWrapEncrypt(key, default_iv, outside, inside, UInt32(inside.size)) 
+        cjAesWrapEncrypt(key, default_iv, outside, inside, UInt32(inside.size)) 
     }
-    return cjAesWrapEncrypt(key, ivec, outside, inside, UInt32(inside.size))
+    cjAesWrapEncrypt(key, ivec, outside, inside, UInt32(inside.size))
 }
 
 /**
@@ -398,8 +398,8 @@ public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UIn
         throw CryptoException("Please set the decrypto key first.")
     }
     if(ivec.size == 0) {
-        return cjAesUnWrapEncrypt(key, default_iv, outside, inside, UInt32(inside.size))    
+        cjAesUnWrapEncrypt(key, default_iv, outside, inside, UInt32(inside.size))    
     }
-    return cjAesUnWrapEncrypt(key, ivec, outside, inside, UInt32(inside.size))
+    cjAesUnWrapEncrypt(key, ivec, outside, inside, UInt32(inside.size))
 }
 

@@ -55,7 +55,7 @@ public func rc4SetKey(key: RC4KEY, data: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("Key length is greater than 0.")
     }
-    return cjRc4SetKey(key, Int32(data.size), data)
+    cjRc4SetKey(key, Int32(data.size), data)
 }
 
 /**
@@ -76,6 +76,6 @@ public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit 
     if(setKeyFlag != 1) {
         throw CryptoException("Please set the key first.")
     }
-    return cjRc4(key, Int32(indata.size), indata, outdata)
+    cjRc4(key, Int32(indata.size), indata, outdata)
 }
 

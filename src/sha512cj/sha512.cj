@@ -49,7 +49,7 @@ public func sha512Update(c: SHA512CTX, data: String): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data can not be empty.")
     }
-    return cjSha512Update(c, data.toUtf8Array(), Int32(data.size))
+    cjSha512Update(c, data.toUtf8Array(), Int32(data.size))
 }
 
 /**
@@ -62,10 +62,10 @@ public func sha512Update(c: SHA512CTX, data: String): Unit {
  * @since 0.32.5
  */
 public func sha512Final(md: Array<UInt8>, c: SHA512CTX): Unit {
-    if(md.size < 64) {
-        throw CryptoException("sha512Final: The length of md is greater than or equal to ${SHA512_DIGEST_LENGTH}.")
+    if(md.size != SHA512_DIGEST_LENGTH) {
+        throw CryptoException("The length of md should be ${SHA512_DIGEST_LENGTH}.")
     }
-    return cjSha512Final(md, c)
+    cjSha512Final(md, c)
 }
 
 /**
@@ -82,8 +82,8 @@ public func sha512(data: String, md: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data cannot be empty.")
     }
-    if(md.size < 64) {
-        throw CryptoException("sha512: The length of md is greater than or equal to ${SHA512_DIGEST_LENGTH}.")
+    if(md.size != SHA512_DIGEST_LENGTH) {
+        throw CryptoException("The length of md should be ${SHA512_DIGEST_LENGTH}.")
     }
-    return cjSha512(data, Int32(data.size), md)
+    cjSha512(data, Int32(data.size), md)
 }
