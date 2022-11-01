@@ -33,7 +33,7 @@ main(){
         res.appendAll(outside)
     }   
     var res_de=res.toArray()    
-    var str_de=String.fromUtf8(res_de)
+    var str_de= unsafe { String.fromUtf8Unchecked(res_de) }
     if(str_de==inside ){
         return 2
     }

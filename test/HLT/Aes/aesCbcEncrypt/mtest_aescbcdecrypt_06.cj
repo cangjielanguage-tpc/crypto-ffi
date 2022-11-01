@@ -19,7 +19,7 @@ main(){
     var res_en= cbcEn(inside.toUtf8Array(),keys.toUtf8Array(),ivec.toUtf8Array() )  
     var str_en=toBase64String(res_en)
     var res_de=cbcDe(res_en,keys_de.toUtf8Array(),ivec_de.toUtf8Array())
-    var str_de=String.fromUtf8(res_de)
+    var str_de=unsafe { String.fromUtf8Unchecked(res_de) } 
     if(str_en!="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw=" || str_de==inside ){
         return 1
     }

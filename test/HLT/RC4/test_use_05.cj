@@ -29,7 +29,7 @@ main(){
     rc4SetKey(rc401_de,data_key_de)
     var outdata02: Array<UInt8> = Array<UInt8>(Int64(outdata.size) , item: 0)
     rc4(rc401_de,outdata, outdata02)
-    var res_de=String.fromUtf8(outdata02)
+    var res_de=unsafe { String.fromUtf8Unchecked(outdata02) }
     if(res_de=="helloword"){
         return 2
     }
