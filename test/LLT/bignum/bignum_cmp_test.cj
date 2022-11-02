@@ -8,15 +8,22 @@ main() {
     var pBNa: CPointer<BIGNUM> = bnNew()
     var pBNb: CPointer<BIGNUM> = bnNew()
     var pBNr: CPointer<BIGNUM> = bnNew()
+    var pBNd: CPointer<BIGNUM> = bnNew()
     bnSetWord(pBNa, 1)
     bnSetWord(pBNb, 2)
     bnSetWord(pBNr, 2)
+    bnSetWord(pBNd, 12)
     var res = bnCmp(pBNa, pBNb)
     var res2 = bnCmp(pBNb, pBNr)
+    var res3 = bnCmp(pBNd, pBNr)
+    println(res)
+    println(res2)
+    println(res3)
     bnFree(pBNa)
     bnFree(pBNb)
     bnFree(pBNr)
-    if(res != false || res2 != true) {
+    bnFree(pBNd)
+    if(res != -1 || res2 != 0 || res3 != 1) {
         return -1
     }
     return 0
