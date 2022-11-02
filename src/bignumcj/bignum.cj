@@ -17,7 +17,105 @@ from std import io.*
  * return CPointer<BIGNUM>
  */
 public func bnNew(): CPointer<BIGNUM> {    
-    return cjBnNew()
+    return unsafe { BN_new() }
+}
+
+/*
+ * Assign all items in a to 0, but the memory is not released.
+ *
+ * params a: CPointer<BIGNUM> 
+ */
+public func bnClear(a: CPointer<BIGNUM>): Unit {
+    unsafe { BN_clear(a) }
+}
+
+/*
+ * Release large objects. Each created large object needs to be released
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ *
+ * @return Unit
+ */
+public func bnFree(a: CPointer<BIGNUM>): Unit {    
+    unsafe { BN_free(a) }
+}
+
+/*
+ * Equivalent to BN_ Free and BN_ Clear synthesis. Either assign a value of 0 or release space.
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ *
+ * @return Unit
+ */
+public func bnClearFree(a: CPointer<BIGNUM>): Unit {
+    unsafe { BN_clear_free(a) }
+}
+
+/*
+ * Copy b to a, return a if correct.
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params b: CPointer<BIGNUM> - large numbers
+ *
+ * @return CPointer<BIGNUM> - success a , error null
+ */
+public func bnCopy(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): CPointer<BIGNUM> {
+    return unsafe { BN_copy(a, b)}
+}
+
+/*
+ * Create a new BIGNUM structure, copy a to the new structure.
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func bnDup(a: CPointer<BIGNUM>): CPointer<BIGNUM> {
+    return unsafe { BN_dup(a) }
+}
+
+/*
+ * Exchange a, b.
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params b: CPointer<BIGNUM> - large numbers
+ *
+ * @return Unit
+ */
+public func bnSwap(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit {
+    unsafe { BN_swap(a, b) }
+}
+
+/*
+ * Returns the number of bits occupied by a.
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ *
+ * @return Int32
+ */
+public func bnNumBits(a: CPointer<BIGNUM>): Int32 {
+    return unsafe { BN_num_bits(a) }
+}
+
+/*
+ * It returns the number of significant bits, for example, 0x00000111 is 9.
+ * 
+ * @params a: UInt64
+ *
+ * @return Int32
+ */
+public func bnNumBitsWord(a: UInt64): Int32 {
+    return unsafe { BN_num_bits_word(a) }
+}
+
+/*
+ * Returns a large number of 1.
+ * 
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func bnValueOne(): CPointer<BIGNUM> {
+    return unsafe { BN_value_one() }
 }
 
 /*
@@ -29,7 +127,92 @@ public func bnNew(): CPointer<BIGNUM> {
  * @return Unit
  */
 public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit {    
-    cjBnSetWord(a, w)
+    unsafe { BN_set_word(a, w) }
+}
+
+/*
+ * Extract integers from large numbers
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ *
+ * @return UInt64 - result
+ */
+public func bnGetWord(a: CPointer<BIGNUM>): UInt64 {    
+    return unsafe { BN_get_word(a) }
+}
+
+/*
+ * Compare two large numbers
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params b: CPointer<BIGNUM> - large numbers
+ *
+ * @return Int32 - a < b return -1 
+ *                 a == b return 0 
+ *                 a > b return 1
+ */
+public func bnCmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Int32 {
+    return unsafe { BN_cmp(a, b) }
+}
+
+/*
+ * Judge whether the absolute values of a and b are equal
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params b: CPointer<BIGNUM> - large numbers
+ *
+ * @return Int32 - |a| < |b| return -1 
+ *                 |a| == |b| return 0 
+ *                 |a| > |b| return 1
+ */
+public func bnUcmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Int32 {
+    return unsafe { BN_ucmp(a, b) }
+}
+
+/*
+ * Judge whether a is 0
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ *
+ * @return Bool
+ */
+public func bnIsZero(a: CPointer<BIGNUM>): Bool {
+    let res = unsafe { BN_is_zero(a) }
+    if(res == 1) {
+       return true
+    }
+    return false
+}
+
+/*
+ * Judge whether a is 1
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ *
+ * @return Bool
+ */
+public func bnIsOne(a: CPointer<BIGNUM>): Bool {
+    let res = unsafe { BN_is_one(a) }
+    if(res == 1) {
+       return true
+    }
+    return false
+}
+
+/*
+ * Judge whether a is the value w
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params w: UInt64
+ *
+ * @return Bool
+ */
+public func bnIsWord(a: CPointer<BIGNUM>, w: UInt64): Bool {
+    let res = unsafe { BN_is_word(a, w) }
+    if(res == 1) {
+       return true
+    }
+    return false
 }
 
 /*
@@ -42,29 +225,7 @@ public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
  * @return Unit
  */
 public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit {    
-    unsafe { cjBnAdd(r, a, b) }
-}
-
-/*
- * Extract integers from large numbers
- * 
- * @params a: CPointer<BIGNUM> - large numbers
- *
- * @return UInt64 - result
- */
-public func bnGetWord(a: CPointer<BIGNUM>): UInt64 {    
-    return unsafe { cjBnGetWord(a) }
-}
-
-/*
- * Release large objects. Each created large object needs to be released
- * 
- * @params a: CPointer<BIGNUM> - large numbers
- *
- * @return Unit
- */
-public func bnFree(a: CPointer<BIGNUM>): Unit {    
-    unsafe { cjBnFree(a) }
+    unsafe { BN_add(r, a, b) }
 }
 
 /*
@@ -86,7 +247,7 @@ public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32
     if(bits < 0 || (bits == 1 && top > 0)) {
         throw CryptoException("Rand of bignum failed!")  
     }
-    cjBnRand(rnd, bits, top, bottom)
+    unsafe { BN_rand(rnd, bits, top, bottom) }
 }
 
 /*
@@ -98,23 +259,7 @@ public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32
  * @return Unit
  */
 public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit {
-    cjBnRandRange(rnd, range)
-}
-
-/*
- * Compare two large numbers
- * 
- * @params a: CPointer<BIGNUM> - large numbers
- * @params b: CPointer<BIGNUM> - large numbers
- *
- * @return Bool - true/false
- */
-public func bnCmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Bool {
-    let res = cjBnCmp(a, b)
-    if(res != 0) {
-        return false
-    }
-    return true
+    unsafe { BN_rand_range(rnd, range) }
 }
 
 /*
@@ -125,5 +270,5 @@ public func bnCmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Bool {
  * @return String
  */
 public func bnBn2dec(a: CPointer<BIGNUM>): String {   
-    return cjBnBn2dec(a)
+    return unsafe { BN_bn2dec(a).toString() }
 }

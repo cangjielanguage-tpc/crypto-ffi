@@ -1312,6 +1312,8 @@ public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8
 
 ### 主要接口
 
+#### 初始化函数
+
 ```
 /*
  * 创建一个空的大数对象。
@@ -1321,7 +1323,38 @@ public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8
 public func bnNew(): CPointer<BIGNUM>
 
 /*
- * 将整数设置给大数对象
+ * 将 a 中所有项均赋值为 0，但是内存并没有释放。
+ *
+ * 参数 a: CPointer<BIGNUM> 
+ *
+ * 返回值 Unit
+ */
+public func bnClear(a: CPointer<BIGNUM>): Unit
+
+/*
+ * 释放大数对象，每个创建的大数对象都需要释放。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数对象
+ *
+ * 返回值 Unit
+ */
+public func bnFree(a: CPointer<BIGNUM>): Unit
+
+/*
+ * 相当与将 bnFree 和 bnClear 综合，要不就赋值 0，要不就释放空间。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 Unit
+ */
+public func bnClearFree(a: CPointer<BIGNUM>): Unit
+```
+
+#### 计算类函数
+
+```
+/*
+ * 将整数设置给大数对象。
  * 
  * 参数 a: CPointer<BIGNUM> - 大数对象
  * 参数 w: UInt64 - 整数
@@ -1331,18 +1364,7 @@ public func bnNew(): CPointer<BIGNUM>
 public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit
 
 /*
- * 对大数执行整数加法操作
- * 
- * 参数 r: CPointer<BIGNUM>  - 和
- * 参数 a: CPointer<BIGNUM> - 加数
- * 参数 b: CPointer<BIGNUM> - 加数
- *
- * 返回值 Unit
- */
-public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
-
-/*
- * 从大数中提取整数
+ * 从大数中提取整数。
  * 
  * 参数 a: CPointer<BIGNUM> - 大数
  *
@@ -1351,16 +1373,138 @@ public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>)
 public func bnGetWord(a: CPointer<BIGNUM>): UInt64
 
 /*
- * 释放大数对象，每个创建的大数对象都需要释放
+ * 比较两个大数
  * 
- * 参数 a: CPointer<BIGNUM> - 大数对象
+ * 参数 a: CPointer<BIGNUM> - 大数
+ * 参数 b: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 Int32 -  a < b return -1 
+ *                a == b return 0 
+ *                a > b return 1
+ */
+public func bnCmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Int32
+
+/*
+ * 从大数提取 10 进制字符串。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 String
+ */
+public func bnBn2dec(a: CPointer<BIGNUM>): String
+
+/*
+ * 将 b 复制给 a ,正确返回 a。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ * 参数 b: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 CPointer<BIGNUM> - success a , error null
+ */
+public func bnCopy(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): CPointer<BIGNUM>
+
+/*
+ * 新建一个 BIGNUM 结构，将 a 复制给新建结构返回。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func bnDup(a: CPointer<BIGNUM>): CPointer<BIGNUM>
+
+/*
+ * 交换 a,b。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ * 参数 b: CPointer<BIGNUM> - 大数
  *
  * 返回值 Unit
  */
-public func bnFree(a: CPointer<BIGNUM>): Unit
+public func bnSwap(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
 
 /*
- * 生成指定位的强随机大数
+ * 返回 a 占用的比特数。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 Int32
+ */
+public func bnNumBits(a: CPointer<BIGNUM>): Int32
+
+/*
+ * 他返回有意义比特的位数，例如 0x00000111 为 9。
+ * 
+ * 参数 a: UInt64
+ *
+ * 返回值 Int32
+ */
+public func bnNumBitsWord(a: UInt64): Int32
+
+/*
+ * 返回一个为 1 的大数。
+ * 
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func bnValueOne(): CPointer<BIGNUM>
+
+/*
+ * 判断 a 与 b 的绝对值是否相等。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ * 参数 b: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 Int32 - |a| < |b| return -1 
+ *                 |a| == |b| return 0 
+ *                 |a| > |b| return 1
+ */
+public func bnUcmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Int32
+
+/*
+ * 判断 a 是不是为 0。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 Bool
+ */
+public func bnIsZero(a: CPointer<BIGNUM>): Bool
+
+/*
+ * 判断 a 是不是 1。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ *
+ * 返回值 Bool
+ */
+public func bnIsOne(a: CPointer<BIGNUM>): Bool
+
+/*
+ * 判断 a 是不是值 w。
+ * 
+ * 参数 a: CPointer<BIGNUM> - 大数
+ * 参数 w: UInt64
+ *
+ * 返回值 Bool
+ */
+public func bnIsWord(a: CPointer<BIGNUM>, w: UInt64): Bool
+
+/*
+ * 对大数执行整数加法操作。
+ * 
+ * 参数 r: CPointer<BIGNUM>  - 和
+ * 参数 a: CPointer<BIGNUM> - 加数
+ * 参数 b: CPointer<BIGNUM> - 加数
+ *
+ * 返回值 Unit
+ */
+public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
+```
+
+#### 随机函数
+
+```
+/*
+ * 生成指定位的强随机大数。
  * 
  * 参数 rnd: CPointer<BIGNUM> - 随机大数
  * 参数 bits: Int32 - 指定位数 ( > 0 )
@@ -1385,25 +1529,6 @@ public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32
  * 返回值 Unit
  */
 public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
-
-/*
- * 比较两个大数
- * 
- * 参数 a: CPointer<BIGNUM> - 大数
- * 参数 b: CPointer<BIGNUM> - 大数
- *
- * 返回值 Bool - true/false
- */
-public func bnCmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Bool
-
-/*
- * 从大数提取10进制字符串。
- * 
- * 参数 a: CPointer<BIGNUM> - 大数
- *
- * 返回值 String
- */
-public func bnBn2dec(a: CPointer<BIGNUM>): String
 ```
 
 #### 示例
