@@ -16,7 +16,7 @@ main(){
     var ivec="0000000000000000" 
     //要解密的数据未经过加密
     var res_de=cbcDe(inside.toUtf8Array(),keys.toUtf8Array(),ivec.toUtf8Array())
-    var str_de=String.fromUtf8(res_de)
+    var str_de=unsafe { String.fromUtf8Unchecked(res_de) }
     if(str_de==inside ){
         return 1
     }

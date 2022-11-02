@@ -71,7 +71,7 @@ public func cjSha1Final(md: Array<UInt8>, c: SHACTX): Unit {
 
 public func cjSha1(d: String, n: Int32, md: Array<UInt8>): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { SHA1(CString(d), n, p.pointer).toString() }
+    unsafe { SHA1(CString(d), n, p.pointer) }
     unsafe { releaseArrayRawData(p) }
 }
 

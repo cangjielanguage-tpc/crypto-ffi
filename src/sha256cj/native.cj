@@ -41,7 +41,7 @@ public func cjSha256Final(md: Array<UInt8>, c: SHA256CTX): Unit {
 
 public func cjSha256(d: String, n: Int32, md: Array<UInt8>): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { SHA256(CString(d), n, p.pointer).toString() }
+    unsafe { SHA256(CString(d), n, p.pointer) }
     unsafe { releaseArrayRawData(p) }
 }
 

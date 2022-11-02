@@ -201,7 +201,7 @@ public func cjSha384Final(md: Array<UInt8>, c: SHA384CTX): Unit {
 
 public func cjSha384(d: String, n: Int32, md: Array<UInt8>): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { SHA384(CString(d), n, p.pointer).toString() }
+    unsafe { SHA384(CString(d), n, p.pointer) }
     unsafe { releaseArrayRawData(p) }
 }
 

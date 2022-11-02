@@ -41,6 +41,6 @@ public func cjSha512Final(md: Array<UInt8>, c: SHA512CTX): Unit {
 
 public func cjSha512(d: String, n: Int32, md: Array<UInt8>): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { SHA512(CString(d), n, p.pointer).toString() }
+    unsafe { SHA512(CString(d), n, p.pointer) }
     unsafe { releaseArrayRawData(p) }
 }

@@ -73,7 +73,7 @@ public func cjSha224Final(md: Array<UInt8>, c: SHA224CTX): Unit {
 
 public func cj_SHA224(d: String, n: Int32, md: Array<UInt8>): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { SHA224(CString(d), n, p.pointer).toString() }
+    unsafe { SHA224(CString(d), n, p.pointer) }
     unsafe { releaseArrayRawData(p) }
 }
 
