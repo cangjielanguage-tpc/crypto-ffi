@@ -1,0 +1,19 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import bignumcj.*
+from std import collection.*
+
+main() {    
+    var pBNa: CPointer<BIGNUM> = bnNew()
+    bnSetWord(pBNa, 200)
+    bnSubWord(pBNa, 12)
+    var res = bnGetWord(pBNa)
+    println(res)
+    bnFree(pBNa)
+    if(res != 188) {
+        return -1
+    }
+    return 0
+}
+

@@ -272,3 +272,171 @@ public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit {
 public func bnBn2dec(a: CPointer<BIGNUM>): String {   
     return unsafe { BN_bn2dec(a).toString() }
 }
+
+/*
+ * Judge whether a is an odd number
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ *
+ * @return Bool
+ */
+public func bnIsOdd(a: CPointer<BIGNUM>): Bool {
+    let res = unsafe { BN_is_odd(a) }
+    if(res == 1) {
+       return true
+    }
+    return false
+}
+
+/*
+ * Perform integer addition on large numbers
+ * 
+ * @params r: CPointer<BIGNUM>  - difference
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params b: CPointer<BIGNUM> - large numbers
+ *
+ * @return Unit
+ */
+public func bnSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit {    
+    unsafe { BN_sub(r, a, b) }
+}
+
+/*
+ * The large number a plus w, the value is stored in a
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params w: UInt64
+ *          a = a + w   
+ *
+ * @return Unit
+ */
+public func bnAddWord(a: CPointer<BIGNUM>, w: UInt64): Unit {    
+    unsafe { BN_add_word(a, w) }
+}
+
+/*
+ * Subtract w from a large number and store the value in a
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params w: UInt64
+ *          a = a - w   
+ *
+ * @return Unit
+ */
+public func bnSubWord(a: CPointer<BIGNUM>, w: UInt64): Unit {    
+    unsafe { BN_sub_word(a, w) }
+}
+
+/*
+ * The large number a is multiplied by w, and the value is stored in a
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params w: UInt64
+ *          a = a * w   
+ *
+ * @return Unit
+ */
+public func bnMulWord(a: CPointer<BIGNUM>, w: UInt64): Unit {    
+    unsafe { BN_mul_word(a, w) }
+}
+
+/*
+ * The large number a is divided by w, and the value is stored in a
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params w: UInt64
+ *          a = a / w   
+ *
+ * @return Unit
+ */
+public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit {    
+    unsafe { BN_div_word(a, w) }
+}
+
+/*
+ * The large number a is divided by w, and the value is stored in a
+ * 
+ * @params a: CPointer<BIGNUM> - large numbers
+ * @params w: UInt64
+ *          a = a % w   
+ *
+ * @return Unit
+ */
+public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64 {    
+    unsafe { BN_mod_word(a, w) }
+}
+
+/*
+ * Generating strong random large numbers for finger positioning
+ * 
+ * @params rnd: CPointer<BIGNUM> - Random large number
+ * @params bits: Int32 - Specify the number of digits ( > 0 )
+ * @params top: Int32 - 
+ *      BN_RAND_TOP_ANY = -1  Head position random 
+ *      BN_RAND_TOP_ONE  = 0  One head position 
+ *      BN_RAND_TOP_TWO  = 1  Two head positions
+ * @params bottom: Int32 - 
+ *      BN_RAND_BOTTOM_ANY = 0 Random tail position
+ *      BN_RAND_BOTTOM_ODD  = 1 Tail position 1, representing odd number
+ *
+ * @return Unit
+ */
+public func bnPseudoRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32): Unit {
+    if(bits < 0 || (bits == 1 && top > 0)) {
+        throw CryptoException("Rand of bignum failed!")  
+    }
+    unsafe { BN_pseudo_rand(rnd, bits, top, bottom) }
+}
+
+/*
+ * Generate large number of 0~range range
+ * 
+ * @params rnd: CPointer<BIGNUM> - Generated random large number
+ * @params range: CPointer<BIGNUM> - Range( 0 ~ range)
+ *
+ * @return Unit
+ */
+public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit {
+    unsafe { BN_pseudo_rand_range(rnd, range) }
+}
+
+/*
+ * Returns |a|  ASCLL and length
+ * 
+ * @params a: CPointer<BIGNUM> - large number
+ *
+ * @return String - ASCLL
+ * @return Int32 - length
+ */
+public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32) {
+    var too = CString("")
+    var str: String = ""
+    let res =  unsafe { BN_bn2bin(a, too) }
+    str = too.toString()
+    unsafe { too.free() }
+    return (str, res)
+}
+
+/*
+ * Convert the positive integer of the preceding len bit in s to a large number and store it in ret
+ * 
+ * @params s: String
+ * @params len: Int32
+ * @params ret: CPointer<BIGNUM>
+ *
+ * @return Unit
+ */
+public func bnBin2bin(s: String, len: Int32, ret: CPointer<BIGNUM>): Unit {
+    unsafe { BN_bin2bn(CString(s), len, ret) }
+}
+
+/*
+ * Returns a string that converts a large number to hexadecimal
+ * 
+ * @params a: CPointer<BIGNUM>
+ *
+ * @return String
+ */
+public func bnBn2hex(a: CPointer<BIGNUM>): String {
+    unsafe { BN_bn2hex(a).toString() }
+}
