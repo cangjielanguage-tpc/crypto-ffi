@@ -80,4 +80,13 @@ public class TestRC2Cbc02{
         var testResultDe=cbcDecrypt(rc2de,expStr,originStr,iv:"88888")
         @Assert(testResultDe,0)
     }
+    //ivec.size<5
+    @TestCase
+    public func test_rc2cbc02_06():Unit{
+        expStr="868774573536e251e9168483e415820b7ded67de479b3ef9"
+        var testResult=cbcEncrypt(rc2en,originStr,expStr,iv:"8")
+        @Assert(testResult,0)
+        var testResultDe=cbcDecrypt(rc2de,expStr,originStr,iv:"8")
+        @Assert(testResultDe,0)
+    }
 }

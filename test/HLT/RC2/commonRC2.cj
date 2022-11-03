@@ -28,6 +28,7 @@ public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     }
     var tempEn=toHexString(Array<UInt8>(target))
     if(expStr!=tempEn){
+        println(tempEn)
         return 1
     }
     return 0
@@ -42,6 +43,7 @@ public func ofb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     }
     var tempDe=String.fromUtf8(Array<UInt8>(target))
     if(expStr!=tempDe){
+        println(tempDe)
         return 1
     }
     return 0
@@ -102,7 +104,6 @@ public func cbcEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UIn
         target.appendAll(out)
     }
     var tempEn=toHexString(Array<UInt8>(target))
-
     if(expStr!=tempEn){
         println(tempEn)
         return 1
@@ -146,7 +147,7 @@ public func cfb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     }
     var tempEn=toHexString(Array<UInt8>(target))
     if(expStr!=tempEn){
-        //println(tempEn)
+        println(tempEn)
         return 1
     }
     return 0
@@ -161,7 +162,7 @@ public func cfb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     }
     var tempDe=String.fromUtf8(Array<UInt8>(target))
     if(expStr!=tempDe){
-        //println(tempDe)
+        println(tempDe)
         return 1
     }
     return 0

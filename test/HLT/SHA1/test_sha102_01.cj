@@ -75,7 +75,7 @@ public class TestSHA102{
         try{
             var res_array=sha1Final(md,sha)
         }catch(e:Exception){
-            if(e.toString().contains("sha1Final: The length of md is equal to 20")){
+            if(e.toString().contains("The length of md should be 20")){
                 flag=0
             }
             println(e.toString())
@@ -95,7 +95,7 @@ public class TestSHA102{
         try{
             var res_array=sha1Final(md,sha)
         }catch(e:Exception){
-            if(e.toString().contains("sha1Final: The length of md is equal to 20")){
+            if(e.toString().contains("The length of md should be 20")){
                 flag=0
             }
             println(e.toString())

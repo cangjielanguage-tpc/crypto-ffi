@@ -49,8 +49,15 @@ public class TestRC2Cfb6401{
         @Assert(testResult,0)
 
         setRC2Key(rc2de,key,bits)
-        testResult=cfb64Decrypt(rc2de,expStr,originStr)
-        @Assert(testResult,1)
+        var exceptionFlag=1
+        try{
+            testResult=cfb64Decrypt(rc2de,expStr,originStr)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
     //inside.size=0
     @TestCase

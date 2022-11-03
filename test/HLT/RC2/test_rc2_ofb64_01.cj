@@ -23,8 +23,12 @@ public class TestRC2Ofb6401{
     public override func beforeEach(): Unit{
         rc2en=RC2KEY()
         rc2de=RC2KEY()
+        key="34fsdfsdf"
+        bits=1024
         setRC2Key(rc2en,key,bits)
         setRC2Key(rc2de,key,bits)
+        originStr="34fsdfsdfdsadasdasda3434"
+        expStr="330c5e4b5c5e4b5c665c4b595c594b5c614b5c590b0c0b0c"
     }
     //正向流程：加密/解密
     @TestCase
@@ -95,7 +99,7 @@ public class TestRC2Ofb6401{
     }
     //ievc.size<8
     @TestCase
-    public func test_rc2ofb6401_07():Unit{
+    public func test_rc2ofb6401_06():Unit{
         expStr="333466736466739ed6b151b013462160db7c5babcfd4767f"
         var testResult=ofb64Encrypt(rc2en,originStr,expStr,iv:"8")
         @Assert(testResult,0)
