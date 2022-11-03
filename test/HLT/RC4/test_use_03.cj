@@ -1,40 +1,89 @@
-// EXEC: cjc %import-path %L %l  %f
-// EXEC: ./main
+//3rd_party_lib:cryptocj/build/cryptocj
 
+from std import unittest.*
+from std import unittest.testmacro.*
 from cryptocj import rc4cj.*
 from cryptocj import utils.*
 from encoding import hex.*
 from encoding import base64.*
-//重复设置解密密钥，最后一次生效
-main(){
-    var rc401_en=RC4KEY()
-    //设置秘钥
-    var data_key_origin01="34fsdfsdf"
-    var data_key_origin02="fsfsf53453"
-    var data_key01=data_key_origin01.toUtf8Array()
-    var data_key02=data_key_origin02.toUtf8Array()
-    rc4SetKey(rc401_en,data_key02)
-    //加密
-    var indata: Array<UInt8> = "helloword".toUtf8Array()
-    var outdata: Array<UInt8> = Array<UInt8>(indata.size , item: 0)
-    rc4(rc401_en, indata, outdata)
-    var res_en=toBase64String(outdata)
-    if(res_en!="vFrLwLbjJnLa"){
-        return 1
+//dependence:commonRC4.cj
+/********public func rc4setRC4Key(key: RC4KEY, data: Array<UInt8>): Unit********/
+@Test
+public class TestRC403{
+    var originStr="helloword"
+    var secureStr="Dqd7cGrLT0a7"
+    var key="1234567891111111"
+    var rc4En=RC4KEY()
+    var rc4De=RC4KEY()
+    //初始化参数
+    public override func beforeEach(): Unit{
+        originStr="helloword"
+        secureStr="Dqd7cGrLT0a7"
+        key="1234567891111111"
+        rc4En=RC4KEY()
+        rc4De=RC4KEY()
     }
-    //解密
-    var rc401_de=RC4KEY()
-    //设置秘钥
-    var data_key_origin_de="fsfsf53453"
-    var data_key_de=data_key_origin_de.toUtf8Array()
-    rc4SetKey(rc401_de,data_key02)
-    //最新一次设置的解密密钥与加密密钥不一致，解密错误
-    rc4SetKey(rc401_de,data_key01)
-    var outdata02: Array<UInt8> = Array<UInt8>(outdata.size , item: 0)
-    rc4(rc401_de,  outdata, outdata02)
-    var res_de=unsafe { String.fromUtf8Unchecked(outdata02) }
-    if(res_de=="helloword"){
-        return 2
+    //加解密秘钥为空
+    @TestCase
+    public func test_rc403_01():Unit{
+        key=""
+        var rc4En=RC4KEY()
+        secureStr="aGVsbG93b3Jk"
+        var exceptionFlag=0
+        try{
+            setRC4Key(rc4En,key)
+        }catch(e:CryptoException){
+            if(e.toString().contains(" Key length is greater than 0")){
+                 exceptionFlag=1
+            }
+        }
+        @Assert(exceptionFlag,1)
+        var rc4De=RC4KEY()
+        try{
+            setRC4Key(rc4De,key)
+        }catch(e:CryptoException){
+            if(e.toString().contains(" Key length is greater than 0")){
+                 exceptionFlag=2
+            }
+        }
+        @Assert(exceptionFlag,2)
     }
-    return 0
+    //加解密秘钥长度为1
+    @TestCase
+    public func test_rc403_02():Unit{
+        key="1"
+        secureStr="CH+uAfgwhQAQ"
+        setRC4Key(rc4En,key)
+        var resultEn=rc4Encrypt(rc4En,originStr,originStr.size,secureStr)
+        @Assert(resultEn,0)
+
+        setRC4Key(rc4De,key)
+        var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
+        @Assert(resultDe,0)
+    }
+    //加解密秘钥长度为256
+    @TestCase
+    public func test_rc403_03():Unit{
+        key="123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678"
+        secureStr="05ZVuGbGsdWU"
+        setRC4Key(rc4En,key)
+        var resultEn=rc4Encrypt(rc4En,originStr,originStr.size,secureStr)
+        @Assert(resultEn,0)
+
+        setRC4Key(rc4De,key)
+        var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
+        @Assert(resultDe,0)
+    }
+    //加解密秘钥长度为257
+    @TestCase
+    public func test_rc403_04():Unit{
+        key="1234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456781234567812345678123456788"
+        secureStr="05ZVuGbGsdWU"
+        setRC4Key(rc4En,key)
+        var resultEn=rc4Encrypt(rc4En,originStr,originStr.size,secureStr)
+        @Assert(resultEn,0)
+        setRC4Key(rc4De,key)
+        var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
+        @Assert(resultDe,0)
+    }
 }
