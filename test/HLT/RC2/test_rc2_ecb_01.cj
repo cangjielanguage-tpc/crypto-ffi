@@ -119,7 +119,17 @@ public class TestRC2Ecb01{
     public func test_rc2ecb01_09():Unit{
         key="after"
         setRC2Key(rc2de,key,bits)
-        var testResult=ecbDecrypt(rc2de,expStr,originStr)
-        @Assert(testResult,1)
+
+        var exceptionFlag=1
+        try{
+            var testResult=ecbDecrypt(rc2de,expStr,originStr)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }else{
+                exceptionFlag=2
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
 }

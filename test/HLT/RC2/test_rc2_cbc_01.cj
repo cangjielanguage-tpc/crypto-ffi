@@ -37,20 +37,30 @@ public class TestRC2Cbc01{
     //重置密钥后生效最新的密钥
     @TestCase
     public func test_rc2cbc01_02():Unit{
+        //默认秘钥加密
         var testResult=cbcEncrypt(rc2en,originStr,expStr)
         @Assert(testResult,0)
 
+        //更新秘钥加密
         key="1234545566"
         setRC2Key(rc2en,key,bits)
         testResult=cbcEncrypt(rc2en,originStr,expStr)
         @Assert(testResult,1)
 
+        //默认解密秘钥解密
         testResult=cbcDecrypt(rc2de,expStr,originStr)
         @Assert(testResult,0)
-
+        //更新解密秘钥，解密
         setRC2Key(rc2de,key,bits)
-        testResult=cbcDecrypt(rc2de,expStr,originStr)
-        @Assert(testResult,1)
+        var exceptionFlag=1
+        try{
+            testResult=cbcDecrypt(rc2de,expStr,originStr)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
     //inside.size=0
     @TestCase

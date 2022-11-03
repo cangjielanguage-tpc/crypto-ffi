@@ -28,7 +28,7 @@ public class TestRC2Ecb01{
     }
     //加解密使用不同的密钥对象
     @TestCase
-    public func test_rc2ecb01_10():Unit{
+    public func test_rc2ecb03_01():Unit{
         var testResult=ecbEncrypt(rc2en,originStr,expStr)
         @Assert(testResult,0)
         var testResultDe=ecbDecrypt(rc2de,expStr,originStr)

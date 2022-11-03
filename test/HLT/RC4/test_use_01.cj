@@ -61,8 +61,17 @@ public class TestRC401{
         setRC4Key(rc4De,key)
         var otherkey="34fsdfsdf"
         setRC4Key(rc4De,otherkey)
-        var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
-        @Assert(resultDe,1)
+        var exceptionFlag=1
+        try{
+            var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }else{
+                exceptionFlag=2
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
     //加解密秘钥不一致,解密错误
     @TestCase
@@ -72,8 +81,17 @@ public class TestRC401{
         @Assert(resultEn,0)
         var otherkey="3432423424234"
         setRC4Key(rc4De,otherkey)
-        var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
-        @Assert(resultDe,1)
+        var exceptionFlag=1
+        try{
+            var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }else{
+                exceptionFlag=2
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
     //indata.size=0
     @TestCase
@@ -104,7 +122,7 @@ public class TestRC401{
         }
         @Assert(exceptionFlag,0)
     }
-    //outdata.size>indata.size
+    //outdata.size<indata.size
     @TestCase
     public func test_rc401_07():Unit{
         secureStr="Dqd7cGrLT0Y="
@@ -113,10 +131,20 @@ public class TestRC401{
         @Assert(resultEn,0)
         var otherkey="3432423424234"
         setRC4Key(rc4De,otherkey)
-        var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size-1,originStr)
-        @Assert(resultDe,1)
+
+        var exceptionFlag=1
+        try{
+            var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size-1,originStr)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }else{
+                exceptionFlag=2
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
-    //outdata.size<indata.size
+    //outdata.size>indata.size
     @TestCase
     public func test_rc401_08():Unit{
         secureStr="Dqd7cGrLT0a7AA=="
@@ -125,7 +153,17 @@ public class TestRC401{
         @Assert(resultEn,0)
         var otherkey="3432423424234"
         setRC4Key(rc4De,otherkey)
-        var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size+1,originStr)
-        @Assert(resultDe,1)
+
+        var exceptionFlag=1
+        try{
+            var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size+1,originStr)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }else{
+                exceptionFlag=2
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
 }

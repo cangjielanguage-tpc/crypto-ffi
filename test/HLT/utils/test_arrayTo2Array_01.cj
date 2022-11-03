@@ -6,6 +6,7 @@ from std import unittest.testmacro.*
 from cryptocj import rc2cj.*
 from cryptocj import utils.*
 from encoding import hex.*
+from std import math.*
 
 @Test
 public class TestAes{
@@ -61,12 +62,16 @@ public class TestAes{
     @TestCase
     public func testArrayTo2Array06():Unit{
        var arr01=Array<UInt8>([1,2,3,4,4,4,4,4,4,4])
-       var bits=-1
+       var bits=-2
+       var flag=1
        try{
            var res=arrayTo2Array(arr01,bits)
        }catch(e:IndexOutOfBoundsException){
-           @Assert(e.toString(),"IndexOutOfBoundsException: The size of Array is 10, start is 0, length is 10.")
-       }       
+           if(e.toString().contains("The size of Array is ${arr01.size}, start is 0, length is ${bits}")){
+               flag=0
+           }
+       }
+       @Assert(flag,0)
     }
     //bits为Int64最大值，内存溢出,非bug
     @Skip

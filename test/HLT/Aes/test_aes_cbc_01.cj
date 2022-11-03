@@ -43,8 +43,15 @@ public class TestAesCbc01{
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
         setDecryptKeyAes(keyde,keyStr,Int32(128))
-        var resultDe=cbcDe(keyde,inside,ivec,inside)
-        @Assert(resultDe,1)
+        var exceptionFlag=1
+        try{
+            var resultDe=cbcDe(keyde,inside,ivec,inside)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
     //设加密密钥-加密-设解密密钥与加密密钥不一致-解密
     @TestCase
@@ -58,8 +65,15 @@ public class TestAesCbc01{
         @Assert(resultEn,0)
         keyStr="8888888888888888"
         setDecryptKeyAes(keyde,keyStr,Int32(128))
-        var resultDe=cbcDe(keyde,expStr, ivec,inside)
-        @Assert(resultDe,1)
+        var exceptionFlag=1
+        try{
+            var resultDe=cbcDe(keyde,expStr, ivec,inside)
+        }catch(e:IllegalArgumentException){
+            if(e.toString().contains("Invalid utf8 byte sequence")){
+                exceptionFlag=0
+            }
+        }
+        @Assert(exceptionFlag,0)
     }
     //数据加解密ivec不一致
     @TestCase
@@ -89,7 +103,6 @@ public class TestAesCbc01{
             var resultEn=cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
-                println(e.toString())
                 exceptionFlag=0
             }
         }
@@ -112,7 +125,6 @@ public class TestAesCbc01{
             var resultDe=cbcDe(keyde,expStr, ivec,inside)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
-                println(e.toString())
                 exceptionFlag=0
             }
         }
@@ -130,7 +142,6 @@ public class TestAesCbc01{
             var resultEn=cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
-                println(e.toString())
                 exceptionFlag=0
             }
         }
@@ -152,8 +163,7 @@ public class TestAesCbc01{
             var resultEn=cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
-                println(e.toString())
-                exceptionFlag=0
+                 exceptionFlag=0
             }
         }
         @Assert(exceptionFlag,0)
@@ -170,7 +180,6 @@ public class TestAesCbc01{
             var resultEn=cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
-                println(e.toString())
                 exceptionFlag=0
             }
         }
@@ -193,7 +202,6 @@ public class TestAesCbc01{
             var resultDe=cbcDe(keyde,expStr, ivec,inside)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
-                println(e.toString())
                 exceptionFlag=0
             }
         }
@@ -233,5 +241,67 @@ public class TestAesCbc01{
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var resultDe=cbcDe(keyde,expStr, ivec,inside)
         @Assert(resultDe,0)
+    }
+    //outside.size=0
+    @TestCase
+    public func test_aesCbc01_13():Unit{
+        var key = AESKEY()
+        setEncryptKeyAes(key,keyStr,Int32(128))
+        var inside ="skfhafahglkahglahglkahgalgfssffe"
+        var ivec="0000000000000000"
+        var iv_en=ivec.toUtf8Array()
+        var outside: Array<UInt8> = Array<UInt8>(0, item: 0)
+        var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside.toUtf8Array(), Int64(AES_BLOCK_SIZE))
+        var res: ArrayList<UInt8> = ArrayList<UInt8>()
+        var exceptionFlag=1
+        try{
+            for( i in 0..data.size ) {
+                aesCbcEncrypt(data[i], outside, key, iv_en, AES_ENCRYPT)
+                res.appendAll(outside)
+            }
+        }catch(e:CryptoException){
+            if(e.toString().contains("outside length is 16 byte")){
+                exceptionFlag=0
+            }
+        }
+        @Assert(exceptionFlag,0)
+    }
+    //enc!=0 && enc!=1 && enc>0
+    @TestCase
+    public func test_aesCbc01_14():Unit{
+        setEncryptKeyAes(keyen,keyStr,Int32(128))
+
+        var inside ="skfhafahglkahglahglkahgalgfssffe"
+        var iv_en="0000000000000000".toUtf8Array()
+        var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
+
+        var outside: Array<UInt8> = Array<UInt8>(16, item: 0)
+        var indata= arrayTo2Array(inside.toUtf8Array(), Int64(AES_BLOCK_SIZE))
+        var res: ArrayList<UInt8> = ArrayList<UInt8>()
+        for( i in 0..indata.size ) {
+            aesCbcEncrypt(indata[i], outside, keyen, iv_en, 2)
+            res.appendAll(outside)
+        }
+        var result=toBase64String(res.toArray())
+        @Assert(result,expStr)
+    }
+    //enc!=0 && enc!=1 && enc<0
+    @TestCase
+    public func test_aesCbc01_15():Unit{
+        setEncryptKeyAes(keyen,keyStr,Int32(128))
+
+        var inside ="skfhafahglkahglahglkahgalgfssffe"
+        var iv_en="0000000000000000".toUtf8Array()
+        var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
+
+        var outside: Array<UInt8> = Array<UInt8>(16, item: 0)
+        var indata = arrayTo2Array(inside.toUtf8Array(), Int64(AES_BLOCK_SIZE))
+        var res: ArrayList<UInt8> = ArrayList<UInt8>()
+        for( i in 0..indata.size ) {
+            aesCbcEncrypt(indata[i], outside, keyen, iv_en, -2)
+            res.appendAll(outside)
+        }
+        var result=toBase64String(res.toArray())
+        @Assert(result,expStr)
     }
 }
