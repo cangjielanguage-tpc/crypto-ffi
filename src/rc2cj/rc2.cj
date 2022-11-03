@@ -119,7 +119,7 @@ public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, ks: RC2KEY, i
  * @return Unit
  * @since 0.32.5
  */
-public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>): Unit {
+public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32): Unit {
     if(inside.size <= 0 || ivec.size <= 0) {
         throw CryptoException("The inside or iv cannot be empty.")
     }
@@ -129,7 +129,10 @@ public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: R
     if(setKeyFlag != 1) {
         throw CryptoException("Please set the key first.")
     }
-    cjRc2Ofb64Encrypt(inside, out, inside.size, schedule, ivec, Int32(ivec.size))
+    if(num >= RC2_BLOCK || num < 0) {
+        throw CryptoException("0 <= num < ${RC2_BLOCK}.")
+    }
+    cjRc2Ofb64Encrypt(inside, out, inside.size, schedule, ivec, num)
 }
 
 /**
