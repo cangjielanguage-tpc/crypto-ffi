@@ -1574,35 +1574,6 @@ public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit
  */
 public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64
 
-/*
- * 将 |a| 转化为二进制返回,并返回它的长度
- * 
- * 参数 a: CPointer<BIGNUM> - large number
- *
- * 返回 String - ASCLL
- * 返回 Int32 - length
- */
-public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32)
-
-/*
- * 将 s 中前 len 位的正整数转化为大数存在 ret
- * 
- * 参数 s: String
- * 参数 len: Int32
- * 参数 ret: CPointer<BIGNUM>
- *
- * 返回 Unit
- */
-public func bnBin2bin(s: String, len: Int32, ret: CPointer<BIGNUM>): Unit
-
-/*
- * 将大数转化为十六进制的字符串返回
- * 
- * 参数 a: CPointer<BIGNUM>
- *
- * 返回 String
- */
-public func bnBn2hex(a: CPointer<BIGNUM>): String
 ```
 
 #### 随机函数
@@ -1661,6 +1632,141 @@ public func bnPseudoRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom:
  * 返回值 Unit
  */
 public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
+```
+
+#### 与 字符/位 相关的函数
+
+```
+/*
+ * 将 |a| 转化为二进制返回,并返回它的长度
+ * 
+ * 参数 a: CPointer<BIGNUM> - large number
+ *
+ * 返回 String - ASCLL
+ * 返回 Int32 - length
+ */
+public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32)
+
+/*
+ * 将 s 中前 len 位的正整数转化为大数存在 ret
+ * 
+ * 参数 s: String
+ * 参数 len: Int32
+ * 参数 ret: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnBin2bin(s: String, len: Int32, ret: CPointer<BIGNUM>): Unit
+
+/*
+ * 将大数转化为十六进制的字符串返回
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 String
+ */
+public func bnBn2hex(a: CPointer<BIGNUM>): String
+
+/*
+ * 将十六进制字符串转换为大数
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 str: String
+ *
+ * 返回 Unit
+ */
+public func bnHex2bn(a: CPointer<BIGNUM>, str: String): Unit
+
+/*
+ * 将十进制字符串转换为大数
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 str: String
+ *
+ * 返回 Unit
+ */
+public func bnDec2bn(a: CPointer<BIGNUM>, str: String): Unit
+
+/*
+ * 将a中的第n位设置为1，假如a小于n位将扩展
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 n: Int32
+ *
+ * 返回 Unit
+ */
+public func bnSetBit(a: CPointer<BIGNUM>, n: Int32): Unit
+
+/*
+ * 将 a 中的第 n 为设置为 0，假如 a 小于 n 位，a 保持不变
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 n: Int32
+ *
+ * 返回 Unit
+ */
+public func bnClearBit(a: CPointer<BIGNUM>, n: Int32): Unit
+
+/*
+ * 测试a中的第n位是否已经设置
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 n: Int32
+ *
+ * 返回 Bool - true: 设置
+ *             false: 未设置
+ */
+public func bnIsBit(a: CPointer<BIGNUM>, n: Int32): Bool
+
+/*
+ * 将a截断至n位，假如a小于n位将出错
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 n: Int32
+ *
+ * 返回 Unit
+ */
+public func bnMaskBit(a: CPointer<BIGNUM>, n: Int32): Unit
+
+/*
+ * a左移1位，结果存于r
+ * 
+ * 参数 r: CPointer<BIGNUM>
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnLshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit
+
+/*
+ * a右移1位，结果存于r
+ * 
+ * 参数 r: CPointer<BIGNUM>
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnRshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit
+
+/*
+ * a左移n位，结果存于r
+ * 
+ * 参数 r: CPointer<BIGNUM>
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnLshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit
+
+/*
+ * a右移n位，结果存于r
+ * 
+ * 参数 r: CPointer<BIGNUM>
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnRshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit
 ```
 
 #### 示例

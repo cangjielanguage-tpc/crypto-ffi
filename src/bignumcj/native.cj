@@ -86,3 +86,27 @@ foreign func BN_bn2bin(a: CPointer<BIGNUM>, to: CString): Int32
 foreign func BN_bin2bn(s: CString, len: Int32, ret: CPointer<BIGNUM>): CPointer<BIGNUM>
 
 foreign func BN_bn2hex(a: CPointer<BIGNUM>): CString
+
+foreign func BN_hex2bn(a: CPointer<CPointer<BIGNUM>>, str: CString): Int32
+
+foreign func BN_dec2bn(a: CPointer<CPointer<BIGNUM>>, str: CString): Int32
+
+foreign func BN_set_bit(a: CPointer<BIGNUM>, n: Int32): Int32
+
+foreign func BN_clear_bit(a: CPointer<BIGNUM>, n: Int32): Int32
+
+foreign func BN_is_bit_set(a: CPointer<BIGNUM>, n: Int32): Int32
+
+foreign func BN_mask_bits(a: CPointer<BIGNUM>, n: Int32): Int32
+
+foreign func BN_lshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Int32
+
+foreign func BN_rshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Int32
+
+foreign func BN_lshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Int32
+
+foreign func BN_rshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Int32
+
+foreign func malloc(size: UIntNative): CPointer<Unit>
+
+foreign func free(p: CPointer<CPointer<BIGNUM>>): Unit

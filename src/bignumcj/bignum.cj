@@ -440,3 +440,162 @@ public func bnBin2bin(s: String, len: Int32, ret: CPointer<BIGNUM>): Unit {
 public func bnBn2hex(a: CPointer<BIGNUM>): String {
     unsafe { BN_bn2hex(a).toString() }
 }
+
+/*
+ * Converts a hexadecimal string to a large number
+ * 
+ * @params a: CPointer<BIGNUM>
+ * @params str: String
+ *
+ * @return Unit
+ */
+public func bnHex2bn(a: CPointer<BIGNUM>, str: String): Unit {
+    var s = CString(str)
+    let ptr = unsafe { malloc(24) }
+    let p = unsafe {CPointer<CPointer<BIGNUM>>(ptr)}
+    unsafe { p.write(a)}
+    var ret = unsafe { BN_hex2bn(p, s) }
+    if(ret == 0) {
+        throw CryptoException("Str is not a hexadecimal string!")
+    }
+    unsafe{ s.free() } 
+    unsafe { free(p) }
+}
+
+/*
+ * Converts a decimal string to a large number
+ * 
+ * @params a: CPointer<BIGNUM>
+ * @params str: String
+ *
+ * @return Unit
+ */
+public func bnDec2bn(a: CPointer<BIGNUM>, str: String): Unit {
+    var s = CString(str)
+    let ptr = unsafe { malloc(24) }
+    let p = unsafe {CPointer<CPointer<BIGNUM>>(ptr)}
+    unsafe { p.write(a)}
+    var ret = unsafe { BN_dec2bn(p, s) }
+    if(ret == 0) {
+        throw CryptoException("Str is not a decimal string!")
+    }
+    unsafe{ s.free() } 
+    unsafe { free(p) }   
+}
+
+
+/*
+ * Set the nth bit in a to 1. If a is less than n bits, it will be expanded
+ * 
+ * @params a: CPointer<BIGNUM>
+ * @params n: Int32
+ *
+ * @return Unit
+ */
+public func bnSetBit(a: CPointer<BIGNUM>, n: Int32): Unit {
+    let ret = unsafe { BN_set_bit(a, n) } 
+    if(ret == 0) {
+        throw CryptoException("Setting failed!")
+    }
+}
+
+/*
+ * Set the nth value in a to 0, if a is less than n, bit a remains unchanged
+ * 
+ * @params a: CPointer<BIGNUM>
+ * @params n: Int32
+ *
+ * @return Unit
+ */
+public func bnClearBit(a: CPointer<BIGNUM>, n: Int32): Unit {
+    let ret = unsafe { BN_clear_bit(a, n) } 
+    if(ret == 0) {
+        throw CryptoException("Clearing failed!")
+    }
+}
+
+/*
+ * Test whether the nth bit in a has been set
+ * 
+ * @params a: CPointer<BIGNUM>
+ * @params n: Int32
+ *
+ * @return Bool - true: Set
+ *                false: Not set
+ */
+public func bnIsBit(a: CPointer<BIGNUM>, n: Int32): Bool {
+    let ret = unsafe { BN_is_bit_set(a, n) } 
+    if(ret == 1) {
+        return true
+    }
+    return false
+}
+
+/*
+ * Truncate a to n bits, n > a bits, a Keep unchanged.
+ * 
+ * @params a: CPointer<BIGNUM>
+ * @params n: Int32
+ *
+ * @return Unit
+ */
+public func bnMaskBit(a: CPointer<BIGNUM>, n: Int32): Unit {
+    let ret = unsafe { BN_mask_bits(a, n) } 
+    if(ret == 0) {
+        throw CryptoException("Masking failed!")
+    }
+}
+
+/*
+ * A is shifted 1 bit to the left, and the result is stored in r.
+ * 
+ * @params r: CPointer<BIGNUM>
+ * @params a: CPointer<BIGNUM>
+ *
+ * @return Unit
+ */
+public func bnLshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit {
+    unsafe { BN_lshift1(r, a) } 
+}
+
+/*
+ * A Shift 1 bit to the right, and the result is stored in r.
+ * 
+ * @params r: CPointer<BIGNUM>
+ * @params a: CPointer<BIGNUM>
+ *
+ * @return Unit
+ */
+public func bnRshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit {
+    unsafe { BN_rshift1(r, a) } 
+}
+
+/*
+ * A shifts n bits to the left, and the result is stored in r.
+ * 
+ * @params r: CPointer<BIGNUM>
+ * @params a: CPointer<BIGNUM>
+ *
+ * @return Unit
+ */
+public func bnLshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit {
+    let ret = unsafe { BN_lshift(r, a, n) } 
+    if(ret == 0) {
+        throw CryptoException("Shift ${n} bit left failed!")
+    }
+}
+
+/*
+ * A shifts n bits to the right, and the result is stored in r.
+ * 
+ * @params r: CPointer<BIGNUM>
+ * @params a: CPointer<BIGNUM>
+ *
+ * @return Unit
+ */
+public func bnRshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit {
+    let ret = unsafe { BN_rshift(r, a, n) } 
+    if(ret == 0) {
+        throw CryptoException("Shift ${n} bit right failed!")
+    }
+}
