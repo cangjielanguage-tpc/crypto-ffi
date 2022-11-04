@@ -15,6 +15,7 @@ main() {
     println(datas.toUtf8Array())
     var iv: Array<UInt8> = "12134567".toUtf8Array()
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+    let num: Int32 = 0
 
     rc2SetKey(rc2key, keys.toUtf8Array(), 0)
 
@@ -24,13 +25,13 @@ main() {
     var a: ArrayList<UInt8> = ArrayList<UInt8>()
 
     for(i in 0..insides2.size) { 
-        rc2Ofb64Encrypt(insides2[i], res, rc2key, iv)
+        rc2Ofb64Encrypt(insides2[i], res, rc2key, iv, num)
         var b = res
         a.appendAll(b)
     }
     var resultE = toHexString(a.toArray())
     println("encrypt: ${resultE}")
-    if(resultE != "68575d5f5b4259456432313334353637") {
+    if(resultE != "2f93223a116ab06bd418558128684e1d") {
         return -1
     }
 
@@ -42,7 +43,7 @@ main() {
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 
     iv = "12134567".toUtf8Array()
     for(i in 0..insides3.size) { 
-        rc2Ofb64Encrypt(insides3[i], deRes, rc2key, iv)
+        rc2Ofb64Encrypt(insides3[i], deRes, rc2key, iv, num)
         var b = deRes
         c.appendAll(b)
     }
