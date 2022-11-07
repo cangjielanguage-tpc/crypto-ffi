@@ -1498,6 +1498,82 @@ public func bnIsWord(a: CPointer<BIGNUM>, w: UInt64): Bool
  * 返回值 Unit
  */
 public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
+
+/*
+ * 判断a是不是一个奇数
+ * 
+ * 参数 a: CPointer<BIGNUM> - large numbers
+ *
+ * 返回 Bool
+ */
+public func bnIsOdd(a: CPointer<BIGNUM>): Bool
+
+/*
+ * 计算a与b的差，值储存在r中, r = a - b
+ * 
+ * 参数 r: CPointer<BIGNUM>  - difference
+ * 参数 a: CPointer<BIGNUM> - large numbers
+ * 参数 b: CPointer<BIGNUM> - large numbers
+ *
+ * 返回 Unit
+ */
+public func bnSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
+
+/*
+ * 大数 a 加上 w，值储存在 a 中，a = a + w
+ * 
+ * 参数 a: CPointer<BIGNUM> - large numbers
+ * 参数 w: UInt64
+ *          a = a + w   
+ *
+ * 返回 Unit
+ */
+public func bnAddWord(a: CPointer<BIGNUM>, w: UInt64): Unit
+
+/*
+ * 大数 a 减去 w，值储存在 a 中，a = a - w
+ * 
+ * 参数 a: CPointer<BIGNUM> - large numbers
+ * 参数 w: UInt64
+ *          a = a - w   
+ *
+ * 返回 Unit
+ */
+public func bnSubWord(a: CPointer<BIGNUM>, w: UInt64): Unit
+
+/*
+ * 大数 a 乘以 w，值储存在 a 中，a = a * w 
+ * 
+ * 参数 a: CPointer<BIGNUM> - large numbers
+ * 参数 w: UInt64
+ *          a = a * w   
+ *
+ * 返回 Unit
+ */
+public func bnMulWord(a: CPointer<BIGNUM>, w: UInt64): Unit
+
+/*
+ * 大数 a 除以 w，值储存在 a 中，返回余数 a = a / w;
+ * 
+ * 参数 a: CPointer<BIGNUM> - large numbers
+ * 参数 w: UInt64
+ *          a = a / w   
+ *
+ * 返回 Unit
+ */
+public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit
+
+/*
+ * 大数 a 模 w，返回余数
+ * 
+ * 参数 a: CPointer<BIGNUM> - large numbers
+ * 参数 w: UInt64
+ *          a = a % w   
+ *
+ * 返回 Unit
+ */
+public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64
+
 ```
 
 #### 随机函数
@@ -1529,6 +1605,168 @@ public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32
  * 返回值 Unit
  */
 public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
+
+/*
+ * 产生一个伪随机数。
+ * 
+ * 参数 rnd: CPointer<BIGNUM> - 随机大数
+ * 参数 bits: Int32 - 指定位数 ( > 0 )
+ * 参数 top: Int32 - 头部
+ *      BN_RAND_TOP_ANY = -1  头部位随机 
+ *      BN_RAND_TOP_ONE  = 0  头部一个置位 
+ *      BN_RAND_TOP_TWO  = 1  头部两个置位
+ * 参数 bottom: Int32 - 尾部
+ *      BN_RAND_BOTTOM_ANY = 0 尾部位随机
+ *      BN_RAND_BOTTOM_ODD  = 1 尾部位置1，表示奇数
+ *
+ * 返回值 Unit
+ */
+public func bnPseudoRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32): Unit
+
+/*
+ * 生成0 ~ range范围的大数
+ * 
+ * 参数 rnd: CPointer<BIGNUM> - 生成的随机大数
+ * 参数 range: CPointer<BIGNUM> - 范围( 0 ~ range)
+ *
+ * 返回值 Unit
+ */
+public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
+```
+
+#### 与 字符/位 相关的函数
+
+```
+/*
+ * 将 |a| 转化为二进制返回,并返回它的长度
+ * 
+ * 参数 a: CPointer<BIGNUM> - large number
+ *
+ * 返回 String - ASCLL
+ * 返回 Int32 - length
+ */
+public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32)
+
+/*
+ * 将 s 中前 len 位的正整数转化为大数存在 ret
+ * 
+ * 参数 s: String
+ * 参数 len: Int32
+ * 参数 ret: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnBin2bin(s: String, len: Int32, ret: CPointer<BIGNUM>): Unit
+
+/*
+ * 将大数转化为十六进制的字符串返回
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 String
+ */
+public func bnBn2hex(a: CPointer<BIGNUM>): String
+
+/*
+ * 将十六进制字符串转换为大数
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 str: String
+ *
+ * 返回 Unit
+ */
+public func bnHex2bn(a: CPointer<BIGNUM>, str: String): Unit
+
+/*
+ * 将十进制字符串转换为大数
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 str: String
+ *
+ * 返回 Unit
+ */
+public func bnDec2bn(a: CPointer<BIGNUM>, str: String): Unit
+
+/*
+ * 将a中的第n位设置为1，假如a小于n位将扩展
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 n: Int32
+ *
+ * 返回 Unit
+ */
+public func bnSetBit(a: CPointer<BIGNUM>, n: Int32): Unit
+
+/*
+ * 将 a 中的第 n 为设置为 0，假如 a 小于 n 位，a 保持不变
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 n: Int32
+ *
+ * 返回 Unit
+ */
+public func bnClearBit(a: CPointer<BIGNUM>, n: Int32): Unit
+
+/*
+ * 测试a中的第n位是否已经设置
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 n: Int32
+ *
+ * 返回 Bool - true: 设置
+ *             false: 未设置
+ */
+public func bnIsBit(a: CPointer<BIGNUM>, n: Int32): Bool
+
+/*
+ * 将a截断至n位，假如a小于n位将出错
+ * 
+ * 参数 a: CPointer<BIGNUM>
+ * 参数 n: Int32
+ *
+ * 返回 Unit
+ */
+public func bnMaskBit(a: CPointer<BIGNUM>, n: Int32): Unit
+
+/*
+ * a左移1位，结果存于r
+ * 
+ * 参数 r: CPointer<BIGNUM>
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnLshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit
+
+/*
+ * a右移1位，结果存于r
+ * 
+ * 参数 r: CPointer<BIGNUM>
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnRshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit
+
+/*
+ * a左移n位，结果存于r
+ * 
+ * 参数 r: CPointer<BIGNUM>
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnLshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit
+
+/*
+ * a右移n位，结果存于r
+ * 
+ * 参数 r: CPointer<BIGNUM>
+ * 参数 a: CPointer<BIGNUM>
+ *
+ * 返回 Unit
+ */
+public func bnRshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit
 ```
 
 #### 示例
