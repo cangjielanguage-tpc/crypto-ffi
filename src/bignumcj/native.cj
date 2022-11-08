@@ -14,12 +14,81 @@ from std import ffi.c.*
 
 @c
 public struct BIGNUM {
-    let d: CPointer<UInt64> = CPointer<UInt64>()
-    let top: Int32 = 0
-    let dmax: Int32 = 0
-    let neg: Int32 = 0
-    let flags: Int32 = 0
+    var d: CPointer<UInt64> = CPointer<UInt64>()
+    var top: Int32 = 0
+    var dmax: Int32 = 0
+    var neg: Int32 = 0
+    var flags: Int32 = 0
 } 
+
+@c
+public struct BN_POOL_ITEM {
+    /* The bignum values */
+    var vals0: BIGNUM = BIGNUM()
+    var vals1: BIGNUM = BIGNUM()
+    var vals2: BIGNUM = BIGNUM()
+    var vals3: BIGNUM = BIGNUM()
+    var vals4: BIGNUM = BIGNUM()
+    var vals5: BIGNUM = BIGNUM()
+    var vals6: BIGNUM = BIGNUM()
+    var vals7: BIGNUM = BIGNUM()
+    var vals8: BIGNUM = BIGNUM()
+    var vals9: BIGNUM = BIGNUM()
+    var vals10: BIGNUM = BIGNUM()
+    var vals11: BIGNUM = BIGNUM()
+    var vals12: BIGNUM = BIGNUM()
+    var vals13: BIGNUM = BIGNUM()
+    var vals14: BIGNUM = BIGNUM()
+    var vals15: BIGNUM = BIGNUM()
+
+    /* Linked-list admin */
+    var prev: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
+    var next: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
+    //struct bignum_pool_item *prev, *next
+}
+@c
+public struct BN_POOL {
+    /* Linked-list admin */
+    var head: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
+    var current: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
+    var tail: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
+
+    /* Stack depth and allocation size */
+    var used: UInt32 = 0
+    var size: UInt32 = 0
+}
+@c
+public struct BN_STACK {
+    /* Array of indexes into the bignum stack */
+    var indexes: CPointer<UInt32> = CPointer<UInt32>()
+
+    /* Number of stack frames, and the size of the allocated array */
+    var depth: UInt32 = 0
+    var size: UInt32 = 0
+}
+@c 
+public struct BN_CTX {
+   /* The bignum bundles */
+    var pool: BN_POOL = BN_POOL()
+
+    /* The "stack frames", if you will */
+    var stack: BN_STACK = BN_STACK()
+
+    /* The number of bignums currently assigned */
+    var used: UInt32 = 0
+
+    /* Depth of stack overflow */
+    var err_stack: Int32 = 0
+
+    /* Block "gets" until an "end" (compatibility behaviour) */
+    var too_many: Int32 = 0
+
+    /* Flags. */
+    var flags: Int32 = 0
+
+    /* The library context */
+    //OSSL_LIB_CTX *libctx
+}
 
 foreign func BN_new(): CPointer<BIGNUM>
 
@@ -110,3 +179,31 @@ foreign func BN_rshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Int3
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
 foreign func free(p: CPointer<CPointer<BIGNUM>>): Unit
+
+foreign func BN_CTX_new(): CPointer<BN_CTX>
+
+foreign func BN_CTX_free(c: CPointer<BN_CTX>): Unit
+
+foreign func BN_mul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_sqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_div(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_nnmod(r: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_mod_add(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_mod_sub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_mod_mul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_mod_sqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_exp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_mod_exp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+foreign func BN_gcd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+
+

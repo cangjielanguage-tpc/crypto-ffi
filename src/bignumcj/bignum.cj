@@ -1,4 +1,4 @@
-/*
+/**
  * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
  */
 
@@ -11,7 +11,7 @@ package bignumcj
 from cryptocj import utils.*
 from std import io.*
 
-/*
+/**
  * Create an empty large number object.
  *
  * return CPointer<BIGNUM>
@@ -20,7 +20,7 @@ public func bnNew(): CPointer<BIGNUM> {
     return unsafe { BN_new() }
 }
 
-/*
+/**
  * Assign all items in a to 0, but the memory is not released.
  *
  * params a: CPointer<BIGNUM> 
@@ -29,7 +29,7 @@ public func bnClear(a: CPointer<BIGNUM>): Unit {
     unsafe { BN_clear(a) }
 }
 
-/*
+/**
  * Release large objects. Each created large object needs to be released
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -40,7 +40,7 @@ public func bnFree(a: CPointer<BIGNUM>): Unit {
     unsafe { BN_free(a) }
 }
 
-/*
+/**
  * Equivalent to BN_ Free and BN_ Clear synthesis. Either assign a value of 0 or release space.
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -51,7 +51,7 @@ public func bnClearFree(a: CPointer<BIGNUM>): Unit {
     unsafe { BN_clear_free(a) }
 }
 
-/*
+/**
  * Copy b to a, return a if correct.
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -63,7 +63,7 @@ public func bnCopy(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): CPointer<BIGNUM> {
     return unsafe { BN_copy(a, b)}
 }
 
-/*
+/**
  * Create a new BIGNUM structure, copy a to the new structure.
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -74,7 +74,7 @@ public func bnDup(a: CPointer<BIGNUM>): CPointer<BIGNUM> {
     return unsafe { BN_dup(a) }
 }
 
-/*
+/**
  * Exchange a, b.
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -86,7 +86,7 @@ public func bnSwap(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit {
     unsafe { BN_swap(a, b) }
 }
 
-/*
+/**
  * Returns the number of bits occupied by a.
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -97,7 +97,7 @@ public func bnNumBits(a: CPointer<BIGNUM>): Int32 {
     return unsafe { BN_num_bits(a) }
 }
 
-/*
+/**
  * It returns the number of significant bits, for example, 0x00000111 is 9.
  * 
  * @params a: UInt64
@@ -108,7 +108,7 @@ public func bnNumBitsWord(a: UInt64): Int32 {
     return unsafe { BN_num_bits_word(a) }
 }
 
-/*
+/**
  * Returns a large number of 1.
  * 
  *
@@ -118,7 +118,7 @@ public func bnValueOne(): CPointer<BIGNUM> {
     return unsafe { BN_value_one() }
 }
 
-/*
+/**
  * Set Integer to Large Object
  * 
  * @params a: CPointer<BIGNUM> - Large Object
@@ -130,7 +130,7 @@ public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
     unsafe { BN_set_word(a, w) }
 }
 
-/*
+/**
  * Extract integers from large numbers
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -141,7 +141,7 @@ public func bnGetWord(a: CPointer<BIGNUM>): UInt64 {
     return unsafe { BN_get_word(a) }
 }
 
-/*
+/**
  * Compare two large numbers
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -155,7 +155,7 @@ public func bnCmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Int32 {
     return unsafe { BN_cmp(a, b) }
 }
 
-/*
+/**
  * Judge whether the absolute values of a and b are equal
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -169,7 +169,7 @@ public func bnUcmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Int32 {
     return unsafe { BN_ucmp(a, b) }
 }
 
-/*
+/**
  * Judge whether a is 0
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -184,7 +184,7 @@ public func bnIsZero(a: CPointer<BIGNUM>): Bool {
     return false
 }
 
-/*
+/**
  * Judge whether a is 1
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -199,7 +199,7 @@ public func bnIsOne(a: CPointer<BIGNUM>): Bool {
     return false
 }
 
-/*
+/**
  * Judge whether a is the value w
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -215,7 +215,7 @@ public func bnIsWord(a: CPointer<BIGNUM>, w: UInt64): Bool {
     return false
 }
 
-/*
+/**
  * Perform integer addition on large numbers
  * 
  * @params r: CPointer<BIGNUM>  - and
@@ -228,7 +228,7 @@ public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>)
     unsafe { BN_add(r, a, b) }
 }
 
-/*
+/**
  * Generating strong random large numbers for finger positioning
  * 
  * @params rnd: CPointer<BIGNUM> - Random large number
@@ -250,7 +250,7 @@ public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32
     unsafe { BN_rand(rnd, bits, top, bottom) }
 }
 
-/*
+/**
  * Generate large number of 0~range range
  * 
  * @params rnd: CPointer<BIGNUM> - Generated random large number
@@ -262,7 +262,7 @@ public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit {
     unsafe { BN_rand_range(rnd, range) }
 }
 
-/*
+/**
  * Extract a decimal string from a large number.
  * 
  * @params a: CPointer<BIGNUM> - large number
@@ -273,7 +273,7 @@ public func bnBn2dec(a: CPointer<BIGNUM>): String {
     return unsafe { BN_bn2dec(a).toString() }
 }
 
-/*
+/**
  * Judge whether a is an odd number
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -288,7 +288,7 @@ public func bnIsOdd(a: CPointer<BIGNUM>): Bool {
     return false
 }
 
-/*
+/**
  * Perform integer addition on large numbers
  * 
  * @params r: CPointer<BIGNUM>  - difference
@@ -301,7 +301,7 @@ public func bnSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>)
     unsafe { BN_sub(r, a, b) }
 }
 
-/*
+/**
  * The large number a plus w, the value is stored in a
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -314,7 +314,7 @@ public func bnAddWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
     unsafe { BN_add_word(a, w) }
 }
 
-/*
+/**
  * Subtract w from a large number and store the value in a
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -327,7 +327,7 @@ public func bnSubWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
     unsafe { BN_sub_word(a, w) }
 }
 
-/*
+/**
  * The large number a is multiplied by w, and the value is stored in a
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -340,7 +340,7 @@ public func bnMulWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
     unsafe { BN_mul_word(a, w) }
 }
 
-/*
+/**
  * The large number a is divided by w, and the value is stored in a
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -353,7 +353,7 @@ public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
     unsafe { BN_div_word(a, w) }
 }
 
-/*
+/**
  * The large number a is divided by w, and the value is stored in a
  * 
  * @params a: CPointer<BIGNUM> - large numbers
@@ -366,7 +366,7 @@ public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64 {
     unsafe { BN_mod_word(a, w) }
 }
 
-/*
+/**
  * Generating strong random large numbers for finger positioning
  * 
  * @params rnd: CPointer<BIGNUM> - Random large number
@@ -388,7 +388,7 @@ public func bnPseudoRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom:
     unsafe { BN_pseudo_rand(rnd, bits, top, bottom) }
 }
 
-/*
+/**
  * Generate large number of 0~range range
  * 
  * @params rnd: CPointer<BIGNUM> - Generated random large number
@@ -400,7 +400,7 @@ public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): U
     unsafe { BN_pseudo_rand_range(rnd, range) }
 }
 
-/*
+/**
  * Returns |a|  ASCLL and length
  * 
  * @params a: CPointer<BIGNUM> - large number
@@ -417,7 +417,7 @@ public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32) {
     return (str, res)
 }
 
-/*
+/**
  * Convert the positive integer of the preceding len bit in s to a large number and store it in ret
  * 
  * @params s: String
@@ -430,7 +430,7 @@ public func bnBin2bin(s: String, len: Int32, ret: CPointer<BIGNUM>): Unit {
     unsafe { BN_bin2bn(CString(s), len, ret) }
 }
 
-/*
+/**
  * Returns a string that converts a large number to hexadecimal
  * 
  * @params a: CPointer<BIGNUM>
@@ -441,7 +441,7 @@ public func bnBn2hex(a: CPointer<BIGNUM>): String {
     unsafe { BN_bn2hex(a).toString() }
 }
 
-/*
+/**
  * Converts a hexadecimal string to a large number
  * 
  * @params a: CPointer<BIGNUM>
@@ -462,7 +462,7 @@ public func bnHex2bn(a: CPointer<BIGNUM>, str: String): Unit {
     unsafe { free(p) }
 }
 
-/*
+/**
  * Converts a decimal string to a large number
  * 
  * @params a: CPointer<BIGNUM>
@@ -484,7 +484,7 @@ public func bnDec2bn(a: CPointer<BIGNUM>, str: String): Unit {
 }
 
 
-/*
+/**
  * Set the nth bit in a to 1. If a is less than n bits, it will be expanded
  * 
  * @params a: CPointer<BIGNUM>
@@ -499,7 +499,7 @@ public func bnSetBit(a: CPointer<BIGNUM>, n: Int32): Unit {
     }
 }
 
-/*
+/**
  * Set the nth value in a to 0, if a is less than n, bit a remains unchanged
  * 
  * @params a: CPointer<BIGNUM>
@@ -514,7 +514,7 @@ public func bnClearBit(a: CPointer<BIGNUM>, n: Int32): Unit {
     }
 }
 
-/*
+/**
  * Test whether the nth bit in a has been set
  * 
  * @params a: CPointer<BIGNUM>
@@ -531,7 +531,7 @@ public func bnIsBit(a: CPointer<BIGNUM>, n: Int32): Bool {
     return false
 }
 
-/*
+/**
  * Truncate a to n bits, n > a bits, a Keep unchanged.
  * 
  * @params a: CPointer<BIGNUM>
@@ -546,7 +546,7 @@ public func bnMaskBit(a: CPointer<BIGNUM>, n: Int32): Unit {
     }
 }
 
-/*
+/**
  * A is shifted 1 bit to the left, and the result is stored in r.
  * 
  * @params r: CPointer<BIGNUM>
@@ -558,7 +558,7 @@ public func bnLshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit {
     unsafe { BN_lshift1(r, a) } 
 }
 
-/*
+/**
  * A Shift 1 bit to the right, and the result is stored in r.
  * 
  * @params r: CPointer<BIGNUM>
@@ -570,7 +570,7 @@ public func bnRshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit {
     unsafe { BN_rshift1(r, a) } 
 }
 
-/*
+/**
  * A shifts n bits to the left, and the result is stored in r.
  * 
  * @params r: CPointer<BIGNUM>
@@ -585,7 +585,7 @@ public func bnLshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit {
     }
 }
 
-/*
+/**
  * A shifts n bits to the right, and the result is stored in r.
  * 
  * @params r: CPointer<BIGNUM>
@@ -598,4 +598,191 @@ public func bnRshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit {
     if(ret == 0) {
         throw CryptoException("Shift ${n} bit right failed!")
     }
+}
+
+/**
+ * Request a new context structure.
+ *
+ * @return CPointer<BN_CTX>
+ */
+public func bnCtxNew(): CPointer<BN_CTX> {    
+    return unsafe { BN_CTX_new() }
+}
+
+/**
+ * Release context structure.
+ * 
+ * @params c - CPointer<BN_CTX>
+ *
+ * @return Unit
+ */
+public func bnCtxFree(c: CPointer<BN_CTX>): Unit {    
+    unsafe { BN_CTX_free(c) }
+}
+
+/**
+ * product
+ * 
+ * @params r: CPointer<BIGNUM>  - product
+ * @params a: CPointer<BIGNUM> - bignum
+ * @params b: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {    
+    unsafe { BN_mul(r, a, b, ctx) }
+}
+
+/**
+ * Calculate the square of a, and store the value in r, r = a * a
+ * 
+ * @params r: CPointer<BIGNUM>  - square
+ * @params a: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {    
+    unsafe { BN_sqr(r, a, ctx) }
+}
+
+/**
+ * Calculate the quotient of a and d. The value is stored in dv, and the remainder is stored in rem. 
+ * dv = a/d rem = a% d
+ * 
+ * @params dv: CPointer<BIGNUM>  - merchant
+ * @params rem: CPointer<BIGNUM> - remainder
+ * @params m: CPointer<BIGNUM> - bignum
+ * @params d: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {    
+    unsafe { BN_div(dv, rem, m, d, ctx) }
+}
+
+/**
+ * Calculate the modulus of a and m, and if the result is less than 0, add m, and store the value in r, 
+ * r=((a % m) + m) % m
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params m: CPointer<BIGNUM> - bignum
+ * @params d: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnNnmod(r: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_nnmod(r, m, d, ctx) }
+}
+
+/**
+ * Calculate the sum of a and b, then model m, and store the value in r
+ *  r = (a + b) % m
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM>  - bignum
+ * @params b: CPointer<BIGNUM> - bignum
+ * @params m: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnModAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_mod_add(r, a, b, m, ctx) }
+}
+
+/**
+ * Calculate the difference between a and b, then model m, and store the value in r
+ * r = (a - b) % m
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM>  - bignum
+ * @params b: CPointer<BIGNUM> - bignum
+ * @params m: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnModSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_mod_sub(r, a, b, m, ctx) }
+}
+
+/**
+ * Calculate the product of a and b, then model m, store the value in r
+ * r = (a * b) % m
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM>  - bignum
+ * @params b: CPointer<BIGNUM> - bignum
+ * @params m: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnModMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_mod_mul(r, a, b, m, ctx) }
+}
+
+/**
+ * Calculate the square of a, then modulus m, and store the value in r
+ * r = (a * a) % m
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM>  - bignum
+ * @params m: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnModSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_mod_sqr(r, a, m, ctx) }
+}
+
+/**
+ * Calculate the power p of a, and store the value in r
+ * r = a^p
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM>  - bignum
+ * @params p: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_exp(r, a, p, ctx) }
+}
+
+/**
+ * Calculate the power p of a, then modulus m, and store the value in r
+ * r = (a ^ p) % m
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM>  - bignum
+ * @params p: CPointer<BIGNUM> - bignum
+ * @params m: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnModExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_mod_exp(r, a, p, m, ctx) }
+}
+
+/**
+ * Calculate the maximum common divisor of a and b, and store the value in r
+ * r = gcd(a,b)
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM>  - bignum
+ * @params b: CPointer<BIGNUM> - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnGcd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_gcd(r, a, b, ctx) }
 }

@@ -1574,6 +1574,142 @@ public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit
  */
 public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64
 
+/*
+ * 计算a与b的积，值储存在r中 r = a * b;
+ * 
+ * 参数 r: CPointer<BIGNUM>  - product
+ * 参数 a: CPointer<BIGNUM> - bignum
+ * 参数 b: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a的平方，值储存在r中,r = a * a;
+ * 
+ * 参数 r: CPointer<BIGNUM>  - square
+ * 参数 a: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a与d的商，值储存在dv中，余数储存在rem中, dv = a / d , rem = a % d
+ * 
+ * 参数 dv: CPointer<BIGNUM>  - merchant
+ * 参数 rem: CPointer<BIGNUM> - remainder
+ * 参数 m: CPointer<BIGNUM> - bignum
+ * 参数 d: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a与m的模，并且结果如果小于0，就加上m，值储存在r中, r = ( (a % m) + m) % m
+ * 
+ * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 m: CPointer<BIGNUM> - bignum
+ * 参数 d: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnNnmod(r: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a与b的和，再模m，值储存在r中, r = (a + b) % m
+ * 
+ * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 a: CPointer<BIGNUM>  - bignum
+ * 参数 b: CPointer<BIGNUM> - bignum
+ * 参数 m: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnModAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a与b的差，再模m，值储存在r中, r = (a - b) % m
+ * 
+ * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 a: CPointer<BIGNUM>  - bignum
+ * 参数 b: CPointer<BIGNUM> - bignum
+ * 参数 m: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnModSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a与b的积，再模m，值储存在r中,  r =(a * b) % m
+ * 
+ * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 a: CPointer<BIGNUM>  - bignum
+ * 参数 b: CPointer<BIGNUM> - bignum
+ * 参数 m: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnModMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a的平方，再模m，值储存在r中, r = (a * a) % m
+ * 
+ * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 a: CPointer<BIGNUM>  - bignum
+ * 参数 m: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnModSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a的p次方，值储存在r中, r = a^p
+ * 
+ * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 a: CPointer<BIGNUM>  - bignum
+ * 参数 p: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a的p次方，再模m，值储存在r中, r = (a ^ p) % m
+ * 
+ * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 a: CPointer<BIGNUM>  - bignum
+ * 参数 p: CPointer<BIGNUM> - bignum
+ * 参数 m: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnModExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
+/*
+ * 计算a与b的最大公约数，值储存在r中, r = gcd(a,b)
+ * 
+ * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 a: CPointer<BIGNUM>  - bignum
+ * 参数 b: CPointer<BIGNUM> - bignum
+ * 参数 ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * 返回值 Unit
+ */
+public func bnGcd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+
 ```
 
 #### 随机函数
@@ -1767,6 +1903,25 @@ public func bnLshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit
  * 返回 Unit
  */
 public func bnRshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit
+```
+#### 上下文结构
+
+```
+/*
+ * 申请一个新的上下文结构
+ *
+ * 返回值 CPointer<BN_CTX>
+ */
+public func bnCtxNew(): CPointer<BN_CTX>
+
+/*
+ * 释放上下文结构
+ * 
+ * 参数 c - CPointer<BN_CTX>
+ *
+ * 返回值 Unit
+ */
+public func bnCtxFree(c: CPointer<BN_CTX>): Unit
 ```
 
 #### 示例
