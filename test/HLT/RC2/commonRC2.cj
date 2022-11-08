@@ -18,12 +18,12 @@ function:验证加解密结果是否与预期字符串相等
     iv:偏移量
     expStr：预期加密/解密得到的字符串
 */
-public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888"):Int64{
+public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=RC2_BLOCK-1):Int64{
     var inside=arrayTo2Array(originStr.toUtf8Array(), bit)
     var ievc=iv.toUtf8Array()
     var target=ArrayList<UInt8>()
     for (i in inside){
-        rc2Ofb64Encrypt(i,out,key,ievc)
+        rc2Ofb64Encrypt(i,out,key,ievc,num)
         target.appendAll(out)
     }
     var tempEn=toHexString(Array<UInt8>(target))
@@ -33,12 +33,12 @@ public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     }
     return 0
 }
-public func ofb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888"):Int64{
+public func ofb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=RC2_BLOCK-1):Int64{
     var inside=arrayTo2Array(fromHexString(originStr).getOrThrow(), bit)
     var ievc=iv.toUtf8Array()
     var target=ArrayList<UInt8>()
     for (i in inside){
-        rc2Ofb64Encrypt(i,out,key,ievc)
+        rc2Ofb64Encrypt(i,out,key,ievc,num)
         target.appendAll(out)
     }
     var tempDe=String.fromUtf8(Array<UInt8>(target))
