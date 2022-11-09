@@ -284,7 +284,7 @@ pre
           </tr>
           <tr>
             <td class="headerName">Date:</td>
-            <td class="headerValue">2022-10-13 16:38:23</td>
+            <td class="headerValue">2022-11-09 09:35:18</td>
             <td></td>
             <td class="headerName">Lines:</td>
             <td class="headerTableEntry">19</td>
@@ -630,7 +630,7 @@ pre
 <td align="right" class="lineno"><pre>52</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    return cjSha512Update(c, data.toUtf8Array(), Int32(data.size))</pre></td>
+<td align="left" class="src coveredLine"><pre>    cjSha512Update(c, data.toUtf8Array(), Int32(data.size))</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>53</pre></td>
@@ -708,13 +708,13 @@ pre
 <td align="right" class="lineno"><pre>65</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if(md.size &lt; 64) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if(md.size != SHA512_DIGEST_LENGTH) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>66</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        throw CryptoException("sha512Final: The length of md is greater than or equal to ${SHA512_DIGEST_LENGTH}.")</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("The length of md should be ${SHA512_DIGEST_LENGTH}.")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>67</pre></td>
@@ -726,7 +726,7 @@ pre
 <td align="right" class="lineno"><pre>68</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    return cjSha512Final(md, c)</pre></td>
+<td align="left" class="src coveredLine"><pre>    cjSha512Final(md, c)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>69</pre></td>
@@ -828,13 +828,13 @@ pre
 <td align="right" class="lineno"><pre>85</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if(md.size &lt; 64) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if(md.size != SHA512_DIGEST_LENGTH) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>86</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        throw CryptoException("sha512: The length of md is greater than or equal to ${SHA512_DIGEST_LENGTH}.")</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("The length of md should be ${SHA512_DIGEST_LENGTH}.")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>87</pre></td>
@@ -846,7 +846,7 @@ pre
 <td align="right" class="lineno"><pre>88</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    return cjSha512(data, Int32(data.size), md)</pre></td>
+<td align="left" class="src coveredLine"><pre>    cjSha512(data, Int32(data.size), md)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>89</pre></td>
