@@ -284,12 +284,12 @@ pre
           </tr>
           <tr>
             <td class="headerName">Date:</td>
-            <td class="headerValue">2022-10-13 16:38:23</td>
+            <td class="headerValue">2022-11-09 09:35:18</td>
             <td></td>
             <td class="headerName">Lines:</td>
+            <td class="headerTableEntry">14</td>
             <td class="headerTableEntry">15</td>
-            <td class="headerTableEntry">15</td>
-            <td class="headerTableEntry" style="background-color:LightGreen">100.0 %</td>
+            <td class="headerTableEntry" style="background-color:LightGreen">93.3 %</td>
           </tr>
           <tr>
             <td class="headerName">Legend:</td>
@@ -666,7 +666,7 @@ pre
 <td align="right" class="lineno"><pre>58</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    return cjRc4SetKey(key, Int32(data.size), data)</pre></td>
+<td align="left" class="src coveredLine"><pre>    cjRc4SetKey(key, Int32(data.size), data)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>59</pre></td>
@@ -779,8 +779,8 @@ pre
 <tr>
 <td align="right" class="lineno"><pre>77</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        throw CryptoException("Please set the key first.")</pre></td>
+<td align="center" class="linecount uncoveredLine"><pre>N</pre></td>
+<td align="left" class="src uncoveredLine"><pre>        throw CryptoException("Please set the key first.")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>78</pre></td>
@@ -792,7 +792,7 @@ pre
 <td align="right" class="lineno"><pre>79</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    return cjRc4(key, Int32(indata.size), indata, outdata)</pre></td>
+<td align="left" class="src coveredLine"><pre>    cjRc4(key, Int32(indata.size), indata, outdata)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>80</pre></td>

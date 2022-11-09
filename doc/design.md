@@ -240,19 +240,87 @@ SHA-1（英语：Secure Hash Algorithm 1，中文名：安全散列算法）是�
 
 ###### 5.6.3 接口设计
 
-💡 主要函数
+💡 初始化函数
 
-| 成员函数    | 参数                                                         | 返回值 | 备注                                 |
-| ----------- | ------------------------------------------------------------ | ------ | ------------------------------------ |
-| bnNew      | / | CPointer&lt; BIGNUM&gt;   | 创建一个空的大数对象。                |
-| bnSetWord      | a: CPointer&lt; BIGNUM&gt; <br />  w: UInt64| Unit  | 将整数设置给大数对象                 |
-| bnAdd      | r: CPointer&lt; BIGNUM&gt; <br />  a: CPointer&lt; BIGNUM&gt; <br />  b: CPointer&lt; BIGNUM&gt;  | Unit  | 对大数执行整数加法操作                 |
-| bnGetWord | a: CPointer&lt; BIGNUM&gt;   | UInt64  | 从大数中提取整数 |
-| bnFree       | a: CPointer&lt; BIGNUM&gt;   | Unit | 释放大数对象，每个创建的大数对象都需要释放  |
-| bnRand       | rnd: CPointer&lt; BIGNUM&gt; <br /> bits：Int32<br /> top：Int32<br /> bottom：Int32  | Unit  | 生成指定位的强随机大数                      |
-| bnRandRange  | rnd: CPointer&lt; BIGNUM&gt; <br /> range: CPointer&lt; BIGNUM&gt;   | Unit  | 生成0 ~ range范围的大数      |
-| bnCmp       |a: CPointer&lt; BIGNUM&gt; <br /> b: CPointer&lt; BIGNUM&gt;                                     | Bool  | 比较两个大数。                       |
-| bnBn2dec       |a: CPointer&lt; BIGNUM&gt;  | String  | 从大数提取10进制字符串。                       |
+| 成员函数    | 参数 | 返回值 | 备注  |
+| ----------- | --- | ------ | ----- |
+| bnNew  | / | CPointer&lt; BIGNUM&gt;| 创建一个空的大数对象。|
+| bnClear  | a: CPointer&lt;BIGNUM&gt; |/| 将 a 中所有项均赋值为 0，但是内存并没有释放。|
+| bnFree  | a: CPointer&lt;BIGNUM&gt; | /| 释放大数对象，每个创建的大数对象都需要释放。|
+| bnClearFree  | a: CPointer&lt;BIGNUM&gt; | /| 相当与将 bnFree 和 bnClear 综合，要不就赋值 0，要不就释放空间。|
+
+💡 计算类函数
+
+| 成员函数    | 参数 | 返回值 | 备注  |
+| ----------- | --- | ------ | ----- |
+| bnSetWord  | a: CPointer&lt;BIGNUM&gt;<br> w: UInt64 | /| 将整数设置给大数对象。|
+| bnGetWord  | a: CPointer&lt;BIGNUM&gt; | UInt64| 从大数中提取整数。|
+| bnCmp  |a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt;  |Int32 |比较两个大数 |
+| bnBn2dec  | a: CPointer&lt;BIGNUM&gt; |String |从大数提取 10 进制字符串。 |
+| bnCopy  | a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt; | CPointer&lt;BIGNUM&gt;| 将 b 复制给 a ，正确返回 a。 |
+| bnDup  | a: CPointer&lt;BIGNUM&gt; | CPointer&lt;BIGNUM&gt;|新建一个 BIGNUM 结构，将 a 复制给新建结构返回。 |
+| bnSwap  |a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt;  | /|交换 a，b。 |
+| bnNumBits  | a: CPointer&lt;BIGNUM&gt; | Int32| 返回 a 占用的比特数。|
+| bnNumBitsWord  | a: UInt64 |Int32 |他返回有意义比特的位数，例如 0x00000111 为 9。 |
+| bnValueOne  | / | CPointer&lt;BIGNUM&gt;|返回一个为 1 的大数。 |
+| bnUcmp  | a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt; |Int32 |判断 a 与 b 的绝对值是否相等。 |
+| bnIsZero  |a: CPointer&lt;BIGNUM&gt;  | Bool|判断 a 是不是为 0。 |
+|bnIsOne   |a: CPointer&lt;BIGNUM&gt;  |Bool | 判断 a 是不是 1。|
+|bnIsWord   | a: CPointer&lt;BIGNUM&gt;<br> w: UInt64 |Bool |判断 a 是不是值 w。 |
+| bnAdd  |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt;  |/ |对大数执行整数加法操作。 |
+| bnIsOdd  |a: CPointer&lt;BIGNUM&gt;  |Bool |判断a是不是一个奇数 |
+| bnSub  | r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt; | /| 计算a与b的差，值储存在r中<br> r = a - b|
+|bnAddWord   |a: CPointer&lt;BIGNUM&gt;<br> w: UInt64  | /|大数 a 加上 w，值储存在 a 中，a = a + w |
+| bnSubWord  |a: CPointer&lt;BIGNUM&gt;<br> w: UInt64  |/ | 大数 a 减去 w，值储存在 a 中，a = a - w|
+| bnMulWord  | a: CPointer&lt;BIGNUM&gt;<br> w: UInt64 | /| 大数 a 乘以 w，值储存在 a 中，a = a * w |
+| bnDivWord  | a: CPointer&lt;BIGNUM&gt;<br> w: UInt64 |/ |大数 a 除以 w，值储存在 a 中，返回余数 a = a / w |
+| bnModWord  | a: CPointer&lt;BIGNUM&gt;<br> w: UInt64 | /|大数 a 模 w，返回余数 |
+|bnMul   |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; |/ |计算a与b的积，值储存在r中 r = a * b |
+|bnSqr  |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt;| /| 计算a的平方，值储存在r中，r = a * a|
+|bnDiv   |dv: CPointer&lt;BIGNUM&gt;<br> rem: CPointer&lt;BIGNUM&gt;<br> m: CPointer&lt;BIGNUM&gt;<br> d: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; |/ |计算a与d的商，值储存在dv中， rem = a % d |
+|bnNnmod   |r: CPointer&lt;BIGNUM&gt;<br> m: CPointer&lt;BIGNUM&gt;<br> d: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; |/ | 计算a与m的模，并且结果如果小于0，就加上m，值储存在r中， r = ( (a % m) + m) % m|
+|bnModAdd   |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt;<br> m: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; | /|计算a与b的和，再模m，值储存在r中， r = (a + b) % m |
+| bnModSub  |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt;<br> m: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; |/ |计算a与b的差，再模m，值储存在r中， r = (a - b) % m |
+|bnModMul   |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt;<br> m: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; |/ |计算a与b的积，再模m，值储存在r中，  r =(a * b) % m|
+|bnModSqr   |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> m: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; | /|计算a的平方，再模m，值储存在r中， r = (a * a) % m |
+|bnExp   |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> p: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; |/ |计算a的p次方，值储存在r中， r = a^p |
+| bnModExp  |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> p: CPointer&lt;BIGNUM&gt;<br> m: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt; |/|计算a的p次方，再模m，值储存在r中， r = (a ^ p) % m |
+|bnGcd   | r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> b: CPointer&lt;BIGNUM&gt;<br> ctx: CPointer&lt;BN_CTX&gt;|/ | 计算a与b的最大公约数，值储存在r中， r = gcd(a，b)|
+
+💡 随机函数
+
+| 成员函数    | 参数 | 返回值 | 备注  |
+| ----------- | --- | ------ | ----- |
+|bnRand |rnd: CPointer&lt;BIGNUM&gt;&lt;br&gt; bits: Int32&lt;br&gt; top: Int32&lt;br&gt; bottom: Int32  | / |生成指定位的强随机大数。  |
+|bnRandRange  |rnd: CPointer&lt;BIGNUM&gt;&lt;br&gt; range: CPointer&lt;BIGNUM&gt;  | / |生成0 ~ range范围的大数  |
+|bnPseudoRand | rnd: CPointer&lt;BIGNUM&gt;&lt;br&gt; bits: Int32&lt;br&gt; top: Int32&lt;br&gt; bottom: Int32 | / | 产生一个伪随机数。 |
+|bnPseudoRandRange  |rnd: CPointer&lt;BIGNUM&gt;&lt;br&gt; range: CPointer&lt;BIGNUM&gt; | / | 生成0 ~ range范围的大数 |
+
+💡 与 字符/位 相关的函数
+
+| 成员函数    | 参数 | 返回值 | 备注  |
+| ----------- | --- | ------ | ----- |
+| bnBn2bin  | a: CPointer&lt;BIGNUM&gt;  | (String，Int32)  | 将 |a| 转化为二进制返回，并返回它的长度  |
+| bnBin2bin  |s: String<br> len: Int32<br> ret: CPointer&lt;BIGNUM&gt;   | /  |  将 s 中前 len 位的正整数转化为大数存在 ret |   
+|bnBn2hex   | a: CPointer&lt;BIGNUM&gt;  | String  |  将大数转化为十六进制的字符串返回 |
+| bnHex2bn  | a: CPointer&lt;BIGNUM&gt;<br> str: String  | /  |  将十六进制字符串转换为大数 |
+|bnDec2bn   | a: CPointer&lt;BIGNUM&gt;<br> str: String  | /  | 将十进制字符串转换为大数  |
+| bnSetBit  |a: CPointer&lt;BIGNUM&gt;<br> n: Int32   | /  |  将a中的第n位设置为1，假如a小于n位将扩展 |
+| bnClearBit  | a: CPointer&lt;BIGNUM&gt;<br> n: Int32  | /  | 将 a 中的第 n 为设置为 0，假如 a 小于 n 位，a 保持不变 |
+| bnIsBit  | a: CPointer&lt;BIGNUM&gt;<br> n: Int32  | Bool  |测试a中的第n位是否已经设置   |
+|bnMaskBit   |a: CPointer&lt;BIGNUM&gt;<br> n: Int32   |/   |  将a截断至n位，假如a小于n位将出错 |
+|  bnLshift1 | r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;  | /  | a左移1位，结果存于r  |
+|bnRshift1  |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;   | /  | a右移1位，结果存于r  |
+|bnLshift   |r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> n: Int32  |  / | a左移n位，结果存于r  |
+| bnRshift  | r: CPointer&lt;BIGNUM&gt;<br> a: CPointer&lt;BIGNUM&gt;<br> n: Int32  | /  |  a右移n位，结果存于r |
+
+💡 上下文结构
+
+| 成员函数    | 参数 | 返回值 | 备注  |
+| ----------- | --- | ------ | ----- |
+| bnCtxNew  | /  |  CPointer&lt;BN_CTX&gt;  | 申请一个新的上下文结构   |
+| bnCtxFree  | c: CPointer&lt;BN_CTX&gt;  |  /  |  释放上下文结构  |
+
 
 ##### 5.7 DSA 
 
