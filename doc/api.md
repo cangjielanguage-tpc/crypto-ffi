@@ -1954,3 +1954,168 @@ main() {
 }
 ```
 
+## HMAC 库
+
+### 介绍
+HMAC 是密钥相关的 哈希运算消息认证码（Hash-based Message Authentication Code），HMAC 运算利用 哈希算法 (SHA1、SHA224、SHA256、SHA384、SHA512、MD5)，以 一个密钥 和 一个消息 为输入，生成一个 消息摘要 作为 输出。
+
+### 主要接口
+
+#### enum AlgorithmType
+
+HMAC 摘要类型
+
+```cangjie
+public enum AlgorithmType <: ToString{
+    | SHA1		
+    | SHA224		
+    | SHA256		
+    | SHA384		
+    | SHA512	
+    | MD5
+
+    /*
+     * 获取各类型摘要计算后值
+     *
+     * 返回值 Int32 - 返回各个类型的摘要计算值
+     */
+    public func getBits(): Int32
+}
+```
+#### class HMACCJ
+
+```
+public class HMACCJ {
+
+    /*
+     * 初始化 HMACCJ
+     */
+    public init()
+
+    /*
+     * hmac 摘要计算初始化
+     * 
+     * 参数 key - 密钥
+     * 参数 algorithm - 摘要类型
+     *
+     * 返回值 Unit 
+     */
+    public func hmacInit(key: Array<UInt8>, algorithm: AlgorithmType): Unit
+
+    /*
+     * 进行摘要计算，该函数可运行多次，对多个数据摘要
+     * 
+     * 参数 data - 需要做 HMAC 运算的数据
+     *
+     * 返回值 Unit 
+     */
+    public func hmacUpdate(data: Array<UInt8>): Unit
+
+    /*
+     * 进行摘要计算，配合 hmacInit、 hmacUpdate 一起使用
+     * 
+     * 参数 md - 存放 HMAC 值
+     *
+     * 返回值 Unit 
+     */
+    public func hmacFinal(md: Array<UInt8>): Unit
+
+}
+```
+
+#### func hmac
+
+```cangjie
+    /*
+     * 总的摘要算法
+     * 
+     * 参数 algorithm - 摘要类型
+     * 参数 key - 密钥
+     * 参数 data - 需要做 HMAC 运算的数据
+     * 参数 md - 存放 HMAC 值
+     *
+     * 返回值 Unit
+     */
+    public func hmac(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, md: Array<UInt8>): Unit
+```
+
+### 示例
+
+#### hmac 使用
+
+代码如下：
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import hmaccj.*
+from encoding import hex.*
+
+main() { 
+    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var key: Array<UInt8> = "test1280".toUtf8Array()
+    var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
+    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
+
+    hmac(algorithm, key, data, md)
+
+    if(toHexString(md) != "5539dccd74dffdb0c671cc88c930bc25") {
+        return -1
+    }
+    return 0
+}
+```
+
+运行结果如下：
+
+```cangjie
+0
+```
+#### HMACCJ 使用
+
+代码如下：
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import hmaccj.*
+from encoding import hex.*
+from std import collection.*
+
+main() { 
+    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var key: Array<UInt8> = "test1280".toUtf8Array()
+    var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
+    var resArr: ArrayList<String> = ArrayList<String>()
+    let arr: Array<AlgorithmType> = [AlgorithmType.SHA1, AlgorithmType.SHA224, AlgorithmType.SHA256, AlgorithmType.SHA384, AlgorithmType.SHA512, AlgorithmType.MD5]
+    for(i in 0..arr.size) {
+       var res = hmacFunc(arr[i], key, data, arr[i].getBits()) 
+       resArr.append(res)
+    }
+    
+    //println(resArr)
+    let ret: Array<String> = ["e665c280cf27dacd1f1b6b053cb307f32ee32fd0", "e72c400c02606686be2a8f7b75dd30234944ba55d7ac60953e848609", "b75ddc670bb8c75296d3207bfa8549df81ba3ef33500593c9d644a03dbcc1e0d", "809f4653a5cc87ac82eaf3b95d7351406034198c13353b6c6cab8878c3ea2f1c607d5593b635e2d9718e95ba900f2939", "44f986af4ca102bfa133e7135994173e120399078e4fdbf2363c4ac975cc3ff67cbe235c7e3667a6120827118dc3ac8e54c949d7f6fdacc704cdf86b1c13a530", "5539dccd74dffdb0c671cc88c930bc25"]
+    if(resArr.toArray() != ret) {
+        return -1
+    }
+    return 0
+}
+
+func hmacFunc(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, len: Int32): String {
+    var md: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
+    let hmac = HMACCJ()
+    hmac.hmacInit(key, algorithm)
+    hmac.hmacUpdate(data)
+    hmac.hmacFinal(md)
+    return toHexString(md)
+}
+
+```
+
+运行结果如下：
+
+```cangjie
+0
+```

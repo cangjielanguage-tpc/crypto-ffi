@@ -427,15 +427,32 @@ HMAC 是密钥相关的 哈希运算消息认证码（Hash-based Message Authent
 
 ###### 5.9.3 接口设计
 
-💡 EVPMD
+💡 enum AlgorithmType
+
+```
+| SHA1		
+| SHA224		
+| SHA256		
+| SHA384		
+| SHA512	
+| MD5
+```
 
 | 成员函数 | 参数 | 返回值 | 备注         |
 | -------- | ---- | ------ | ------------ |
-| ini      | /    | /      | 初始化 EVPMD |
+| toString      | /    | String      | 转化为 string |
+| getBits      | /    | Int32      | 获取各摘要类型加密后位数 |
 
-💡  主要函数
+💡  主要类 HMACCJ
 
 | 主要函数 | 参数                                                         | 返回值       | 备注 |
 | -------- | ------------------------------------------------------------ | ------------ | ---- |
-| hmac     | evp_md：EVP_MD<br />key：Array<UInt8>key_len：Int32<br />data：Array<UInt8><br />data_len：Int32<br />md：Array<UInt8><br />md_len：UInt32 | Array<UInt8> |  加密    |
+| init     | / |  /|  初始化 HMACCJ    |
+| hmacInit   | key: Array&lt;UInt8&gt;<br> algorithm: AlgorithmType|  /|  hmac 摘要计算初始化    |
+|hmacUpdate|data: Array&lt;UInt8&gt;|/|进行摘要计算，该函数可运行多次，对多个数据摘要|
+|hmacFinal|md: Array&lt;UInt8&gt;|/|进行摘要计算，配合 hmacInit、 hmacUpdate 一起使用|
 
+💡  主要函数 hmac
+| 主要函数 | 参数                                                         | 返回值       | 备注 |
+| -------- | ------------------------------------------------------------ | ------------ | ---- |
+| hmac     | algorithm: AlgorithmType<br> key: Array&lt;UInt8&gt;<br> data: Array&lt;UInt8&gt;<br> md: Array&lt;UInt8&gt; |  /|  总的摘要算法  |
