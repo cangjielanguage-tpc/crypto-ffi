@@ -1,0 +1,376 @@
+/*
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/**
+ * @file
+ * This file is dsa.
+ */
+package dsacj
+
+from cryptocj import utils.*
+
+/**
+ * DSA signature verification type
+ *
+ * @since 0.34.3
+ */
+public enum DsaTypeId {
+    | NID_md5
+    | NID_sha1
+    | NID_sha256
+    | NID_sha384
+    | NID_sha512
+    | NID_md5_sha1
+    | NULL
+
+    /*
+     * Get various types of values
+     *
+     * @return Int32 - Returns values of each type
+     */
+    public func getNum(): Int32 {
+        match (this) {
+            case NID_md5 => 4
+            case NID_sha1 => 64
+            case NID_sha256 => 672
+            case NID_sha384 => 673
+            case NID_sha512 => 674
+            case NID_md5_sha1 => 114
+            case NULL => 0
+        }
+    }
+}
+
+/**
+ * Signature structure
+ *
+ * @since 0.34.3
+ */
+public class DSASIG {
+    let r: UInt64
+
+    /*
+     * initialization DSASIG
+     */
+    public init() {
+        this.r = 0
+    }
+
+    /*
+     * initialization DSASIG
+     * 
+     * @params r - DSASIG 值
+     */
+    public init(r: UInt64) {
+        this.r = r
+    } 
+
+    /*
+     * Get DSASIG value
+     *
+     * @return UInt64 
+     */
+    public func getDsaSign(): UInt64 {
+        this.r
+    }
+}
+
+/**
+ * DSA structure
+ *
+ * @since 0.34.3
+ */
+public class DSA {
+    let dsa: UInt64
+
+    /*
+     * Initialize DSA
+     */
+    public init() {
+        this.dsa = 0
+    }
+
+    /*
+     * Initialize DSA
+     * 
+     * @params d - DSA 值
+     */
+    public init(d: UInt64) {
+        this.dsa = d
+    }
+
+    /*
+     * Get DSA value
+     *
+     * @return UInt64 
+     */
+    public func getDsa(): UInt64 {
+        this.dsa
+    }
+}
+
+/*
+ * Generate a DSA data structure
+ *
+ * @return DSA
+ */
+public func dsaNew(): DSA {  
+    let ret = unsafe { DSA_new_c()}
+    return DSA(ret)
+}
+
+/*
+ * Release DSA data structure
+ * 
+ * @params dsa - DSA
+ *
+ * @return Unit
+ */
+public func dsaFree(dsa: DSA): Unit {
+    unsafe { DSA_free_c(dsa.getDsa()) }
+}
+
+/*
+ * Generate Key Parameters
+ * 
+ * @params dsa - DSA
+ * @params bits - bits 512 ~ 1024 , bits % 64 = 0 
+ *
+ * @return Unit
+ */
+public func dsaGenerateParameters(dsa: DSA, bits: Int32): Unit {
+    if(bits < 512 || bits > 1024 || (bits % 64 != 0)) {
+        throw CryptoException("Bits are between 512 and 1024 and are multiples of 64.")
+    }
+    let ret = unsafe { DSA_generate_parameters_ex_c(dsa.getDsa(), bits) }
+}
+
+/*
+ * Generate public and private keys according to key parameters
+ * 
+ * @params dsa - DSA
+ *
+ * @return Unit
+ */
+public func dsaGenerateKey(dsa: DSA): Unit {
+    unsafe { DSA_generate_key_c(dsa.getDsa()) }
+}
+
+/*
+ * DSA signature
+ * 
+ * @params types - Dsa signature type
+ * @params dgst - Signature data
+ * @params sig - Signature value buffer
+ * @params dsa - DSA
+ *
+ * @return Array<UInt8> - Actual value after signing, dsaVerify params
+ *        UInt32 - Length after signature, dsaVerify params
+ */
+public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: Array<UInt8>, dsa: DSA): (Array<UInt8>, UInt32) {
+    if(dgst.size <= 0) {
+        throw CryptoException("The dgst cannot be empty!")
+    }
+    let size: Int32 = dsaSize(dsa)
+    if(sig.size != Int64(size)) {
+        throw CryptoException("The sig length should be ${size}")
+    }
+    let (ret, sigbuf, siglen) = cjDsaSign(types.getNum(), dgst, sig, 0, dsa.getDsa()) 
+    if(ret != 1) {
+        dsaFree(dsa)
+        throw CryptoException("Sign error!")
+    }
+    return (sigbuf, siglen)
+}
+
+/*
+ * DSA validation
+ * 
+ * @params types - The dsa verification type is consistent with the signature type
+ * @params dgst - Signature data
+ * @params sigbuf - Value after signing --> dsaSign return
+ * @params siglen - Signature value length --> dsaSign return
+ * @params dsa - DSA
+ *
+ * @return Int32
+ */
+public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: Array<UInt8>, siglen: Int32, dsa: DSA): Int32 {
+    if(dgst.size <= 0) {
+        throw CryptoException(" The dgst cannot be empty!")
+    }
+    if(sigbuf.size <= 0) {
+        throw CryptoException("sigbuf should be the value after dsaSign!")
+    }
+    if(siglen <= 0) {
+        throw CryptoException("Siglen should be the value after dsaSign!")
+    }
+    if(dsaPrint(dsa) == 0) {
+        dsaFree(dsa)
+        throw CryptoException("Invalid public key!")
+    }
+    let ret = cjDsaVerify(types.getNum(), dgst, Int32(dgst.size), sigbuf, siglen, dsa.getDsa()) 
+    if(ret != 1) {
+        dsaFree(dsa)
+        throw CryptoException("Verify error!")
+    }
+    return ret
+}
+
+/*
+ * Get the number of bytes of DSA key length
+ * 
+ * @params dsa - DSA
+ *
+ * @return Int32
+ */
+public func dsaSize(dsa: DSA): Int32 {
+    return unsafe { DSA_size_c(dsa.getDsa()) }
+}
+
+/*
+ * Output DSA key and related parameters
+ * 
+ * @params dsa - DSA
+*
+ * @return Int32 - success 1,error 0
+ */
+public func dsaPrint(dsa: DSA): Int32 {
+    return unsafe { DSA_print_fp_c(dsa.getDsa())}
+}
+
+/*
+ * Generate DSA public key pem file
+ * 
+ * @params pub_key_fn - File Path
+ * @params dsa - DSA
+ * @params isPrint - Whether to print key information
+ *
+ * @return Unit
+ */
+public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
+    if(pub_key_fn.size <= 0) {
+        throw CryptoException("Please provide the path of DSA public key file!")
+    }
+    let ret = unsafe { PEM_write_bio_DSAPublicKey_c(CString(pub_key_fn), dsa.getDsa(), isPrint)}
+    if(ret != 1) {
+        throw CryptoException("DSA public key file generation failed!")
+    }
+}
+
+/*
+ * Generate DSA private key pem file
+ * 
+ * @params pub_key_fn - File Path
+ * @params dsa - DSA
+ * @params isPrint - Whether to print key information
+ *
+ * @return Unit
+ */
+public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
+    if(pub_key_fn.size <= 0) {
+        throw CryptoException("Please provide the path of DSA private key file!")
+    }
+    let ret = unsafe { PEM_write_bio_DSAPrivateKey_c(CString(pub_key_fn), dsa.getDsa(), isPrint)}
+    if(ret != 1) {
+        throw CryptoException("DSA private key file generation failed!")
+    }
+}
+
+/*
+ * Generate DSA key parameter pem file
+ * 
+ * @params pub_key_fn - File Path
+ * @params dsa - DSA
+ * @params isPrint - Whether to print key information
+ *
+ * @return Unit
+ */
+public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
+    if(pub_key_fn.size <= 0) {
+        throw CryptoException("Please provide the path of DSA key parameter file!")
+    }
+    let ret = unsafe { PEM_write_bio_DSAparams_c(CString(pub_key_fn), dsa.getDsa(), isPrint)}
+    if(ret != 1) {
+        throw CryptoException("DSA key parameter file generation failed!")
+    }
+}
+
+/*
+ * Read DSA private key from private key file
+ * 
+ * @params pri_key_fn - File Path
+ * @params isPrint - Whether to print key information
+ *
+ * @return DSA
+ */
+public func pemReadDsaPri(pri_key_fn: String, isPrint: Bool): DSA {
+    if(pri_key_fn.size <= 0) {
+        throw CryptoException("Please provide the path of DSA private key file!")
+    }
+    let ret = unsafe { PEM_read_bio_DSAPrivateKey_c(CString(pri_key_fn), isPrint)}
+    return DSA(ret)
+}
+
+/*
+ * Read DSA public key from public key file
+ * 
+ * @params pub_key_fn - File Path
+ * @params isPrint - Whether to print key information
+ *
+ * @return DSA
+ */
+public func pemReadDsaPub(pub_key_fn: String, isPrint: Bool): DSA {
+    if(pub_key_fn.size <= 0) {
+        throw CryptoException("Please provide the path of DSA public key file!")
+    }
+    let ret = unsafe { PEM_read_bio_DSA_PUBKEY_c(CString(pub_key_fn), isPrint)}
+    return DSA(ret)
+}
+
+/*
+ * DSA DSA Digital Signature
+ * 
+ * @params dgst - Signature data
+ * @params pri_key_fn - File Path
+ * @params isPrint - Whether to print key information
+ *
+ * @return DSA
+ */
+public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String, isPrint: Bool): DSASIG {
+    if(dgst.size <= 0) {
+        throw CryptoException("The dgst cannot be empty!")
+    }
+    if(pri_key_fn.size <= 0) {
+        throw CryptoException("Please provide the path of DSA private key file!")
+    }
+    let ret: UInt64 = unsafe { cjDsaDoSign(dgst, Int32(dgst.size), pri_key_fn, isPrint)}
+    if(ret == 0) {
+        throw CryptoException("Invalid dsa private key file!")
+    }
+    return DSASIG(ret)
+}
+
+/*
+ * DSA digital signature verification
+ * 
+ * @params dgst - Signature data
+ * @params sig - Signature structure (taken from the returned value of dsaDoSign)
+ * @params pub_key_fn - File Path
+ * @params isPrint - Whether to print key information
+ *
+ * @return DSA
+ */
+public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isPrint: Bool): Int32 {
+    if(dgst.size <= 0) {
+        throw CryptoException("The dgst cannot be empty!")
+    }
+    if(pub_key_fn.size <= 0) {
+        throw CryptoException("Please provide the path of DSA public key file!")
+    }
+    let ret = unsafe { cjDsaDoVerify(dgst, Int32(dgst.size), sig.getDsaSign(), pub_key_fn, isPrint)}
+    if(ret != 1) {
+        throw CryptoException("Verify error!")
+    }
+    return ret
+}

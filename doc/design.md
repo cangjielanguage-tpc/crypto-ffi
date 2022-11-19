@@ -330,26 +330,65 @@ DSA 算法是一种公钥算法。 DES算法为密码体制中的对称密码体
 
 ###### 5.7.2 特性
 
-实现签名功能
+实现签名验证功能
 
 ###### 5.7.3 接口设计
 
+💡 AlgorithmType
+
+```
+public enum AlgorithmType <: ToString{
+    | NID_md5
+    | NID_sha1
+    | NID_sha256
+    | NID_sha384
+    | NID_sha512
+    | NID_md5_sha1
+    | NULL
+
+    /*
+     * 获取各类型值
+     *
+     * 返回值 Int32 - 返回各个类型的值
+     */
+    public func getNum(): Int32
+}
+```
+💡 DSASIG
+
+| 成员函数 | 参数|返回值   | 备注               |
+| -------- | ------|--- | ------------------ |
+| init  |  | |初始化 DSASIG |
+| init  | r: UInt64 | |初始化 DSASIG |
+| getDsaSign  |  | UInt64|获取 DSASIG 值 |
+
 💡 DSA
 
-| 成员变量 | 类型   | 备注               |
-| -------- | ------ | ------------------ |
-| address  | UInt64 | 用于存放结构体地址 |
+| 成员函数 | 参数|返回值   | 备注               |
+| -------- | ------|--- | ------------------ |
+| init  |  | |初始化 DSA |
+| init  | d: UInt64 | |初始化 DSA |
+| getDsa  |  | UInt64|获取 DSA 值 |
 
-💡 主要函数
+💡 DSA 主要函数
 
-| 主要函数                | 参数                                                         | 返回值 | 备注                   |
-| ----------------------- | ------------------------------------------------------------ | ------ | ---------------------- |
-| dsaNew                  | /                                                            | DSA    | 生成一个DSA数据结构    |
-| dsaFree                 | r：DSA                                                       | /      | 释放DSA数据结构        |
-| dsaGenerateParametersEx | dsa：DSA<br />bits：Int32<br />seed：Array<UInt8><br />seed_len：Int32<br />counter_ret：Int32<br />h_ret：UInt64<br />cb：BN_GENCB | /      | 生成密钥参数           |
-| dsaGenerateKey          | a: DSA                                                       | /      | 根据密钥参数生成公私钥 |
-| DSA_sign                | type: Int32<br />dgst：Array<UInt8><br />dlen：Int32<br />sig：Array<UInt8><br />siglen：UInt32<br />dsa：DSA | /      | DSA签名                |
-| DSA_verify              | type: Int32<br />dgst：Array<UInt8><br />dgst_len：Int32<br />sigbuf：Array<UInt8><br />siglen：UInt32<br />dsa：DSA | /      | 签名验证               |
+| 主要函数  | 参数   | 返回值 | 备注     |
+| ---- | ---------- | ------ | -------- |
+| dsaNew                  |    |DSA | 生成一个DSA数据结构  |
+| dsaFree                 |  dsa: DSA       |      |   释放DSA数据结构。    |
+| dsaGenerateParameters | dsa: DSA<br> bits: Int32 |     |    生成密钥参数。        |
+| dsaGenerateKey          | dsa: DSA |       | 根据密钥参数生成公私钥。|
+| dsaSign                |types: DsaTypeId<br> dgst: Array&lt;UInt8&gt;<br> sig: Array&lt;UInt8&gt;<br> dsa: DSA  |      |     DSA签名         |
+| dsaVerify  |types: DsaTypeId<br> dgst: Array&lt;UInt8&gt;<br> sigbuf: Array&lt;UInt8&gt;<br> siglen: Int32<br> dsa: DSA  | Int32     |    DSA 验证          |
+| dsaSize  |dsa: DSA  |  Int32    |    获取DSA密钥长度的字节数。          |
+| dsaPrint  |dsa: DSA  | Int32     |     将 DSA 密钥及相关参数输出         |
+| pemWriteDsaPub |pub_key_fn: String<br> dsa: DSA<br> isPrint: Bool  |      |  生成 DSA 公钥 pem 文件            |
+| pemWriteDsaPri |pub_key_fn: String<br> dsa: DSA<br> isPrint: Bool  |      |  生成 DSA 私钥 pem 文件            |
+| pemWriteDsaPara |pub_key_fn: String<br> dsa: DSA<br> isPrint: Bool  |      |  生成 DSA 密钥参数 pem 文件            |
+| pemReadDsaPri|  pri_key_fn: String<br> isPrint: Bool |DSA |       | 从 私钥文件读取 DSA 私钥|
+| pemReadDsaPub  |pub_key_fn: String<br> isPrint: Bool  |DSA      |      从公钥文件读取 DSA 公钥        |
+| dsaDoSign  |dgst: Array&lt;UInt8&gt;<br> pri_key_fn: String<br> isPrint: Bool  | DSASIG     |   DSA 数字签名           |
+| dsaDoVerify |dgst: Array&lt;UInt8&gt;<br> sig: DSASIG<br> pub_key_fn: String<br> isPrint: Bool  | Int32     |  DSA 数字签名验证            |
 
 ##### 5.8 EC 
 

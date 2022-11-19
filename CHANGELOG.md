@@ -6,3 +6,6 @@
 - 新增 AES 的 CFB128、CFB1、CFB8、OFB128、IGE、BIIGE、WRAP、UNWRAP 加解密
 #### V0.0.4
 - 新增 BIGNUM 计算类、随机数类、位运算、上下文函数
+#### V0.0.5
+- HMAC 摘要算法
+- DSA 签名验证
