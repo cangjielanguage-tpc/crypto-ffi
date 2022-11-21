@@ -2119,3 +2119,348 @@ func hmacFunc(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, l
 ```cangjie
 0
 ```
+
+## DSA 库
+
+### 介绍
+DSA使用公开密钥，为接受者验证数据的完整性，也可用于由第三方去确定签名和所签数据的真实性。
+
+### 主要接口
+
+#### enum DsaTypeId
+
+DSA 签名验证类型
+
+```cangjie
+public enum AlgorithmType <: ToString{
+    | NID_md5
+    | NID_sha1
+    | NID_sha256
+    | NID_sha384
+    | NID_sha512
+    | NID_md5_sha1
+    | NULL
+
+    /*
+     * 获取各类型值
+     *
+     * 返回值 Int32 - 返回各个类型的值
+     */
+    public func getNum(): Int32
+}
+```
+#### class DSASIG
+
+签名结构
+
+```
+public class DSASIG {
+
+    /*
+     * 初始化 DSASIG
+     */
+    public init()
+
+    /*
+     * 初始化 DSASIG
+     * 
+     * 参数 r - DSASIG 值
+     */
+    public init(r: UInt64)
+
+    /*
+     * 获取 DSASIG 值
+     *
+     * 返回值 UInt64 
+     */
+    public func getDsaSign(): UInt64
+}
+```
+
+#### class DSA
+
+DSA 数据结构
+
+```
+public class DSA {
+
+    /*
+     * 初始化 DSA
+     */
+    public init()
+
+    /*
+     * 初始化 DSA
+     * 
+     * 参数 d - DSA 值
+     */
+    public init(d: UInt64)
+
+    /*
+     * 获取 DSA 值
+     *
+     * 返回值 UInt64 
+     */
+    public func getDsa(): UInt64
+}
+```
+
+#### func dsaNew
+
+```cangjie
+    /*
+     * 生成一个DSA数据结构
+     *
+     * 返回值 DSA
+     */
+    public func dsaNew(): DSA
+```
+
+#### func dsaFree
+
+```cangjie
+    /*
+     * 释放DSA数据结构
+     * 
+     * 参数 dsa - DSA
+     *
+     * 返回值 Unit
+     */
+    public func dsaFree(dsa: DSA): Unit
+```
+
+#### func dsaGenerateParameters
+
+```cangjie
+    /*
+     * 生成密钥参数。
+     * 
+     * 参数 dsa - DSA
+     * 参数 bits - bits 位于 512 到 1024 之间，且为 64 的倍数
+     *
+     * 返回值 Unit
+     */
+    public func dsaGenerateParameters(dsa: DSA, bits: Int32): Unit
+```
+
+#### func dsaGenerateKey
+
+```cangjie
+    /*
+     * 根据密钥参数生成公私钥
+     * 
+     * 参数 dsa - DSA
+     *
+     * 返回值 Unit
+     */
+    public func dsaGenerateKey(dsa: DSA): Unit
+```
+
+#### func dsaSign
+
+```cangjie
+    /*
+     * DSA 签名
+     * 
+     * 参数 types - dsa 签名类型
+     * 参数 dgst - 签名数据
+     * 参数 sig - 签名值缓存区
+     * 参数 dsa - DSA
+     *
+     * 返回值 Array<UInt8> - 签名后实际值，用于验证参数
+     *        UInt32 - 签名后长度，用于验证参数
+     */
+    public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: Array<UInt8>, dsa: DSA): (Array<UInt8>, UInt32)
+```
+
+#### func dsaVerify
+
+```cangjie
+    /*
+     * DSA 验证
+     * 
+     * 参数 types - dsa验证类型，同签名类型一致
+     * 参数 dgst - 签名数据
+     * 参数 sigbuf - 签名后值（dsaSign 返回值）
+     * 参数 siglen - 签名值长度（dsaSign 返回值）
+     * 参数 dsa - DSA
+     *
+     * 返回值 Int32
+     */
+    public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: Array<UInt8>, siglen: Int32, dsa: DSA): Int32
+```
+
+#### func dsaSize
+
+```cangjie
+    /*
+     * 获取DSA密钥长度的字节数
+     * 
+     * 参数 dsa - DSA
+     *
+     * 返回值 Int32
+     */
+    public func dsaSize(dsa: DSA): Int32
+```
+
+#### func dsaPrint
+
+```cangjie
+    /*
+     * 将 DSA 密钥及相关参数输出
+     * 
+     * 参数 dsa - DSA
+     *
+     * 返回值 Int32 - 成功 1，失败 0
+     */
+    public func dsaPrint(dsa: DSA): Int32
+```
+
+#### func pemWriteDsaPub
+
+```cangjie
+    /*
+     * 生成 DSA 公钥 pem 文件
+     * 
+     * 参数 pub_key_fn - 文件路径
+     * 参数 dsa - DSA
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 Unit
+     */
+    public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
+```
+
+#### func pemWriteDsaPri
+
+```cangjie
+    /*
+     * 生成 DSA 私钥 pem 文件
+     * 
+     * 参数 pub_key_fn - 文件路径
+     * 参数 dsa - DSA
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 Unit
+     */
+    public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
+```
+
+#### func pemWriteDsaPara
+
+```cangjie
+    /*
+     * 生成 DSA 密钥参数 pem 文件
+     * 
+     * 参数 pub_key_fn - 文件路径
+     * 参数 dsa - DSA
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 Unit
+     */
+    public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
+```
+
+#### func pemReadDsaPri
+
+```cangjie
+    /*
+     * 从私钥文件读取 DSA 私钥
+     * 
+     * 参数 pri_key_fn - 文件路径
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 DSA
+     */
+    public func pemReadDsaPri(pri_key_fn: String, isPrint: Bool): DSA
+```
+#### func pemReadDsaPub
+
+```cangjie
+    /*
+     * 从公钥文件读取 DSA 公钥
+     * 
+     * 参数 pub_key_fn - 文件路径
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 DSA
+     */
+    public func pemReadDsaPub(pub_key_fn: String, isPrint: Bool): DSA
+```
+
+#### func dsaDoSign
+
+```cangjie
+    /*
+     * DSA 数字签名
+     * 
+     * 参数 dgst - 签名数据
+     * 参数 pri_key_fn - 文件路径
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 DSA
+     */
+    public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String, isPrint: Bool): DSASIG
+```
+#### func dsaDoVerify
+
+```cangjie
+    /*
+     * DSA 数字签名验证
+     * 
+     * 参数 dgst - 签名数据
+     * 参数 sig - 签名结构（取自 dsaDoSign 返回值）
+     * 参数 pub_key_fn - 文件路径
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 DSA
+     */
+    public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isPrint: Bool): Int32
+```
+
+### 示例
+
+#### dsa 使用
+
+代码如下：
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import dsacj.*
+from cryptocj import structcj.*
+from encoding import hex.*
+from std import collection.*
+from std import os.posix.*
+
+main() {  
+    var path: String = getcwd()
+    var ret: Int32 = 0
+    var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
+    let dsa = dsaNew()
+    dsaGenerateParameters(dsa, 1024)
+    dsaGenerateKey(dsa)
+    pemWriteDsaPara("${path}/dsaParams.pem", dsa, false)
+    pemWriteDsaPri("${path}/dsaPri.pem", dsa, true)
+    pemWriteDsaPub("${path}/dsaPub.pem", dsa, false)
+    var len = dsaSize(dsa)
+
+    var sign_string: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
+    var sig_len: UInt32 = 0
+    var (data, dataSize) = dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)
+    ret = dsaVerify(DsaTypeId.NID_sha1, input_string, data, Int32(dataSize), dsa)
+    dsaFree(dsa)
+    if(ret != 1) {
+        return -1
+    }
+    return 0 
+}
+
+```
+
+运行结果如下：
+
+```cangjie
+0
+```

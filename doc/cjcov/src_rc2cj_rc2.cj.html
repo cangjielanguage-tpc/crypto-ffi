@@ -284,11 +284,11 @@ pre
           </tr>
           <tr>
             <td class="headerName">Date:</td>
-            <td class="headerValue">2022-11-09 09:35:18</td>
+            <td class="headerValue">2022-11-19 17:42:39</td>
             <td></td>
             <td class="headerName">Lines:</td>
-            <td class="headerTableEntry">43</td>
-            <td class="headerTableEntry">43</td>
+            <td class="headerTableEntry">45</td>
+            <td class="headerTableEntry">45</td>
             <td class="headerTableEntry" style="background-color:LightGreen">100.0 %</td>
           </tr>
           <tr>
@@ -1050,7 +1050,7 @@ pre
 <td align="right" class="lineno"><pre>122</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>public func rc2Ofb64Encrypt(inside: Array&lt;UInt8&gt;, out: Array&lt;UInt8&gt;, schedule: RC2KEY, ivec: Array&lt;UInt8&gt;): Unit {</pre></td>
+<td align="left" class="src coveredLine"><pre>public func rc2Ofb64Encrypt(inside: Array&lt;UInt8&gt;, out: Array&lt;UInt8&gt;, schedule: RC2KEY, ivec: Array&lt;UInt8&gt;, num: Int32): Unit {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>123</pre></td>
@@ -1110,133 +1110,133 @@ pre
 <td align="right" class="lineno"><pre>132</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    cjRc2Ofb64Encrypt(inside, out, inside.size, schedule, ivec, Int32(ivec.size))</pre></td>
+<td align="left" class="src coveredLine"><pre>    if(num &gt;= RC2_BLOCK || num &lt; 0) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>133</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>}</pre></td>
+<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("0 &lt;= num &lt; ${RC2_BLOCK}.")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>134</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre></pre></td>
+<td align="left" class="src "><pre>    }</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>135</pre></td>
 <td align="right" class="linebranch"></td>
-<td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>/**</pre></td>
+<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
+<td align="left" class="src coveredLine"><pre>    cjRc2Ofb64Encrypt(inside, out, inside.size, schedule, ivec, num)</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>136</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * The Function is rc2Cfb64Encrypt</pre></td>
+<td align="left" class="src "><pre>}</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>137</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> *</pre></td>
+<td align="left" class="src "><pre></pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>138</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * @param inside - input data</pre></td>
+<td align="left" class="src "><pre>/**</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>139</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * @param out - output buffer, length of an encrypted block: 8</pre></td>
+<td align="left" class="src "><pre> * The Function is rc2Cfb64Encrypt</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>140</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * @param schedule - RC2KEY</pre></td>
+<td align="left" class="src "><pre> *</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>141</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * @param ivec - Offset</pre></td>
+<td align="left" class="src "><pre> * @param inside - input data</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>142</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * @param num - Offset index</pre></td>
+<td align="left" class="src "><pre> * @param out - output buffer, length of an encrypted block: 8</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>143</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * @param enc - RC2_ENCRYPT / RC2_DECRYPT</pre></td>
+<td align="left" class="src "><pre> * @param schedule - RC2KEY</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>144</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> *</pre></td>
+<td align="left" class="src "><pre> * @param ivec - Offset</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>145</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * @return Unit</pre></td>
+<td align="left" class="src "><pre> * @param num - Offset index</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>146</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> * @since 0.32.5</pre></td>
+<td align="left" class="src "><pre> * @param enc - RC2_ENCRYPT / RC2_DECRYPT</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>147</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre> */</pre></td>
+<td align="left" class="src "><pre> *</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>148</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre> * @return Unit</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>149</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre> * @since 0.32.5</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>150</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre> */</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>151</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
 <td align="left" class="src coveredLine"><pre>public func rc2Cfb64Encrypt(inside: Array&lt;UInt8&gt;, out: Array&lt;UInt8&gt;, schedule: RC2KEY, ivec: Array&lt;UInt8&gt;, num: Int32, enc: Int32): Unit {</pre></td>
 </tr>
 <tr>
-<td align="right" class="lineno"><pre>149</pre></td>
+<td align="right" class="lineno"><pre>152</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
 <td align="left" class="src coveredLine"><pre>    if(inside.size &lt;= 0 || ivec.size &lt;= 0) {</pre></td>
 </tr>
 <tr>
-<td align="right" class="lineno"><pre>150</pre></td>
-<td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        throw CryptoException("The inside or iv cannot be empty.")</pre></td>
-</tr>
-<tr>
-<td align="right" class="lineno"><pre>151</pre></td>
-<td align="right" class="linebranch"></td>
-<td align="center" class="linecount "><pre></pre></td>
-<td align="left" class="src "><pre>    }</pre></td>
-</tr>
-<tr>
-<td align="right" class="lineno"><pre>152</pre></td>
-<td align="right" class="linebranch"></td>
-<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if(out.size != Int64(RC2_BLOCK)) {</pre></td>
-</tr>
-<tr>
 <td align="right" class="lineno"><pre>153</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        throw CryptoException("The out length should be ${RC2_BLOCK} byte.")</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("The inside or iv cannot be empty.")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>154</pre></td>
@@ -1248,13 +1248,13 @@ pre
 <td align="right" class="lineno"><pre>155</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if(num &gt;= Int32(ivec.size) || num &lt; 0) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if(out.size != Int64(RC2_BLOCK)) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>156</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        throw CryptoException("The num is not in the index of ivec.")</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("The out length should be ${RC2_BLOCK} byte.")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>157</pre></td>
@@ -1266,13 +1266,13 @@ pre
 <td align="right" class="lineno"><pre>158</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    if(setKeyFlag != 1) {</pre></td>
+<td align="left" class="src coveredLine"><pre>    if(num &gt;= Int32(ivec.size) || num &lt; 0) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>159</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>        throw CryptoException("Please set the key first.")</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("The num is not in the index of ivec.")</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>160</pre></td>
@@ -1284,10 +1284,28 @@ pre
 <td align="right" class="lineno"><pre>161</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount coveredLine"><pre>Y</pre></td>
-<td align="left" class="src coveredLine"><pre>    cjRc2Cfb64Encrypt(inside, out, inside.size, schedule, ivec, num, enc)</pre></td>
+<td align="left" class="src coveredLine"><pre>    if(setKeyFlag != 1) {</pre></td>
 </tr>
 <tr>
 <td align="right" class="lineno"><pre>162</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
+<td align="left" class="src coveredLine"><pre>        throw CryptoException("Please set the key first.")</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>163</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount "><pre></pre></td>
+<td align="left" class="src "><pre>    }</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>164</pre></td>
+<td align="right" class="linebranch"></td>
+<td align="center" class="linecount coveredLine"><pre>Y</pre></td>
+<td align="left" class="src coveredLine"><pre>    cjRc2Cfb64Encrypt(inside, out, inside.size, schedule, ivec, num, enc)</pre></td>
+</tr>
+<tr>
+<td align="right" class="lineno"><pre>165</pre></td>
 <td align="right" class="linebranch"></td>
 <td align="center" class="linecount "><pre></pre></td>
 <td align="left" class="src "><pre>}</pre></td>

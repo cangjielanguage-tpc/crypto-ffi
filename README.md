@@ -6,7 +6,7 @@
 <img alt="" src="https://img.shields.io/badge/release-v0.0.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.34.3-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-98.6%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-97.5%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -19,6 +19,10 @@ cryptocj 是对 C 语言的 openSSL 封装的仓颉加密算法
 - 🚀 MD5、RC2、RC4、SHA(SHA1、SHA224、SHA256、SHA384、SHA512)、AES 算法
 
 - 🚀 BIGNUM 计算类、随机数类、位运算、上下文函数
+
+- 🚀 HMAC 摘要算法
+
+- 🚀 DSA 签名验证
 
 ##    <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
@@ -38,6 +42,8 @@ cryptocj 是对 C 语言的 openSSL 封装的仓颉加密算法
 ├── src
 │   └── aescj
 │   └── bignumcj
+│   └── dsacj
+│   └── hmaccj
 │   └── md5cj
 │   └── rc2cj
 │   └── rc4cj
