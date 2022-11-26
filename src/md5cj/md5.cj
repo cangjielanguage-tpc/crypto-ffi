@@ -83,14 +83,20 @@ public func md5Final(md: Array<UInt8>, c: MD5CTX): Unit {
  * @return Type of Array<UInt8>
  * @since 0.32.5
  */
-public func md5(data: String, md: Array<UInt8>): Unit {
+public func md5(data: Array<UInt8>, md: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data cannot be empty.")
     }
     if(md.size < 16) {
         throw CryptoException("md5: The length of md is greater than or equal to ${MD5_DIGEST_LENGTH}.")
     }
-    cjMd5(data, Int32(data.size), md)
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
+    unsafe { 
+        MD5(p1.pointer, Int32(data.size), p2.pointer) 
+        releaseArrayRawData(p1)
+        releaseArrayRawData(p2)
+    }
 }
 
 /**

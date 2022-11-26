@@ -48,7 +48,7 @@ foreign func MD5_Update(c: CPointer<MD5_CTX>, data: CPointer<UInt8>, len: Int32)
 
 foreign func MD5_Final(md: CPointer<UInt8>, c: CPointer<MD5_CTX>): Int32
 
-foreign func MD5(d: CString, n: Int32, md: CPointer<UInt8>): CString
+foreign func MD5(d: CPointer<UInt8>, n: Int32, md: CPointer<UInt8>): CPointer<UInt8>
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
@@ -68,11 +68,5 @@ public func cjMd5Final(md: Array<UInt8>, c: MD5CTX): Unit {
         throw CryptoException("md5Final error")
     }
     unsafe { releaseArrayRawData(p1) }
-}
-
-public func cjMd5(d: String, n: Int32, md: Array<UInt8>): Unit {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { MD5(CString(d), n, p.pointer) }
-    unsafe { releaseArrayRawData(p) }
 }
 

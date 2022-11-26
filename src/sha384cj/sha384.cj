@@ -85,12 +85,18 @@ public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Unit {
  * @return Unit
  * @since 0.32.5
  */
-public func sha384(data: String, md: Array<UInt8>): Unit {
+public func sha384(data: Array<UInt8>, md: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data cannot be empty.")
     }
     if(md.size != SHA384_DIGEST_LENGTH) {
         throw CryptoException("The length of md should be ${SHA384_DIGEST_LENGTH}.")
     }
-    cjSha384(data, Int32(data.size), md)
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
+    unsafe { 
+        SHA384(p1.pointer, Int32(data.size), p2.pointer) 
+        releaseArrayRawData(p1)
+        releaseArrayRawData(p2)
+    }
 }
