@@ -45,7 +45,7 @@ foreign func SHA1_Update(c: CPointer<SHA_CTX>, data: CPointer<UInt8>, len: Int32
 
 foreign func SHA1_Final(md: CPointer<UInt8>, c: CPointer<SHA_CTX>): Int32
 
-foreign func SHA1(d: CString, n: Int32, md: CPointer<UInt8>): CString
+foreign func SHA1(d: CPointer<UInt8>, n: Int32, md: CPointer<UInt8>): CPointer<UInt8>
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
@@ -66,12 +66,6 @@ public func cjSha1Final(md: Array<UInt8>, c: SHACTX): Unit {
     if(ret != 1) {
         throw CryptoException("Final error")
     }
-    unsafe { releaseArrayRawData(p) }
-}
-
-public func cjSha1(d: String, n: Int32, md: Array<UInt8>): Unit {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { SHA1(CString(d), n, p.pointer) }
     unsafe { releaseArrayRawData(p) }
 }
 

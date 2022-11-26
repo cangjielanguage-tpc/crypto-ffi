@@ -17,7 +17,7 @@ foreign func SHA256_Update(c: CPointer<SHA256_CTX>, data: CPointer<UInt8>, len: 
 
 foreign func SHA256_Final(md: CPointer<UInt8>, c: CPointer<SHA256_CTX>): Int32
 
-foreign func SHA256(d: CString, n: Int32, md: CPointer<UInt8>): CString
+foreign func SHA256(d: CPointer<UInt8>, n: Int32, md: CPointer<UInt8>): CPointer<UInt8>
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
@@ -36,12 +36,6 @@ public func cjSha256Final(md: Array<UInt8>, c: SHA256CTX): Unit {
     if(ret != 1) {
         throw CryptoException("Final error")
     }
-    unsafe { releaseArrayRawData(p) }
-}
-
-public func cjSha256(d: String, n: Int32, md: Array<UInt8>): Unit {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { SHA256(CString(d), n, p.pointer) }
     unsafe { releaseArrayRawData(p) }
 }
 

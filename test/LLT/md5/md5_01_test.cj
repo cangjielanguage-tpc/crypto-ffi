@@ -11,7 +11,7 @@ main() {
     var result: String = String(Array<Char>(33, item: '0'))
     
     var str: String = "helloworld"
-    var ret = md5(str, md)
+    var ret = md5(str.toUtf8Array(), md)
     result = md5HexToString(md)
     println(result)
     if(result != "fc5e038d38a57032085441e7fe7010b0") {
