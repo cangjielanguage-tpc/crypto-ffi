@@ -349,7 +349,10 @@ public func bnMulWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
  *
  * @return Unit
  */
-public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit {    
+public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit { 
+    if(w == UInt64(0)) {
+        throw CryptoException("The w cannot be 0.")
+    }   
     unsafe { BN_div_word(a, w) }
 }
 
@@ -362,7 +365,10 @@ public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit {
  *
  * @return Unit
  */
-public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64 {    
+public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64 { 
+    if(w == UInt64(0)) {
+        throw CryptoException("The w cannot be 0.")
+    }  
     unsafe { BN_mod_word(a, w) }
 }
 
@@ -649,7 +655,7 @@ public func bnSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, ctx: CPointer<BN_CTX
 
 /**
  * Calculate the quotient of a and d. The value is stored in dv, and the remainder is stored in rem. 
- * dv = a/d rem = a% d
+ * dv = m/d rem = m % d
  * 
  * @params dv: CPointer<BIGNUM>  - merchant
  * @params rem: CPointer<BIGNUM> - remainder
@@ -660,12 +666,16 @@ public func bnSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, ctx: CPointer<BN_CTX
  * @return Unit
  */
 public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {    
+    let dd: UInt64 = bnGetWord(d)
+    if(dd == UInt64(0)) {
+        throw CryptoException("The d cannot be 0.")
+    }
     unsafe { BN_div(dv, rem, m, d, ctx) }
 }
 
 /**
  * Calculate the modulus of a and m, and if the result is less than 0, add m, and store the value in r, 
- * r=((a % m) + m) % m
+ * r = ( (a % m) + m) % m
  * 
  * @params r: CPointer<BIGNUM>  - value
  * @params m: CPointer<BIGNUM> - bignum
@@ -674,8 +684,12 @@ public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNU
  *
  * @return Unit
  */
-public func bnNnmod(r: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
-    unsafe { BN_nnmod(r, m, d, ctx) }
+public func bnNnmod(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    let mm: UInt64 = bnGetWord(m)
+    if(mm == UInt64(0)) {
+        throw CryptoException("The d cannot be 0.")
+    }
+    unsafe { BN_nnmod(r, a, m, ctx) }
 }
 
 /**
@@ -691,6 +705,10 @@ public func bnNnmod(r: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM
  * @return Unit
  */
 public func bnModAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    let mm: UInt64 = bnGetWord(m)
+    if(mm == UInt64(0)) {
+        throw CryptoException("The m cannot be 0.")
+    }
     unsafe { BN_mod_add(r, a, b, m, ctx) }
 }
 
@@ -707,6 +725,10 @@ public func bnModAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNU
  * @return Unit
  */
 public func bnModSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    let mm: UInt64 = bnGetWord(m)
+    if(mm == UInt64(0)) {
+        throw CryptoException("The m cannot be 0.")
+    }
     unsafe { BN_mod_sub(r, a, b, m, ctx) }
 }
 
@@ -723,6 +745,10 @@ public func bnModSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNU
  * @return Unit
  */
 public func bnModMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    let mm: UInt64 = bnGetWord(m)
+    if(mm == UInt64(0)) {
+        throw CryptoException("The m cannot be 0.")
+    }
     unsafe { BN_mod_mul(r, a, b, m, ctx) }
 }
 
@@ -738,6 +764,10 @@ public func bnModMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNU
  * @return Unit
  */
 public func bnModSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    let mm: UInt64 = bnGetWord(m)
+    if(mm == UInt64(0)) {
+        throw CryptoException("The m cannot be 0.")
+    }
     unsafe { BN_mod_sqr(r, a, m, ctx) }
 }
 
@@ -769,6 +799,10 @@ public func bnExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>,
  * @return Unit
  */
 public func bnModExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    let mm: UInt64 = bnGetWord(m)
+    if(mm == UInt64(0)) {
+        throw CryptoException("The m cannot be 0.")
+    }
     unsafe { BN_mod_exp(r, a, p, m, ctx) }
 }
 

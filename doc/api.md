@@ -1598,7 +1598,7 @@ public func bnMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>,
 public func bnSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
 
 /*
- * 计算a与d的商，值储存在dv中，余数储存在rem中, dv = a / d , rem = a % d
+ * 计算m与d的商，值储存在dv中，余数储存在rem中, dv = m / d , rem = m % d
  * 
  * 参数 dv: CPointer<BIGNUM>  - merchant
  * 参数 rem: CPointer<BIGNUM> - remainder
@@ -1620,7 +1620,7 @@ public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNU
  *
  * 返回值 Unit
  */
-public func bnNnmod(r: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
+public func bnNnmod(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
 
 /*
  * 计算a与b的和，再模m，值储存在r中, r = (a + b) % m
