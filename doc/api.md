@@ -1333,6 +1333,7 @@ public func bnClear(a: CPointer<BIGNUM>): Unit
 
 /*
  * 释放大数对象，每个创建的大数对象都需要释放。
+ * 不能对同一个大数进行连续内存释放操作
  * 
  * 参数 a: CPointer<BIGNUM> - 大数对象
  *
@@ -1342,6 +1343,7 @@ public func bnFree(a: CPointer<BIGNUM>): Unit
 
 /*
  * 相当与将 bnFree 和 bnClear 综合，要不就赋值 0，要不就释放空间。
+ * 不能对同一个大数进行连续内存释放操作
  * 
  * 参数 a: CPointer<BIGNUM> - 大数
  *
