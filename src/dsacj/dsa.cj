@@ -9,6 +9,7 @@
 package dsacj
 
 from cryptocj import utils.*
+from std import collection.*
 
 /**
  * DSA signature verification type
@@ -60,7 +61,7 @@ public class DSASIG {
     /*
      * initialization DSASIG
      * 
-     * @params r - DSASIG 值
+     * @params r - DSASIG 
      */
     public init(r: UInt64) {
         this.r = r
@@ -107,6 +108,63 @@ public class DSA {
      */
     public func getDsa(): UInt64 {
         this.dsa
+    }
+}
+
+/**
+ * Allocating space for signature values
+ *
+ * @since 0.34.3
+ */
+public class SINCALLOC {
+    let str: CString
+
+    /*
+     * Initialize SINCALLOC
+     */
+    public init(dsa: DSA) {
+        let ret: CString = unsafe { sign_string_calloc_c(dsa.getDsa()) }
+        this.str = ret
+    }
+
+    /*
+     * Get SINCALLOC value
+     *
+     * @return UInt64 
+     */
+    public func getSinCalloc(): CString {
+        this.str
+    }
+
+}
+
+/**
+ * Signature value of dsaSin 
+ *
+ * @since 0.34.3
+ */
+public class SINSTR {
+    let str: CString
+    let len: Int32
+
+    public init(s: CString, l: Int32) {
+        this.str = s
+        this.len = l
+    }
+    public func getSinStr(): CString {
+        this.str
+    }
+    public func getSinLen(): Int32 {
+        this.len
+    }
+    public func getArrayUtf8(): Array<UInt8> {
+        let size: Int64 = this.str.size()
+        var res: ArrayList<UInt8> = ArrayList<UInt8>(size)
+        for(i in 0..size) {
+            let item = unsafe { this.str.getChars().read(i) } 
+            res.append(item)
+        }
+        return res.toArray()
     }
 }
 
@@ -168,20 +226,15 @@ public func dsaGenerateKey(dsa: DSA): Unit {
  * @return Array<UInt8> - Actual value after signing, dsaVerify params
  *        UInt32 - Length after signature, dsaVerify params
  */
-public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: Array<UInt8>, dsa: DSA): (Array<UInt8>, UInt32) {
+public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: SINCALLOC, dsa: DSA): SINSTR {
     if(dgst.size <= 0) {
         throw CryptoException("The dgst cannot be empty!")
     }
-    let size: Int32 = dsaSize(dsa)
-    if(sig.size != Int64(size)) {
-        throw CryptoException("The sig length should be ${size}")
-    }
-    let (ret, sigbuf, siglen) = cjDsaSign(types.getNum(), dgst, sig, 0, dsa.getDsa()) 
+    let (ret, sinStr, siglen) = cjDsaSign(types.getNum(), dgst, sig.getSinCalloc(), 0, dsa.getDsa()) 
     if(ret != 1) {
-        dsaFree(dsa)
         throw CryptoException("Sign error!")
     }
-    return (sigbuf, siglen)
+    return SINSTR(sinStr, Int32(siglen))
 }
 
 /*
@@ -195,23 +248,12 @@ public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: Array<UInt8>, dsa
  *
  * @return Int32
  */
-public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: Array<UInt8>, siglen: Int32, dsa: DSA): Int32 {
+public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: SINSTR, dsa: DSA): Int32 {
     if(dgst.size <= 0) {
         throw CryptoException(" The dgst cannot be empty!")
     }
-    if(sigbuf.size <= 0) {
-        throw CryptoException("sigbuf should be the value after dsaSign!")
-    }
-    if(siglen <= 0) {
-        throw CryptoException("Siglen should be the value after dsaSign!")
-    }
-    if(dsaPrint(dsa) == 0) {
-        dsaFree(dsa)
-        throw CryptoException("Invalid public key!")
-    }
-    let ret = cjDsaVerify(types.getNum(), dgst, Int32(dgst.size), sigbuf, siglen, dsa.getDsa()) 
+    let ret = cjDsaVerify(types.getNum(), dgst, Int32(dgst.size), sigbuf.getSinStr(), sigbuf.getSinLen(), dsa.getDsa()) 
     if(ret != 1) {
-        dsaFree(dsa)
         throw CryptoException("Verify error!")
     }
     return ret

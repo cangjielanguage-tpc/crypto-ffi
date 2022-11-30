@@ -370,6 +370,22 @@ public enum AlgorithmType <: ToString{
 | init  | d: UInt64 | |初始化 DSA |
 | getDsa  |  | UInt64|获取 DSA 值 |
 
+💡 SINCALLOC
+
+| 成员函数 | 参数|返回值   | 备注               |
+| -------- | ------|--- | ------------------ |
+| init  |  |dsa: DSA |初始化 SINCALLOC |
+| getSinCalloc  |  |CString |获取签名值地址 |
+
+💡 SINSTR
+
+| 成员函数 | 参数|返回值   | 备注               |
+| -------- | ------|--- | ------------------ |
+| init  |  |s: CString<br> l: Int32 |初始化 SINSTR |
+| getSinStr  |  |CString |获取签名值地址 |
+| getSinLen  |  |Int32 |获取签名值长度 |
+| getArrayUtf8  |  |Array&lt;UInt8&gt; |获取签名值 |
+
 💡 DSA 主要函数
 
 | 主要函数  | 参数   | 返回值 | 备注     |

@@ -22,10 +22,10 @@ main() {
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)
     var len = dsaSize(dsa)
-    var sign_string: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
+    var sign_string: SINCALLOC  = SINCALLOC(dsa)
     var sig_len: UInt32 = 0
-    var (data, dataSize) = dsaSign(DsaTypeId.NULL, input_string, sign_string, dsa)
-    ret = dsaVerify(DsaTypeId.NULL, input_string, data, Int32(dataSize), dsa)
+    var res: SINSTR = dsaSign(DsaTypeId.NULL, input_string, sign_string, dsa)
+    ret = dsaVerify(DsaTypeId.NULL, input_string, res, dsa)
     if(ret != 1) {
         return -1
     }

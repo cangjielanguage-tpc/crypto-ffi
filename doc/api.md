@@ -2207,6 +2207,41 @@ public class DSA {
 }
 ```
 
+#### class SINCALLOC
+
+给签名值分配地址
+
+```
+public class SINCALLOC {
+
+    /*
+     * 初始化 SINCALLOC
+     */
+    public init(dsa: DSA)
+}
+```
+
+#### class SINSTR
+
+签名后的值
+
+```
+public class SINSTR {
+
+    /*
+     * 初始化 SINSTR
+     */
+    public init(s: CString, l: Int32)
+
+    /*
+     * 获取签名后的值
+     *
+     * @return Array<UInt8>
+     */
+    public func getArrayUtf8(): Array<UInt8>
+}
+```
+
 #### func dsaNew
 
 ```cangjie
