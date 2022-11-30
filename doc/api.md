@@ -1616,8 +1616,8 @@ public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNU
  * 计算a与m的模，并且结果如果小于0，就加上m，值储存在r中, r = ( (a % m) + m) % m
  * 
  * 参数 r: CPointer<BIGNUM>  - value
+ * 参数 a: CPointer<BIGNUM> - bignum
  * 参数 m: CPointer<BIGNUM> - bignum
- * 参数 d: CPointer<BIGNUM> - bignum
  * 参数 ctx: CPointer<BN_CTX> - BN_CTX
  *
  * 返回值 Unit
@@ -1723,9 +1723,9 @@ public func bnGcd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>,
  * 参数 rnd: CPointer<BIGNUM> - 随机大数
  * 参数 bits: Int32 - 指定位数 ( > 0 )
  * 参数 top: Int32 - 头部
- *      BN_RAND_TOP_ANY = -1  头部位随机 
- *      BN_RAND_TOP_ONE  = 0  头部一个置位 
- *      BN_RAND_TOP_TWO  = 1  头部两个置位
+ *      BN_RAND_TOP_ANY = -1  最高位为0 
+ *      BN_RAND_TOP_ONE  = 0  最高位为1 
+ *      BN_RAND_TOP_TWO  = 1  最高位和次高位为1
  * 参数 bottom: Int32 - 尾部
  *      BN_RAND_BOTTOM_ANY = 0 尾部位随机
  *      BN_RAND_BOTTOM_ODD  = 1 尾部位置1，表示奇数
@@ -1750,9 +1750,9 @@ public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
  * 参数 rnd: CPointer<BIGNUM> - 随机大数
  * 参数 bits: Int32 - 指定位数 ( > 0 )
  * 参数 top: Int32 - 头部
- *      BN_RAND_TOP_ANY = -1  头部位随机 
- *      BN_RAND_TOP_ONE  = 0  头部一个置位 
- *      BN_RAND_TOP_TWO  = 1  头部两个置位
+ *      BN_RAND_TOP_ANY = -1  最高位为0 
+ *      BN_RAND_TOP_ONE  = 0  最高位为1 
+ *      BN_RAND_TOP_TWO  = 1  最高位和次高位为1
  * 参数 bottom: Int32 - 尾部
  *      BN_RAND_BOTTOM_ANY = 0 尾部位随机
  *      BN_RAND_BOTTOM_ODD  = 1 尾部位置1，表示奇数
@@ -1776,7 +1776,7 @@ public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): U
 
 ```
 /*
- * 将 |a| 转化为二进制返回,并返回它的长度
+ * 将 |a| 转化为 ASCLL 返回,并返回它的长度
  * 
  * 参数 a: CPointer<BIGNUM> - large number
  *

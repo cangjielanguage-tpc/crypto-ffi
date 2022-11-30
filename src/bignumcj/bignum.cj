@@ -234,9 +234,9 @@ public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>)
  * @params rnd: CPointer<BIGNUM> - Random large number
  * @params bits: Int32 - Specify the number of digits ( > 0 )
  * @params top: Int32 - 
- *      BN_RAND_TOP_ANY = -1  Head position random 
- *      BN_RAND_TOP_ONE  = 0  One head position 
- *      BN_RAND_TOP_TWO  = 1  Two head positions
+ *      BN_RAND_TOP_ANY = -1  The highest bit is 0
+ *      BN_RAND_TOP_ONE  = 0  The highest bit is 1
+ *      BN_RAND_TOP_TWO  = 1  The highest order and the second highest order are 1
  * @params bottom: Int32 - 
  *      BN_RAND_BOTTOM_ANY = 0 Random tail position
  *      BN_RAND_BOTTOM_ODD  = 1 Tail position 1, representing odd number
@@ -378,9 +378,9 @@ public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64 {
  * @params rnd: CPointer<BIGNUM> - Random large number
  * @params bits: Int32 - Specify the number of digits ( > 0 )
  * @params top: Int32 - 
- *      BN_RAND_TOP_ANY = -1  Head position random 
- *      BN_RAND_TOP_ONE  = 0  One head position 
- *      BN_RAND_TOP_TWO  = 1  Two head positions
+ *      BN_RAND_TOP_ANY = -1  The highest bit is 0
+ *      BN_RAND_TOP_ONE  = 0  The highest bit is 1
+ *      BN_RAND_TOP_TWO  = 1  The highest order and the second highest order are 1
  * @params bottom: Int32 - 
  *      BN_RAND_BOTTOM_ANY = 0 Random tail position
  *      BN_RAND_BOTTOM_ODD  = 1 Tail position 1, representing odd number
@@ -678,8 +678,8 @@ public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNU
  * r = ( (a % m) + m) % m
  * 
  * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM> - bignum
  * @params m: CPointer<BIGNUM> - bignum
- * @params d: CPointer<BIGNUM> - bignum
  * @params ctx: CPointer<BN_CTX> - BN_CTX
  *
  * @return Unit
