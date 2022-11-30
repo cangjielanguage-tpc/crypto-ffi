@@ -16,17 +16,17 @@ main() {
     
     let pri: DSA = pemReadDsaPri("${path}/dsa_07_test_pri.pem", false)
     let pub: DSA = pemReadDsaPub("${path}/dsa_07_test_pub.pem", false)
-    let len = dsaSize(pri)
-    var sign_string: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
-    var (data, dataSize) = dsaSign(DsaTypeId.NULL, input_string, sign_string, pri)
+    var sign_string: SINCALLOC = SINCALLOC(pri)
+    var res: SINSTR = dsaSign(DsaTypeId.NULL, input_string, sign_string, pri)
     try {
-        dsaVerify(DsaTypeId.NULL, input_string, data, Int32(dataSize), pub)
+        dsaVerify(DsaTypeId.NULL, input_string, res, pub)
     }catch(e: CryptoException) {
-        if(!e.toString().contains("Invalid public key!")) {
+        if(!e.toString().contains("Verify error!")) {
             return -1
         }
         return 0
     }
+    
     return -2
 }
 

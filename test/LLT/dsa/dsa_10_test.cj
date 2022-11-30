@@ -10,12 +10,12 @@ main() {
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)
-    var len = dsaSize(dsa)
+    var res = SINSTR(CString(""), 10)
 
-    var data: Array<UInt8> = [1,2,3,4,5]
+    var data: CString = CString("W")
    
     try {
-        ret = dsaVerify(DsaTypeId.NID_sha1, input_string, data, 23, dsa)
+        dsaVerify(DsaTypeId.NID_sha1, input_string, res, dsa)
     }catch(e: CryptoException) {
         if(!e.toString().contains("The dgst cannot be empty!")) {
             return -1

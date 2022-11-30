@@ -20,9 +20,9 @@ foreign func DSA_generate_parameters_ex_c(dsa: UInt64, bits: Int32): Int32
 
 foreign func DSA_generate_key_c(dsa: UInt64): Int32
 
-foreign func DSA_sign_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CPointer<UInt8>, siglen: CPointer<UInt32>, dsa: UInt64): Int32
+foreign func DSA_sign_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CString, siglen: CPointer<UInt32>, dsa: UInt64): Int32
 
-foreign func DSA_verify_c(`type`: Int32, dgst: CPointer<UInt8>, dgst_len: Int32, sigbuf: CPointer<UInt8>, siglen: Int32, dsa: UInt64): Int32
+foreign func DSA_verify_c(`type`: Int32, dgst: CPointer<UInt8>, dgst_len: Int32, sigbuf: CString, siglen: Int32, dsa: UInt64): Int32
 
 foreign func DSA_do_sign_c(dgst: CPointer<UInt8>, dlen: Int32, pri_key_fn: CString, print: Bool): UInt64
 
@@ -42,38 +42,27 @@ foreign func PEM_read_bio_DSAPrivateKey_c(pri_key_fn: CString, print: Bool): UIn
 
 foreign func PEM_read_bio_DSA_PUBKEY_c(pub_key_fn: CString, print: Bool): UInt64
 
+foreign func sign_string_calloc_c(dsa: UInt64): CString
+
 foreign func malloc(size: UIntNative) : CPointer<Unit>
 
-public func cjDsaSign(types: Int32, dgst: Array<UInt8>, sig: Array<UInt8>, siglen: UInt32, dsa: UInt64): (Int32, Array<UInt8>, UInt32) {
-    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
-    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sig) }
-
+public func cjDsaSign(types: Int32, dgst: Array<UInt8>, sig: CString, siglen: Int32, dsa: UInt64): (Int32, CString, UInt32) {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }   
     let ptr = unsafe { malloc(4) }
-    let p3 = unsafe {CPointer<UInt32>(ptr)}
-
-    unsafe { p3.write(siglen)}
-
-    var ret = unsafe { DSA_sign_c(types, p1.pointer, p2.pointer, p3, dsa) }
-    var arr: ArrayList<UInt8> = ArrayList<UInt8>()
-    for(i in 0..dsa) {
-        var m = unsafe { p2.pointer.read(Int64(i)) }
-        if( m == 0) {
-            break
-        }
-        arr.append(m)
+    let p2 = unsafe {CPointer<UInt32>(ptr)}
+    unsafe { p2.write(UInt32(siglen))}
+    var ret = unsafe { DSA_sign_c(types, p1.pointer, sig, p2, dsa) }
+    var len = unsafe {p2.read()}
+    unsafe { 
+        releaseArrayRawData(p1)
     }
-    var a = unsafe {p3.read()}
-    unsafe { releaseArrayRawData(p1) }
-    unsafe { releaseArrayRawData(p2) }
-    return (ret, arr.toArray(), a)
+    return (ret, sig, len)
 }
 
-public func cjDsaVerify(types: Int32, dgst: Array<UInt8>, dgst_len: Int32, sigbuf: Array<UInt8>, siglen: Int32, dsa: UInt64): Int32 {
+public func cjDsaVerify(types: Int32, dgst: Array<UInt8>, dgst_len: Int32, sigbuf: CString, siglen: Int32, dsa: UInt64): Int32 {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
-    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigbuf) }
-    var ret = unsafe { DSA_verify_c(types, p1.pointer, dgst_len,  p2.pointer, siglen, dsa) }
+    var ret = unsafe { DSA_verify_c(types, p1.pointer, dgst_len,  sigbuf, siglen, dsa) }
     unsafe { releaseArrayRawData(p1) }
-    unsafe { releaseArrayRawData(p2) }
     return ret
 }
 

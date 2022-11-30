@@ -14,13 +14,12 @@ main() {
     pemWriteDsaPara("${path}/dsaParams.pem", dsa, false)
     pemWriteDsaPri("${path}/dsaPri.pem", dsa, true)
     pemWriteDsaPub("${path}/dsaPub.pem", dsa, false)
-    var len = dsaSize(dsa)
 
-    var sign_string: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
-    var sig_len: UInt32 = 0
-    var (data, dataSize) = dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)
-    ret = dsaVerify(DsaTypeId.NID_sha1, input_string, data, Int32(dataSize), dsa)
-    dsaFree(dsa)
+    var sign_string: SINCALLOC = SINCALLOC(dsa)
+    var res: SINSTR = dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)
+    var sinArray: Array<UInt8> = res.getArrayUtf8()
+    println(sinArray)
+    ret = dsaVerify(DsaTypeId.NID_sha1, input_string, res, dsa)
     if(ret != 1) {
         return -1
     }
