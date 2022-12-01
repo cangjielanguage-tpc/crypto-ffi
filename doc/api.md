@@ -2501,3 +2501,324 @@ main() {
 ```cangjie
 0
 ```
+
+## DH 库
+
+### 介绍
+
+DH算法是W.Diffie和M.Hellman提出的。此算法是最早的公钥算法。它实质是一个通信双方进行密钥协商的协议：两个实体中的任何一个使用自己的私钥和另一实体的公钥，得到一个对称密钥，这一对称密钥其它实体都计算不出来。DH算法的安全性基于有限域上计算离散对数的困难性。离散对数的研究现状表明：所使用的DH密钥至少需要1024位，才能保证有足够的中、长期安全。
+
+### 主要接口
+
+#### enum DHGENERATOR
+
+密钥参数生成安全素数的生成器，通常选择 2 或 5.
+
+```cangjie
+public enum AlgorithmType <: ToString{
+    | DH_GENERATOR_2		
+    | DH_GENERATOR_3		
+    | DH_GENERATOR_5		
+
+    /*
+     * 获取生成器的值
+     *
+     * 返回值 Int32 
+     */
+    public func getNum(): Int32
+}
+```
+#### class SHAREMALLOC
+
+给共享密钥分配内存
+
+```
+public class SHAREMALLOC {
+    /*
+     * 初始化 SHAREMALLOC
+     */
+    public init(dh: DH)
+
+    /*
+     * 获得共享密钥内存
+     *
+     * 返回值 UInt64 
+     */
+    public func getShareMalloc(): CString
+
+}
+```
+#### class DH
+
+DH 结构
+
+```
+public class DH {
+
+    /*
+     * 初始化
+     */
+    public init()
+
+    /*
+     * 初始化
+     *
+     * 参数 d 
+     */
+    public init(d: UInt64)
+
+    /*
+     * 获取 DH 值
+     *
+     * 返回值 UInt64 
+     */
+    public func getDh(): UInt64
+}
+```
+
+#### 核心 API
+
+```
+/*
+ * 生成 DH 数据结构
+ *
+ * 返回值 DH 
+ */
+public func dhNew(): DH
+
+/*
+ * 获取 DH 密钥长度的字节数。
+ *
+ * 参数 dh 
+ *
+ * 返回值 Int32 - 字节数
+ */
+public func dhSize(dh: DH): Int32 
+
+/*
+ * 生成 DH 密钥参数。
+ *
+ * 参数 dh 
+ * 参数 prime_len - 生成的安全素数的长度
+ * 参数 generator - 生成器
+ *
+ * 返回值 Unit
+ */
+public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATOR): Unit 
+
+/*
+ * 检查 DH 密钥。
+ *
+ * 参数 dh
+ *
+ * 返回值 Unit
+ */
+public func dhCheck(dh: DH): Unit
+
+/*
+ * 生成 DH 公私钥。
+ *
+ * 参数 dh
+ *
+ * 返回值 Unit
+ */
+public func dhGenerateKey(dh: DH): Unit
+
+/*
+ * 检查公钥。
+ *
+ * 参数 dh
+ * 参数 pub_key
+ *
+ * 返回值 Unit
+ */
+public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit 
+
+/*
+ * 计算共享密钥，用于数据交换。去除前导零字节。
+ *
+ * 参数 key - 密钥，密钥长度应该为 dhSize(dh) 值
+ * 参数 pub_key - 共享公钥
+ * 参数 dh
+ *
+ * 返回值 Int32 - 生成共享密钥长度，可用于测试生成共享密钥是否成功
+ * 返回值 Array<UInt8> - 生成的共享密钥，可用于测试生成共享密钥是否成功
+ */
+public func dhComputeKey(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>)
+
+/*
+ * 计算共享密钥，用于数据交换。保留前导零字节。
+ *
+ * 参数 key - 密钥，密钥长度应该为 dhSize(dh) 值
+ * 参数 pub_key - 共享公钥
+ * 参数 dh
+ *
+ * 返回值 Int32 - 生成共享密钥长度，可用于测试生成共享密钥是否成功
+ * 返回值 Array<UInt8> - 生成的共享密钥，可用于测试生成共享密钥是否成功
+ */
+public func cjDhComputekeyPaddedc(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: UInt64): (Int32, Array<UInt8>)
+
+/*
+ * 打印 DH 密钥参数。
+ *
+ * 参数 dh
+ *
+ * 返回值 Unit
+ */
+public func dhParamsPrint(x: DH): Unit
+
+/*
+ * 获取 DH 密钥参数素数。
+ *
+ * 参数 dh
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func dhGetP(dh: DH): CPointer<BIGNUM>
+
+/*
+ * 获取 DH 密钥参数素数。
+ *
+ * 参数 dh
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func dhGetQ(dh: DH): CPointer<BIGNUM>
+
+/*
+ * 获取 DH 密钥参数生成器。
+ *
+ * 参数 dh
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func dhGetG(dh: DH): CPointer<BIGNUM>
+
+/*
+ * 获取 DH 私钥。
+ *
+ * 参数 dh
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func dhGetPrivKey(dh: DH): CPointer<BIGNUM>
+
+/*
+ * 获取 DH 公钥。
+ *
+ * 参数 dh
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func dhGetPubKey(dh: DH): CPointer<BIGNUM>
+
+/*
+ * 设置 DH 密钥参数。
+ *
+ * 参数 dh
+ * 参数 p - 密钥参数素数
+ * 参数 q - 密钥参数素数
+ * 参数 g - 密钥参数生成器
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func dnSetPQG(dh: DH, p: CPointer<BIGNUM>, q: CPointer<BIGNUM>, g: CPointer<BIGNUM>): Unit
+
+/*
+ * 设置 DH 公私钥。
+ *
+ * 参数 dh
+ * 参数 pubKey - 公钥
+ * 参数 privKey - 私钥
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func dhSetKey(dh: DH, pubKey: CPointer<BIGNUM>, privKey: CPointer<BIGNUM>): Unit
+
+/*
+ * 将密钥参数输出到 pem 文件。
+ *
+ * 参数 params_fn - 文件路径
+ * 参数 x - dh
+ *
+ * 返回值 CPointer<BIGNUM>
+ */
+public func pemWriteDHparams(params_fn: String, x: DH): Unit 
+
+/*
+ * 从文件读取密钥参数。
+ *
+ * 参数 params_fn - 文件路径
+ * 参数 x - dh
+ *
+ * 返回值 DH
+ */
+public func pemReadDHparams(params_fn: String, x: UInt64): DH 
+```
+
+
+### 示例
+
+#### DH 使用
+
+代码如下：
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import dhcj.*
+from cryptocj import bignumcj.*
+from encoding import base64.*
+main() {  
+    let d1: DH = dhNew()
+    let d2: DH = dhNew()
+    var ret: Int32 = 0
+    var size1: Int32 = 0
+    var size2: Int32 = 0
+    var p: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    var g: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    var q: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    var d1Pub: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    var d2Pub: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    /* 生成d1 的密钥参数*/
+    dhGenerateParameters(d1, 512, DHGENERATOR.DH_GENERATOR_2)
+    /* 检查密钥参数 */
+    dhCheck(d1)
+    /* d1 生成公私钥 */
+    dhGenerateKey(d1)
+    /* p和g为公开的密钥参数,因此可以拷贝 */
+    p = dhGetP(d1)
+    g = dhGetG(d1)
+    d1Pub = dhGetPubKey(d1)
+    /* d1 检查公钥 */
+    dhCheckPubKey(d1, d1Pub)
+    dnSetPQG(d2, p, q, g)
+    /* d2 生成公私钥,用于测试生成共享密钥 */
+    dhGenerateKey(d2)
+    d2Pub = dhGetPubKey(d2)
+    /* 密钥大小 */
+    size1 = dhSize(d1)
+    size2 = dhSize(d2)
+    /* 计算共享密钥 */
+    var sharekey1: SHAREMALLOC = SHAREMALLOC(d1)
+    var sharekey2: SHAREMALLOC = SHAREMALLOC(d2)
+    var (len1, sharekey11) = dhComputeKey(sharekey1, d2Pub, d1)
+    var (len2, sharekey22) = dhComputeKey(sharekey2, d1Pub, d2)
+    dhParamsPrint(d1)
+
+    var (len3, sharekey33) = dhComputePaddeKey(sharekey1, d2Pub, d1)
+    var (len4, sharekey44) = dhComputePaddeKey(sharekey2, d1Pub, d2)
+
+    if(len1 != len2 || sharekey11 != sharekey22) {
+       return -1
+    }
+    return 0 
+}
+```
+
+运行结果如下：
+
+```cangjie
+0
+```

@@ -24,6 +24,8 @@ cryptocj 是对 C 语言的 openSSL 封装的仓颉加密算法
 
 - 🚀 DSA 签名验证
 
+- 🚀 DH 通信双方进行密钥协商算法
+
 ##    <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
 ### 源码目录
@@ -42,6 +44,7 @@ cryptocj 是对 C 语言的 openSSL 封装的仓颉加密算法
 ├── src
 │   └── aescj
 │   └── bignumcj
+│   └── dhcj
 │   └── dsacj
 │   └── hmaccj
 │   └── md5cj
