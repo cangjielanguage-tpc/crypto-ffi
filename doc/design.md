@@ -571,3 +571,69 @@ DH算法是W.Diffie和M.Hellman提出的。此算法是最早的公钥算法。�
 | dhSetKey     |dh: DH, pubKey: CPointer<BIGNUM>, privKey: CPointer<BIGNUM> |/  | 设置 DH 公私钥。   |
 | pemWriteDHparams     |params_fn: String, x: DH |/  | 将密钥参数输出到 pem 文件   |
 | pemReadDHparams     |params_fn: String, x: UInt64 | DH |  从文件读取密钥参数。  |
+
+##### 5.10 RSA 
+
+###### 5.10.1 介绍
+
+RSA算法是一个广泛使用的公钥算法。其密钥包括公钥和私钥。它能用于数字签名、身份认证以及密钥交换。RSA密钥长度一般使用1024位或者更高。
+
+###### 5.10.2 特性
+
+实现加密解密签名验证功能
+
+###### 5.10.3 接口设计
+
+💡 AlgorithmType
+
+```
+public enum AlgorithmType <: ToString{
+    | RSA_PKCS1_PADDING 
+    | RSA_NO_PADDING 
+    | RSA_X931_PADDING
+
+    /*
+     * 获取单次加密数据的最大长度
+     *
+     * 参数 flen - RSA秘钥模长
+     *
+     * 返回值 Int32 - 返回最大长度
+     */
+    public func getFlen(flen: Int32): Int32
+
+    /*
+     * 获取填充模型对应数值
+     *
+     * 返回值 Int32 - 返回填充模型对应数值
+     */
+    public func getPadding(): Int32
+}
+```
+
+💡 RSA
+
+| 成员函数 | 参数|返回值   | 备注               |
+| -------- | ------|--- | ------------------ |
+| init  |  | |初始化 RSA |
+| init  | d: UInt64 | |初始化 RSA |
+| getRsa  |  | UInt64|获取 RSA 值 |
+
+💡 RSA 主要函数
+
+| 主要函数  | 参数   | 返回值 | 备注     |
+| --------- | ------ | ------ | -------- |
+| rsaNew    |        |RSA | 生成一个RSA数据结构  |
+| rsaFree   |  rsa: RSA   |      |   释放RSA数据结构。    |
+| rsaSize  |rsa: RSA  |  Int32    |    获取RSA密钥长度的字节数。          |
+| rsaGenerateKey          | rsa: RSA bits: Int32 |       | 根据密钥参数生成公私钥。|
+| rsaCheckKey  |rsa: RSA  |  Int32    |    验证RSA密钥。          |
+| rsaPublicEncrypt  |flen: Int32 inside: Array<UInt8> outside: Array<UInt8> rsa: RSA padding: PADDING  |  Int32  |  RSA公钥加密。 |
+| rsaPrivateEncrypt |flen: Int32 inside: Array<UInt8> outside: Array<UInt8> rsa: RSA padding: PADDING  |  Int32  |  RSA私钥加密。 |
+| rsaPrivateDecrypt |flen: Int32 inside: Array<UInt8> outside: Array<UInt8> rsa: RSA padding: PADDING  |  Int32  |  RSA私钥解密。 |
+| rsaPublicDecrypt  |flen: Int32 inside: Array<UInt8> outside: Array<UInt8> rsa: RSA padding: PADDING  |  Int32  |  RSA公钥解密。 |
+| rsaSign    |types: RsaTypeId m: Array<UInt8> m_len: UInt32 sigret: Array<UInt8> rsa: RSA  |  Int32 UInt32    |    RSA签名    |
+| rsaVerify  |types: RsaTypeId m: Array<UInt8> m_len: UInt32 sigbuf: Array<UInt8> siglen: UInt32 rsa: RSA  | Int32  |  RSA验证   |
+| pemWriteRsaPub |pub_key_fn: String<br> rsa: RSA<br> isPrint: Bool format: Int32 |      |  生成 RSA 公钥 pem 文件            |
+| pemWriteRsaPri |pub_key_fn: String<br> rsa: RSA<br> isPrint: Bool  |      |  生成 RSA 私钥 pem 文件            |
+| pemReadRsaPri  |pri_key_fn: String<br> isPrint: Bool   |RSA              | 从私钥文件读取 RSA 私钥             |
+| pemReadRsaPub  |pub_key_fn: String<br> isPrint: Bool format: Int32  |RSA              | 从公钥文件读取 RSA 公钥             |
