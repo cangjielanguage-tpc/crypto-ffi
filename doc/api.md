@@ -2822,3 +2822,373 @@ main() {
 ```cangjie
 0
 ```
+
+## RSA 库
+
+### 介绍
+RSA算法是一个广泛使用的公钥算法。其密钥包括公钥和私钥。它能用于数字签名、身份认证以及密钥交换。RSA密钥长度一般使用1024位或者更高。
+
+### 主要接口
+
+#### enum PADDING
+
+RSA 加密解密填充模型
+
+```cangjie
+public enum AlgorithmType <: ToString{
+    | RSA_PKCS1_PADDING 
+    | RSA_NO_PADDING 
+    | RSA_X931_PADDING
+
+    /*
+     * 获取单次加密数据的最大长度
+     *
+     * 参数 flen - RSA秘钥模长
+     *
+     * 返回值 Int32 - 返回最大长度
+     */
+    public func getFlen(flen: Int32): Int32
+
+    /*
+     * 获取填充模型对应数值
+     *
+     * 返回值 Int32 - 返回填充模型对应数值
+     */
+    public func getPadding(): Int32
+}
+```
+
+#### enum RsaTypeId
+
+RSA 签名验证类型
+
+```cangjie
+public enum AlgorithmType <: ToString{
+    | NID_md5
+    | NID_sha1
+    | NID_md5_sha1
+
+    /*
+     * 获取各类型对应数值
+     *
+     * 返回值 Int32 - 返回对应类型的数值
+     */
+    public func id(): Int32
+}
+```
+
+#### class RSA
+
+RSA 数据结构
+
+```
+public class RSA {
+
+    /*
+     * 初始化 RSA
+     */
+    public init()
+
+    /*
+     * 初始化 RSA
+     * 
+     * 参数 d - RSA 值
+     */
+    public init(d: UInt64)
+
+    /*
+     * 获取 RSA 值
+     *
+     * 返回值 UInt64 
+     */
+    public func getRsa(): UInt64
+}
+```
+
+#### func rsaNew
+
+```cangjie
+    /*
+     * 生成一个RSA数据结构
+     *
+     * 返回值 RSA
+     */
+    public func rsaNew(): RSA
+```
+
+#### func rsaFree
+
+```cangjie
+    /*
+     * 释放RSA数据结构
+     * 
+     * 参数 rsa - RSA
+     *
+     * 返回值 Unit
+     */
+    public func rsaFree(rsa: RSA): Unit
+```
+
+#### func rsaSize
+
+```cangjie
+    /*
+     * 获取RSA密钥长度的字节数
+     * 
+     * 参数 rsa - RSA
+     *
+     * 返回值 Int32
+     */
+    public func rsaSize(rsa: RSA): Int32
+```
+
+#### func rsaGenerateKey
+
+```cangjie
+    /*
+     * 根据密钥参数生成公私钥
+     * 
+     * 参数 rsa - RSA
+     * 参数 bits - RSA密钥长度等于bits/8
+     *
+     * 返回值 Unit
+     */
+    public func rsaGenerateKey(rsa: RSA, bits: Int32): Unit
+```
+
+#### func rsaCheckKey
+
+```cangjie
+    /*
+     * 验证RSA密钥
+     * 
+     * 参数 rsa - RSA
+     *
+     * 返回值 Int32 - 如果rsa是有效的rsa密钥，则返回1，否则返回0。
+     *                如果在检查键时发生错误，则返回-1。
+     */
+    public func rsaCheckKey(key: RSA): Int32
+```
+
+#### func rsaPublicEncrypt
+
+```cangjie
+    /*
+     * RSA公钥加密
+     * 
+     * @参数 flen - 明文数据长度字节数，若padding参数使用RSA_PKCS1_PADDING方式，则该值最大为所使用密钥的位数 / 8 - 11
+     * @参数 inside - 明文数据
+     * @参数 outside - 存放生成的密文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
+     * @参数 rsa - 公钥
+     * @参数 padding - 填充方式
+     *
+     * @返回值 Int32 - 密文数据长度
+     */
+    public func rsaPublicEncrypt(flen: Int32, inside: Array<UInt8>, outside: Array<UInt8>, rsa: RSA, padding: PADDING): Int32
+```
+
+#### func rsaPrivateEncrypt
+
+```cangjie
+    /*
+     * RSA私钥加密
+     * 
+     * @参数 flen - 明文数据长度字节数，若padding参数使用RSA_PKCS1_PADDING方式，则该值最大为所使用密钥的位数 / 8 - 11
+     * @参数 inside - 明文数据
+     * @参数 outside - 存放生成的密文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
+     * @参数 rsa - 私钥
+     * @参数 padding - 填充方式
+     *
+     * @返回值 Int32 - 密文数据长度
+     */
+    public func rsaPrivateEncrypt(flen: Int32, inside: Array<UInt8>, outside: Array<UInt8>, rsa: RSA, padding: PADDING): Int32
+```
+
+#### func rsaPrivateDecrypt
+
+```cangjie
+    /*
+     * RSA私钥解密
+     * 
+     * @参数 flen - 密文数据长度，一般固定为秘钥位数 / 8
+     * @参数 inside - 密文数据
+     * @参数 outside - 存放解密后的明文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
+     * @参数 rsa - 私钥
+     * @参数 padding - 填充方式
+     *
+     * @返回值 Int32 - 明文数据长度
+     */
+    public func rsaPrivateDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<UInt8>, rsa: RSA, padding: PADDING): Int32
+```
+
+#### func rsaPublicDecrypt
+
+```cangjie
+    /*
+     * RSA公钥解密
+     * 
+     * @参数 flen - 密文数据长度，一般固定为秘钥位数 / 8
+     * @参数 inside - 密文数据
+     * @参数 outside - 存放解密后的明文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
+     * @参数 rsa - 公钥
+     * @参数 padding - 填充方式
+     *
+     * @返回值 Int32 - 明文数据长度
+     */
+    public func rsaPublicDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<UInt8>, rsa: RSA, padding: PADDING): Int32
+```
+
+#### func rsaSign
+
+```cangjie
+    /*
+     * RSA签名
+     * 
+     * @参数 types - rsa签名类型
+     * @参数 m - 签名数据
+     * @参数 m_len - 签名数据的长度
+     * @参数 sigret - 签名后实际值，用于验证时的参数
+     * @参数 rsa - RSA
+     *
+     * @返回值 Int32 - 如果签名成功返回1，否则返回0。
+     *         UInt32 - 签名后长度，用于验证参数
+     */
+    public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigret: Array<UInt8>, rsa: RSA): (Int32, UInt32)
+```
+
+#### func rsaVerify
+
+```cangjie
+    /*
+     * RSA验证
+     * 
+     * @参数 types - rsa签名类型
+     * @参数 m - 签名数据
+     * @参数 m_len - 签名数据的长度
+     * @参数 sigret - 签名后值（rsaSign参数sigret）
+     * @参数 siglen - 签名值长度（rsaSign 返回值）
+     * @参数 rsa - RSA
+     *
+     * @返回值 Int32 - 如果验证成功返回1，否则返回0。
+     */
+    public func rsaVerify(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigbuf: Array<UInt8>, siglen: UInt32, rsa: RSA): Int32
+```
+
+#### func pemWriteRsaPub
+
+```cangjie
+    /*
+     * 生成 RSA 公钥 pem 文件
+     * 
+     * 参数 pub_key_fn - 文件路径
+     * 参数 rsa - RSA
+     * 参数 isPrint - 是否打印密钥信息
+     * 参数 format - 值为1: 调用PEM_write_bio_RSAPublicKey()，其它值:调用PEM_write_bio_RSA_PUBKEY()
+     *
+     * 返回值 Unit
+     */
+    public func pemWriteRsaPub(pub_key_fn: String, rsa: RSA, isPrint: Bool, format: Int32): Unit
+```
+
+#### func pemWriteRsaPri
+
+```cangjie
+    /*
+     * 生成 RSA 私钥 pem 文件
+     * 
+     * 参数 pub_key_fn - 文件路径
+     * 参数 rsa - RSA
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 Unit
+     */
+    public func pemWriteRsaPri(pub_key_fn: String, rsa: RSA, isPrint: Bool): Unit
+```
+
+#### func pemReadRsaPri
+
+```cangjie
+    /*
+     * 从私钥文件读取 RSA 私钥
+     * 
+     * 参数 pri_key_fn - 文件路径
+     * 参数 isPrint - 是否打印密钥信息
+     *
+     * 返回值 RSA
+     */
+    public func pemReadRsaPri(pri_key_fn: String, isPrint: Bool): RSA
+```
+
+#### func pemReadRsaPub
+
+```cangjie
+    /*
+     * 从公钥文件读取 RSA 公钥
+     * 
+     * 参数 pub_key_fn - 文件路径
+     * 参数 isPrint - 是否打印密钥信息
+     * 参数 format - 值为1: 调用PEM_write_bio_RSAPublicKey()，其它值:调用PEM_write_bio_RSA_PUBKEY()
+     *
+     * 返回值 RSA
+     */
+    public func pemReadRsaPub(pub_key_fn: String, isPrint: Bool, format: Int32): RSA
+```
+
+
+### 示例
+
+#### rsa 使用
+
+代码如下：
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import rsacj.*
+from cryptocj import utils.*
+
+main() {
+    var r: RSA = rsaNew()
+    var bit: Int32 = 1024
+
+    var rst = rsaGenerateKey(r, bit) 
+
+    let data: Array<UInt8> = Array<UInt8>(100 , item: 0)
+    var signret: Array<UInt8> = Array<UInt8>(200, item: 0)
+    for (i in 0..100) {
+        data[i] = UInt8(i+1)
+    }
+
+    var datalen: UInt32 = 0
+    var typ = NID_md5
+    datalen = match (typ) {
+        case NID_md5 => 55
+        case NID_sha1 => 55 
+        case NID_md5_sha1 => 36
+    }
+
+    var (ret, signlen) = rsaSign(typ, data, datalen, signret, r)
+    if (ret == -1) {
+        println("rsaSign error!")
+        rsaFree(r)
+        return -1
+    }
+    ret = rsaVerify(typ, data, datalen, signret, signlen, r)
+    if (ret == -1) {
+        println("rsaVerify error!")
+        rsaFree(r)
+        return -1
+    }
+    
+    rsaFree(r)
+    println("Test Ok!")
+    return 0
+}
+```
+
+运行结果如下：
+
+```cangjie
+0
+```
