@@ -511,3 +511,63 @@ HMAC 是密钥相关的 哈希运算消息认证码（Hash-based Message Authent
 | 主要函数 | 参数                                                         | 返回值       | 备注 |
 | -------- | ------------------------------------------------------------ | ------------ | ---- |
 | hmac     | algorithm: AlgorithmType<br> key: Array&lt;UInt8&gt;<br> data: Array&lt;UInt8&gt;<br> md: Array&lt;UInt8&gt; |  /|  总的摘要算法  |
+
+##### 5.9 DH 
+
+###### 5.9.1 介绍
+
+DH算法是W.Diffie和M.Hellman提出的。此算法是最早的公钥算法。它实质是一个通信双方进行密钥协商的协议：两个实体中的任何一个使用自己的私钥和另一实体的公钥，得到一个对称密钥，这一对称密钥其它实体都计算不出来。DH算法的安全性基于有限域上计算离散对数的困难性。离散对数的研究现状表明：所使用的DH密钥至少需要1024位，才能保证有足够的中、长期安全。
+
+###### 5.9.2 特性
+
+通信双方进行密钥协商
+
+###### 5.9.3 接口设计
+
+💡 enum DHGENERATOR
+
+```
+| DH_GENERATOR_2		
+| DH_GENERATOR_3		
+| DH_GENERATOR_5
+```
+
+| 成员函数 | 参数 | 返回值 | 备注         |
+| -------- | ---- | ------ | ------------ |
+| getNum      | /    | Int32    | 获取生成器的值 |
+
+💡  主要类 DH
+
+| 主要函数 | 参数                                                         | 返回值       | 备注 |
+| -------- | ------------------------------------------------------------ | ------------ | ---- |
+| init     | / |  /|  初始化    |
+| init   | d: UInt64|  /|  初始化    |
+|getDh|/|UInt64|获取 DH 值|
+
+💡  主要类 SHAREMALLOC
+
+| 主要函数 | 参数                                                         | 返回值       | 备注 |
+| -------- | ------------------------------------------------------------ | ------------ | ---- |
+| init   | dh: DH|  /|  初始化 SHAREMALLOC    |
+|getShareMalloc|/|CString| 获得共享密钥内存|
+
+💡  主要函数
+| 主要函数 | 参数                                                         | 返回值       | 备注 |
+| -------- | ------------------------------------------------------------ | ------------ | ---- |
+| dhNew     |/ | DH |  生成 DH 数据结构 |
+| dhSize     |dh: DH |Int32  | 获取 DH 密钥长度的字节数。   |
+| dhGenerateParameters     |dh: DH, prime_len: Int32, generator: DHGENERATOR |/  | 生成 DH 密钥参数。   |
+| dhCheck     |dh: DH |/  | 检查 DH 密钥。   |
+| dhGenerateKey     |dh: DH | / |生成 DH 公私钥。    |
+| dhCheckPubKey     |dh: DH, pub_key: CPointer<BIGNUM> |/  | 检查公钥。   |
+| dhComputeKey     |key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: DH | Int32,Array&lt;UInt8&gt; |计算共享密钥，用于数据交换。    |
+| dhParamsPrint     |x: DH |/  | 打印 DH 密钥参数。   |
+| dhGetP     | dh: DH| CPointer<BIGNUM> | 获取 DH 密钥参数素数。   |
+| dhGetQ     |dh: DH | CPointer<BIGNUM> |获取 DH 密钥参数素数。    |
+| dhGetG     |dh: DH |CPointer<BIGNUM>  |获取 DH 密钥参数生成器。    |
+| dhGetPrivKey     |dh: DH |CPointer<BIGNUM>  | 获取 DH 私钥。   |
+| dhGetPubKey     |dh: DH | CPointer<BIGNUM> | 获取 DH 公钥。   |
+| dnSetPQG     |dh: DH, p: CPointer<BIGNUM>, q: CPointer<BIGNUM>, g: CPointer<BIGNUM> | / |  设置 DH 密钥参数。  |
+| dhSetKey     |dh: DH, pubKey: CPointer<BIGNUM>, privKey: CPointer<BIGNUM> |/  | 设置 DH 公私钥。   |
+| pemWriteDHparams     |params_fn: String, x: DH |/  | 将密钥参数输出到 pem 文件   |
+| pemReadDHparams     |params_fn: String, x: UInt64 | DH |  从文件读取密钥参数。  |

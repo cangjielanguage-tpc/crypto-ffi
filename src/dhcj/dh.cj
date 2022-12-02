@@ -1,0 +1,369 @@
+/**
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ */
+
+/***
+ * @file
+ * This file is dh.
+ */
+package dhcj
+
+from cryptocj import utils.*
+from cryptocj import bignumcj.*
+
+let OPENSSL_DH_MAX_MODULUS_BITS: Int32 = 10000
+let DH_MIN_MODULUS_BITS: Int32 = 512
+
+/**
+ * DH structure
+ *
+ * @since 0.34.3
+ */
+public class DH {
+    let dh: UInt64
+
+    /**
+     * Structure Initialization
+     */
+    public init() {
+        this.dh = 0
+    }
+
+    /**
+     * Structure Initialization
+     *
+     * @params d 
+     */
+    public init(d: UInt64) {
+        this.dh = d
+    }
+
+    /**
+     * Get DH value
+     *
+     * @return UInt64 
+     */
+    public func getDh(): UInt64 {
+        return this.dh
+    }
+}
+
+/**
+ * Allocate memory to shared keys.
+ *
+ * @since 0.34.3
+ */
+public class SHAREMALLOC {
+    let str: CString
+
+    /*
+     * Initialize SHAREMALLOC
+     */
+    public init(dh: DH) {
+        let ret: CString = unsafe { sharekey_calloc_c(dh.getDh()) }
+        this.str = ret
+    }
+
+    /*
+     * Get SHAREMALLOC value
+     *
+     * @return UInt64 
+     */
+    public func getShareMalloc(): CString {
+        this.str
+    }
+
+}
+
+/**
+ * The key params generates a generator of secure prime numbers, usually 2 or 5.
+ *
+ * @since 0.34.3
+ */
+public enum DHGENERATOR {
+    | DH_GENERATOR_2
+    | DH_GENERATOR_3
+    | DH_GENERATOR_5
+
+    /**
+     * Get the value of the generator
+     *
+     * @return Int32
+     */
+    public func getNum(): Int32 {
+        match(this) {
+            case DH_GENERATOR_2 => 2
+            case DH_GENERATOR_3 => 3
+            case DH_GENERATOR_5 => 5
+        }
+    }
+}
+
+/**
+ * Generate DH data structure
+ *
+ * @return DH 
+ */
+public func dhNew(): DH {
+    let dh =  unsafe { DH_new_c() }
+    return DH(dh)
+}
+
+/**
+ * Gets the number of bytes of DH key length.
+ *
+ * @params dh 
+ *
+ * @return Int32 - Number of bytes
+ */
+public func dhSize(dh: DH): Int32 {
+    return unsafe { DH_size_c(dh.getDh()) }
+}
+
+/**
+ * Generate DH key params.
+ *
+ * @params dh 
+ * @params prime_len - Length of generated safe prime
+ * @params generator - generator
+ *
+ * @return Unit
+ */
+public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATOR): Unit {
+    if(prime_len < DH_MIN_MODULUS_BITS || prime_len > OPENSSL_DH_MAX_MODULUS_BITS) {
+        throw CryptoException("The prime_len Len is between 512 and 10000.")
+    }
+    let ret = unsafe { DH_generate_parameters_ex_c(dh.getDh(), prime_len, generator.getNum()) } 
+    if(ret != 1) {
+        throw CryptoException("Key parameter generation failed.")
+    }
+}
+
+/**
+ * Check the DH key.
+ *
+ * @params dh
+ *
+ * @return Unit
+ */
+public func dhCheck(dh: DH): Unit {
+    let ret = unsafe { DH_check_c(dh.getDh(), 0)}
+    if(ret != 1) {
+        throw CryptoException("Key check failed.")
+    }
+}
+
+/**
+ * Generate DH public and private keys.
+ *
+ * @params dh
+ *
+ * @return Unit
+ */
+public func dhGenerateKey(dh: DH): Unit {
+    let ret =  unsafe { DH_generate_key_c(dh.getDh()) }
+    if(ret != 1) {
+        throw CryptoException("The p is too short or too long.")
+    }
+}
+
+/**
+ * Check the public key.
+ *
+ * @params dh
+ * @params pub_key
+ *
+ * @return Unit
+ */
+public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
+    let ret = unsafe { DH_check_pub_key_c(dh.getDh(), pub_key, 0) }
+    if(ret != 1) {
+        throw CryptoException("Pub key too small or large.")
+    }
+}
+
+/**
+ * Calculate the shared key for data exchange.
+ * The padding style is RFC 5246 (8.1.2) that strips leading zero bytes. It is not constant time due to the leading zero bytes being stripped. 
+ *
+ * @params key - Key, the key length should be dhSize (dh)
+ * @params pub_key - Shared Public Key
+ * @params dh
+ *
+ * @return Int32 - Generate shared key length,Can be used to test whether the shared key generation is successful
+ * @return Array<UInt8> - Generate shared key, Can be used to test whether the shared key generation is successful
+ */
+public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
+    let size: Int32 = dhSize(dh)
+    let (len, arr) = unsafe { cjDhComputekeyc(key.getShareMalloc(), pub_key, dh.getDh()) }
+    if(len == -1) {
+        throw CryptoException("Failed to generate shared key")
+    }
+    return (len, arr)
+}
+
+/**
+ * Calculate the shared key for data exchange.
+ * The padding style is NIST SP 800-56A (C.1) that retains leading zero bytes. It is constant time due to the leading zero bytes being retained. 
+ *
+ * @params key - Key, the key length should be dhSize (dh)
+ * @params pub_key - Shared Public Key
+ * @params dh
+ *
+ * @return Int32 - dhSize(dh)
+ * @return Array<UInt8> - Generate shared key, Can be used to test whether the shared key generation is successful
+ */
+public func dhComputePaddeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
+    let size: Int32 = dhSize(dh)
+    let (len, arr) =  unsafe { cjDhComputekeyPaddedc(key.getShareMalloc(), pub_key, dh.getDh()) }
+    if(len == -1) {
+        throw CryptoException("Failed to generate shared key")
+    }
+    return (len, arr)
+}
+
+/**
+ * Print DH key params.
+ *
+ * @params dh
+ *
+ * @return Unit
+ */
+public func dhParamsPrint(x: DH): Unit {
+    unsafe { DHparams_print_c(x.getDh()) }
+}
+
+/**
+ * Get the DH key params prime number.
+ *
+ * @params dh
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func dhGetP(dh: DH): CPointer<BIGNUM> {
+    let p = unsafe { DH_get0_p_c(dh.getDh())}
+    return p
+}
+
+/**
+ * Get the DH key params prime number.
+ *
+ * @params dh
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func dhGetQ(dh: DH): CPointer<BIGNUM> {
+    let q = unsafe { DH_get0_q_c(dh.getDh())}
+    return q
+}
+
+/**
+ * Get the DH key params generator.
+ *
+ * @params dh
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func dhGetG(dh: DH): CPointer<BIGNUM> {
+    let g = unsafe { DH_get0_g_c(dh.getDh())}
+    return g
+}
+
+/**
+ * Get DH private key.
+ *
+ * @params dh
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func dhGetPrivKey(dh: DH): CPointer<BIGNUM> {
+    let key = unsafe { DH_get0_priv_key_c(dh.getDh())}
+    return key
+}
+
+/**
+ * Get DH public key.
+ *
+ * @params dh
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func dhGetPubKey(dh: DH): CPointer<BIGNUM> {
+    let key = unsafe { DH_get0_pub_key_c(dh.getDh())}
+    return key
+}
+
+/**
+ * Set DH key params.
+ *
+ * @params dh
+ * @params p - Key params prime
+ * @params q - Key params prime
+ * @params g - Key params generator
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func dnSetPQG(dh: DH, p: CPointer<BIGNUM>, q: CPointer<BIGNUM>, g: CPointer<BIGNUM>): Unit {
+    let ret = unsafe { DH_set0_pqg_c(dh.getDh(), p, q, g) }
+    if(ret != 1) {
+        throw CryptoException("Key parameter setting failed.")
+    }
+}
+
+/**
+ * Set DH public and private keys.
+ *
+ * @params dh
+ * @params pubKey - Public key
+ * @params privKey - Private key
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func dhSetKey(dh: DH, pubKey: CPointer<BIGNUM>, privKey: CPointer<BIGNUM>): Unit {
+    let ret = unsafe { DH_set0_key_c(dh.getDh(), pubKey, privKey) }
+    if(ret != 1) {
+        throw CryptoException("Failed to set public and private key parameters.")
+    }
+}
+
+/**
+ * Output the key params to the pem file.
+ *
+ * @params params_fn - File Path
+ * @params x - dh
+ *
+ * @return CPointer<BIGNUM>
+ */
+public func pemWriteDHparams(params_fn: String, x: DH): Unit {
+    if(params_fn.size == 0) {
+        throw CryptoException("Please set the file path.")
+    }
+    let endStr: String = params_fn.substring(params_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
+    }
+    let ret = unsafe { PEM_write_bio_DHparams_c(CString(params_fn), CString("w"), x.getDh()) }
+    if(ret != 1) {
+        throw CryptoException("Failed to generate file.")
+    }
+}
+
+/**
+ * Read the key params from the file.
+ *
+ * @params params_fn - File Path
+ * @params x - dh
+ *
+ * @return DH
+ */
+public func pemReadDHparams(params_fn: String): DH {
+    if(params_fn.size == 0) {
+        throw CryptoException("Please set the file path.")
+    }
+    let endStr: String = params_fn.substring(params_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
+    }
+    let ret =  unsafe { PEM_read_bio_DHparams_c(CString(params_fn), CString("rb")) }
+    return DH(ret)
+}
