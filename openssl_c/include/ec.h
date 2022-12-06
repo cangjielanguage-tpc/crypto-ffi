@@ -1,4 +1,4 @@
-# include <openssl/types.h>
+#include <stdint.h>
 # include <stdlib.h>
 # include <stdbool.h>
 
@@ -25,5 +25,16 @@ int ECDH_compute_key_c(char *out, size_t outlen,
                         uint64_t ecdh);
 
 void EC_KEY_free_c(uint64_t key);
-const char *EC_curve_nid2nist_c(int nid);
-int EC_curve_nist2nid_c(const char *name);
+BIGNUM *EC_KEY_get0_private_key_c(uint64_t key);
+int ECParameters_print_c(uint64_t key);
+int EC_KEY_print_c(uint64_t key);
+int EC_KEY_set_private_key_c(uint64_t key, BIGNUM *prv);
+int EC_KEY_set_public_key_c(uint64_t key, uint64_t pub);
+int PEM_write_bio_EC_PUBKEY_c(const char *pub_key_fn, uint64_t ecKey);
+int PEM_write_bio_ECPrivateKey_c(const char *pri_key_fn, uint64_t ecKey);
+int PEM_write_bio_ECParams_c(const char *para_key_fn, uint64_t ecGroup);
+uint64_t PEM_read_bio_ECPrivateKey_c(const char *pri_key_fn);
+uint64_t PEM_read_bio_EC_PUBKEY_c(const char *pub_key_fn);
+uint64_t PEM_read_bio_ECPKParameters_c(const char *para_key_fn);
+uint64_t EC_KEY_new_by_curve_name_c(int nid);
+uint64_t EC_KEY_get0_group_c(uint64_t key);

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "dh.h"
 #include <openssl/pem.h>
+#include <openssl/bn.h>
 
 uint64_t DH_new_c(void) {
     DH *dh = DH_new();
