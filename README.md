@@ -78,7 +78,13 @@ cryptocj 是对 C 语言的 openSSL 封装的仓颉加密算法
 
 ### 编译
 
-引入 testJekins 包,保持原目录结构
+1. 进入 openssl_c/src 目录下
+
+```
+make clean
+make
+```
+2. 引入 testJekins 包,保持原目录结构
 
 地址：https://gitee.com/HW-PLLab/testJekins 将 src 下 ci_test 放入 cryptocj 根目录下
 
