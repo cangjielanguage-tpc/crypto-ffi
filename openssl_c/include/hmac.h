@@ -1,6 +1,6 @@
-# include <openssl/types.h>
-# include <stdlib.h>
-# include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <stdbool.h>
 
 unsigned long HMAC_CTX_new_c();
 int HMAC_Init_c(unsigned long ctx, const void *key, int len, const char *algorithm);

@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include <openssl/rsa.h>
 #include <openssl/objects.h>
-#include "rsa.h"
 #include <openssl/pem.h>
+#include <openssl/bn.h>
+#include "rsa.h"
 
 uint64_t RSA_new_c(void)
 {

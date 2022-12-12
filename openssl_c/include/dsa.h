@@ -1,6 +1,6 @@
-# include <openssl/types.h>
-# include <stdlib.h>
-# include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <stdbool.h>
 
 uint64_t DSA_new_c(void); 
 void DSA_free_c(uint64_t r);

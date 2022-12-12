@@ -1,6 +1,7 @@
-# include <openssl/types.h>
-# include <stdlib.h>
-# include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include <openssl/bn.h>
 
 uint64_t DH_new_c(void);
 void DH_free_c(uint64_t r);
