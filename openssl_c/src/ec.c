@@ -10,14 +10,18 @@ uint64_t EC_KEY_new_c(void)
     EC_KEY *key = EC_KEY_new();
     return (uint64_t)key;
 }
-uint64_t EC_POINT_c()
+
+uint64_t EC_POINT_new_c(uint64_t group)
 {   
+
     EC_POINT *pubkey;
+    pubkey = EC_POINT_new((EC_GROUP *)group);
     return (uint64_t)pubkey;
 }
-uint64_t EC_GROUP_c()
+uint64_t EC_GROUP_new_c()
 {   
-    EC_POINT *group;
+    EC_METHOD *meth = EC_GFp_simple_method();
+    EC_GROUP *group = EC_GROUP_new(meth);
     return (uint64_t)group;
 }
 uint64_t EC_builtin_curve_c()
@@ -88,12 +92,6 @@ int ECParameters_print_c(uint64_t key) {
 int EC_KEY_print_c(uint64_t key) {
     return EC_KEY_print_fp(stdout, (EC_KEY *)key, 0);
 }
-int EC_KEY_set_private_key_c(uint64_t key, BIGNUM *prv) {
-    return EC_KEY_set_private_key((EC_KEY *)key, prv);
-}
-int EC_KEY_set_public_key_c(uint64_t key, uint64_t pub) {
-    return EC_KEY_set_public_key((EC_KEY *)key, (EC_POINT *)pub);
-} 
 int PEM_write_bio_EC_PUBKEY_c(const char *pub_key_fn, uint64_t ecKey) {
     BIO *out = NULL;   
     out = BIO_new_file(pub_key_fn, "wb+");
@@ -143,7 +141,8 @@ uint64_t PEM_read_bio_EC_PUBKEY_c(const char *pub_key_fn)
 
 uint64_t PEM_read_bio_ECPKParameters_c(const char *para_key_fn)
 {   
-    EC_KEY *parakey = EC_KEY_new();
+    EC_METHOD *meth = EC_GFp_simple_method();
+    EC_GROUP *parakey = EC_GROUP_new(meth);
     BIO *priio = NULL;
     priio = BIO_new_file(para_key_fn, "rb");
     parakey = PEM_read_bio_ECPKParameters(priio, &parakey, NULL, NULL);

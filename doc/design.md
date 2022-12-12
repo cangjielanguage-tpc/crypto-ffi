@@ -428,47 +428,92 @@ public enum AlgorithmType <: ToString{
 
 ###### 5.8.3 接口设计
 
-💡  EcKey
+💡  CurvesId
+
+椭圆曲线
+
 
 | 成员函数 | 参数 | 返回值 | 备注         |
 | -------- | ---- | ------ | ------------ |
-| ini      | /    | /      | 初始化 EcKey |
+| getNum      | /    | Int32    | 获得椭圆曲线对应 id|
 
-💡  EcGroup
+💡  EC_KEY
+
+密钥数据结构
+
+| 成员函数 | 参数 | 返回值 | 备注         |
+| -------- | ---- | ------ | ------------ |
+| ini      |  key: UInt64   |  /    | 初始化 EC_KEY |
+| getEcKey      |  /   |  UInt64    | Get ECC key 值 |
+| free      |   /  |  /    | Release ECC key 值 |
+
+💡  EC_POINT
+
+ECC 公钥
 
 | 成员函数 | 参数 | 返回值 | 备注           |
 | -------- | ---- | ------ | -------------- |
-| ini      | /    | /      | 初始化 EcGroup |
+| ini      | /    | point: UInt64      | 初始化 EC_POINT|
+| getEcPoint      | /    | UInt64      | 获取 ECC 公钥值 |
 
-💡  EcBuiltinCurve
+💡  EC_GROUP
+
+ECC 密钥参数
 
 | 成员函数 | 参数 | 返回值 | 备注                  |
 | -------- | ---- | ------ | --------------------- |
-| ini      | /    | /      | 初始化 EcBuiltinCurve |
+| ini      | group: UInt64    | /      | 初始化 EC_GROUP |
+| getEcGroup  | /    | UInt64     | 获取 ECC 密钥参数值 |
 
-💡  EcPoint
+💡  SIN_MALLOC
+
+为签名值分配内存
 
 | 成员函数 | 参数 | 返回值 | 备注           |
 | -------- | ---- | ------ | -------------- |
-| ini      | /    | /      | 初始化 EcPoint |
+| ini      | size: Int32    | /      | 初始化 SIN_MALLOC |
+| ini      |  /   | CString     | 获取签名值内存 |
+
+
+💡  SINSTR
+
+签名结果
+
+| 成员函数 | 参数 | 返回值 | 备注           |
+| -------- | ---- | ------ | -------------- |
+| ini      | s: CString<br/> l: Int32    | /      | 初始化 SINSTR |
+| getSinStr      | /    | CString     | 获取签名值 |
+| getSinLen      |  /   | CString     | 获取签名值长度 |
+| getArrayUtf8      |   /  | Array&lt;UInt8&gt;     | 获取签名值 |
 
 💡  ECC
 
-| 主要函数              | 参数                                                         | 返回值  | 备注                               |
-| --------------------- | ------------------------------------------------------------ | ------- | ---------------------------------- |
-| ecKeyNew              | /                                                            | EcKey   | 生成一个 EcKey 数据结构            |
-| ecGetBuiltinCurves    | r：EcBuiltinCurve<br />nitems：Int32                         | Int32   | 获取椭圆曲线列表。                 |
-| ecGroupNewByCurveName | nid：Int32                                                   | EcGroup | 根据指定的椭圆曲线来生成密钥参数。 |
-| ecKetSetGroup         | key：EcKey<br />group：EcGroup                               | /       |                                    |
-| ecKeyGenerateKey      | key：EcKey                                                   | /       | 根据密钥参数生成ECC公私钥。        |
-| ecKeyCheckKey         | key：EcKey                                                   | /       | 检查ECC密钥。                      |
-| ecdsaSize             | eckey：EcKey                                                 | Int32   | 获取ECC密钥大小字节数。            |
-| ecdsaSign             | type：Int32<br />dgst：Array<UInt8><br />dgstlen：Int32<br />sig：Array<UInt8><br />siglen：UInt32<br />eckey：EcKey | /       | 签名                               |
-| ecdsaVerify           | type：Int32<br />dgst：Array<UInt8><br />dgstlen：Int32<br />sig：Array<UInt8><br />siglen：UInt32<br />eckey：EcKey | /       | 验签                               |
-| ecKeyGet0PublicKey    | key：EcKey                                                   | EcPoint | 获取公钥。                         |
-| ecdhComputeKey        | out：Unit<br />outlen：Int32<br />pub_key：EcPoint<br />ecdh：EcKey<br /> |         | 生成共享密钥                       |
-| ecKeyGet0PrivateKey   | key：EcKey<br />                                             | BIGNUM  | 获取私钥。                         |
-| ecKeyFree             | key：EC_KEY                                                  | /       | 释放 EcKey 数据结构                |
+| 主要函数    | 参数   | 返回值  | 备注                               |
+| ---- | -------- | ------- | --------------- |
+| ecKeyNew  |  /    |  EC_KEY |   创建 ECC 密钥结构     |
+| ecPoint  | /     | EC_POINT   |  创建 ECC 公钥结构      |
+|ecGroup   |  /    | EC_GROUP   | 创建 ECC 密钥参数结构       |
+|  ecGroupNewByCurveName |  nid: CurvesId    | EC_GROUP   | 根据椭圆曲线 id 值创建 EC 密钥参数结构       |
+|ecKeySetGroup   |  key: EC_KEY<br/> group: EC_GROUP    |   / |  设置密钥参数。      |
+| ecKeyGetGroup  | key: EC_KEY     |  EC_GROUP  |  获取密钥参数。      |
+| ecKeyGenerateKey  | key: EC_KEY     |   / |  根据密钥参数生成公私钥。      |
+|ecKeyCheckKey   | key: EC_KEY     |  /  | 检查密钥。       |
+| ecdsaSize  |  eckey: EC_KEY    | Int32   |  返回签名的最大长度。       |
+|ecdsaSign   |dgst: Array&lt;UInt8&gt;<br/> sig: SIN_MALLOC<br/> eckey: EC_KEY      | SINSTR   |  使用提供的私钥进行签名      |
+| ecdsaVerify  |  dgst: Array&lt;UInt8&gt;<br/> sig: SINSTR<br/> eckey: EC_KEY    | Int32   |  使用指定的公钥验证签名。      |
+|ecKeyGet0PublicKey   | key: EC_KEY     | EC_POINT   |  获取 EC 公钥。      |
+|ecKeyGet0PrivateKey   |  key: EC_KEY    | CPointer&lt;BIGNUM&gt;   |获取 EC 私钥。        |
+| ecdhComputeKey  | outlen: Int32<br/> pub_key: EC_POINT<br/> ecdh: EC_KEY     | Int32<br/> Array&lt;UInt8&gt;   |  获取共享密钥。      |
+|ecKeyFree   | key: EC_KEY     | /   |  释放 EC_KEY 结构。       |
+|ecParamstersPrint   |  key: EC_KEY    | /   |打印 EC 密钥参数。        |
+|ecKeyPrint   |  key: EC_KEY    | /   |  打印 EC 密钥。      |
+|pemWriteEcPub   | pub_key_fn: String<br/> ecKey: EC_KEY     |  /  | 将 EC 公钥写入 pem 文件。       |
+|pemWriteEcPri   |  pri_key_fn: String<br/> ecKey: EC_KEY    | /   |  将 EC 私钥写入 pem 文件。      |
+| pemWriteEcPara  |  para_key_fn: String<br/> ecGroup: EC_GROUP    | /   | 将 EC 公密钥参数写入 pem 文件。       |
+| pemReadEcPri  | pri_key_fn: String     | EC_KEY   |  从文件读取私钥。      |
+| pemReadEcPub  | pub_key_fn: String     |EC_KEY    | 从文件读取公钥。       |
+| pemReadEcPara  | para_key_fn: String     |EC_GROUP    | 从文件读取密钥参数。       |
+| ecKeyNewByCurveName  | nid: CurvesId     | EC_KEY   | 使用椭圆曲线直接创建 EC_KEY       |
 
 ##### 5.9 HMAC 
 
