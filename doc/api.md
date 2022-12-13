@@ -2597,9 +2597,10 @@ public func dhSize(dh: DH): Int32
 
 /*
  * 生成 DH 密钥参数。
+ * 生成的密钥长度为 安全素数长度/8, 小数部分直接进位，如 513 计算的密钥长度为 65
  *
  * 参数 dh 
- * 参数 prime_len - 生成的安全素数的长度
+ * 参数 prime_len - 生成的安全素数的长度,512-10000 间的任意整数
  * 参数 generator - 生成器
  *
  * 返回值 Unit
@@ -2637,7 +2638,7 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit
 /*
  * 计算共享密钥，用于数据交换。去除前导零字节。
  *
- * 参数 key - 密钥，密钥长度应该为 dhSize(dh) 值
+ * 参数 key - SHAREMALLOC 类型
  * 参数 pub_key - 共享公钥
  * 参数 dh
  *
@@ -2649,14 +2650,14 @@ public func dhComputeKey(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: DH): 
 /*
  * 计算共享密钥，用于数据交换。保留前导零字节。
  *
- * 参数 key - 密钥，密钥长度应该为 dhSize(dh) 值
+ * 参数 key - SHAREMALLOC 类型
  * 参数 pub_key - 共享公钥
  * 参数 dh
  *
  * 返回值 Int32 - 生成共享密钥长度，可用于测试生成共享密钥是否成功
  * 返回值 Array<UInt8> - 生成的共享密钥，可用于测试生成共享密钥是否成功
  */
-public func cjDhComputekeyPaddedc(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: UInt64): (Int32, Array<UInt8>)
+public func dhComputePaddeKey(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: UInt64): (Int32, Array<UInt8>)
 
 /*
  * 打印 DH 密钥参数。
@@ -2749,11 +2750,10 @@ public func pemWriteDHparams(params_fn: String, x: DH): Unit
  * 从文件读取密钥参数。
  *
  * 参数 params_fn - 文件路径
- * 参数 x - dh
  *
  * 返回值 DH
  */
-public func pemReadDHparams(params_fn: String, x: UInt64): DH 
+public func pemReadDHparams(params_fn: String): DH 
 ```
 
 
@@ -2833,9 +2833,10 @@ RSA算法是一个广泛使用的公钥算法。其密钥包括公钥和私钥�
 #### enum PADDING
 
 RSA 加密解密填充模型
+注意：RSA_X931_PADDING 模式无法公钥加密
 
 ```cangjie
-public enum AlgorithmType <: ToString{
+public enum PADDING <: ToString{
     | RSA_PKCS1_PADDING 
     | RSA_NO_PADDING 
     | RSA_X931_PADDING
@@ -2863,7 +2864,7 @@ public enum AlgorithmType <: ToString{
 RSA 签名验证类型
 
 ```cangjie
-public enum AlgorithmType <: ToString{
+public enum RsaTypeId <: ToString{
     | NID_md5
     | NID_sha1
     | NID_md5_sha1
@@ -2949,7 +2950,7 @@ public class RSA {
      * 根据密钥参数生成公私钥
      * 
      * 参数 rsa - RSA
-     * 参数 bits - RSA密钥长度等于bits/8
+     * 参数 bits - 最小位数为 512，并且是 8 的倍数
      *
      * 返回值 Unit
      */
@@ -2976,9 +2977,9 @@ public class RSA {
     /*
      * RSA公钥加密
      * 
-     * @参数 flen - 明文数据长度字节数，若padding参数使用RSA_PKCS1_PADDING方式，则该值最大为所使用密钥的位数 / 8 - 11
+     * @参数 flen - PADDING 模型对应的单次加解密最大长度
      * @参数 inside - 明文数据
-     * @参数 outside - 存放生成的密文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
+     * @参数 outside - 存放生成的密文/明文数据，最大长度为 PADDING 模型对应的单次加解密最大长度，若密文/明文数据过长，建议分段加密/解密
      * @参数 rsa - 公钥
      * @参数 padding - 填充方式
      *
@@ -3137,7 +3138,7 @@ public class RSA {
 
 ### 示例
 
-#### rsa 使用
+#### rsa 签名验证使用
 
 代码如下：
 
@@ -3146,41 +3147,43 @@ public class RSA {
 // EXEC: ./main
 
 from cryptocj import rsacj.*
+from cryptocj import bignumcj.*
 from cryptocj import utils.*
+from encoding import hex.*
+from std import collection.*
+from std import unicode.*
 
 main() {
     var r: RSA = rsaNew()
     var bit: Int32 = 1024
 
-    var rst = rsaGenerateKey(r, bit) 
+    let ret = rsaGenerateKey(r, bit) 
 
-    let data: Array<UInt8> = Array<UInt8>(100 , item: 0)
-    var signret: Array<UInt8> = Array<UInt8>(200, item: 0)
-    for (i in 0..100) {
-        data[i] = UInt8(i+1)
+    var len: Int32
+    var flen: Int32 
+    var padding: Int32
+    flen = rsaSize(r)
+
+    let inside: Array<UInt8> = Array<UInt8>(Int64(flen) , item: 0)
+    var out: Array<UInt8> = Array<UInt8>(Int64(flen * 2), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(inside.size , item: 0)
+    let c = RSA_NO_PADDING
+    flen = c.getFlen(flen)
+    for (i in 0..Int64(flen)) {
+        inside[i] = UInt8(i)
     }
-
-    var datalen: UInt32 = 0
-    var typ = NID_md5
-    datalen = match (typ) {
-        case NID_md5 => 55
-        case NID_sha1 => 55 
-        case NID_md5_sha1 => 36
-    }
-
-    var (ret, signlen) = rsaSign(typ, data, datalen, signret, r)
-    if (ret == -1) {
-        println("rsaSign error!")
+    len = rsaPrivateEncrypt(flen, inside, out, r, c)
+    len = rsaPublicDecrypt(len, out, outside, r, c)
+    if (outside[0..Int64(flen)].toString() != inside[0..Int64(flen)].toString()) {
         rsaFree(r)
         return -1
     }
-    ret = rsaVerify(typ, data, datalen, signret, signlen, r)
-    if (ret == -1) {
-        println("rsaVerify error!")
+    len = rsaPublicEncrypt(flen, inside, out, r, c)
+    len = rsaPrivateDecrypt(len, out, outside, r, c)
+    if (outside[0..Int64(flen)].toString() != inside[0..Int64(flen)].toString()) {
         rsaFree(r)
         return -1
     }
-    
     rsaFree(r)
     println("Test Ok!")
     return 0
@@ -3190,6 +3193,7 @@ main() {
 运行结果如下：
 
 ```cangjie
+Test Ok!
 0
 ```
 
