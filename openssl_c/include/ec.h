@@ -3,8 +3,8 @@
 # include <stdbool.h>
 
 uint64_t EC_KEY_new_c(void);
-uint64_t EC_POINT_c();
-uint64_t EC_GROUP_c();
+uint64_t EC_POINT_new_c(uint64_t group);
+uint64_t EC_GROUP_new_c();
 uint64_t EC_builtin_curve_c();
 uint64_t curves_malloc(size_t crv_len);
 size_t EC_get_builtin_curves_c(uint64_t r, size_t nitems);
@@ -28,8 +28,6 @@ void EC_KEY_free_c(uint64_t key);
 BIGNUM *EC_KEY_get0_private_key_c(uint64_t key);
 int ECParameters_print_c(uint64_t key);
 int EC_KEY_print_c(uint64_t key);
-int EC_KEY_set_private_key_c(uint64_t key, BIGNUM *prv);
-int EC_KEY_set_public_key_c(uint64_t key, uint64_t pub);
 int PEM_write_bio_EC_PUBKEY_c(const char *pub_key_fn, uint64_t ecKey);
 int PEM_write_bio_ECPrivateKey_c(const char *pri_key_fn, uint64_t ecKey);
 int PEM_write_bio_ECParams_c(const char *para_key_fn, uint64_t ecGroup);

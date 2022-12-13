@@ -205,7 +205,7 @@ public enum CurvesId {
 }
 
 /**
- * CC Key
+ * ECC Key
  *
  * @since 0.34.3
  */
@@ -392,8 +392,8 @@ public func ecKeyNew(): EC_KEY {
  *
  * @return EC_POINT
  */
-public func ecPoint(): EC_POINT {
-    let ret = unsafe { EC_POINT_c() }
+public func ecPoint(group: EC_GROUP): EC_POINT {
+    let ret = unsafe { EC_POINT_new_c(group.getEcGroup()) }
     return EC_POINT(ret)
 }
 
@@ -403,7 +403,7 @@ public func ecPoint(): EC_POINT {
  * @return EC_GROUP
  */
 public func ecGroup(): EC_GROUP {
-    let ret = unsafe { EC_GROUP_c() }
+    let ret = unsafe { EC_GROUP_new_c() }
     return EC_GROUP(ret)
 }
 
@@ -551,36 +551,6 @@ public func ecKeyGet0PrivateKey(key: EC_KEY): CPointer<BIGNUM> {
 }
 
 /**
- * Set private key.
- *
- * @params key - EC_KEY
- * @params prv - CPointer<BIGNUM>
- *
- * @return Unit
- */
-public func ecKeySetPrivateKey(key: EC_KEY, prv: CPointer<BIGNUM>): Unit {
-    let ret = unsafe {EC_KEY_set_private_key_c(key.getEcKey(), prv)}
-    if(ret != 1) {
-        throw CryptoException("Failed to set private key.")
-    }
-}
-
-/**
- * Set public key.
- *
- * @params key - EC_KEY
- * @params pub - EC_POINT
- *
- * @return Unit
- */
-public func ecKeySetPublicKey(key: EC_KEY, pub: EC_POINT): Unit {
-    let ret = unsafe {EC_KEY_set_public_key_c(key.getEcKey(), pub.getEcPoint())}
-    if(ret != 1) {
-        throw CryptoException("Failed to set public key.")
-    }
-}
-
-/**
  * Generate shared key.
  *
  * @params outlen - Shared key length
@@ -594,7 +564,7 @@ public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, ecdh: EC_KEY): (Int
     let out: CString = CString("")
     let (len, arr) = unsafe { ecdhComputeKeyC(out, outlen, pub_key.getEcPoint(), ecdh.getEcKey()) }
     if(len == 0) {
-        throw CryptoException("Failed to generate shared key")
+       throw CryptoException("Failed to generate shared key")
     }
     return (len, arr)
 }

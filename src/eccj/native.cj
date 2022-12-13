@@ -14,8 +14,8 @@ from std import io.*
 from std import collection.*
 
 foreign func EC_KEY_new_c(): UInt64
-foreign func EC_POINT_c(): UInt64
-foreign func EC_GROUP_c(): UInt64
+foreign func EC_POINT_new_c(group: UInt64): UInt64
+foreign func EC_GROUP_new_c(): UInt64
 foreign func EC_GROUP_new_by_curve_name_c(nid: Int32): UInt64
 foreign func EC_KEY_set_group_c(key: UInt64, group: UInt64): Int32
 foreign func EC_KEY_generate_key_c(key: UInt64): Int32
@@ -30,8 +30,6 @@ foreign func EC_KEY_free_c(key: UInt64): Unit
 foreign func EC_KEY_get0_private_key_c(key: UInt64): CPointer<BIGNUM>
 foreign func ECParameters_print_c(key: UInt64): Int32
 foreign func EC_KEY_print_c(key: UInt64): Int32
-foreign func EC_KEY_set_private_key_c(key: UInt64, prv: CPointer<BIGNUM>): Int32
-foreign func EC_KEY_set_public_key_c(key: UInt64, pub: UInt64): Int32
 foreign func PEM_write_bio_EC_PUBKEY_c(pub_key_fn: CString, ecKey: UInt64): Int32
 foreign func PEM_write_bio_ECPrivateKey_c(pri_key_fn: CString, ecKey: UInt64): Int32
 foreign func PEM_write_bio_ECParams_c(para_key_fn: CString, ecGroup: UInt64): Int32

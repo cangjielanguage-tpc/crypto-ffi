@@ -3192,3 +3192,651 @@ main() {
 ```cangjie
 0
 ```
+
+## ECC 库
+
+### 介绍
+
+ECC 算法，包括三部分： ECC 算法(crypto/ec)、椭圆曲线数字签名算法 ECDSA (crypto/ecdsa)以及椭圆曲线密钥交换算法 ECDH(crypto/dh)。
+
+### 主要接口
+
+#### enum CurvesId
+
+椭圆曲线
+
+```cangjie
+public enum CurvesId {
+    | NID_secp112r1
+    | NID_secp112r2 
+    | NID_secp128r1 
+    | NID_secp128r2 
+    | NID_secp160k1 
+    | NID_secp160r1 
+    | NID_secp160r2 
+    | NID_secp192k1 
+    | NID_secp224k1 
+    | NID_secp224r1 
+    | NID_secp256k1 
+    | NID_secp384r1 
+    | NID_secp521r1 
+    | NID_X9_62_prime192v1 
+    | NID_X9_62_prime192v2 
+    | NID_X9_62_prime192v3 
+    | NID_X9_62_prime239v1 
+    | NID_X9_62_prime239v2 
+    | NID_X9_62_prime239v3 
+    | NID_X9_62_prime256v1 
+    | NID_sect113r1 
+    | NID_sect113r2 
+    | NID_sect131r1 
+    | NID_sect131r2 
+    | NID_sect163k1 
+    | NID_sect163r1 
+    | NID_sect163r2 
+    | NID_sect193r1 
+    | NID_sect193r2 
+    | NID_sect233k1 
+    | NID_sect233r1 
+    | NID_sect239k1 
+    | NID_sect283k1 
+    | NID_sect283r1 
+    | NID_sect409k1 
+    | NID_sect409r1 
+    | NID_sect571k1 
+    | NID_sect571r1 
+    | NID_X9_62_c2pnb163v1 
+    | NID_X9_62_c2pnb163v2 
+    | NID_X9_62_c2pnb163v3 
+    | NID_X9_62_c2pnb176v1 
+    | NID_X9_62_c2tnb191v1 
+    | NID_X9_62_c2tnb191v2 
+    | NID_X9_62_c2tnb191v3 
+    | NID_X9_62_c2pnb208w1 
+    | NID_X9_62_c2tnb239v1 
+    | NID_X9_62_c2tnb239v2 
+    | NID_X9_62_c2tnb239v3 
+    | NID_X9_62_c2pnb272w1 
+    | NID_X9_62_c2pnb304w1 
+    | NID_X9_62_c2tnb359v1 
+    | NID_X9_62_c2pnb368w1 
+    | NID_X9_62_c2tnb431r1 
+    | NID_wap_wsg_idm_ecid_wtls1 
+    | NID_wap_wsg_idm_ecid_wtls3 
+    | NID_wap_wsg_idm_ecid_wtls4 
+    | NID_wap_wsg_idm_ecid_wtls5 
+    | NID_wap_wsg_idm_ecid_wtls6 
+    | NID_wap_wsg_idm_ecid_wtls7 
+    | NID_wap_wsg_idm_ecid_wtls8 
+    | NID_wap_wsg_idm_ecid_wtls9 
+    | NID_wap_wsg_idm_ecid_wtls10 
+    | NID_wap_wsg_idm_ecid_wtls11 
+    | NID_wap_wsg_idm_ecid_wtls12 
+    | NID_ipsec3 
+    | NID_ipsec4 
+    | NID_brainpoolP160r1 
+    | NID_brainpoolP160t1 
+    | NID_brainpoolP192r1 
+    | NID_brainpoolP192t1 
+    | NID_brainpoolP224r1 
+    | NID_brainpoolP224t1 
+    | NID_brainpoolP256r1 
+    | NID_brainpoolP256t1 
+    | NID_brainpoolP320r1 
+    | NID_brainpoolP320t1 
+    | NID_brainpoolP384r1 
+    | NID_brainpoolP384t1 
+    | NID_brainpoolP512r1 
+    | NID_brainpoolP512t1 
+    | NID_sm2 
+
+    /*
+     * 获得椭圆曲线对应 id
+     *
+     * @返回值 Int32
+     */
+    public func getNum(): Int32
+}
+```
+
+#### enum EC_KEY
+
+密钥数据结构
+
+```cangjie
+public class EC_KEY {
+    /*
+     * 初始化 EC_KEY
+     *
+     * @参数 key - EC_KEY 值
+     */
+    public init(key: UInt64)
+
+    /*
+     * Get ECC key 值
+     *
+     * @返回值 UInt64
+     */
+    public func getEcKey(): UInt64
+
+    /*
+     * Release ECC key 值
+     *
+     * @返回值 UInt64
+     */
+    public func free(): Unit
+}
+```
+
+#### class EC_POINT
+
+ECC 公钥
+
+```
+public class EC_POINT {
+
+    /*
+     * 初始化 EC_POINT
+     *
+     * @参数 point - EC_POINT 值
+     */
+    public init(point: UInt64)
+
+    /*
+     * 获取 ECC 公钥值
+     *
+     * @参数 key - EC_POINT 值
+     */
+    public func getEcPoint(): UInt64
+}
+```
+
+#### class EC_GROUP
+
+ECC 密钥参数
+
+```
+public class EC_GROUP {
+    /*
+     * 初始化 EC_GROUP
+     *
+     * @参数 group - EC_GROUP 值
+     */
+    public init(group: UInt64)
+
+    /*
+     * 获取 ECC 密钥参数值
+     *
+     * @返回值 UInt64
+     */
+    public func getEcGroup(): UInt64
+}
+```
+
+#### class SIN_MALLOC
+
+为签名值分配内存
+
+```
+public class SIN_MALLOC {
+
+    /*
+     * 初始化 SIN_MALLOC
+     *
+     * @参数 size - SIN_MALLOC 值
+     */
+    public init(size: Int32)
+    
+    /*
+     * 获取签名值内存
+     *
+     * @返回值 CString
+     */
+    public func getSinMalloc(): CString
+
+}
+```
+
+#### class SINSTR
+
+签名结果
+
+```
+public class SINSTR {
+
+    /*
+     * 初始化 SINSTR
+     *
+     * @参数 s - Signature 值
+     * @参数 l - Signature 值 length
+     */
+    public init(s: CString, l: Int32)
+
+    /*
+     * 获取签名值
+     *
+     * @返回值 CString
+     */
+    public func getSinStr(): CString
+
+    /*
+     * 获取签名值长度
+     *
+     * @返回值 Int32 - Signature 值 length
+     */
+    public func getSinLen(): Int32
+
+    /*
+     * 获取签名值
+     *
+     * @返回值 Array<UInt8>
+     */
+    public func getArrayUtf8(): Array<UInt8>
+}
+```
+
+#### func ecKeyNew
+
+```cangjie
+/*
+ * 创建 ECC 密钥结构
+ *
+ * @返回值 EC_KEY
+ */
+public func ecKeyNew(): EC_KEY
+```
+
+#### func ecPoint
+
+```cangjie
+/*
+ * 创建 ECC 公钥结构
+ *
+ * @参数 group - 密钥参数结构
+ *
+ * @返回值 EC_POINT
+ */
+public func ecPoint(group: EC_GROUP): EC_POINT
+```
+
+#### func ecGroup
+
+```cangjie
+/*
+ * 创建 ECC 密钥参数结构
+ *
+ * @返回值 EC_GROUP
+ */
+public func ecGroup(): EC_GROUP
+```
+
+#### func ecGroupNewByCurveName
+
+```cangjie
+/*
+ * 根据椭圆曲线 id 值创建 EC 密钥参数结构
+ *
+ * @参数 nid - 椭圆曲线 id
+ *
+ * @返回值 EC_GROUP - 密钥参数结构
+ */
+public func ecGroupNewByCurveName(nid: CurvesId): EC_GROUP
+```
+
+#### func ecKeySetGroup
+
+```cangjie
+/*
+ * 设置密钥参数。
+ *
+ * @参数 key - EC_KEY
+ * @参数 group - EC_GROUP
+ *
+ * @返回值 Unit
+ */
+public func ecKeySetGroup(key: EC_KEY, group: EC_GROUP): Unit
+```
+
+#### func ecKeyGetGroup
+
+```cangjie
+/*
+ * 获取密钥参数。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 EC_GROUP
+ */
+public func ecKeyGetGroup(key: EC_KEY): EC_GROUP
+```
+
+#### func ecKeyGenerateKey
+
+```cangjie
+/*
+ * 根据密钥参数生成公私钥。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 Unit
+ */
+public func ecKeyGenerateKey(key: EC_KEY): Unit
+```
+
+#### func ecKeyCheckKey
+
+```cangjie
+/*
+ * 检查密钥。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 Unit
+ */
+public func ecKeyCheckKey(key: EC_KEY): Unit
+```
+
+#### func ecdsaSize
+
+```cangjie
+/*
+ * 返回签名的最大长度。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 Int32
+ */
+public func ecdsaSize(eckey: EC_KEY): Int32
+```
+
+#### func ecdsaSign
+
+```cangjie
+/*
+ * 使用提供的私钥进行签名
+ *
+ * @参数 dgst - 待签名值
+ * @参数 sig - 已分配内存的签名值
+ * @参数 eckey - EC_KEY
+ *
+ * @返回值 SINSTR - 签名值和签名值长度
+ */
+public func ecdsaSign(dgst: Array<UInt8>, sig: SIN_MALLOC, eckey: EC_KEY): SINSTR
+```
+
+#### func ecdsaVerify
+
+```cangjie
+/*
+ * 使用指定的公钥验证签名。
+ *
+ * @参数 dgst - 待签名值
+ * @参数 sig - Allocating memory for signatures
+ * @参数 eckey - EC_KEY
+ *
+ * @返回值 Int32 - 1: 成功
+ */
+public func ecdsaVerify(dgst: Array<UInt8>, sig: SINSTR, eckey: EC_KEY): Int32
+```
+
+#### func ecKeyGet0PublicKey
+
+```cangjie
+/*
+ * 获取 EC 公钥。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 EC_POINT
+ */
+public func ecKeyGet0PublicKey(key: EC_KEY): EC_POINT
+```
+
+#### func ecKeyGet0PrivateKey
+
+```cangjie
+/*
+ * 获取 EC 私钥。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 CPointer<BIGNUM>
+ */
+public func ecKeyGet0PrivateKey(key: EC_KEY): CPointer<BIGNUM>
+```
+
+#### func ecdhComputeKey
+
+```cangjie
+/*
+ * 获取共享密钥。
+ *
+ * @参数 outlen - 共享密钥长度
+ * @参数 pub_key - EC_POINT
+ * @参数 ecdh - EC_POINT
+ *
+ * @返回值 Int32 - 共享密钥长度
+ *         Array<UInt8> - 共享密钥
+ */
+public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, ecdh: EC_KEY): (Int32, Array<UInt8>)
+```
+#### func ecKeyFree
+
+```cangjie
+/*
+ * 释放 EC_KEY 结构。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 Unit
+ */
+public func ecKeyFree(key: EC_KEY): Unit
+```
+
+#### func ecParamstersPrint
+
+```cangjie
+/*
+ * 打印 EC 密钥参数。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 Unit
+ */
+public func ecParamstersPrint(key: EC_KEY): Unit
+```
+#### func ecKeyPrint
+
+```cangjie
+/*
+ * 打印 EC 密钥。
+ *
+ * @参数 key - EC_KEY
+ *
+ * @返回值 Unit
+ */
+public func ecKeyPrint(key: EC_KEY): Unit
+```
+
+#### func pemWriteEcPub
+
+```cangjie
+/*
+ * 将 EC 公钥写入 pem 文件。
+ *
+ * @参数 pub_key_fn - file path
+ * @参数 ecKey - EC_KEY
+ *
+ * @返回值 Unit
+ */
+public func pemWriteEcPub(pub_key_fn: String, ecKey: EC_KEY): Unit
+```
+
+#### func pemWriteEcPri
+
+```cangjie
+/*
+ * 将 EC 私钥写入 pem 文件。
+ *
+ * @参数 pub_key_fn - file path
+ * @参数 ecKey - EC_KEY
+ *
+ * @返回值 Unit
+ */
+public func pemWriteEcPri(pri_key_fn: String, ecKey: EC_KEY): Unit
+```
+
+#### func pemWriteEcPara
+
+```cangjie
+/*
+ * 将 EC 公密钥参数写入 pem 文件。
+ *
+ * @参数 pub_key_fn - file path
+ * @参数 ecKey - EC_GROUP
+ *
+ * @返回值 Unit
+ */
+public func pemWriteEcPara(para_key_fn: String, ecGroup: EC_GROUP): Unit
+```
+
+#### func pemReadEcPri
+
+```cangjie
+/*
+ * 从文件读取私钥。
+ *
+ * @参数 pri_key_fn - file path
+ *
+ * @返回值 EC_KEY
+ */
+public func pemReadEcPri(pri_key_fn: String): EC_KEY
+```
+
+#### func pemReadEcPub
+
+```cangjie
+/*
+ * 从文件读取公钥。
+ *
+ * @参数 pri_key_fn - file path
+ *
+ * @返回值 EC_KEY
+ */
+public func pemReadEcPub(pub_key_fn: String): EC_KEY
+```
+
+#### func pemReadEcPara
+
+```cangjie
+/*
+ * 从文件读取密钥参数。
+ *
+ * @参数 pri_key_fn - file path
+ *
+ * @返回值 EC_KEY
+ */
+public func pemReadEcPara(para_key_fn: String): EC_GROUP
+```
+
+#### func ecKeyNewByCurveName
+
+```cangjie
+/*
+ * 使用椭圆曲线直接创建 EC_KEY
+ *
+ * @参数 nid - curve id
+ *
+ * @返回值 EC_KEY
+ */
+public func ecKeyNewByCurveName(nid: CurvesId): EC_KEY
+```
+
+### 示例
+
+#### ECC 使用
+
+代码如下：
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import eccj.*
+from encoding import hex.*
+from std import os.posix.*
+
+main() {  
+    var path: String = getcwd() 
+    var key1 = ecKeyNew()
+    var key2 = ecKeyNew()
+    var pubkey1 = ecPoint()
+    var pubkey2 = ecPoint()
+    var group1 = ecGroup()
+    var group2 = ecGroup()
+    var ret: Int32 = 0
+    var nid: Int32 = 0
+    var size: Int32 = 0
+    var sig_len: Int32 = 0
+    var i: Int32 = 0
+    var crv_len: Int32 = 0
+    println(key1.getEcKey())
+    println(key2.getEcKey())
+
+    /* 根据选择的椭圆曲线生成密钥参数 group */
+    group1 = ecGroupNewByCurveName(CurvesId.NID_sm2)
+    group2 = ecGroupNewByCurveName(CurvesId.NID_sm2)
+    println(group1.getEcGroup())
+    println(group2.getEcGroup())
+    /* 设置密钥参数 */
+    ecKeySetGroup(key1, group1)
+    ecKeySetGroup(key2, group2)
+    /* 生成密钥 */
+    ecKeyGenerateKey(key1)
+    ecKeyGenerateKey(key2)
+    /* 检查密钥 */
+    ecKeyCheckKey(key1)
+    ecKeyCheckKey(key2)
+    /* 获取密钥大小 */
+    size = ecdsaSize(key1);
+    println(size)
+    println(ecParamstersPrint(key1))
+    println(ecParamstersPrint(key2))
+    println("-------------------")
+    println(ecKeyPrint(key1))
+    println(ecKeyPrint(key2))
+
+    pemWriteEcPub("${path}/ec_pub.pem", key1)
+    pemWriteEcPri("${path}/ec_pri.pem", key1)
+    pemWriteEcPara("${path}/ec_para.pem", group1)
+
+    var sigbuf = SIN_MALLOC(size)
+    var s: String = "e665c280cf27dacd1f1b6b053cb307f32ee32fd0"
+    var digest: Array<UInt8> = fromHexString(s).getOrThrow()
+    println(digest)
+    var sinret: SINSTR = ecdsaSign(digest, sigbuf, key1)
+    ret = ecdsaVerify(digest, sinret, key1)
+    println(ret)
+    /* 获取对方公钥，不能直接引用 */
+    pubkey2 = ecKeyGet0PublicKey(key2)
+    /* 生成一方的共享密钥 */
+    var (len1,sharekey1)= ecdhComputeKey(128, pubkey2, key1);
+    pubkey1 = ecKeyGet0PublicKey(key1);
+    var (len2,sharekey2)= ecdhComputeKey(128, pubkey1, key2);
+    println(len1)
+    println(len2)
+    println(sharekey1)
+    println(sharekey2)
+    if(len1 != len2 || sharekey1 != sharekey2) {
+        return -1
+    }
+    return 0 
+}
+
+```
+
+运行结果如下：
+
+```cangjie
+0
+```
