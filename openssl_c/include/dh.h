@@ -23,4 +23,3 @@ int DH_set0_pqg_c(uint64_t dh, BIGNUM *p, BIGNUM *q, BIGNUM *g);
 int DH_set0_key_c(uint64_t dh, BIGNUM *pub_key, BIGNUM *priv_key);
 int PEM_write_bio_DHparams_c(const char *params_fn, char *fn_type, uint64_t x);
 uint64_t PEM_read_bio_DHparams_c(const char *params_fn, char *fn_type);
-unsigned char *sharekey_calloc_c(uint64_t dh);

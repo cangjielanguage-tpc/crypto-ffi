@@ -105,8 +105,3 @@ uint64_t PEM_read_bio_DHparams_c(const char *params_fn, char *fn_type)
     BIO_free(out);
     return dh;
 }
-unsigned char *sharekey_calloc_c(uint64_t dh) {
-    unsigned char* sharekey;
-    sharekey = (unsigned char*)calloc(DH_size((DH *)dh), sizeof(unsigned char));   
-    return sharekey;
-}

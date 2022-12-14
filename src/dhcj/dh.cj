@@ -54,14 +54,14 @@ public class DH {
  * @since 0.34.3
  */
 public class SHAREMALLOC {
-    let str: CString
+    let str: Array<UInt8>
 
     /*
      * Initialize SHAREMALLOC
      */
     public init(dh: DH) {
-        let ret: CString = unsafe { sharekey_calloc_c(dh.getDh()) }
-        this.str = ret
+        let len: Int64 = Int64(dhSize(dh))
+        this.str = Array<UInt8>(len, item: 0)
     }
 
     /*
@@ -69,7 +69,7 @@ public class SHAREMALLOC {
      *
      * @return UInt64 
      */
-    public func getShareMalloc(): CString {
+    public func getShareMalloc(): Array<UInt8> {
         this.str
     }
 
@@ -196,9 +196,6 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
 public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
     let size: Int32 = dhSize(dh)
     let (len, arr) = unsafe { cjDhComputekeyc(key.getShareMalloc(), pub_key, dh.getDh()) }
-    if(len == -1) {
-        throw CryptoException("Failed to generate shared key")
-    }
     return (len, arr)
 }
 
