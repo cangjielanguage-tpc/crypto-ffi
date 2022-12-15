@@ -154,6 +154,9 @@ public func rsaGenerateKey(rsa: RSA, bits: Int32): Int32 {
  *                 -1 is returned if an error occurs while checking the key.
  */
 public func rsaCheckKey(key: RSA): Int32 {
+    if(key.getRsa() == 0) {
+        throw CryptoException("Please check the public and private keys")
+    }
     let ret = unsafe { RSA_check_key_c(key.getRsa()) }
     ret
 }
@@ -329,6 +332,10 @@ public func pemWriteRsaPub(pub_key_fn: String, rsa: RSA, isPrint: Bool, format: 
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of RSA public key file!")
     }
+    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
+    }
     let ret = unsafe { PEM_write_bio_RSA_PUBKEY_c(CString(pub_key_fn), rsa.getRsa(), isPrint, format)}
     if(ret != 1) {
         throw CryptoException("RSA public key file generation failed!")
@@ -347,6 +354,10 @@ public func pemWriteRsaPub(pub_key_fn: String, rsa: RSA, isPrint: Bool, format: 
 public func pemWriteRsaPri(pub_key_fn: String, rsa: RSA, isPrint: Bool): Unit {
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of RSA private key file!")
+    }
+    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
     }
     let ret = unsafe { PEM_write_bio_RSAPrivateKey_c(CString(pub_key_fn), rsa.getRsa(), isPrint)}
     if(ret != 1) {
