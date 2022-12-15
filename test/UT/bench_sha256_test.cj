@@ -8,7 +8,7 @@ from encoding import hex.*
 @Test
 public class SHABenchTest {
     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
-    var str: String = "zaqxswcde"
+    var str: Array<UInt8> = "zaqxswcde".toUtf8Array()
     var result: String = ""
 
     public override func beforeEach(): Unit {
