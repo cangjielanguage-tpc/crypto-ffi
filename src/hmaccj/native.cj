@@ -10,7 +10,7 @@
 package hmaccj
 from cryptocj import utils.*
 from std import io.*
-from std import ffi.c.*
+
 
 foreign func HMAC_CTX_new_c(): UInt64
 

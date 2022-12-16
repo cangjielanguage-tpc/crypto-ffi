@@ -8,7 +8,7 @@
  */
 package rc4cj
 from std import io.*
-from std import ffi.c.*
+
 
 @c
 public struct RC4_KEY {

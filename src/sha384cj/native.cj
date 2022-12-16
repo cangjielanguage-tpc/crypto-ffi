@@ -9,7 +9,7 @@
 package sha384cj
 from cryptocj import utils.*
 from std import io.*
-from std import ffi.c.*
+
 
 @c
 public struct SHA512_CTX {
