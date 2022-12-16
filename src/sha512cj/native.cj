@@ -9,7 +9,7 @@
 package sha512cj
 from cryptocj import sha384cj.*
 from std import io.*
-from std import ffi.c.*
+
 
 foreign func SHA512_Init(c: CPointer<SHA512_CTX>): Int32
 

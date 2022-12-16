@@ -22,7 +22,7 @@ Apache-2.0 license
 
 #### 4 依赖分析 
 
-from std import ffi.c.*
+
 
 #### 5 算法设计文档
 

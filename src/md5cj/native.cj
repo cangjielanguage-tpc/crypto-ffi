@@ -10,7 +10,7 @@
 package md5cj
 from cryptocj import utils.*
 from std import io.*
-from std import ffi.c.*
+
 
 @c
 public struct MD5_CTX {
