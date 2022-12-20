@@ -37,7 +37,9 @@ public func bnClear(a: CPointer<BIGNUM>): Unit {
  * @return Unit
  */
 public func bnFree(a: CPointer<BIGNUM>): Unit {    
+    var copy: CPointer<BIGNUM> = a
     unsafe { BN_free(a) }
+    return copy = bnNew()
 }
 
 /**
@@ -48,7 +50,9 @@ public func bnFree(a: CPointer<BIGNUM>): Unit {
  * @return Unit
  */
 public func bnClearFree(a: CPointer<BIGNUM>): Unit {
-    unsafe { BN_clear_free(a) }
+    var copy: CPointer<BIGNUM> = a
+    unsafe { BN_clear_free(copy) }
+    return copy = bnNew()
 }
 
 /**
