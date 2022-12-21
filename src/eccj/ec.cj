@@ -561,7 +561,7 @@ public func ecKeyGet0PrivateKey(key: EC_KEY): CPointer<BIGNUM> {
  *         Array<UInt8> - Shared key
  */
 public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, ecdh: EC_KEY): (Int32, Array<UInt8>) {
-    let out: CString = CString("")
+    let out: Array<UInt8> = Array<UInt8>(Int64(outlen), item: 0)
     let (len, arr) = unsafe { ecdhComputeKeyC(out, outlen, pub_key.getEcPoint(), ecdh.getEcKey()) }
     if(len == 0) {
        throw CryptoException("Failed to generate shared key")

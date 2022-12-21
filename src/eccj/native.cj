@@ -25,7 +25,7 @@ foreign func sign_malloc_c(size: Int32): CString
 foreign func ECDSA_sign_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CString, siglen: CPointer<UInt32>, eckey: UInt64): Int32
 foreign func ECDSA_verify_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CString, siglen: Int32, eckey: UInt64): Int32
 foreign func EC_KEY_get0_public_key_c(key: UInt64): UInt64
-foreign func ECDH_compute_key_c(out: CString, outlen: Int32, pub_key: UInt64, ecdh: UInt64): Int32
+foreign func ECDH_compute_key_c(out: CPointer<UInt8>, outlen: Int32, pub_key: UInt64, ecdh: UInt64): Int32
 foreign func EC_KEY_free_c(key: UInt64): Unit
 foreign func EC_KEY_get0_private_key_c(key: UInt64): CPointer<BIGNUM>
 foreign func ECParameters_print_c(key: UInt64): Int32
@@ -60,13 +60,13 @@ public func ecdsaVerifyC(types: Int32, dgst: Array<UInt8>, sig: CString, siglen:
     return ret
 }
 
-public func ecdhComputeKeyC(out: CString, outlen: Int32, pub_key: UInt64, ecdh: UInt64): (Int32, Array<UInt8>) {
-    var ret = unsafe { ECDH_compute_key_c(out, outlen, pub_key, ecdh) }
-    let len: Int64 = Int64(outlen)
-    var shareKey: ArrayList<UInt8> = ArrayList<UInt8>(len)
-    for(i in 0..Int64(ret)) {
-        let num = unsafe { out.getChars().read(i)}
-        shareKey.append(num)
+public func ecdhComputeKeyC(out: Array<UInt8>, outlen: Int32, pub_key: UInt64, ecdh: UInt64): (Int32, Array<UInt8>) {
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) } 
+    var ret = unsafe { ECDH_compute_key_c(p.pointer, outlen, pub_key, ecdh) }
+    let len: Int64 = Int64(ret)
+    var shareKey: Array<UInt8> = p.array.slice(0, len)
+    unsafe { 
+        releaseArrayRawData(p)
     }
-    return (ret, shareKey.toArray())
+    return (ret, shareKey)
 }
