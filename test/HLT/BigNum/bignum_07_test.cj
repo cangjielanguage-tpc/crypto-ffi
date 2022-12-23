@@ -33,14 +33,14 @@ public class BigNumTestG {
         var nullNum_02_r: CPointer<BIGNUM> = bnNew()
         bnSetWord(nullNum_02_b, 100)
         bnGcd(nullNum_02_r, nullNum_02_a, nullNum_02_b, context)
-        @Expect(bnGetWord(nullNum_02_r), 0)
+        @Expect(bnGetWord(nullNum_02_r), 100)
 
         var nullNum_03_a: CPointer<BIGNUM> = bnNew()
         var nullNum_03_b: CPointer<BIGNUM> = bnNew()
         var nullNum_03_r: CPointer<BIGNUM> = bnNew()
         bnSetWord(nullNum_03_a, 200)
         bnGcd(nullNum_03_r, nullNum_03_a, nullNum_03_b, context)
-        @Expect(bnGetWord(nullNum_03_r), 0)
+        @Expect(bnGetWord(nullNum_03_r), 200)
 
         var nullNum_04_a: CPointer<BIGNUM> = bnNew()
         var nullNum_04_b: CPointer<BIGNUM> = bnNew()
@@ -57,7 +57,7 @@ public class BigNumTestG {
         bnSetWord(nullNum_05_a, 200)
         bnSetWord(nullNum_05_b, 0)
         bnGcd(nullNum_05_r, nullNum_05_a, nullNum_05_b, context)
-        @Expect(bnGetWord(nullNum_05_r), 0)
+        @Expect(bnGetWord(nullNum_05_r), 200)
 
         var nullNum_06_a: CPointer<BIGNUM> = bnNew()
         var nullNum_06_b: CPointer<BIGNUM> = bnNew()
@@ -66,7 +66,7 @@ public class BigNumTestG {
         bnSetWord(nullNum_06_b, 300)
         bnSetWord(nullNum_06_r, 123456789)
         bnGcd(nullNum_06_r, nullNum_06_a, nullNum_06_b, context)
-        @Expect(bnGetWord(nullNum_06_r), 0)
+        @Expect(bnGetWord(nullNum_06_r), 300)
 
         var nullNum_07_a: CPointer<BIGNUM> = bnNew()
         var nullNum_07_b: CPointer<BIGNUM> = bnNew()

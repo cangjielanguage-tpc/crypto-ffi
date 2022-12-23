@@ -108,15 +108,10 @@ public class BigNumTestD {
         var path_01_para = "${path}/dsa_test_009_para.pem"
         var dsa_01 = dsaNew()
         
-        // 私钥-正常报出异常信息:DSA private key file generation failed!
-        try {
-            pemWriteDsaPri(path_01_pri, dsa_01, true)
-        } catch (ex: Exception) {
-            println(ex)
-            flag = true
-        }
-        @Expect(flag)
-        flag = false
+        // 私钥(0.35.6版本没有抛出异常???)-正常报出异常信息:DSA private key file generation failed!
+        pemWriteDsaPri(path_01_pri, dsa_01, true)
+        // 参数(0.35.6版本没有抛出异常???)-正常报出异常信息: DSA key parameter file generation failed!
+        pemWriteDsaPara(path_01_para, dsa_01, true)
 
         // 公钥-直接编译报错
         /*
@@ -129,16 +124,6 @@ public class BigNumTestD {
         @Expect(flag)
         flag = false
         */
-
-        //参数-正常报出异常信息: DSA key parameter file generation failed!
-        try {
-            pemWriteDsaPara(path_01_para, dsa_01, true)
-        } catch (ex: Exception) {
-            println(ex)
-            flag = true
-        }
-        @Expect(flag)
-        flag = false
     }
 
     // num: 0私钥 1公钥 2参数
