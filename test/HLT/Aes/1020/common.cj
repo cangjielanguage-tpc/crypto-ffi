@@ -1,13 +1,3 @@
-//3rd_party_lib:cryptocj/build/cryptocj
-
-from std import unittest.*
-from std import unittest.testmacro.*
-from cryptocj import aescj.*
-from cryptocj import utils.*
-
-from encoding import base64.*
-from std import collection.*
-from std import unicode.*
 
 
     // 要加密的密码
