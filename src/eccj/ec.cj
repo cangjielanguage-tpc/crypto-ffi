@@ -686,6 +686,10 @@ public func pemReadEcPri(pri_key_fn: String): EC_KEY {
     if(pri_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of EC private key file!")
     }
+    let endStr: String = pri_key_fn.substring(pri_key_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
+    }
     let ret = unsafe { PEM_read_bio_ECPrivateKey_c(CString(pri_key_fn))}
     if(ret == 0) {
         throw CryptoException("Read private failed!")
@@ -704,6 +708,10 @@ public func pemReadEcPub(pub_key_fn: String): EC_KEY {
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of EC public key file!")
     }
+    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
+    }
     let ret = unsafe { PEM_read_bio_EC_PUBKEY_c(CString(pub_key_fn))}
     if(ret == 0) {
         throw CryptoException("Read public failed!")
@@ -721,6 +729,10 @@ public func pemReadEcPub(pub_key_fn: String): EC_KEY {
 public func pemReadEcPara(para_key_fn: String): EC_GROUP {
     if(para_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of EC parameter key file!")
+    }
+    let endStr: String = para_key_fn.substring(para_key_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
     }
     let ret = unsafe { PEM_read_bio_ECPKParameters_c(CString(para_key_fn))}
     return EC_GROUP(ret)

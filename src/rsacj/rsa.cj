@@ -48,8 +48,12 @@ public enum PADDING {
  */
 public enum RsaTypeId {
     | NID_md5
-    | NID_sha1
     | NID_md5_sha1
+    | NID_sha1
+    | NID_sha224
+    | NID_sha256
+    | NID_sha384
+    | NID_sha512
 
     /*
      * Get various types of values
@@ -59,8 +63,12 @@ public enum RsaTypeId {
     public func id(): Int32 {
         match (this) {
             case NID_md5 => 4
-            case NID_sha1 => 64
             case NID_md5_sha1 => 114
+            case NID_sha1 => 64
+            case NID_sha224 => 675
+            case NID_sha256 => 672
+            case NID_sha384 => 673
+            case NID_sha512 => 674
         }
     }
 }
@@ -141,6 +149,9 @@ public func rsaSize(rsa: RSA): Int32 {
  * @return Unit
  */
 public func rsaGenerateKey(rsa: RSA, bits: Int32): Int32 {
+    if(bits <= 0) {
+        throw CryptoException("Bits should be greater than 0.")
+    }
     let ret = unsafe { RSA_generate_key_ex_c(rsa.getRsa(), bits) }
     ret
 }
@@ -377,6 +388,10 @@ public func pemReadRsaPri(pri_key_fn: String, isPrint: Bool): RSA {
     if(pri_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of RSA private key file!")
     }
+    let endStr: String = pri_key_fn.substring(pri_key_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
+    }
     let ret = unsafe { PEM_read_bio_RSAPrivateKey_c(CString(pri_key_fn), isPrint)}
     return RSA(ret)
 }
@@ -394,6 +409,10 @@ public func pemReadRsaPri(pri_key_fn: String, isPrint: Bool): RSA {
 public func pemReadRsaPub(pub_key_fn: String, isPrint: Bool, format: Int32): RSA {
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of RSA public key file!")
+    }
+    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
+    if(endStr != ".pem") {
+        throw CryptoException("The end of the file name is .pem")
     }
     let ret = unsafe { PEM_read_bio_RSA_PUBKEY_c(CString(pub_key_fn), isPrint, format)}
     return RSA(ret)

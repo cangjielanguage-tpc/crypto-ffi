@@ -22,11 +22,7 @@ main() {
 
     var datalen: UInt32 = 0
     var typ = NID_md5_sha1
-    datalen = match (typ) {
-        case NID_md5 => 55
-        case NID_sha1 => 55 
-        case NID_md5_sha1 => 36
-    }
+    datalen = 36
 
     var (ret, signlen) = rsaSign(typ, data, datalen, signret, r)
     if (ret == -1) {
