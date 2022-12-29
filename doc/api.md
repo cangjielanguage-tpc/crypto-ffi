@@ -2866,8 +2866,12 @@ RSA 签名验证类型
 ```cangjie
 public enum RsaTypeId <: ToString{
     | NID_md5
-    | NID_sha1
     | NID_md5_sha1
+    | NID_sha1
+    | NID_sha224
+    | NID_sha256
+    | NID_sha384
+    | NID_sha512
 
     /*
      * 获取各类型对应数值
