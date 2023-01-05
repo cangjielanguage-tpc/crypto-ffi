@@ -11,7 +11,9 @@
 </p>
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
-cryptocj 是对 C 语言的 openSSL 封装的仓颉加密算法 
+
+cryptocj 是一个安全的密码库，包括常用的密码算法、常用的密钥生成和签名验证。
+该库是对 C 语言的 openSSL 封装的仓颉加密算法 
 地址：https://www.openssl.org/
 
 **特性**：
@@ -87,6 +89,8 @@ cryptocj 是对 C 语言的 openSSL 封装的仓颉加密算法
 make clean
 make
 ```
+若 lib/libmycrypto.so 存在或已更新到最新，忽略此步鄹。
+
 2. 引入 testJekins 包,保持原目录结构
 
 地址：https://gitee.com/HW-PLLab/testJekins 将 src 下 ci_test 放入 cryptocj 根目录下
@@ -101,9 +105,8 @@ python3 ci_test/main.py test
 ```
 
 ### 示例
-各种算法示例见 test/LLT
 
-####  MD5加密样例
+####  MD5使用样例
 
 ```
 // EXEC: cjc %import-path %L %l %f
@@ -121,13 +124,399 @@ main() {
     var str: String = "helloworld"
     var ret = md5(str, md)
     result = md5HexToString(md)
-    println(result)
     if(result != "fc5e038d38a57032085441e7fe7010b0") {
         return -1
     }
     return 0
 }
 
+```
+####  RC2 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import rc2cj.*
+from cryptocj import utils.*
+from encoding import base64.*
+from encoding import hex.*
+from std import collection.*
+from std import math.*
+
+main() {    
+    var rc2key = RC2KEY()
+    var keys: String = "1234567896465451"
+    var datas: String = "helloword"
+    var iv: Array<UInt8> = "53456637".toUtf8Array()
+    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+
+    rc2SetKey(rc2key, keys.toUtf8Array(), 0)
+
+    // 编码
+    var inside: Array<UInt8> = datas.toUtf8Array()
+    var insides2: ArrayList<Array<UInt8>> = arrayTo2Array(inside, 8)
+    var a: ArrayList<UInt8> = ArrayList<UInt8>()
+   
+    for(i in 0..insides2.size) { 
+        rc2CbcEncrypt(insides2[i], res, rc2key, iv, RC2_ENCRYPT)
+        var b = res
+        a.appendAll(b)
+    }
+    var resultE = toHexString(a.toArray())
+    if(resultE != "173e2d3a6ede8c18262920ec196a6cbd") {
+        return -1
+    }
+
+    // 解码
+    var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var deData = fromHexString(resultE).getOrThrow()
+    var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
+    var c: ArrayList<UInt8> = ArrayList<UInt8>() 
+    iv = "53456637".toUtf8Array()
+    for(i in 0..insides3.size) { 
+        rc2CbcEncrypt(insides3[i], deRes, rc2key, iv, RC2_DECRYPT)
+        var b = deRes
+        c.appendAll(b)
+    }
+    var decryptRes = String.fromUtf8(c.toArray())
+    if(!decryptRes.contains(datas)) {
+        return -1
+    }
+    return 0
+}
+```
+
+####  RC4 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import rc4cj.*
+from encoding import base64.*
+from std import collection.*
+from std import math.*
+
+main() {    
+    var keys: Array<UInt8> = "1234567891111111".toUtf8Array()
+    var indata: Array<UInt8> = "helloword".toUtf8Array()
+    var encodeRes = rc4Encode(indata, keys)
+    var decodeRes = rc4Decode(encodeRes, keys)
+    if(toBase64String(encodeRes) != "Dqd7cGrLT0a7" || String.fromUtf8(decodeRes) != "helloword") {
+        return -1
+    }
+    return 0
+}
+
+func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var indataLen: Int32 = Int32(indata.size)
+    var keysLen: Int32 = Int32(keys.size)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
+    if(indataLen == 0 || keysLen == 0) {
+        return outdata
+    }
+    var key = RC4KEY()
+    rc4SetKey(key, keys)
+    rc4(key, indata, outdata)
+    return outdata
+}
+
+func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var indataLen: Int32 = Int32(indata.size)
+    var keysLen: Int32 = Int32(keys.size)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
+    if(indataLen == 0 || keysLen == 0) {
+        return outdata
+    }
+    var key = RC4KEY()
+    rc4SetKey(key, keys)
+    rc4(key, indata, outdata)
+    return outdata
+}
+```
+####  SHA(SHA1、SHA224、SHA256、SHA384、SHA512) 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import sha1cj.*
+from encoding import hex.*
+
+main() {    
+    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
+    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0')) 
+    var str: String = "helloworld"
+    sha1(str.toUtf8Array(), md)
+    result = toHexString(md)
+    if(result != "6adfb183a4a2c94a2f92dab5ade762a47889a5a1") {
+        return -1
+    }
+    return 0
+}
+```
+
+####  AES 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import aescj.*
+from cryptocj import utils.*
+from encoding import hex.*
+from std import collection.*
+from std import unicode.*
+
+main() {    
+    var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalg".toUtf8Array()
+    var encodeRes = aesEncode(inside, keys)
+    if(toHexString(encodeRes) != "7da4e06948c190ecf633625517c1e7cbd40afb1fbe2dd55438c8f806c1c549d5") {
+        return -1
+    }
+    var decodeRes = aesDecode(encodeRes, keys)
+    if(!String.fromUtf8(decodeRes).contains("skfhafahglkahglahglkahgalg")) {
+        return -1
+    }
+    return 0
+}
+
+func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var keyRet = aesSetEncryptKey(keys, 128, key)
+    var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
+    var res: ArrayList<UInt8> = ArrayList<UInt8>()
+    for( i in 0..data.size ) {
+        aesEncrypt(data[i], outside, key)
+        res.appendAll(outside)
+    }   
+    return res.toArray()
+}
+
+func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var keyRet = aesSetDecryptKey(keys, 128, key)
+    var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
+    var res: ArrayList<UInt8> = ArrayList<UInt8>()
+    for( i in 0..data.size ) {
+        aesDecrypt(data[i], outside, key)
+        res.appendAll(outside)
+    }   
+    return res.toArray()
+}
+
+```
+
+####  HMAC 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import hmaccj.*
+from encoding import hex.*
+
+main() { 
+    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var key: Array<UInt8> = "test1280".toUtf8Array()
+    var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
+    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
+    hmac(algorithm, key, data, md)
+    if(toHexString(md) != "5539dccd74dffdb0c671cc88c930bc25") {
+        return -1
+    }
+    return 0
+}
+```
+
+#### DSA 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import dsacj.*
+from std import os.posix.*
+
+main() {  
+    var path: String = getcwd()
+    var ret: Int32 = 0
+    var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
+    let dsa = dsaNew()
+    dsaGenerateParameters(dsa, 1024)
+    dsaGenerateKey(dsa)
+    pemWriteDsaPara("${path}/dsaParams.pem", dsa, false)
+    pemWriteDsaPri("${path}/dsaPri.pem", dsa, true)
+    pemWriteDsaPub("${path}/dsaPub.pem", dsa, false)
+    var sign_string: SINCALLOC = SINCALLOC(dsa)
+    var res: SINSTR = dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)
+    var sinArray: Array<UInt8> = res.getArrayUtf8()
+    ret = dsaVerify(DsaTypeId.NID_sha1, input_string, res, dsa)
+    if(ret != 1) {
+        return -1
+    }
+    return 0 
+}
+```
+#### DH 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import dhcj.*
+from cryptocj import bignumcj.*
+from encoding import base64.*
+main() {  
+    let d1: DH = dhNew()
+    let d2: DH = dhNew()
+    var ret: Int32 = 0
+    var size1: Int32 = 0
+    var size2: Int32 = 0
+    var p: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    var g: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    var q: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    var d1Pub: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    var d2Pub: CPointer<BIGNUM> = CPointer<BIGNUM>()
+    /* 生成d1 的密钥参数*/
+    dhGenerateParameters(d1, 512, DHGENERATOR.DH_GENERATOR_2)
+    /* 检查密钥参数 */
+    dhCheck(d1)
+    /* d1 生成公私钥 */
+    dhGenerateKey(d1)
+    /* p和g为公开的密钥参数,因此可以拷贝 */
+    p = dhGetP(d1)
+    g = dhGetG(d1)
+    d1Pub = dhGetPubKey(d1)
+    /* d1 检查公钥 */
+    dhCheckPubKey(d1, d1Pub)
+    dnSetPQG(d2, p, q, g)
+    /* d2 生成公私钥,用于测试生成共享密钥 */
+    dhGenerateKey(d2)
+    d2Pub = dhGetPubKey(d2)
+    /* 密钥大小 */
+    size1 = dhSize(d1)
+    size2 = dhSize(d2)
+    /* 计算共享密钥 */
+    var sharekey1: SHAREMALLOC = SHAREMALLOC(d1)
+    var sharekey2: SHAREMALLOC = SHAREMALLOC(d2)
+    var (len1, sharekey11) = dhComputeKey(sharekey1, d2Pub, d1)
+    var (len2, sharekey22) = dhComputeKey(sharekey2, d1Pub, d2)
+    dhParamsPrint(d1)
+    var (len3, sharekey33) = dhComputePaddeKey(sharekey1, d2Pub, d1)
+    var (len4, sharekey44) = dhComputePaddeKey(sharekey2, d1Pub, d2)
+    if(len1 != len2 || sharekey11 != sharekey22) {
+       return -1
+    }
+    return 0 
+}
+```
+#### RSA 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import rsacj.*
+from cryptocj import bignumcj.*
+from cryptocj import utils.*
+from encoding import hex.*
+from std import collection.*
+from std import unicode.*
+
+main() {
+    var r: RSA = rsaNew()
+    var bit: Int32 = 1024
+    let ret = rsaGenerateKey(r, bit) 
+    var len: Int32
+    var flen: Int32 
+    var padding: Int32
+    flen = rsaSize(r)
+    let inside: Array<UInt8> = Array<UInt8>(Int64(flen) , item: 0)
+    var out: Array<UInt8> = Array<UInt8>(Int64(flen * 2), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(inside.size , item: 0)
+    let c = RSA_NO_PADDING
+    flen = c.getFlen(flen)
+    for (i in 0..Int64(flen)) {
+        inside[i] = UInt8(i)
+    }
+    len = rsaPrivateEncrypt(flen, inside, out, r, c)
+    len = rsaPublicDecrypt(len, out, outside, r, c)
+    if (outside[0..Int64(flen)].toString() != inside[0..Int64(flen)].toString()) {
+        rsaFree(r)
+        return -1
+    }
+    len = rsaPublicEncrypt(flen, inside, out, r, c)
+    len = rsaPrivateDecrypt(len, out, outside, r, c)
+    if (outside[0..Int64(flen)].toString() != inside[0..Int64(flen)].toString()) {
+        rsaFree(r)
+        return -1
+    }
+    rsaFree(r)
+    return 0
+}
+```
+#### ECC 使用样例
+
+```
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from cryptocj import eccj.*
+from encoding import hex.*
+from std import os.posix.*
+
+main() {  
+    var path: String = getcwd() 
+    var key1 = ecKeyNew()
+    var key2 = ecKeyNew()
+    var group1 = ecGroup()
+    var group2 = ecGroup()
+    var pubkey1 = ecPoint(EC_GROUP(0))
+    var pubkey2 = ecPoint(EC_GROUP(0))  
+    var ret: Int32 = 0
+    var nid: Int32 = 0
+    var size: Int32 = 0
+    var sig_len: Int32 = 0
+    var i: Int32 = 0
+    var crv_len: Int32 = 0
+    /* 根据选择的椭圆曲线生成密钥参数 group */
+    group1 = ecGroupNewByCurveName(CurvesId.NID_sm2)
+    group2 = ecGroupNewByCurveName(CurvesId.NID_sm2)
+    /* 设置密钥参数 */
+    ecKeySetGroup(key1, group1)
+    ecKeySetGroup(key2, group2)
+    /* 生成密钥 */
+    ecKeyGenerateKey(key1)
+    ecKeyGenerateKey(key2)
+    /* 检查密钥 */
+    ecKeyCheckKey(key1)
+    ecKeyCheckKey(key2)
+    /* 获取密钥大小 */
+    size = ecdsaSize(key1)
+    pemWriteEcPub("${path}/ec_pub.pem", key1)
+    pemWriteEcPri("${path}/ec_pri.pem", key1)
+    pemWriteEcPara("${path}/ec_para.pem", group1)
+    var sigbuf = SIN_MALLOC(size)
+    var s: String = "e665c280cf27dacd1f1b6b053cb307f32ee32fd0"
+    var digest: Array<UInt8> = fromHexString(s).getOrThrow()
+    var sinret: SINSTR = ecdsaSign(digest, sigbuf, key1)
+    ret = ecdsaVerify(digest, sinret, key1)
+    /* 获取对方公钥，不能直接引用 */
+    pubkey2 = ecKeyGet0PublicKey(key2)
+    pubkey1 = ecKeyGet0PublicKey(key1)
+    /* 生成一方的共享密钥 */
+    var (len1,sharekey1)= ecdhComputeKey(128, pubkey2, key1)
+    var (len2,sharekey2)= ecdhComputeKey(128, pubkey1, key2)
+    if(len1 != len2 || sharekey1 != sharekey2|| ret != 1) {
+        return -1
+    }
+    return 0 
+}
 ```
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
