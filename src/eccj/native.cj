@@ -8,9 +8,6 @@
  */
 
 package eccj
-from cryptocj import utils.*
-from cryptocj import bignumcj.*
-from std import io.*
 from std import collection.*
 
 foreign func EC_KEY_new_c(): UInt64

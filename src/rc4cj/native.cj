@@ -7,8 +7,6 @@
  * This file is about Interoperate with c language
  */
 package rc4cj
-from std import io.*
-
 
 @c
 public struct RC4_KEY {

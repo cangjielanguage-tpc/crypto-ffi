@@ -7,10 +7,6 @@
  * This file is about Interoperate with c language
  */
 package sha384cj
-from cryptocj import utils.*
-from std import io.*
-
-
 @c
 public struct SHA512_CTX {
     var sha384_h_0: UInt64 = 0

@@ -8,8 +8,6 @@
  */
 package rsacj
 from cryptocj import bignumcj.*
-from std import io.*
-
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(p: CPointer<Unit>): Unit

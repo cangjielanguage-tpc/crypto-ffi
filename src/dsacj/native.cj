@@ -8,9 +8,6 @@
  */
 
 package dsacj
-from cryptocj import utils.*
-from std import io.*
-from std import collection.*
 
 foreign func DSA_new_c(): UInt64
 

@@ -7,9 +7,6 @@
  * This file is about Interoperate with c language
  */
 package sha1cj
-from cryptocj import utils.*
-from std import io.*
-
 
 @c
 public struct SHA_CTX {

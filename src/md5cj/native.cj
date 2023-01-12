@@ -8,9 +8,6 @@
  */
 
 package md5cj
-from cryptocj import utils.*
-from std import io.*
-
 
 @c
 public struct MD5_CTX {
