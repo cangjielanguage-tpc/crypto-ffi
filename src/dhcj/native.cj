@@ -8,9 +8,6 @@
  */
 
 package dhcj
-from cryptocj import utils.*
-from cryptocj import bignumcj.*
-from std import io.*
 from std import collection.*
 
 foreign func DH_new_c(): UInt64

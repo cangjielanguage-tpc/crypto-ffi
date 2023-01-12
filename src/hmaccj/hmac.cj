@@ -9,7 +9,6 @@
 package hmaccj
 
 from cryptocj import utils.*
-from std import io.*
 
 /**
  * Summary Type

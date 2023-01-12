@@ -8,8 +8,6 @@
  */
 package sha512cj
 from cryptocj import sha384cj.*
-from std import io.*
-
 
 foreign func SHA512_Init(c: CPointer<SHA512_CTX>): Int32
 

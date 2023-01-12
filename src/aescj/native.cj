@@ -8,8 +8,6 @@
  */
 
 package aescj
-from cryptocj import utils.*
-from std import io.*
 
 @c
 public struct AES_KEY {

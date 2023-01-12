@@ -22,61 +22,56 @@ public class MD5CTX {
      * 初始化 md5 
      */
     public init()
+}
 ```
 #### func md5Update
 
 ```cangjie
-    /*
-     * 循环调用此函数,可以将不同的数据加在一起计算 MD5
-     * 
-     * 参数 c - 初始化 MD5CTX
-     * 参数 data - 需要加密的数据
-     *
-     * 返回值 Unit
-     */
-    public func md5Update(c: MD5CTX, data: String): Unit 
-
+/*
+ * 循环调用此函数,可以将不同的数据加在一起计算 MD5
+ * 
+ * 参数 c - 初始化 MD5CTX
+ * 参数 data - 需要加密的数据
+ * 返回值 Unit
+ */
+public func md5Update(c: MD5CTX, data: String): Unit 
 ```
 #### func md5Final
 
 ```cangjie
-    /*
-     * 输出 MD5 加密结果数据
-     * 
-     * 参数 md - 加密后的数据，若转 string 该字符限制为 32 位
-     * 参数 c - 初始化 MD5CTX
-     *
-     * 返回值 Unit
-     */
-    public func md5Final(md: Array<UInt8>, c: MD5CTX): Unit
+/*
+ * 输出 MD5 加密结果数据
+ * 
+ * 参数 md - 加密后的数据，若转 string 该字符限制为 32 位
+ * 参数 c - 初始化 MD5CTX
+ * 返回值 Unit
+ */
+public func md5Final(md: Array<UInt8>, c: MD5CTX): Unit
 ```
 
 #### func md5
 
 ```cangjie
-    /*
-     * 总的加密算法，可直接使用
-     * 
-     * 参数 data - 需要加密的数据
-     * 参数 md - 加密后的数据，最终结果需要调用 toHexString 转为字符输出，该字符限制为 32 位
-     *
-     * 返回值 Unit
-     */
-    public func md5(data: String, md: Array<UInt8>): Unit
+/*
+ * 总的加密算法，可直接使用
+ * 
+ * 参数 data - 需要加密的数据
+ * 参数 md - 加密后的数据，最终结果需要调用 toHexString 转为字符输出，该字符限制为 32 位
+ * 返回值 Unit
+ */
+public func md5(data: Array<UInt8>, md: Array<UInt8>): Unit
 ```
 #### func md5HexToString
 
 ```cangjie
-    /*
-     * 总的加密算法，可直接使用
-     * 
-     * 参数 md - 需要转换的数组
-     *
-     * 返回值 String - 转换后的32位字符串
-     */
-    public func md5HexToString(md: Array<UInt8>): String
+/*
+ * 总的加密算法，可直接使用
+ * 
+ * 参数 md - 需要转换的数组
+ * 返回值 String - 转换后的32位字符串
+ */
+public func md5HexToString(md: Array<UInt8>): String
 ```
-
 
 ### 示例
 
@@ -85,9 +80,6 @@ public class MD5CTX {
 代码如下：
 
 ```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import md5cj.*
 from encoding import hex.*
 
@@ -96,12 +88,9 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
     //存储hex对应的字符串结果
     var result: String = String(Array<Char>(33, item: '0'))
-    
-    var str: String = "helloworld"
+    var arr: Array<UInt8> = "helloworld".toUtf8Array()
     var ret = md5(str, md)
-    println(md)
-    result = md5HexToString(ret)
-    println(result)
+    result = md5HexToString(md)
     if(result != "fc5e038d38a57032085441e7fe7010b0") {
         return -1
     }
@@ -112,16 +101,13 @@ main() {
 运行结果如下：
 
 ```cangjie
-fc5e038d38a57032085441e7fe7010b0
+0
 ```
-#### MD5CTX()、md5Update、cjMd5Final 结合使用
+#### MD5CTX、md5Update、md5Final 结合使用
 
 代码如下：
 
 ```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import md5cj.*
 from std import convert.*
 from encoding import hex.*
@@ -132,20 +118,15 @@ main() {
     var buf: String = String(Array<Char>((MD5_DIGEST_LENGTH * 2 + 1), item: '0'))
     var data1: String = "微信运动"
     var data2: String = "helloworld2"
-   
     // 初始化 
-    var c = MD5CTX()
-    
+    var c = MD5CTX() 
     // 添加数据
     md5Update(c, data1)
     md5Update(c, data2)
-    
-    // 计算结果
-    cjMd5Final(md, c)
 
+    // 计算结果
+    md5Final(md, c)
     buf = md5HexToString(md)
-    println(buf)
-    
     if(buf != "39064f955169198ebe6d1aec5949d45f") {
         return -1
     }
@@ -157,7 +138,7 @@ main() {
 运行结果如下：
 
 ```cangjie
-39064f955169198ebe6d1aec5949d45f
+0
 ```
 
 ## RC2 库
@@ -174,9 +155,9 @@ RC2 是一种对称加密算法，所见到的安全解决方案中，使用 RC2
 ### 主要接口
 
 ```
-// 加密标识 true 或 1
+// 加密标识 1
 public let RC2_ENCRYPT: Int32 = 1
-// 解密标识 false 或 0
+// 解密标识 0
 public let RC2_DECRYPT: Int32 = 0
 // 加密块长
 public let RC2_BLOCK: Int32 = 8
@@ -186,94 +167,90 @@ public let RC2_KEY_LENGTH: Int32 = 16
 
 #### struct RC2KEY
 
-RC2KEY 初始化
+RC2KEY 类
 
 ```cangjie
-public struct RC2KEY {
+public class RC2KEY {
     /*
      * 初始化 RC2KEY
      */
     public init()
+}
 ```
 #### func rc2SetKey
 
 ```cangjie
-    /*
-     * 设置密钥
-     * 
-     * 参数 key - RC2 的密钥对象
-     * 参数 data - 密钥数据，不能为空
-     * 参数 bits - 密钥数据的位数
-     *
-     * 返回值 Unit
-     */
-    public func rc2SetKey(key: RC2KEY, data: Array<UInt8>, bits: Int32): Unit 
+/*
+ * 设置密钥
+ * 
+ * 参数 key - RC2 的密钥类
+ * 参数 data - 密钥数据，不能为空
+ * 参数 bits - 密钥数据的位数
+ * 返回值 Unit
+ */
+public func rc2SetKey(key: RC2KEY, data: Array<UInt8>, bits: Int32): Unit 
 
 ```
 #### func rc2EcbEncrypt
 
 ```cangjie
-    /*
-     * RC2 ecb 加解密计算
-     * 
-     * 参数 inside - 输入数据，一个块的长度 8
-     * 参数 out - 输出缓存区，一个块的长度 8
-     * 参数 key - RC2 的密钥对象
-     * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
-     *
-     * 返回值 Unit
-     */
-    public func rc2EcbEncrypt(inside: Array<UInt8>, out: Array<UInt8>, key: RC2KEY, enc: Int32): Unit
+/*
+ * RC2 ecb 加解密计算
+ * 
+ * 参数 inside - 输入数据，一个块的长度 8
+ * 参数 out - 输出缓存区，一个块的长度 8
+ * 参数 key - RC2 的密钥类
+ * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
+ * 返回值 Unit
+ */
+public func rc2EcbEncrypt(inside: Array<UInt8>, out: Array<UInt8>, key: RC2KEY, enc: Int32): Unit
 ```
 #### func rc2CbcEncrypt
 
 ```cangjie
-    /*
-     * RC2 cbc加密/解密计算；
-     * 
-     * 参数 inside - 输入数据，一个块的长度 8
-     * 参数 out - 输出缓存区，一个块的长度 8
-     * 参数 ks - RC2 的密钥对象
-     * 参数 iv - 初始化向量
-     * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
-     *
-     * 返回值 Unit
-     */
-    public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, ks: RC2KEY, iv: Array<UInt8>, enc: Int32): Unit
+/*
+ * RC2 cbc加密/解密计算；
+ * 
+ * 参数 inside - 输入数据，一个块的长度 8
+ * 参数 out - 输出缓存区，一个块的长度 8
+ * 参数 ks - RC2 的密钥类
+ * 参数 iv - 初始化向量
+ * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
+ * 返回值 Unit
+ */
+public func rc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, ks: RC2KEY, iv: Array<UInt8>, enc: Int32): Unit
 ```
 
 #### func rc2Cfb64Encrypt
 
 ```cangjie
-    /*
-     * RC2的cfb64 加密/解密计算
-     * 
-     * 参数 inside - 输入数据，一个块的长度 8
-     * 参数 out - 输出缓存区，一个块的长度 8
-     * 参数 schedule - RC2 的密钥对象
-     * 参数 ivec - 初始化向量
-     * 参数 num - ivec 索引
-     * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
-     *
-     * 返回值 Unit
-     */
-    public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit
+/*
+ * RC2的cfb64 加密/解密计算
+ * 
+ * 参数 inside - 输入数据，一个块的长度 8
+ * 参数 out - 输出缓存区，一个块的长度 8
+ * 参数 schedule - RC2 的密钥类
+ * 参数 ivec - 初始化向量
+ * 参数 num - ivec 索引
+ * 参数 enc - 加密/解密模式, 加密：RC2_ENCRYPT， 解密：RC2_DECRYPT
+ * 返回值 Unit
+ */
+public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32, enc: Int32): Unit
 ```
 
 #### func rc2Ofb64Encrypt
 
 ```cangjie
-    /*
-     * RC2的ofb64 加密
-     * 
-     * 参数 inside - 输入数据，一个块的长度 8
-     * 参数 out - 输出缓存区，一个块的长度 8
-     * 参数 schedule - RC2 的密钥对象
-     * 参数 ivec - 初始化向量
-     *
-     * 返回值 Unit
-     */
-    public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>): Unit
+/*
+ * RC2的ofb64 加密
+ * 
+ * 参数 inside - 输入数据，一个块的长度 8
+ * 参数 out - 输出缓存区，一个块的长度 8
+ * 参数 schedule - RC2 的密钥类
+ * 参数 ivec - 初始化向量
+ * 返回值 Unit
+ */
+public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>): Unit
 ```
 
 ### 示例
@@ -281,9 +258,6 @@ public struct RC2KEY {
 #### RC2 使用
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import rc2cj.*
 from cryptocj import utils.*
 from encoding import base64.*
@@ -294,10 +268,8 @@ from std import math.*
 main() {    
     var rc2key = RC2KEY()
     var keys: String = "1234567896465451"
-
     var datas: String = "helloword"
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
-
     rc2SetKey(rc2key, keys.toUtf8Array(), 0)
 
     // 编码
@@ -310,7 +282,6 @@ main() {
         a.appendAll(b)
     }
     var resultE = toHexString(a.toArray())
-    println("encrypt: ${resultE}")
     if(resultE != "97d61c569253660da654fb13588f9c84") {
         return -1
     }
@@ -327,7 +298,6 @@ main() {
     }
 
     var decryptRes = String.fromUtf8(c.toArray())
-    println("decrypt:${decryptRes}")
     if(!decryptRes.contains(datas)) {
         return -1
     }
@@ -335,7 +305,11 @@ main() {
 }
 
 ```
+运行结果如下：
 
+```cangjie
+0
+```
 
 ## RC4 库
 
@@ -347,10 +321,10 @@ RC4（Ron Rivest Cipher 4）是一种流加密算法，密钥长度可变。它�
 
 #### struct RC4KEY
 
-RC4KEY 初始化
+RC4KEY 类
 
 ```cangjie
-public struct RC4KEY {
+public class RC4KEY {
     /*
      * 初始化 RC4KEY
      */
@@ -359,30 +333,28 @@ public struct RC4KEY {
 #### func rc4SetKey
 
 ```cangjie
-    /*
-     * 设置密钥
-     * 
-     * 参数 key - RC4 的密钥对象
-     * 参数 data - 密钥数据
-     *
-     * 返回值 Unit
-     */
-    public func rc4SetKey(key: RC4KEY, data: Array<UInt8>): Unit 
+/*
+ * 设置密钥
+ * 
+ * 参数 key - RC4 的密钥类
+ * 参数 data - 密钥数据
+ * 返回值 Unit
+ */
+public func rc4SetKey(key: RC4KEY, data: Array<UInt8>): Unit 
 
 ```
 #### func rc4
 
 ```cangjie
-    /*
-     * RC4 加解密计算
-     * 
-     * 参数 key - key 值
-     * 参数 indata - 加密的数据
-     * 参数 outdata - 加解密后的数据
-     *
-     * 返回值 Unit
-     */
-    public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit
+/*
+ * RC4 加解密计算
+ * 
+ * 参数 key - key 值
+ * 参数 indata - 加密的数据
+ * 参数 outdata - 加解密后的数据
+ * 返回值 Unit
+ */
+public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit
 ```
 
 
@@ -391,9 +363,6 @@ public struct RC4KEY {
 #### RC4 使用
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import rc4cj.*
 from encoding import base64.*
 from std import collection.*
@@ -403,9 +372,7 @@ main() {
     var keys: Array<UInt8> = "1234567891111111".toUtf8Array()
     var indata: Array<UInt8> = "helloword".toUtf8Array()
     var encodeRes = rc4Encode(indata, keys)
-    println(toBase64String(encodeRes))
     var decodeRes = rc4Decode(encodeRes, keys)
-    println(String.fromUtf8(decodeRes))
     if(toBase64String(encodeRes) != "Dqd7cGrLT0a7" || String.fromUtf8(decodeRes) != "helloword") {
         return -1
     }
@@ -442,6 +409,11 @@ func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     return outdata
 }
 ```
+运行结果如下：
+
+```cangjie
+0
+```
 
 ## SHA1 库
 
@@ -473,7 +445,6 @@ public init()
  * 
  * 参数 c - 初始化 SHACTX
  * 参数 data - 加密的数据
- *
  * 返回值 Unit
  */
 public func sha1Update(c: SHACTX, data: String): Unit
@@ -487,7 +458,6 @@ public func sha1Update(c: SHACTX, data: String): Unit
  * 
  * 参数 md - 加密后数据
  * 参数 c - 初始化 SHACTX
- *
  * 返回值 Unit
  */
 public func sha1Final(md: Array<UInt8>, c: SHACTX): Unit
@@ -501,30 +471,22 @@ public func sha1Final(md: Array<UInt8>, c: SHACTX): Unit
  * 
  * 参数 data - 加密的数据
  * 参数 md - 加密后的数据
- *
  * 返回值 Unit
  */
-public func sha1(data: String, md: Array<UInt8>): Unit
+public func sha1(data: Array<UInt8>, md: Array<UInt8>): Unit
 ```
 #### sha1示例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import sha1cj.*
 from encoding import hex.*
 
 main() {    
-
     var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
-
     var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0'))
-    
-    var str: String = "helloworld"
+    var arr: Array<UInt8> = "helloworld".toUtf8Array()
     sha1(str, md)
     result = toHexString(md)
-    println(result)
     if(result != "6adfb183a4a2c94a2f92dab5ade762a47889a5a1") {
         return -1
     }
@@ -534,6 +496,11 @@ main() {
 
 ```
 
+运行结果如下：
+
+```cangjie
+0
+```
 ## SHA224 库
 
 ### 介绍
@@ -564,7 +531,6 @@ public init()
  * 
  * 参数 c - 初始化 SHA224CTX
  * 参数 data - 加密的数据
- *
  * 返回值 Unit
  */
 public func sha224Update(c: SHA224CTX, data: String): Unit
@@ -578,7 +544,6 @@ public func sha224Update(c: SHA224CTX, data: String): Unit
  * 
  * 参数 md - 加密后数据
  * 参数 c - 初始化 SHA224CTX
- *
  * 返回值 Unit
  */
 public func sha224Final(md: Array<UInt8>, c: SHA224CTX): Unit
@@ -592,31 +557,23 @@ public func sha224Final(md: Array<UInt8>, c: SHA224CTX): Unit
  * 
  * 参数 data - 加密的数据
  * 参数 md - 加密后的数据
- *
  * 返回值 Unit
  */
-public func sha224(data: String, md: Array<UInt8>): Unit
+public func sha224(data: Array<UInt8>, md: Array<UInt8>): Unit
 ```
 
 #### sha224 示例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import sha224cj.*
 from encoding import hex.*
 
 main() {    
-
     var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, item: 0)
-
     var result: String = String(Array<Char>(SHA224_DIGEST_LENGTH * 2 + 1, item: '0'))
-    
-    var str: String = "helloworld"
+    var arr: Array<UInt8> = "helloworld".toUtf8Array()
     sha224(str, md)
     result = toHexString(md)
-    println(result)
     if(result != "b033d770602994efa135c5248af300d81567ad5b59cec4bccbf15bcc") {
         return -1
     }
@@ -624,6 +581,11 @@ main() {
 }
 
 
+```
+运行结果如下：
+
+```cangjie
+0
 ```
 
 ## SHA256 库
@@ -656,7 +618,6 @@ public init()
  * 
  * 参数 c - 初始化 SHA256CTX
  * 参数 data - 加密的数据
- *
  * 返回值 Unit
  */
 public func sha256Update(c: SHA256CTX, data: String): Unit
@@ -670,7 +631,6 @@ public func sha256Update(c: SHA256CTX, data: String): Unit
  * 
  * 参数 md - 加密后数据
  * 参数 c - 初始化 SHA256CTX
- *
  * 返回值 Unit
  */
 public func sha256Final(md: Array<UInt8>, c: SHA256CTX): Unit
@@ -684,39 +644,35 @@ public func sha256Final(md: Array<UInt8>, c: SHA256CTX): Unit
  * 
  * 参数 data - 加密的数据
  * 参数 md - 加密后的数据
- *
  * 返回值 Unit
  */
-public func sha256(data: String, md: Array<UInt8>): Unit
+public func sha256(data: Array<UInt8>, md: Array<UInt8>): Unit
 ```
 
 #### sha256 示例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import sha256cj.*
 from encoding import hex.*
 
 main() {    
-
     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
-
-    var result: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, item: '0'))
-    
-    var str: String = "helloworld"
+    var result: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, item: '0'))  
+    var arr: Array<UInt8> = "helloworld".toUtf8Array()
     sha256(str, md)
     result = toHexString(md)
-    println(result)
     if(result != "936a185caaa266bb9cbe981e9e05cb78cd732b0b3280eb944412bb6f8f8f07af") {
         return -1
     }
     return 0
 }
-
-
 ```
+运行结果如下：
+
+```cangjie
+0
+```
+
 ## SHA384 库
 
 ### 介绍
@@ -747,7 +703,6 @@ public init()
  * 
  * 参数 c - 初始化 SHA384CTX
  * 参数 data - 加密的数据
- *
  * 返回值 Unit
  */
 public func sha384Update(c: SHA384CTX, data: String): Unit
@@ -761,7 +716,6 @@ public func sha384Update(c: SHA384CTX, data: String): Unit
  * 
  * 参数 md - 加密后数据
  * 参数 c - 初始化 SHA384CTX
- *
  * 返回值 Unit
  */
 public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Unit
@@ -775,38 +729,33 @@ public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Unit
  * 
  * 参数 data - 加密的数据
  * 参数 md - 加密后的数据
- *
  * 返回值 Unit
  */
-public func sha384(data: String, md: Array<UInt8>): Unit
+public func sha384(data: Array<UInt8>, md: Array<UInt8>): Unit
 ```
 
 #### sha384 示例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import sha384cj.*
 from encoding import hex.*
 
 main() {    
-
     var md: Array<UInt8> = Array<UInt8>(SHA384_DIGEST_LENGTH, item: 0)
-
     var result: String = String(Array<Char>(SHA384_DIGEST_LENGTH * 2 + 1, item: '0'))
-    
-    var str: String = "helloworld"
+    var arr: Array<UInt8> = "helloworld".toUtf8Array()
     sha384(str, md)
     result = toHexString(md)
-    println(result)
     if(result != "97982a5b1414b9078103a1c008c4e3526c27b41cdbcf80790560a40f2a9bf2ed4427ab1428789915ed4b3dc07c454bd9") {
         return -1
     }
     return 0
 }
+```
+运行结果如下：
 
-
+```cangjie
+0
 ```
 
 ## SHA512 库
@@ -839,7 +788,6 @@ public init()
  * 
  * 参数 c - 初始化 SHA512CTX
  * 参数 data - 加密的数据
- *
  * 返回值 Unit
  */
 public func sha512Update(c: SHA512CTX, data: String): Unit 
@@ -853,7 +801,6 @@ public func sha512Update(c: SHA512CTX, data: String): Unit
  * 
  * 参数 md - 加密后数据
  * 参数 c - 初始化 SHA512CTX
- *
  * 返回值 Unit
  */
 public func sha512Final(md: Array<UInt8>, c: SHA512CTX): Unit
@@ -867,38 +814,34 @@ public func sha512Final(md: Array<UInt8>, c: SHA512CTX): Unit
  * 
  * 参数 data - 加密的数据
  * 参数 md - 加密后的数据
- *
  * 返回值 Unit
  */
-public func sha512(data: String, md: Array<UInt8>): Unit
+public func sha512(data: Array<UInt8>, md: Array<UInt8>): Unit
 ```
 
 #### sha512 示例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import sha512cj.*
 from encoding import hex.*
 
 main() {    
-
     var md: Array<UInt8> = Array<UInt8>(SHA512_DIGEST_LENGTH, item: 0)
-
     var result: String = String(Array<Char>(SHA512_DIGEST_LENGTH * 2 + 1, item: '0'))
-    
-    var str: String = "helloworld"
+    var arr: Array<UInt8> = "helloworld".toUtf8Array()
     sha512(str, md)
     result = toHexString(md)
-    println(result)
     if(result != "1594244d52f2d8c12b142bb61f47bc2eaf503d6d9ca8480cae9fcf112f66e4967dc5e8fa98285e36db8af1b8ffa8b84cb15e0fbcf836c3deb803c13f37659a60") {
         return -1
     }
     return 0
 }
 ```
+运行结果如下：
 
+```cangjie
+0
+```
 ## AES 库
 
 ### 介绍
@@ -916,9 +859,9 @@ main() {
 ### 主要接口
 
 ```
-// 加密标识 true 或 1 
+// 加密标识 1 
 public let AES_ENCRYPT: Int32 = 1
-// 解密标识 false 或 0
+// 解密标识 0
 public let AES_DECRYPT: Int32 = 0
 // 加密块长
 public let AES_BLOCK_SIZE: Int32 = 16
@@ -947,7 +890,6 @@ public init()
  * 参数 userKey - 密钥，必须为 16、24、32
  * 参数 bits - 密钥位数，与 userKey ，对应为 128、192、256
  * 参数 key - AESKEY
- *
  * 返回值 Unit
  */
 public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit
@@ -967,7 +909,6 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
  * 参数 userKey - 密钥，必须为 16、24、32
  * 参数 bits - 密钥位数，与 userKey ，对应为 128、192、256
  * 参数 key - AESKEY
- *
  * 返回值 Unit
  */
 public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit
@@ -985,7 +926,6 @@ public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
  * 参数 inside - 加密数据,一个数据块长 16 字节
  * 参数 outside - 输出缓存区,一个数据块长 16 字节
  * 参数 key - AESKEY
- *
  * 返回值 Unit 
  */
 public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit
@@ -1003,7 +943,6 @@ public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
  * 参数 inside - 解密数据,一个数据块长 16 字节
  * 参数 outside - 输出缓存区,一个数据块长 16 字节
  * 参数 key - AESKEY
- *
  * 返回值 Unit 
  */
 public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY): Unit
@@ -1023,7 +962,6 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
  * 参数 outside - 输出缓存区,一个数据块长 16 字节
  * 参数 key - AESKEY
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
- *
  * 返回值 Unit 
  */
 public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, enc: Int32): Unit
@@ -1044,7 +982,6 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  * 参数 key - AESKEY
  * 参数 ivec - 初始向量
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
- *
  * 返回值 Unit 
  */
 public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
@@ -1065,7 +1002,6 @@ public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  * 参数 key - AESKEY
  * 参数 ivec - 可读写的一块内存。长度必须是16字节。
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
- *
  * 返回值 Unit 
  */
 public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
@@ -1087,7 +1023,6 @@ public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
  * 参数 key - AESKEY
  * 参数 ivec - 可读写的一块内存。长度必须是16字节。
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
- *
  * 返回值 Unit 
  */
 public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
@@ -1109,7 +1044,6 @@ public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
  * 参数 key - AESKEY
  * 参数 ivec - 可读写的一块内存。长度必须是16字节。
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
- *
  * 返回值 Unit 
  */
 public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
@@ -1131,7 +1065,6 @@ public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
  * 参数 outside - 输出数据，长度与输入数据相等
  * 参数 key - AESKEY
  * 参数 ivec - 可读写的一块内存。长度必须是16字节。
- *
  * 返回值 Unit 
  */
 public func aesOfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>): Unit
@@ -1153,7 +1086,6 @@ public func aesOfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
  * 参数 key - AESKEY
  * 参数 ivec - 可读写的一块内存。长度必须是 32 字节（加密数据块的 2 倍）。
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
- *
  * 返回值 Unit 
  */
 public func aesIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
@@ -1175,7 +1107,6 @@ public func aesIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  * 参数 key - AESKEY
  * 参数 ivec - 可读写的一块内存。长度必须是 64 字节（加密数据块的 4 倍）。
  * 参数 enc - 加解密参数，加密： AES_ENCRYPT = 1，解密：AES_DECRYPT = 0
- *
  * 返回值 Unit 
  */
 public func aesBiIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit
@@ -1197,7 +1128,6 @@ public func aesBiIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AE
  * 参数 ivec - 长度必须是 8 字节
  * 参数 outside - 输出数据，等于 输入数据长度 + 8
  * 参数 inside - 输入数据，长度必须是 8 的整数倍，且 大于等于 16 位
- *
  * 返回值 Unit 
  */
 public func aesWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, inside: Array<UInt8>): Unit
@@ -1219,7 +1149,6 @@ public func aesWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8
  * 参数 ivec - 长度必须是 8 字节
  * 参数 outside - 输出数据，等于 输入数据长度 + 8
  * 参数 inside - 输入数据，长度必须是 8 的整数倍，且 大于等于 24 位
- *
  * 返回值 Unit 
  */
 public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, inside: Array<UInt8>): Unit
@@ -1228,9 +1157,6 @@ public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UIn
 #### 示例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import aescj.*
 from cryptocj import utils.*
 from encoding import hex.*
@@ -1241,15 +1167,11 @@ main() {
     var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
     var inside: Array<UInt8> = "skfhafahglkahglahglkahgalg".toUtf8Array()
     var encodeRes = aesEncode(inside, keys)
-    println(toHexString(encodeRes))
     if(toHexString(encodeRes) != "7da4e06948c190ecf633625517c1e7cbd40afb1fbe2dd55438c8f806c1c549d5") {
         return -1
     }
 
     var decodeRes = aesDecode(encodeRes, keys)
-    println(decodeRes)
-    println(String.fromUtf8(decodeRes))
-
     if(!String.fromUtf8(decodeRes).contains("skfhafahglkahglahglkahgalg")) {
         return -1
     }
@@ -1287,7 +1209,11 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 }
 
 ```
+运行结果如下：
 
+```cangjie
+0
+```
 ## utils
 
 ### func arrayTo2Array
@@ -1298,7 +1224,6 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
  * 
  * 参数 arr - 数组
  * 参数 bits - 位数
- *
  * 返回值 ArrayList<Array<UInt8>>
  */
 public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8>>
@@ -1325,8 +1250,7 @@ public func bnNew(): CPointer<BIGNUM>
 /*
  * 将 a 中所有项均赋值为 0，但是内存并没有释放。
  *
- * 参数 a: CPointer<BIGNUM> 
- *
+ * 参数 a 
  * 返回值 Unit
  */
 public func bnClear(a: CPointer<BIGNUM>): Unit
@@ -1335,8 +1259,7 @@ public func bnClear(a: CPointer<BIGNUM>): Unit
  * 释放大数对象，每个创建的大数对象都需要释放。
  * 不能对同一个大数进行连续内存释放操作
  * 
- * 参数 a: CPointer<BIGNUM> - 大数对象
- *
+ * 参数 a - 大数对象
  * 返回值 Unit
  */
 public func bnFree(a: CPointer<BIGNUM>): Unit
@@ -1345,7 +1268,7 @@ public func bnFree(a: CPointer<BIGNUM>): Unit
  * 相当与将 bnFree 和 bnClear 综合，要不就赋值 0，要不就释放空间。
  * 不能对同一个大数进行连续内存释放操作
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
+ * 参数 a - 大数
  *
  * 返回值 Unit
  */
@@ -1358,9 +1281,8 @@ public func bnClearFree(a: CPointer<BIGNUM>): Unit
 /*
  * 将整数设置给大数对象。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数对象
- * 参数 w: UInt64 - 整数
- *
+ * 参数 a - 大数对象
+ * 参数 w - 整数
  * 返回值 Unit
  */
 public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit
@@ -1368,8 +1290,7 @@ public func bnSetWord(a: CPointer<BIGNUM>, w: UInt64): Unit
 /*
  * 从大数中提取整数。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
  * 返回值 UInt64 - 结果
  */
 public func bnGetWord(a: CPointer<BIGNUM>): UInt64
@@ -1377,9 +1298,8 @@ public func bnGetWord(a: CPointer<BIGNUM>): UInt64
 /*
  * 比较两个大数
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- * 参数 b: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
+ * 参数 b - 大数
  * 返回值 Int32 -  a < b return -1 
  *                a == b return 0 
  *                a > b return 1
@@ -1389,18 +1309,16 @@ public func bnCmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Int32
 /*
  * 从大数提取 10 进制字符串。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
  * 返回值 String
  */
 public func bnBn2dec(a: CPointer<BIGNUM>): String
 
 /*
- * 将 b 复制给 a ,正确返回 a。
+ * 将 b 复制给 a ,正确返回值 a。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- * 参数 b: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
+ * 参数 b - 大数
  * 返回值 CPointer<BIGNUM> - success a , error null
  */
 public func bnCopy(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): CPointer<BIGNUM>
@@ -1408,8 +1326,7 @@ public func bnCopy(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): CPointer<BIGNUM>
 /*
  * 新建一个 BIGNUM 结构，将 a 复制给新建结构返回。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
  * 返回值 CPointer<BIGNUM>
  */
 public func bnDup(a: CPointer<BIGNUM>): CPointer<BIGNUM>
@@ -1417,18 +1334,16 @@ public func bnDup(a: CPointer<BIGNUM>): CPointer<BIGNUM>
 /*
  * 交换 a,b。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- * 参数 b: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
+ * 参数 b - 大数
  * 返回值 Unit
  */
 public func bnSwap(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
 
 /*
- * 返回 a 占用的比特数。
+ * 返回值 a 占用的比特数。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
  * 返回值 Int32
  */
 public func bnNumBits(a: CPointer<BIGNUM>): Int32
@@ -1436,15 +1351,13 @@ public func bnNumBits(a: CPointer<BIGNUM>): Int32
 /*
  * 他返回有意义比特的位数，例如 0x00000111 为 9。
  * 
- * 参数 a: UInt64
- *
+ * 参数 a
  * 返回值 Int32
  */
 public func bnNumBitsWord(a: UInt64): Int32
 
 /*
  * 返回一个为 1 的大数。
- * 
  *
  * 返回值 CPointer<BIGNUM>
  */
@@ -1453,9 +1366,8 @@ public func bnValueOne(): CPointer<BIGNUM>
 /*
  * 判断 a 与 b 的绝对值是否相等。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- * 参数 b: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
+ * 参数 b - 大数
  * 返回值 Int32 - |a| < |b| return -1 
  *                 |a| == |b| return 0 
  *                 |a| > |b| return 1
@@ -1465,8 +1377,7 @@ public func bnUcmp(a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Int32
 /*
  * 判断 a 是不是为 0。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
  * 返回值 Bool
  */
 public func bnIsZero(a: CPointer<BIGNUM>): Bool
@@ -1474,8 +1385,7 @@ public func bnIsZero(a: CPointer<BIGNUM>): Bool
 /*
  * 判断 a 是不是 1。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- *
+ * 参数 a - 大数
  * 返回值 Bool
  */
 public func bnIsOne(a: CPointer<BIGNUM>): Bool
@@ -1483,9 +1393,8 @@ public func bnIsOne(a: CPointer<BIGNUM>): Bool
 /*
  * 判断 a 是不是值 w。
  * 
- * 参数 a: CPointer<BIGNUM> - 大数
- * 参数 w: UInt64
- *
+ * 参数 a - 大数
+ * 参数 w
  * 返回值 Bool
  */
 public func bnIsWord(a: CPointer<BIGNUM>, w: UInt64): Bool
@@ -1493,10 +1402,9 @@ public func bnIsWord(a: CPointer<BIGNUM>, w: UInt64): Bool
 /*
  * 对大数执行整数加法操作。
  * 
- * 参数 r: CPointer<BIGNUM>  - 和
- * 参数 a: CPointer<BIGNUM> - 加数
- * 参数 b: CPointer<BIGNUM> - 加数
- *
+ * 参数 r  - 和
+ * 参数 a - 加数
+ * 参数 b - 加数
  * 返回值 Unit
  */
 public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
@@ -1504,42 +1412,36 @@ public func bnAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>)
 /*
  * 判断a是不是一个奇数
  * 
- * 参数 a: CPointer<BIGNUM> - large numbers
- *
- * 返回 Bool
+ * 参数 a - large numbers
+ * 返回值 Bool
  */
 public func bnIsOdd(a: CPointer<BIGNUM>): Bool
 
 /*
  * 计算a与b的差，值储存在r中, r = a - b
  * 
- * 参数 r: CPointer<BIGNUM>  - difference
- * 参数 a: CPointer<BIGNUM> - large numbers
- * 参数 b: CPointer<BIGNUM> - large numbers
- *
- * 返回 Unit
+ * 参数 r  - difference
+ * 参数 a - large numbers
+ * 参数 b - large numbers
+ * 返回值 Unit
  */
 public func bnSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>): Unit
 
 /*
  * 大数 a 加上 w，值储存在 a 中，a = a + w
  * 
- * 参数 a: CPointer<BIGNUM> - large numbers
- * 参数 w: UInt64
- *          a = a + w   
- *
- * 返回 Unit
+ * 参数 a - large numbers
+ * 参数 w       
+ * 返回值 Unit 
  */
 public func bnAddWord(a: CPointer<BIGNUM>, w: UInt64): Unit
 
 /*
  * 大数 a 减去 w，值储存在 a 中，a = a - w
  * 
- * 参数 a: CPointer<BIGNUM> - large numbers
- * 参数 w: UInt64
- *          a = a - w   
- *
- * 返回 Unit
+ * 参数 a - large numbers
+ * 参数 w          
+ * 返回值 Unit
  */
 public func bnSubWord(a: CPointer<BIGNUM>, w: UInt64): Unit
 
@@ -1547,43 +1449,36 @@ public func bnSubWord(a: CPointer<BIGNUM>, w: UInt64): Unit
  * 大数 a 乘以 w，值储存在 a 中，a = a * w 
  * 
  * 参数 a: CPointer<BIGNUM> - large numbers
- * 参数 w: UInt64
- *          a = a * w   
- *
- * 返回 Unit
+ * 参数 w: UInt64          
+ * 返回值 Unit
  */
 public func bnMulWord(a: CPointer<BIGNUM>, w: UInt64): Unit
 
 /*
- * 大数 a 除以 w，值储存在 a 中，返回余数 a = a / w;
+ * 大数 a 除以 w，值储存在 a 中，返回余数 a = a / w
  * 
- * 参数 a: CPointer<BIGNUM> - large numbers
- * 参数 w: UInt64
- *          a = a / w   
- *
- * 返回 Unit
+ * 参数 a - large numbers
+ * 参数 w
+ * 返回值 Unit
  */
 public func bnDivWord(a: CPointer<BIGNUM>, w: UInt64): Unit
 
 /*
- * 大数 a 模 w，返回余数
+ * 大数 a 模 w，返回余数 a = a % w 
  * 
- * 参数 a: CPointer<BIGNUM> - large numbers
- * 参数 w: UInt64
- *          a = a % w   
- *
- * 返回 Unit
+ * 参数 a - large numbers
+ * 参数 w          
+ * 返回值 Unit
  */
 public func bnModWord(a: CPointer<BIGNUM>, w: UInt64): UInt64
 
 /*
  * 计算a与b的积，值储存在r中 r = a * b;
  * 
- * 参数 r: CPointer<BIGNUM>  - product
- * 参数 a: CPointer<BIGNUM> - bignum
- * 参数 b: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r  - product
+ * 参数 a - bignum
+ * 参数 b - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1591,10 +1486,9 @@ public func bnMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>,
 /*
  * 计算a的平方，值储存在r中,r = a * a;
  * 
- * 参数 r: CPointer<BIGNUM>  - square
- * 参数 a: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r  - square
+ * 参数 a - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1602,12 +1496,11 @@ public func bnSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, ctx: CPointer<BN_CTX
 /*
  * 计算m与d的商，值储存在dv中，余数储存在rem中, dv = m / d , rem = m % d
  * 
- * 参数 dv: CPointer<BIGNUM>  - merchant
- * 参数 rem: CPointer<BIGNUM> - remainder
- * 参数 m: CPointer<BIGNUM> - bignum
- * 参数 d: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 dv - merchant
+ * 参数 rem - remainder
+ * 参数 m - bignum
+ * 参数 d - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNUM>, d: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1615,11 +1508,10 @@ public func bnDiv(dv: CPointer<BIGNUM>, rem: CPointer<BIGNUM>, m: CPointer<BIGNU
 /*
  * 计算a与m的模，并且结果如果小于0，就加上m，值储存在r中, r = ( (a % m) + m) % m
  * 
- * 参数 r: CPointer<BIGNUM>  - value
- * 参数 a: CPointer<BIGNUM> - bignum
- * 参数 m: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r  - value
+ * 参数 a - bignum
+ * 参数 m - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnNnmod(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1627,12 +1519,11 @@ public func bnNnmod(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM
 /*
  * 计算a与b的和，再模m，值储存在r中, r = (a + b) % m
  * 
- * 参数 r: CPointer<BIGNUM>  - value
- * 参数 a: CPointer<BIGNUM>  - bignum
- * 参数 b: CPointer<BIGNUM> - bignum
- * 参数 m: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r  - value
+ * 参数 a  - bignum
+ * 参数 b - bignum
+ * 参数 m - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnModAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1640,12 +1531,11 @@ public func bnModAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNU
 /*
  * 计算a与b的差，再模m，值储存在r中, r = (a - b) % m
  * 
- * 参数 r: CPointer<BIGNUM>  - value
- * 参数 a: CPointer<BIGNUM>  - bignum
- * 参数 b: CPointer<BIGNUM> - bignum
- * 参数 m: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r - value
+ * 参数 a - bignum
+ * 参数 b - bignum
+ * 参数 m - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnModSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1653,12 +1543,11 @@ public func bnModSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNU
 /*
  * 计算a与b的积，再模m，值储存在r中,  r =(a * b) % m
  * 
- * 参数 r: CPointer<BIGNUM>  - value
- * 参数 a: CPointer<BIGNUM>  - bignum
- * 参数 b: CPointer<BIGNUM> - bignum
- * 参数 m: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r - value
+ * 参数 a - bignum
+ * 参数 b - bignum
+ * 参数 m - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnModMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1666,11 +1555,10 @@ public func bnModMul(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNU
 /*
  * 计算a的平方，再模m，值储存在r中, r = (a * a) % m
  * 
- * 参数 r: CPointer<BIGNUM>  - value
- * 参数 a: CPointer<BIGNUM>  - bignum
- * 参数 m: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r - value
+ * 参数 a - bignum
+ * 参数 m - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnModSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1678,11 +1566,10 @@ public func bnModSqr(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, m: CPointer<BIGNU
 /*
  * 计算a的p次方，值储存在r中, r = a^p
  * 
- * 参数 r: CPointer<BIGNUM>  - value
- * 参数 a: CPointer<BIGNUM>  - bignum
- * 参数 p: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r - value
+ * 参数 a - bignum
+ * 参数 p - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1690,12 +1577,11 @@ public func bnExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>,
 /*
  * 计算a的p次方，再模m，值储存在r中, r = (a ^ p) % m
  * 
- * 参数 r: CPointer<BIGNUM>  - value
- * 参数 a: CPointer<BIGNUM>  - bignum
- * 参数 p: CPointer<BIGNUM> - bignum
- * 参数 m: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r - value
+ * 参数 a - bignum
+ * 参数 p - bignum
+ * 参数 m - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnModExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1703,11 +1589,10 @@ public func bnModExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNU
 /*
  * 计算a与b的最大公约数，值储存在r中, r = gcd(a,b)
  * 
- * 参数 r: CPointer<BIGNUM>  - value
- * 参数 a: CPointer<BIGNUM>  - bignum
- * 参数 b: CPointer<BIGNUM> - bignum
- * 参数 ctx: CPointer<BN_CTX> - BN_CTX
- *
+ * 参数 r - value
+ * 参数 a - bignum
+ * 参数 b - bignum
+ * 参数 ctx - BN_CTX
  * 返回值 Unit
  */
 public func bnGcd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
@@ -1720,16 +1605,15 @@ public func bnGcd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>,
 /*
  * 生成指定位的强随机大数。
  * 
- * 参数 rnd: CPointer<BIGNUM> - 随机大数
- * 参数 bits: Int32 - 指定位数 ( > 0 )
- * 参数 top: Int32 - 头部
+ * 参数 rnd - 随机大数
+ * 参数 bits - 指定位数 ( > 0 )
+ * 参数 top - 头部
  *      BN_RAND_TOP_ANY = -1  最高位为0 
  *      BN_RAND_TOP_ONE  = 0  最高位为1 
  *      BN_RAND_TOP_TWO  = 1  最高位和次高位为1
- * 参数 bottom: Int32 - 尾部
+ * 参数 bottom - 尾部
  *      BN_RAND_BOTTOM_ANY = 0 尾部位随机
  *      BN_RAND_BOTTOM_ODD  = 1 尾部位置1，表示奇数
- *
  * 返回值 Unit
  */
 public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32): Unit
@@ -1737,9 +1621,8 @@ public func bnRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32
 /*
  * 生成0 ~ range范围的大数
  * 
- * 参数 rnd: CPointer<BIGNUM> - 生成的随机大数
- * 参数 range: CPointer<BIGNUM> - 范围( 0 ~ range)
- *
+ * 参数 rnd - 生成的随机大数
+ * 参数 range - 范围( 0 ~ range)
  * 返回值 Unit
  */
 public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
@@ -1747,16 +1630,15 @@ public func bnRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
 /*
  * 产生一个伪随机数。
  * 
- * 参数 rnd: CPointer<BIGNUM> - 随机大数
- * 参数 bits: Int32 - 指定位数 ( > 0 )
- * 参数 top: Int32 - 头部
+ * 参数 rnd - 随机大数
+ * 参数 bits - 指定位数 ( > 0 )
+ * 参数 top - 头部
  *      BN_RAND_TOP_ANY = -1  最高位为0 
  *      BN_RAND_TOP_ONE  = 0  最高位为1 
  *      BN_RAND_TOP_TWO  = 1  最高位和次高位为1
- * 参数 bottom: Int32 - 尾部
+ * 参数 bottom - 尾部
  *      BN_RAND_BOTTOM_ANY = 0 尾部位随机
  *      BN_RAND_BOTTOM_ODD  = 1 尾部位置1，表示奇数
- *
  * 返回值 Unit
  */
 public func bnPseudoRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom: Int32): Unit
@@ -1764,9 +1646,8 @@ public func bnPseudoRand(rnd: CPointer<BIGNUM>, bits: Int32, top: Int32, bottom:
 /*
  * 生成0 ~ range范围的大数
  * 
- * 参数 rnd: CPointer<BIGNUM> - 生成的随机大数
- * 参数 range: CPointer<BIGNUM> - 范围( 0 ~ range)
- *
+ * 参数 rnd - 生成的随机大数
+ * 参数 range - 范围( 0 ~ range)
  * 返回值 Unit
  */
 public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): Unit
@@ -1778,80 +1659,72 @@ public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): U
 /*
  * 将 |a| 转化为 ASCLL 返回,并返回它的长度
  * 
- * 参数 a: CPointer<BIGNUM> - large number
- *
- * 返回 String - ASCLL
- * 返回 Int32 - length
+ * 参数 a - large number
+ * 返回值 String - ASCLL
+ * 返回值 Int32 - length
  */
 public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32)
 
 /*
  * 将 s 中前 len 位的正整数转化为大数存在 ret
  * 
- * 参数 s: String
- * 参数 len: Int32
- * 参数 ret: CPointer<BIGNUM>
- *
- * 返回 Unit
+ * 参数 s
+ * 参数 len
+ * 参数 ret
+ * 返回值 Unit
  */
 public func bnBin2bin(s: String, len: Int32, ret: CPointer<BIGNUM>): Unit
 
 /*
  * 将大数转化为十六进制的字符串返回
  * 
- * 参数 a: CPointer<BIGNUM>
- *
- * 返回 String
+ * 参数 a
+ * 返回值 String
  */
 public func bnBn2hex(a: CPointer<BIGNUM>): String
 
 /*
  * 将十六进制字符串转换为大数
  * 
- * 参数 a: CPointer<BIGNUM>
- * 参数 str: String
- *
- * 返回 Unit
+ * 参数 a
+ * 参数 str
+ * 返回值 Unit
  */
 public func bnHex2bn(a: CPointer<BIGNUM>, str: String): Unit
 
 /*
  * 将十进制字符串转换为大数
  * 
- * 参数 a: CPointer<BIGNUM>
- * 参数 str: String
- *
- * 返回 Unit
+ * 参数 a
+ * 参数 str
+ * 返回值 Unit
  */
 public func bnDec2bn(a: CPointer<BIGNUM>, str: String): Unit
 
 /*
  * 将a中的第n位设置为1，假如a小于n位将扩展
  * 
- * 参数 a: CPointer<BIGNUM>
- * 参数 n: Int32
- *
- * 返回 Unit
+ * 参数 a
+ * 参数 n
+ * 返回值 Unit
  */
 public func bnSetBit(a: CPointer<BIGNUM>, n: Int32): Unit
 
 /*
  * 将 a 中的第 n 为设置为 0，假如 a 小于 n 位，a 保持不变
  * 
- * 参数 a: CPointer<BIGNUM>
- * 参数 n: Int32
- *
- * 返回 Unit
+ * 参数 a
+ * 参数 n
+ * 返回值 Unit
  */
 public func bnClearBit(a: CPointer<BIGNUM>, n: Int32): Unit
 
 /*
  * 测试a中的第n位是否已经设置
  * 
- * 参数 a: CPointer<BIGNUM>
- * 参数 n: Int32
- *
- * 返回 Bool - true: 设置
+ * 参数 a
+ * 参数 n
+ * 返回值 Bool - true: 设置
  *             false: 未设置
  */
 public func bnIsBit(a: CPointer<BIGNUM>, n: Int32): Bool
@@ -1859,50 +1732,45 @@ public func bnIsBit(a: CPointer<BIGNUM>, n: Int32): Bool
 /*
  * 将a截断至n位，假如a小于n位将出错
  * 
- * 参数 a: CPointer<BIGNUM>
- * 参数 n: Int32
- *
- * 返回 Unit
+ * 参数 a
+ * 参数 n
+ * 返回值 Unit
  */
 public func bnMaskBit(a: CPointer<BIGNUM>, n: Int32): Unit
 
 /*
  * a左移1位，结果存于r
  * 
- * 参数 r: CPointer<BIGNUM>
- * 参数 a: CPointer<BIGNUM>
- *
- * 返回 Unit
+ * 参数 r
+ * 参数 a
+ * 返回值 Unit
  */
 public func bnLshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit
 
 /*
  * a右移1位，结果存于r
  * 
- * 参数 r: CPointer<BIGNUM>
- * 参数 a: CPointer<BIGNUM>
- *
- * 返回 Unit
+ * 参数 r
+ * 参数 a
+ * 返回值 Unit
  */
 public func bnRshift1(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>): Unit
 
 /*
  * a左移n位，结果存于r
  * 
- * 参数 r: CPointer<BIGNUM>
+ * 参数 r
  * 参数 a: CPointer<BIGNUM>
- *
- * 返回 Unit
+ * 返回值 Unit
  */
 public func bnLshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit
 
 /*
  * a右移n位，结果存于r
  * 
- * 参数 r: CPointer<BIGNUM>
- * 参数 a: CPointer<BIGNUM>
- *
- * 返回 Unit
+ * 参数 r
+ * 参数 a
+ * 返回值 Unit
  */
 public func bnRshift(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: Int32): Unit
 ```
@@ -1929,9 +1797,6 @@ public func bnCtxFree(c: CPointer<BN_CTX>): Unit
 #### 示例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import bignumcj.*
 from std import collection.*
 
@@ -1944,8 +1809,6 @@ main() {
     bnAdd(pBNr, pBNa, pBNb)
     var res = bnGetWord(pBNr)
     var ret = bnBn2dec(pBNr)
-    //println(ret)
-    //println(res)
     bnFree(pBNa)
     bnFree(pBNb)
     bnFree(pBNr)
@@ -1955,7 +1818,11 @@ main() {
     return 0
 }
 ```
+运行结果如下：
 
+```cangjie
+0
+```
 ## HMAC 库
 
 ### 介绍
@@ -1999,7 +1866,6 @@ public class HMACCJ {
      * 
      * 参数 key - 密钥
      * 参数 algorithm - 摘要类型
-     *
      * 返回值 Unit 
      */
     public func hmacInit(key: Array<UInt8>, algorithm: AlgorithmType): Unit
@@ -2008,7 +1874,6 @@ public class HMACCJ {
      * 进行摘要计算，该函数可运行多次，对多个数据摘要
      * 
      * 参数 data - 需要做 HMAC 运算的数据
-     *
      * 返回值 Unit 
      */
     public func hmacUpdate(data: Array<UInt8>): Unit
@@ -2017,7 +1882,6 @@ public class HMACCJ {
      * 进行摘要计算，配合 hmacInit、 hmacUpdate 一起使用
      * 
      * 参数 md - 存放 HMAC 值
-     *
      * 返回值 Unit 
      */
     public func hmacFinal(md: Array<UInt8>): Unit
@@ -2035,7 +1899,6 @@ public class HMACCJ {
      * 参数 key - 密钥
      * 参数 data - 需要做 HMAC 运算的数据
      * 参数 md - 存放 HMAC 值
-     *
      * 返回值 Unit
      */
     public func hmac(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, md: Array<UInt8>): Unit
@@ -2048,9 +1911,6 @@ public class HMACCJ {
 代码如下：
 
 ```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import hmaccj.*
 from encoding import hex.*
 
@@ -2079,9 +1939,6 @@ main() {
 代码如下：
 
 ```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import hmaccj.*
 from encoding import hex.*
 from std import collection.*
@@ -2097,7 +1954,6 @@ main() {
        resArr.append(res)
     }
     
-    //println(resArr)
     let ret: Array<String> = ["e665c280cf27dacd1f1b6b053cb307f32ee32fd0", "e72c400c02606686be2a8f7b75dd30234944ba55d7ac60953e848609", "b75ddc670bb8c75296d3207bfa8549df81ba3ef33500593c9d644a03dbcc1e0d", "809f4653a5cc87ac82eaf3b95d7351406034198c13353b6c6cab8878c3ea2f1c607d5593b635e2d9718e95ba900f2939", "44f986af4ca102bfa133e7135994173e120399078e4fdbf2363c4ac975cc3ff67cbe235c7e3667a6120827118dc3ac8e54c949d7f6fdacc704cdf86b1c13a530", "5539dccd74dffdb0c671cc88c930bc25"]
     if(resArr.toArray() != ret) {
         return -1
@@ -2236,7 +2092,7 @@ public class SINSTR {
     /*
      * 获取签名后的值
      *
-     * @return Array<UInt8>
+     * 返回值 Array<UInt8>
      */
     public func getArrayUtf8(): Array<UInt8>
 }
@@ -2260,7 +2116,6 @@ public class SINSTR {
      * 释放DSA数据结构
      * 
      * 参数 dsa - DSA
-     *
      * 返回值 Unit
      */
     public func dsaFree(dsa: DSA): Unit
@@ -2274,7 +2129,6 @@ public class SINSTR {
      * 
      * 参数 dsa - DSA
      * 参数 bits - bits 位于 512 到 1024 之间，且为 64 的倍数
-     *
      * 返回值 Unit
      */
     public func dsaGenerateParameters(dsa: DSA, bits: Int32): Unit
@@ -2287,7 +2141,6 @@ public class SINSTR {
      * 根据密钥参数生成公私钥
      * 
      * 参数 dsa - DSA
-     *
      * 返回值 Unit
      */
     public func dsaGenerateKey(dsa: DSA): Unit
@@ -2303,7 +2156,6 @@ public class SINSTR {
      * 参数 dgst - 签名数据
      * 参数 sig - 签名值缓存区
      * 参数 dsa - DSA
-     *
      * 返回值 Array<UInt8> - 签名后实际值，用于验证参数
      *        UInt32 - 签名后长度，用于验证参数
      */
@@ -2321,7 +2173,6 @@ public class SINSTR {
      * 参数 sigbuf - 签名后值（dsaSign 返回值）
      * 参数 siglen - 签名值长度（dsaSign 返回值）
      * 参数 dsa - DSA
-     *
      * 返回值 Int32
      */
     public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: Array<UInt8>, siglen: Int32, dsa: DSA): Int32
@@ -2334,7 +2185,6 @@ public class SINSTR {
      * 获取DSA密钥长度的字节数
      * 
      * 参数 dsa - DSA
-     *
      * 返回值 Int32
      */
     public func dsaSize(dsa: DSA): Int32
@@ -2347,7 +2197,6 @@ public class SINSTR {
      * 将 DSA 密钥及相关参数输出
      * 
      * 参数 dsa - DSA
-     *
      * 返回值 Int32 - 成功 1，失败 0
      */
     public func dsaPrint(dsa: DSA): Int32
@@ -2362,7 +2211,6 @@ public class SINSTR {
      * 参数 pub_key_fn - 文件路径
      * 参数 dsa - DSA
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 Unit
      */
     public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
@@ -2377,7 +2225,6 @@ public class SINSTR {
      * 参数 pub_key_fn - 文件路径
      * 参数 dsa - DSA
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 Unit
      */
     public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
@@ -2392,7 +2239,6 @@ public class SINSTR {
      * 参数 pub_key_fn - 文件路径
      * 参数 dsa - DSA
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 Unit
      */
     public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
@@ -2406,7 +2252,6 @@ public class SINSTR {
      * 
      * 参数 pri_key_fn - 文件路径
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 DSA
      */
     public func pemReadDsaPri(pri_key_fn: String, isPrint: Bool): DSA
@@ -2419,7 +2264,6 @@ public class SINSTR {
      * 
      * 参数 pub_key_fn - 文件路径
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 DSA
      */
     public func pemReadDsaPub(pub_key_fn: String, isPrint: Bool): DSA
@@ -2434,7 +2278,6 @@ public class SINSTR {
      * 参数 dgst - 签名数据
      * 参数 pri_key_fn - 文件路径
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 DSA
      */
     public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String, isPrint: Bool): DSASIG
@@ -2449,7 +2292,6 @@ public class SINSTR {
      * 参数 sig - 签名结构（取自 dsaDoSign 返回值）
      * 参数 pub_key_fn - 文件路径
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 DSA
      */
     public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isPrint: Bool): Int32
@@ -2462,9 +2304,6 @@ public class SINSTR {
 代码如下：
 
 ```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import dsacj.*
 from cryptocj import structcj.*
 from encoding import hex.*
@@ -2522,7 +2361,6 @@ public enum AlgorithmType <: ToString{
 
     /*
      * 获取生成器的值
-     *
      * 返回值 Int32 
      */
     public func getNum(): Int32
@@ -2590,7 +2428,6 @@ public func dhNew(): DH
  * 获取 DH 密钥长度的字节数。
  *
  * 参数 dh 
- *
  * 返回值 Int32 - 字节数
  */
 public func dhSize(dh: DH): Int32 
@@ -2602,7 +2439,6 @@ public func dhSize(dh: DH): Int32
  * 参数 dh 
  * 参数 prime_len - 生成的安全素数的长度,512-10000 间的任意整数
  * 参数 generator - 生成器
- *
  * 返回值 Unit
  */
 public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATOR): Unit 
@@ -2611,7 +2447,6 @@ public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATO
  * 检查 DH 密钥。
  *
  * 参数 dh
- *
  * 返回值 Unit
  */
 public func dhCheck(dh: DH): Unit
@@ -2620,7 +2455,6 @@ public func dhCheck(dh: DH): Unit
  * 生成 DH 公私钥。
  *
  * 参数 dh
- *
  * 返回值 Unit
  */
 public func dhGenerateKey(dh: DH): Unit
@@ -2630,7 +2464,6 @@ public func dhGenerateKey(dh: DH): Unit
  *
  * 参数 dh
  * 参数 pub_key
- *
  * 返回值 Unit
  */
 public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit 
@@ -2641,7 +2474,6 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit
  * 参数 key - SHAREMALLOC 类型
  * 参数 pub_key - 共享公钥
  * 参数 dh
- *
  * 返回值 Int32 - 生成共享密钥长度，可用于测试生成共享密钥是否成功
  * 返回值 Array<UInt8> - 生成的共享密钥，可用于测试生成共享密钥是否成功
  */
@@ -2653,7 +2485,6 @@ public func dhComputeKey(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: DH): 
  * 参数 key - SHAREMALLOC 类型
  * 参数 pub_key - 共享公钥
  * 参数 dh
- *
  * 返回值 Int32 - 生成共享密钥长度，可用于测试生成共享密钥是否成功
  * 返回值 Array<UInt8> - 生成的共享密钥，可用于测试生成共享密钥是否成功
  */
@@ -2663,7 +2494,6 @@ public func dhComputePaddeKey(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: 
  * 打印 DH 密钥参数。
  *
  * 参数 dh
- *
  * 返回值 Unit
  */
 public func dhParamsPrint(x: DH): Unit
@@ -2672,7 +2502,6 @@ public func dhParamsPrint(x: DH): Unit
  * 获取 DH 密钥参数素数。
  *
  * 参数 dh
- *
  * 返回值 CPointer<BIGNUM>
  */
 public func dhGetP(dh: DH): CPointer<BIGNUM>
@@ -2681,7 +2510,6 @@ public func dhGetP(dh: DH): CPointer<BIGNUM>
  * 获取 DH 密钥参数素数。
  *
  * 参数 dh
- *
  * 返回值 CPointer<BIGNUM>
  */
 public func dhGetQ(dh: DH): CPointer<BIGNUM>
@@ -2690,7 +2518,6 @@ public func dhGetQ(dh: DH): CPointer<BIGNUM>
  * 获取 DH 密钥参数生成器。
  *
  * 参数 dh
- *
  * 返回值 CPointer<BIGNUM>
  */
 public func dhGetG(dh: DH): CPointer<BIGNUM>
@@ -2699,7 +2526,6 @@ public func dhGetG(dh: DH): CPointer<BIGNUM>
  * 获取 DH 私钥。
  *
  * 参数 dh
- *
  * 返回值 CPointer<BIGNUM>
  */
 public func dhGetPrivKey(dh: DH): CPointer<BIGNUM>
@@ -2708,7 +2534,6 @@ public func dhGetPrivKey(dh: DH): CPointer<BIGNUM>
  * 获取 DH 公钥。
  *
  * 参数 dh
- *
  * 返回值 CPointer<BIGNUM>
  */
 public func dhGetPubKey(dh: DH): CPointer<BIGNUM>
@@ -2720,7 +2545,6 @@ public func dhGetPubKey(dh: DH): CPointer<BIGNUM>
  * 参数 p - 密钥参数素数
  * 参数 q - 密钥参数素数
  * 参数 g - 密钥参数生成器
- *
  * 返回值 CPointer<BIGNUM>
  */
 public func dnSetPQG(dh: DH, p: CPointer<BIGNUM>, q: CPointer<BIGNUM>, g: CPointer<BIGNUM>): Unit
@@ -2731,7 +2555,6 @@ public func dnSetPQG(dh: DH, p: CPointer<BIGNUM>, q: CPointer<BIGNUM>, g: CPoint
  * 参数 dh
  * 参数 pubKey - 公钥
  * 参数 privKey - 私钥
- *
  * 返回值 CPointer<BIGNUM>
  */
 public func dhSetKey(dh: DH, pubKey: CPointer<BIGNUM>, privKey: CPointer<BIGNUM>): Unit
@@ -2741,7 +2564,6 @@ public func dhSetKey(dh: DH, pubKey: CPointer<BIGNUM>, privKey: CPointer<BIGNUM>
  *
  * 参数 params_fn - 文件路径
  * 参数 x - dh
- *
  * 返回值 CPointer<BIGNUM>
  */
 public func pemWriteDHparams(params_fn: String, x: DH): Unit 
@@ -2750,7 +2572,6 @@ public func pemWriteDHparams(params_fn: String, x: DH): Unit
  * 从文件读取密钥参数。
  *
  * 参数 params_fn - 文件路径
- *
  * 返回值 DH
  */
 public func pemReadDHparams(params_fn: String): DH 
@@ -2764,9 +2585,6 @@ public func pemReadDHparams(params_fn: String): DH
 代码如下：
 
 ```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import dhcj.*
 from cryptocj import bignumcj.*
 from encoding import base64.*
@@ -2845,7 +2663,6 @@ public enum PADDING <: ToString{
      * 获取单次加密数据的最大长度
      *
      * 参数 flen - RSA秘钥模长
-     *
      * 返回值 Int32 - 返回最大长度
      */
     public func getFlen(flen: Int32): Int32
@@ -2928,7 +2745,6 @@ public class RSA {
      * 释放RSA数据结构
      * 
      * 参数 rsa - RSA
-     *
      * 返回值 Unit
      */
     public func rsaFree(rsa: RSA): Unit
@@ -2941,7 +2757,6 @@ public class RSA {
      * 获取RSA密钥长度的字节数
      * 
      * 参数 rsa - RSA
-     *
      * 返回值 Int32
      */
     public func rsaSize(rsa: RSA): Int32
@@ -2955,7 +2770,6 @@ public class RSA {
      * 
      * 参数 rsa - RSA
      * 参数 bits - 最小位数为 512，并且是 8 的倍数
-     *
      * 返回值 Unit
      */
     public func rsaGenerateKey(rsa: RSA, bits: Int32): Unit
@@ -2968,7 +2782,6 @@ public class RSA {
      * 验证RSA密钥
      * 
      * 参数 rsa - RSA
-     *
      * 返回值 Int32 - 如果rsa是有效的rsa密钥，则返回1，否则返回0。
      *                如果在检查键时发生错误，则返回-1。
      */
@@ -2981,13 +2794,12 @@ public class RSA {
     /*
      * RSA公钥加密
      * 
-     * @参数 flen - PADDING 模型对应的单次加解密最大长度
-     * @参数 inside - 明文数据
-     * @参数 outside - 存放生成的密文/明文数据，最大长度为 PADDING 模型对应的单次加解密最大长度，若密文/明文数据过长，建议分段加密/解密
-     * @参数 rsa - 公钥
-     * @参数 padding - 填充方式
-     *
-     * @返回值 Int32 - 密文数据长度
+     * 参数 flen - PADDING 模型对应的单次加解密最大长度
+     * 参数 inside - 明文数据
+     * 参数 outside - 存放生成的密文/明文数据，最大长度为 PADDING 模型对应的单次加解密最大长度，若密文/明文数据过长，建议分段加密/解密
+     * 参数 rsa - 公钥
+     * 参数 padding - 填充方式
+     * 返回值 Int32 - 密文数据长度
      */
     public func rsaPublicEncrypt(flen: Int32, inside: Array<UInt8>, outside: Array<UInt8>, rsa: RSA, padding: PADDING): Int32
 ```
@@ -2998,13 +2810,12 @@ public class RSA {
     /*
      * RSA私钥加密
      * 
-     * @参数 flen - 明文数据长度字节数，若padding参数使用RSA_PKCS1_PADDING方式，则该值最大为所使用密钥的位数 / 8 - 11
-     * @参数 inside - 明文数据
-     * @参数 outside - 存放生成的密文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
-     * @参数 rsa - 私钥
-     * @参数 padding - 填充方式
-     *
-     * @返回值 Int32 - 密文数据长度
+     * 参数 flen - 明文数据长度字节数，若padding参数使用RSA_PKCS1_PADDING方式，则该值最大为所使用密钥的位数 / 8 - 11
+     * 参数 inside - 明文数据
+     * 参数 outside - 存放生成的密文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
+     * 参数 rsa - 私钥
+     * 参数 padding - 填充方式
+     * 返回值 Int32 - 密文数据长度
      */
     public func rsaPrivateEncrypt(flen: Int32, inside: Array<UInt8>, outside: Array<UInt8>, rsa: RSA, padding: PADDING): Int32
 ```
@@ -3015,13 +2826,12 @@ public class RSA {
     /*
      * RSA私钥解密
      * 
-     * @参数 flen - 密文数据长度，一般固定为秘钥位数 / 8
-     * @参数 inside - 密文数据
-     * @参数 outside - 存放解密后的明文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
-     * @参数 rsa - 私钥
-     * @参数 padding - 填充方式
-     *
-     * @返回值 Int32 - 明文数据长度
+     * 参数 flen - 密文数据长度，一般固定为秘钥位数 / 8
+     * 参数 inside - 密文数据
+     * 参数 outside - 存放解密后的明文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
+     * 参数 rsa - 私钥
+     * 参数 padding - 填充方式
+     * 返回值 Int32 - 明文数据长度
      */
     public func rsaPrivateDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<UInt8>, rsa: RSA, padding: PADDING): Int32
 ```
@@ -3032,13 +2842,12 @@ public class RSA {
     /*
      * RSA公钥解密
      * 
-     * @参数 flen - 密文数据长度，一般固定为秘钥位数 / 8
-     * @参数 inside - 密文数据
-     * @参数 outside - 存放解密后的明文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
-     * @参数 rsa - 公钥
-     * @参数 padding - 填充方式
-     *
-     * @返回值 Int32 - 明文数据长度
+     * 参数 flen - 密文数据长度，一般固定为秘钥位数 / 8
+     * 参数 inside - 密文数据
+     * 参数 outside - 存放解密后的明文数据，该空间大小应该为秘钥位数 / 8，保证可以存放的下
+     * 参数 rsa - 公钥
+     * 参数 padding - 填充方式
+     * 返回值 Int32 - 明文数据长度
      */
     public func rsaPublicDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<UInt8>, rsa: RSA, padding: PADDING): Int32
 ```
@@ -3049,13 +2858,12 @@ public class RSA {
     /*
      * RSA签名
      * 
-     * @参数 types - rsa签名类型
-     * @参数 m - 签名数据
-     * @参数 m_len - 签名数据的长度
-     * @参数 sigret - 签名后实际值，用于验证时的参数
-     * @参数 rsa - RSA
-     *
-     * @返回值 Int32 - 如果签名成功返回1，否则返回0。
+     * 参数 types - rsa签名类型
+     * 参数 m - 签名数据
+     * 参数 m_len - 签名数据的长度
+     * 参数 sigret - 签名后实际值，用于验证时的参数
+     * 参数 rsa - RSA
+     * 返回值 Int32 - 如果签名成功返回1，否则返回0。
      *         UInt32 - 签名后长度，用于验证参数
      */
     public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigret: Array<UInt8>, rsa: RSA): (Int32, UInt32)
@@ -3067,14 +2875,13 @@ public class RSA {
     /*
      * RSA验证
      * 
-     * @参数 types - rsa签名类型
-     * @参数 m - 签名数据
-     * @参数 m_len - 签名数据的长度
-     * @参数 sigret - 签名后值（rsaSign参数sigret）
-     * @参数 siglen - 签名值长度（rsaSign 返回值）
-     * @参数 rsa - RSA
-     *
-     * @返回值 Int32 - 如果验证成功返回1，否则返回0。
+     * 参数 types - rsa签名类型
+     * 参数 m - 签名数据
+     * 参数 m_len - 签名数据的长度
+     * 参数 sigret - 签名后值（rsaSign参数sigret）
+     * 参数 siglen - 签名值长度（rsaSign 返回值）
+     * 参数 rsa - RSA
+     * 返回值 Int32 - 如果验证成功返回1，否则返回0。
      */
     public func rsaVerify(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigbuf: Array<UInt8>, siglen: UInt32, rsa: RSA): Int32
 ```
@@ -3089,7 +2896,6 @@ public class RSA {
      * 参数 rsa - RSA
      * 参数 isPrint - 是否打印密钥信息
      * 参数 format - 值为1: 调用PEM_write_bio_RSAPublicKey()，其它值:调用PEM_write_bio_RSA_PUBKEY()
-     *
      * 返回值 Unit
      */
     public func pemWriteRsaPub(pub_key_fn: String, rsa: RSA, isPrint: Bool, format: Int32): Unit
@@ -3104,7 +2910,6 @@ public class RSA {
      * 参数 pub_key_fn - 文件路径
      * 参数 rsa - RSA
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 Unit
      */
     public func pemWriteRsaPri(pub_key_fn: String, rsa: RSA, isPrint: Bool): Unit
@@ -3118,7 +2923,6 @@ public class RSA {
      * 
      * 参数 pri_key_fn - 文件路径
      * 参数 isPrint - 是否打印密钥信息
-     *
      * 返回值 RSA
      */
     public func pemReadRsaPri(pri_key_fn: String, isPrint: Bool): RSA
@@ -3133,7 +2937,6 @@ public class RSA {
      * 参数 pub_key_fn - 文件路径
      * 参数 isPrint - 是否打印密钥信息
      * 参数 format - 值为1: 调用PEM_write_bio_RSAPublicKey()，其它值:调用PEM_write_bio_RSA_PUBKEY()
-     *
      * 返回值 RSA
      */
     public func pemReadRsaPub(pub_key_fn: String, isPrint: Bool, format: Int32): RSA
@@ -3147,9 +2950,6 @@ public class RSA {
 代码如下：
 
 ```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import rsacj.*
 from cryptocj import bignumcj.*
 from cryptocj import utils.*
@@ -3301,7 +3101,7 @@ public enum CurvesId {
     /*
      * 获得椭圆曲线对应 id
      *
-     * @返回值 Int32
+     * 返回值 Int32
      */
     public func getNum(): Int32
 }
@@ -3316,21 +3116,21 @@ public class EC_KEY {
     /*
      * 初始化 EC_KEY
      *
-     * @参数 key - EC_KEY 值
+     * 参数 key - EC_KEY 值
      */
     public init(key: UInt64)
 
     /*
      * Get ECC key 值
      *
-     * @返回值 UInt64
+     * 返回值 UInt64
      */
     public func getEcKey(): UInt64
 
     /*
      * Release ECC key 值
      *
-     * @返回值 UInt64
+     * 返回值 UInt64
      */
     public func free(): Unit
 }
@@ -3346,14 +3146,14 @@ public class EC_POINT {
     /*
      * 初始化 EC_POINT
      *
-     * @参数 point - EC_POINT 值
+     * 参数 point - EC_POINT 值
      */
     public init(point: UInt64)
 
     /*
      * 获取 ECC 公钥值
      *
-     * @参数 key - EC_POINT 值
+     * 参数 key - EC_POINT 值
      */
     public func getEcPoint(): UInt64
 }
@@ -3368,14 +3168,14 @@ public class EC_GROUP {
     /*
      * 初始化 EC_GROUP
      *
-     * @参数 group - EC_GROUP 值
+     * 参数 group - EC_GROUP 值
      */
     public init(group: UInt64)
 
     /*
      * 获取 ECC 密钥参数值
      *
-     * @返回值 UInt64
+     * 返回值 UInt64
      */
     public func getEcGroup(): UInt64
 }
@@ -3391,14 +3191,14 @@ public class SIN_MALLOC {
     /*
      * 初始化 SIN_MALLOC
      *
-     * @参数 size - SIN_MALLOC 值
+     * 参数 size - SIN_MALLOC 值
      */
     public init(size: Int32)
     
     /*
      * 获取签名值内存
      *
-     * @返回值 CString
+     * 返回值 CString
      */
     public func getSinMalloc(): CString
 
@@ -3415,29 +3215,29 @@ public class SINSTR {
     /*
      * 初始化 SINSTR
      *
-     * @参数 s - Signature 值
-     * @参数 l - Signature 值 length
+     * 参数 s - Signature 值
+     * 参数 l - Signature 值 length
      */
     public init(s: CString, l: Int32)
 
     /*
      * 获取签名值
      *
-     * @返回值 CString
+     * 返回值 CString
      */
     public func getSinStr(): CString
 
     /*
      * 获取签名值长度
      *
-     * @返回值 Int32 - Signature 值 length
+     * 返回值 Int32 - Signature 值 length
      */
     public func getSinLen(): Int32
 
     /*
      * 获取签名值
      *
-     * @返回值 Array<UInt8>
+     * 返回值 Array<UInt8>
      */
     public func getArrayUtf8(): Array<UInt8>
 }
@@ -3449,7 +3249,7 @@ public class SINSTR {
 /*
  * 创建 ECC 密钥结构
  *
- * @返回值 EC_KEY
+ * 返回值 EC_KEY
  */
 public func ecKeyNew(): EC_KEY
 ```
@@ -3460,9 +3260,8 @@ public func ecKeyNew(): EC_KEY
 /*
  * 创建 ECC 公钥结构
  *
- * @参数 group - 密钥参数结构
- *
- * @返回值 EC_POINT
+ * 参数 group - 密钥参数结构
+ * 返回值 EC_POINT
  */
 public func ecPoint(group: EC_GROUP): EC_POINT
 ```
@@ -3473,7 +3272,7 @@ public func ecPoint(group: EC_GROUP): EC_POINT
 /*
  * 创建 ECC 密钥参数结构
  *
- * @返回值 EC_GROUP
+ * 返回值 EC_GROUP
  */
 public func ecGroup(): EC_GROUP
 ```
@@ -3484,9 +3283,8 @@ public func ecGroup(): EC_GROUP
 /*
  * 根据椭圆曲线 id 值创建 EC 密钥参数结构
  *
- * @参数 nid - 椭圆曲线 id
- *
- * @返回值 EC_GROUP - 密钥参数结构
+ * 参数 nid - 椭圆曲线 id
+ * 返回值 EC_GROUP - 密钥参数结构
  */
 public func ecGroupNewByCurveName(nid: CurvesId): EC_GROUP
 ```
@@ -3497,10 +3295,9 @@ public func ecGroupNewByCurveName(nid: CurvesId): EC_GROUP
 /*
  * 设置密钥参数。
  *
- * @参数 key - EC_KEY
- * @参数 group - EC_GROUP
- *
- * @返回值 Unit
+ * 参数 key - EC_KEY
+ * 参数 group - EC_GROUP
+ * 返回值 Unit
  */
 public func ecKeySetGroup(key: EC_KEY, group: EC_GROUP): Unit
 ```
@@ -3511,9 +3308,8 @@ public func ecKeySetGroup(key: EC_KEY, group: EC_GROUP): Unit
 /*
  * 获取密钥参数。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 EC_GROUP
+ * 参数 key - EC_KEY
+ * 返回值 EC_GROUP
  */
 public func ecKeyGetGroup(key: EC_KEY): EC_GROUP
 ```
@@ -3524,9 +3320,8 @@ public func ecKeyGetGroup(key: EC_KEY): EC_GROUP
 /*
  * 根据密钥参数生成公私钥。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 Unit
+ * 参数 key - EC_KEY
+ * 返回值 Unit
  */
 public func ecKeyGenerateKey(key: EC_KEY): Unit
 ```
@@ -3537,9 +3332,8 @@ public func ecKeyGenerateKey(key: EC_KEY): Unit
 /*
  * 检查密钥。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 Unit
+ * 参数 key - EC_KEY
+ * 返回值 Unit
  */
 public func ecKeyCheckKey(key: EC_KEY): Unit
 ```
@@ -3550,9 +3344,8 @@ public func ecKeyCheckKey(key: EC_KEY): Unit
 /*
  * 返回签名的最大长度。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 Int32
+ * 参数 key - EC_KEY
+ * 返回值 Int32
  */
 public func ecdsaSize(eckey: EC_KEY): Int32
 ```
@@ -3563,11 +3356,10 @@ public func ecdsaSize(eckey: EC_KEY): Int32
 /*
  * 使用提供的私钥进行签名
  *
- * @参数 dgst - 待签名值
- * @参数 sig - 已分配内存的签名值
- * @参数 eckey - EC_KEY
- *
- * @返回值 SINSTR - 签名值和签名值长度
+ * 参数 dgst - 待签名值
+ * 参数 sig - 已分配内存的签名值
+ * 参数 eckey - EC_KEY
+ * 返回值 SINSTR - 签名值和签名值长度
  */
 public func ecdsaSign(dgst: Array<UInt8>, sig: SIN_MALLOC, eckey: EC_KEY): SINSTR
 ```
@@ -3578,11 +3370,10 @@ public func ecdsaSign(dgst: Array<UInt8>, sig: SIN_MALLOC, eckey: EC_KEY): SINST
 /*
  * 使用指定的公钥验证签名。
  *
- * @参数 dgst - 待签名值
- * @参数 sig - Allocating memory for signatures
- * @参数 eckey - EC_KEY
- *
- * @返回值 Int32 - 1: 成功
+ * 参数 dgst - 待签名值
+ * 参数 sig - Allocating memory for signatures
+ * 参数 eckey - EC_KEY
+ * 返回值 Int32 - 1: 成功
  */
 public func ecdsaVerify(dgst: Array<UInt8>, sig: SINSTR, eckey: EC_KEY): Int32
 ```
@@ -3593,9 +3384,8 @@ public func ecdsaVerify(dgst: Array<UInt8>, sig: SINSTR, eckey: EC_KEY): Int32
 /*
  * 获取 EC 公钥。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 EC_POINT
+ * 参数 key - EC_KEY
+ * 返回值 EC_POINT
  */
 public func ecKeyGet0PublicKey(key: EC_KEY): EC_POINT
 ```
@@ -3606,9 +3396,8 @@ public func ecKeyGet0PublicKey(key: EC_KEY): EC_POINT
 /*
  * 获取 EC 私钥。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 CPointer<BIGNUM>
+ * 参数 key - EC_KEY
+ * 返回值 CPointer<BIGNUM>
  */
 public func ecKeyGet0PrivateKey(key: EC_KEY): CPointer<BIGNUM>
 ```
@@ -3619,11 +3408,10 @@ public func ecKeyGet0PrivateKey(key: EC_KEY): CPointer<BIGNUM>
 /*
  * 获取共享密钥。
  *
- * @参数 outlen - 共享密钥长度
- * @参数 pub_key - EC_POINT
- * @参数 ecdh - EC_POINT
- *
- * @返回值 Int32 - 共享密钥长度
+ * 参数 outlen - 共享密钥长度
+ * 参数 pub_key - EC_POINT
+ * 参数 ecdh - EC_POINT
+ * 返回值 Int32 - 共享密钥长度
  *         Array<UInt8> - 共享密钥
  */
 public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, ecdh: EC_KEY): (Int32, Array<UInt8>)
@@ -3634,9 +3422,8 @@ public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, ecdh: EC_KEY): (Int
 /*
  * 释放 EC_KEY 结构。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 Unit
+ * 参数 key - EC_KEY
+ * 返回值 Unit
  */
 public func ecKeyFree(key: EC_KEY): Unit
 ```
@@ -3647,9 +3434,8 @@ public func ecKeyFree(key: EC_KEY): Unit
 /*
  * 打印 EC 密钥参数。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 Unit
+ * 参数 key - EC_KEY
+ * 返回值 Unit
  */
 public func ecParamstersPrint(key: EC_KEY): Unit
 ```
@@ -3659,9 +3445,8 @@ public func ecParamstersPrint(key: EC_KEY): Unit
 /*
  * 打印 EC 密钥。
  *
- * @参数 key - EC_KEY
- *
- * @返回值 Unit
+ * 参数 key - EC_KEY
+ * 返回值 Unit
  */
 public func ecKeyPrint(key: EC_KEY): Unit
 ```
@@ -3672,10 +3457,9 @@ public func ecKeyPrint(key: EC_KEY): Unit
 /*
  * 将 EC 公钥写入 pem 文件。
  *
- * @参数 pub_key_fn - file path
- * @参数 ecKey - EC_KEY
- *
- * @返回值 Unit
+ * 参数 pub_key_fn - file path
+ * 参数 ecKey - EC_KEY
+ * 返回值 Unit
  */
 public func pemWriteEcPub(pub_key_fn: String, ecKey: EC_KEY): Unit
 ```
@@ -3686,10 +3470,9 @@ public func pemWriteEcPub(pub_key_fn: String, ecKey: EC_KEY): Unit
 /*
  * 将 EC 私钥写入 pem 文件。
  *
- * @参数 pub_key_fn - file path
- * @参数 ecKey - EC_KEY
- *
- * @返回值 Unit
+ * 参数 pub_key_fn - file path
+ * 参数 ecKey - EC_KEY
+ * 返回值 Unit
  */
 public func pemWriteEcPri(pri_key_fn: String, ecKey: EC_KEY): Unit
 ```
@@ -3700,10 +3483,9 @@ public func pemWriteEcPri(pri_key_fn: String, ecKey: EC_KEY): Unit
 /*
  * 将 EC 公密钥参数写入 pem 文件。
  *
- * @参数 pub_key_fn - file path
- * @参数 ecKey - EC_GROUP
- *
- * @返回值 Unit
+ * 参数 pub_key_fn - file path
+ * 参数 ecKey - EC_GROUP
+ * 返回值 Unit
  */
 public func pemWriteEcPara(para_key_fn: String, ecGroup: EC_GROUP): Unit
 ```
@@ -3714,9 +3496,8 @@ public func pemWriteEcPara(para_key_fn: String, ecGroup: EC_GROUP): Unit
 /*
  * 从文件读取私钥。
  *
- * @参数 pri_key_fn - file path
- *
- * @返回值 EC_KEY
+ * 参数 pri_key_fn - file path
+ * 返回值 EC_KEY
  */
 public func pemReadEcPri(pri_key_fn: String): EC_KEY
 ```
@@ -3727,9 +3508,8 @@ public func pemReadEcPri(pri_key_fn: String): EC_KEY
 /*
  * 从文件读取公钥。
  *
- * @参数 pri_key_fn - file path
- *
- * @返回值 EC_KEY
+ * 参数 pri_key_fn - file path
+ * 返回值 EC_KEY
  */
 public func pemReadEcPub(pub_key_fn: String): EC_KEY
 ```
@@ -3740,9 +3520,8 @@ public func pemReadEcPub(pub_key_fn: String): EC_KEY
 /*
  * 从文件读取密钥参数。
  *
- * @参数 pri_key_fn - file path
- *
- * @返回值 EC_KEY
+ * 参数 pri_key_fn - file path
+ * 返回值 EC_KEY
  */
 public func pemReadEcPara(para_key_fn: String): EC_GROUP
 ```
@@ -3753,9 +3532,8 @@ public func pemReadEcPara(para_key_fn: String): EC_GROUP
 /*
  * 使用椭圆曲线直接创建 EC_KEY
  *
- * @参数 nid - curve id
- *
- * @返回值 EC_KEY
+ * 参数 nid - curve id
+ * 返回值 EC_KEY
  */
 public func ecKeyNewByCurveName(nid: CurvesId): EC_KEY
 ```
@@ -3767,9 +3545,6 @@ public func ecKeyNewByCurveName(nid: CurvesId): EC_KEY
 代码如下：
 
 ```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import eccj.*
 from encoding import hex.*
 from std import os.posix.*
@@ -3788,14 +3563,10 @@ main() {
     var sig_len: Int32 = 0
     var i: Int32 = 0
     var crv_len: Int32 = 0
-    println(key1.getEcKey())
-    println(key2.getEcKey())
 
     /* 根据选择的椭圆曲线生成密钥参数 group */
     group1 = ecGroupNewByCurveName(CurvesId.NID_sm2)
     group2 = ecGroupNewByCurveName(CurvesId.NID_sm2)
-    println(group1.getEcGroup())
-    println(group2.getEcGroup())
     /* 设置密钥参数 */
     ecKeySetGroup(key1, group1)
     ecKeySetGroup(key2, group2)
@@ -3806,13 +3577,7 @@ main() {
     ecKeyCheckKey(key1)
     ecKeyCheckKey(key2)
     /* 获取密钥大小 */
-    size = ecdsaSize(key1);
-    println(size)
-    println(ecParamstersPrint(key1))
-    println(ecParamstersPrint(key2))
-    println("-------------------")
-    println(ecKeyPrint(key1))
-    println(ecKeyPrint(key2))
+    size = ecdsaSize(key1)
 
     pemWriteEcPub("${path}/ec_pub.pem", key1)
     pemWriteEcPri("${path}/ec_pri.pem", key1)
@@ -3821,20 +3586,14 @@ main() {
     var sigbuf = SIN_MALLOC(size)
     var s: String = "e665c280cf27dacd1f1b6b053cb307f32ee32fd0"
     var digest: Array<UInt8> = fromHexString(s).getOrThrow()
-    println(digest)
     var sinret: SINSTR = ecdsaSign(digest, sigbuf, key1)
     ret = ecdsaVerify(digest, sinret, key1)
-    println(ret)
     /* 获取对方公钥，不能直接引用 */
     pubkey2 = ecKeyGet0PublicKey(key2)
     /* 生成一方的共享密钥 */
-    var (len1,sharekey1)= ecdhComputeKey(128, pubkey2, key1);
-    pubkey1 = ecKeyGet0PublicKey(key1);
-    var (len2,sharekey2)= ecdhComputeKey(128, pubkey1, key2);
-    println(len1)
-    println(len2)
-    println(sharekey1)
-    println(sharekey2)
+    var (len1,sharekey1)= ecdhComputeKey(128, pubkey2, key1)
+    pubkey1 = ecKeyGet0PublicKey(key1)
+    var (len2,sharekey2)= ecdhComputeKey(128, pubkey1, key2)
     if(len1 != len2 || sharekey1 != sharekey2) {
         return -1
     }

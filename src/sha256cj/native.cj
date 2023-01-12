@@ -8,8 +8,6 @@
  */
 package sha256cj
 from cryptocj import sha224cj.*
-from std import io.*
-
 
 foreign func SHA256_Init(c: CPointer<SHA256_CTX>): Int32
 
