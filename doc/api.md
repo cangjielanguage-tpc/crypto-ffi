@@ -2087,14 +2087,8 @@ public class SINSTR {
     /*
      * 初始化 SINSTR
      */
-    public init(s: CString, l: Int32)
+    public init(s: Array<UInt8>, l: Int32)
 
-    /*
-     * 获取签名后的值
-     *
-     * 返回值 Array<UInt8>
-     */
-    public func getArrayUtf8(): Array<UInt8>
 }
 ```
 

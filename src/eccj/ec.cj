@@ -300,7 +300,7 @@ public class EC_GROUP {
  * @since 0.34.3
  */
 public class SIN_MALLOC {
-    let str: CString
+    let str: Array<UInt8>
 
     /**
      * initialization SIN_MALLOC
@@ -308,8 +308,7 @@ public class SIN_MALLOC {
      * @params size - SIN_MALLOC value
      */
     public init(size: Int32) {
-        let ret: CString = unsafe { sign_malloc_c(size) }
-        this.str = ret
+        this.str = Array<UInt8>(Int64(size), item: 0)
     }
     
     /**
@@ -317,7 +316,7 @@ public class SIN_MALLOC {
      *
      * @return CString
      */
-    public func getSinMalloc(): CString {
+    public func getSinMalloc(): Array<UInt8> {
         this.str
     }
 
@@ -329,7 +328,7 @@ public class SIN_MALLOC {
  * @since 0.34.3
  */
 public class SINSTR {
-    let str: CString
+    let str: Array<UInt8>
     let len: Int32
 
     /**
@@ -338,7 +337,7 @@ public class SINSTR {
      * @params s - Signature value
      * @params l - Signature value length
      */
-    public init(s: CString, l: Int32) {
+    public init(s: Array<UInt8>, l: Int32) {
         this.str = s
         this.len = l
     }
@@ -346,9 +345,9 @@ public class SINSTR {
     /**
      * Get signature value
      *
-     * @return CString - Signature value
+     * @return Array<UInt8> - Signature value
      */
-    public func getSinStr(): CString {
+    public func getSinStr(): Array<UInt8> {
         this.str
     }
 
@@ -359,21 +358,6 @@ public class SINSTR {
      */
     public func getSinLen(): Int32 {
         this.len
-    }
-
-    /**
-     * Get signature value
-     *
-     * @return Array<UInt8>
-     */
-    public func getArrayUtf8(): Array<UInt8> {
-        let size: Int64 = this.str.size()
-        var res: ArrayList<UInt8> = ArrayList<UInt8>(size)
-        for(i in 0..size) {
-            let item = unsafe { this.str.getChars().read(i) } 
-            res.append(item)
-        }
-        return res.toArray()
     }
 }
 

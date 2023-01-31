@@ -18,9 +18,8 @@ foreign func EC_KEY_set_group_c(key: UInt64, group: UInt64): Int32
 foreign func EC_KEY_generate_key_c(key: UInt64): Int32
 foreign func EC_KEY_check_key_c(key: UInt64): Int32
 foreign func ECDSA_size_c(eckey: UInt64): Int32
-foreign func sign_malloc_c(size: Int32): CString
-foreign func ECDSA_sign_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CString, siglen: CPointer<UInt32>, eckey: UInt64): Int32
-foreign func ECDSA_verify_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CString, siglen: Int32, eckey: UInt64): Int32
+foreign func ECDSA_sign_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CPointer<UInt8>, siglen: CPointer<UInt32>, eckey: UInt64): Int32
+foreign func ECDSA_verify_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CPointer<UInt8>, siglen: Int32, eckey: UInt64): Int32
 foreign func EC_KEY_get0_public_key_c(key: UInt64): UInt64
 foreign func ECDH_compute_key_c(out: CPointer<UInt8>, outlen: Int32, pub_key: UInt64, ecdh: UInt64): Int32
 foreign func EC_KEY_free_c(key: UInt64): Unit
@@ -37,23 +36,34 @@ foreign func EC_KEY_new_by_curve_name_c(nid: Int32): UInt64
 foreign func EC_KEY_get0_group_c(key: UInt64): UInt64
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-public func ecdsaSignC(types: Int32, dgst: Array<UInt8>, sig: CString, siglen: UInt32, eckey: UInt64):  (Int32, CString, UInt32) {
+public func ecdsaSignC(types: Int32, dgst: Array<UInt8>, sig: Array<UInt8>, siglen: UInt32, eckey: UInt64):  (Int32, Array<UInt8>, UInt32) {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }   
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sig) }   
     let ptr = unsafe { malloc(4) }
     let p2 = unsafe {CPointer<UInt32>(ptr)}
     unsafe { p2.write(UInt32(siglen))}
-    var ret = unsafe { ECDSA_sign_c(types, p1.pointer, sig, p2, eckey) }
+    var ret = unsafe { ECDSA_sign_c(types, p1.pointer, p3.pointer, p2, eckey) }
     var len = unsafe {p2.read()}
+    var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
+    for(i in 0..Int64(len)) {
+        let item = unsafe { p3.pointer.read(i) } 
+        res.append(item)
+    }
     unsafe { 
         releaseArrayRawData(p1)
+        releaseArrayRawData(p3)
     }
-    return (ret, sig, len)
+    return (ret, res.toArray(), len)
 }
 
-public func ecdsaVerifyC(types: Int32, dgst: Array<UInt8>, sig: CString, siglen: Int32, eckey: UInt64): Int32 {
+public func ecdsaVerifyC(types: Int32, dgst: Array<UInt8>, sig: Array<UInt8>, siglen: Int32, eckey: UInt64): Int32 {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
-    var ret = unsafe { ECDSA_verify_c(types, p1.pointer, sig, siglen, eckey) }
-    unsafe { releaseArrayRawData(p1) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sig) }
+    var ret = unsafe { ECDSA_verify_c(types, p1.pointer, p2.pointer, siglen, eckey) }
+    unsafe { 
+        releaseArrayRawData(p1) 
+        releaseArrayRawData(p2) 
+    }
     return ret
 }
 
