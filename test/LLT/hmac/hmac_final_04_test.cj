@@ -6,7 +6,7 @@ from encoding import hex.*
 from cryptocj import utils.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "test1280".toUtf8Array()
     var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
     var md: Array<UInt8> = Array<UInt8>(12, item: 0)

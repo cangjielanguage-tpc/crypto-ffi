@@ -16,31 +16,31 @@ from cryptocj import utils.*
  * @since 0.34.3
  */
 public enum AlgorithmType <: ToString{
-    | SHA1		
-    | SHA224		
-    | SHA256		
-    | SHA384		
-    | SHA512	
-    | MD5
+    | Sha1		
+    | Sha224		
+    | Sha256		
+    | Sha384		
+    | Sha512	
+    | Md5
 
     public func toString(): String {
         match (this) {
-            case SHA1 => "SHA1"
-            case SHA224 => "SHA224"
-            case SHA256 => "SHA256"
-            case SHA384 => "SHA384"
-            case SHA512 => "SHA512"
-            case MD5 => "MD5"
+            case Sha1 => "Sha1"
+            case Sha224 => "Sha224"
+            case Sha256 => "Sha256"
+            case Sha384 => "Sha384"
+            case Sha512 => "Sha512"
+            case Md5 => "Md5"
         }
     } 
     public func getBits(): Int32 {
         match (this) {
-            case SHA1 => 20
-            case SHA224 => 28
-            case SHA256 => 32
-            case SHA384 => 48
-            case SHA512 => 64
-            case MD5 => 16
+            case Sha1 => 20
+            case Sha224 => 28
+            case Sha256 => 32
+            case Sha384 => 48
+            case Sha512 => 64
+            case Md5 => 16
         }
     }	
 
@@ -53,7 +53,7 @@ public enum AlgorithmType <: ToString{
  */
 public class HMACCJ {
     var ctxPtr: UInt64 = 0
-    var algorithmPtr: AlgorithmType = AlgorithmType.MD5
+    var algorithmPtr: AlgorithmType = AlgorithmType.Md5
 
     /*
      * Initialize HMACCJ

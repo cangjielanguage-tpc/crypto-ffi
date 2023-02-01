@@ -6,11 +6,11 @@ from encoding import hex.*
 from std import collection.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "test1280".toUtf8Array()
     var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
     var resArr: ArrayList<String> = ArrayList<String>()
-    let arr: Array<AlgorithmType> = [AlgorithmType.SHA1, AlgorithmType.SHA224, AlgorithmType.SHA256, AlgorithmType.SHA384, AlgorithmType.SHA512, AlgorithmType.MD5]
+    let arr: Array<AlgorithmType> = [AlgorithmType.Sha1, AlgorithmType.Sha224, AlgorithmType.Sha256, AlgorithmType.Sha384, AlgorithmType.Sha512, AlgorithmType.Md5]
     for(i in 0..arr.size) {
        var res = hmacFunc(arr[i], key, data, arr[i].getBits()) 
        resArr.append(res)
