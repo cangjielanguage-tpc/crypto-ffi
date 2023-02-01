@@ -33,7 +33,7 @@ main() {
     //签名
     let sin: SINSTR = ecdsaSign(dgst, sigbuf, keyPri)
     println(sin.getSinLen())
-    println(sin.getArrayUtf8())
+    println(sin.getSinStr())
 
     // 从文件读取公钥
     var keyPub: EC_KEY = ecKeyNew()

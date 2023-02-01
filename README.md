@@ -79,7 +79,7 @@ cryptocj 是一个安全的密码库，包括常用的密码算法、常用的�
 
 主要是核心类和成员函数说明,详情见 [API](./doc/api.md)
 
-## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/>使用说明
+## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 使用说明
 
 ### 编译
 
@@ -104,7 +104,7 @@ python3 ci_test/main.py build
 python3 ci_test/main.py test
 ```
 
-### 示例
+### 功能示例
 
 ####  MD5使用样例
 
