@@ -5,7 +5,7 @@ from cryptocj import hmaccj.*
 from cryptocj import utils.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "".toUtf8Array()
     let hmac = HMACCJ()
     

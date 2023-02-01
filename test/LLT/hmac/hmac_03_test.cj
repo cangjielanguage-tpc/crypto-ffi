@@ -5,7 +5,7 @@ from cryptocj import hmaccj.*
 from encoding import hex.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.SHA224
+    var algorithm: AlgorithmType = AlgorithmType.Sha224
     var key: Array<UInt8> = "test1280".toUtf8Array()
     var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
     var md: Array<UInt8> = Array<UInt8>(28, item: 0)

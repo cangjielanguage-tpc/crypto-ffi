@@ -5,10 +5,10 @@ from cryptocj import hmaccj.*
 from encoding import hex.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.SHA256
+    var algorithm: AlgorithmType = AlgorithmType.Sha256
     var key: Array<UInt8> = "test1280".toUtf8Array()
     var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
-    var md: Array<UInt8> = Array<UInt8>(Int64(AlgorithmType.SHA256.getBits()), item: 0)
+    var md: Array<UInt8> = Array<UInt8>(Int64(AlgorithmType.Sha256.getBits()), item: 0)
 
     hmac(algorithm, key, data, md)
  
