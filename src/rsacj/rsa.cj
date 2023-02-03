@@ -5,6 +5,7 @@
 
 package rsacj
 from cryptocj import utils.*
+from std import collection.*
 
 /**
  * RSA encrypt decrypt padding modes
@@ -280,26 +281,30 @@ public func rsaPublicDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<U
  * @return Int32 - returns 1 on signature success, 0 otherwise.
  *        UInt32 - Signature value length, rsaVerify params
  */
-public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, 
-                    sigret: Array<UInt8>, rsa: RSA): (Int32, UInt32) {
+public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, rsa: RSA): (Int32, Array<UInt8>) {
+    var sigret: Array<UInt8> = Array<UInt8>(Int64(rsaSize(rsa)), item: 0)
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(m) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigret) }
     var siglen: UInt32 = 0
     let ptr = unsafe { malloc(4) }
     let p3 = unsafe {CPointer<UInt32>(ptr)}
     unsafe { p3.write(siglen)}
-
+    
     let ret = unsafe { RSA_sign_c(types.id(), p1.pointer, m_len, p2.pointer, p3, rsa.getRsa()) }
     if(ret != 1) {
         unsafe { free(ptr) }
         throw CryptoException("rsaSign error")
     }
     var sigretlen = unsafe {p3.read()}
-
+    var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(sigretlen))
+    for(i in 0..Int64(sigretlen)) {
+        let item = unsafe { p2.pointer.read(i) } 
+        res.append(item)
+    }
     unsafe { releaseArrayRawData(p1) }
     unsafe { releaseArrayRawData(p2) }
     unsafe { free(ptr) }
-    (ret, sigretlen)
+    (ret, res.toArray())
 }
 
 /*
@@ -314,12 +319,11 @@ public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32,
  *
  * @return Int32 - returns 1 on successful verification, 0 otherwise.
  */
-public func rsaVerify(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigbuf: Array<UInt8>,
-                        siglen: UInt32, rsa: RSA): Int32 {
+public func rsaVerify(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigbuf: Array<UInt8>, rsa: RSA): Int32 {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(m) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigbuf) }
 
-    let ret = unsafe { RSA_verify_c(types.id(), p1.pointer, m_len, p2.pointer, siglen, rsa.getRsa()) }
+    let ret = unsafe { RSA_verify_c(types.id(), p1.pointer, m_len, p2.pointer, UInt32(sigbuf.size), rsa.getRsa()) }
     if(ret != 1) {
         throw CryptoException("rsaVerify error")
     }

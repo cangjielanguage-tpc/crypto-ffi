@@ -2855,12 +2855,11 @@ public class RSA {
      * 参数 types - rsa签名类型
      * 参数 m - 签名数据
      * 参数 m_len - 签名数据的长度
-     * 参数 sigret - 签名后实际值，用于验证时的参数
      * 参数 rsa - RSA
      * 返回值 Int32 - 如果签名成功返回1，否则返回0。
-     *         UInt32 - 签名后长度，用于验证参数
+     *       Array<UInt8> - 签名后值
      */
-    public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigret: Array<UInt8>, rsa: RSA): (Int32, UInt32)
+    public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, rsa: RSA): (Int32, Array<UInt8>)
 ```
 
 #### func rsaVerify
@@ -2872,12 +2871,11 @@ public class RSA {
      * 参数 types - rsa签名类型
      * 参数 m - 签名数据
      * 参数 m_len - 签名数据的长度
-     * 参数 sigret - 签名后值（rsaSign参数sigret）
-     * 参数 siglen - 签名值长度（rsaSign 返回值）
+     * 参数 sigret - 签名后值（rsaSign参返回值）
      * 参数 rsa - RSA
      * 返回值 Int32 - 如果验证成功返回1，否则返回0。
      */
-    public func rsaVerify(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigbuf: Array<UInt8>, siglen: UInt32, rsa: RSA): Int32
+    public func rsaVerify(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigbuf: Array<UInt8>, rsa: RSA): Int32
 ```
 
 #### func pemWriteRsaPub
@@ -2939,7 +2937,7 @@ public class RSA {
 
 ### 示例
 
-#### rsa 签名验证使用
+#### rsa 加解密使用
 
 代码如下：
 

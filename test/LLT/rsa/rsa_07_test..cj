@@ -15,7 +15,6 @@ main() {
     var rst = rsaGenerateKey(r, bit) 
 
     let data: Array<UInt8> = Array<UInt8>(100 , item: 0)
-    var signret: Array<UInt8> = Array<UInt8>(200, item: 0)
     for (i in 0..100) {
         data[i] = UInt8(i+1)
     }
@@ -24,13 +23,13 @@ main() {
     var typ = NID_md5_sha1
     datalen = 36
 
-    var (ret, signlen) = rsaSign(typ, data, datalen, signret, r)
+    var (ret, signret) = rsaSign(typ, data, datalen, r)
     if (ret == -1) {
         println("rsaSign error!")
         rsaFree(r)
         return -1
     }
-    ret = rsaVerify(typ, data, datalen, signret, signlen, r)
+    ret = rsaVerify(typ, data, datalen, signret, r)
     if (ret == -1) {
         println("rsaVerify error!")
         rsaFree(r)
