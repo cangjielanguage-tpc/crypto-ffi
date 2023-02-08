@@ -29,41 +29,41 @@ public class SHABenchTest {
     @TestCase
 	func testHMAC_MD5T500000(): Unit { 
         // md5
-        hmac(AlgorithmType.MD5, key, data, md5)
+        hmac(AlgorithmType.Md5, key, data, md5)
     }
 
     @Bench[500000]
     @TestCase
 	func testHMAC_SHA1T500000(): Unit { 
         // sha1
-        hmac(AlgorithmType.SHA1, key, data, sha1)
+        hmac(AlgorithmType.Sha1, key, data, sha1)
     }
 
     @Bench[500000]
     @TestCase
 	func testHMAC_SHA224T500000(): Unit { 
         // SHA224
-        hmac(AlgorithmType.SHA224, key, data, sha224)
+        hmac(AlgorithmType.Sha224, key, data, sha224)
     }
 
     @Bench[500000]
     @TestCase
 	func testHMAC_SHA256T500000(): Unit { 
         // SHA256
-        hmac(AlgorithmType.SHA256, key, data, sha256)
+        hmac(AlgorithmType.Sha256, key, data, sha256)
     }
 
     @Bench[500000]
     @TestCase
 	func testHMAC_SHA384T500000(): Unit { 
         // SHA384
-        hmac(AlgorithmType.SHA384, key, data, sha384)
+        hmac(AlgorithmType.Sha384, key, data, sha384)
     }
 
     @Bench[500000]
     @TestCase
 	func testHMAC_SHA512T500000(): Unit { 
         // SHA512
-        hmac(AlgorithmType.SHA512, key, data, sha512)
+        hmac(AlgorithmType.Sha512, key, data, sha512)
     }
 }
