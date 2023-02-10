@@ -75,7 +75,7 @@ public class HMACTestA {
         var data_01: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
         var data_02: Array<UInt8> = "".toUtf8Array()
         var hmac_data_01: Array<UInt8> = Array<UInt8>(Int64(AlgorithmType.Md5.getBits()),item:0) 
-        var hmac_data_02: Array<UInt8> = Array<UInt8>(Int64(0),item:0) DSAFHGJ
+        var hmac_data_02: Array<UInt8> = Array<UInt8>(Int64(0),item:0)
         var flag = false
         var hmac_bean = HMACCJ()
         // hmacInit(key: Array<UInt8>, algorithm: AlgorithmType) key为空   
