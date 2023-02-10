@@ -46,22 +46,19 @@ public class RSATestE {
         pemWriteRsaPri(path_01_pri, rsa_01, false)
         pemWriteRsaPub(path_01_pub, rsa_01, false, 1)
 
-        var sign_01 = Array<UInt8>(input_string.size * 2, item: 0)
-        var (sign_flag_01, sign_len_01)  = rsaPriSign(path_01_pri, input_string, sign_01, NID_sha1)
+        var (sign_flag_01, sign_array_01)  = rsaPriSign(path_01_pri, input_string, NID_sha1)
         @Expect(sign_flag_01)
-        var verify_ret_01 = rsaPubVerify(path_01_pub, input_string, sign_01, sign_len_01, NID_sha1)
+        var verify_ret_01 = rsaPubVerify(path_01_pub, input_string, sign_array_01, NID_sha1)
         @Expect(verify_ret_01)
 
-        var sign_02 = Array<UInt8>(input_string.size * 2, item: 0)
-        var (sign_flag_02, sign_len_02)  = rsaPriSign(path_01_pri, input_string, sign_02, NID_md5)
+        var (sign_flag_02, sign_array_02)  = rsaPriSign(path_01_pri, input_string, NID_md5)
         @Expect(sign_flag_02)
-        var verify_ret_02 = rsaPubVerify(path_01_pub, input_string, sign_02, sign_len_02, NID_md5)
+        var verify_ret_02 = rsaPubVerify(path_01_pub, input_string, sign_array_02, NID_md5)
         @Expect(verify_ret_02)
 
-        var sign_03 = Array<UInt8>(input_string.size * 2, item: 0)
-        var (sign_flag_03, sign_len_03)  = rsaPriSign(path_01_pri, input_string, sign_03, NID_md5_sha1)
+        var (sign_flag_03, sign_array_03)  = rsaPriSign(path_01_pri, input_string, NID_md5_sha1)
         @Expect(sign_flag_03)
-        var verify_ret_03 = rsaPubVerify(path_01_pub, input_string, sign_03, sign_len_03, NID_md5_sha1)
+        var verify_ret_03 = rsaPubVerify(path_01_pub, input_string, sign_array_03, NID_md5_sha1)
         @Expect(verify_ret_03)
     }
 
@@ -81,22 +78,19 @@ public class RSATestE {
         pemWriteRsaPri(path_other_pri, rsa_01_other, true)
         pemWriteRsaPub(path_other_pub, rsa_01_other, true, 1)
 
-        var sign_01 = Array<UInt8>(input_string.size * 2, item: 0)
-        var (sign_flag_01, sign_len_01)  = rsaPriSign(path_02_pri, input_string, sign_01, NID_sha1)
+        var (sign_flag_01, sign_array_01)  = rsaPriSign(path_02_pri, input_string, NID_sha1)
         @Expect(sign_flag_01)
-        var verify_ret_01 = rsaPubVerify(path_other_pub, input_string, sign_01, sign_len_01, NID_sha1)
+        var verify_ret_01 = rsaPubVerify(path_other_pub, input_string, sign_array_01, NID_sha1)
         @Expect(verify_ret_01, false)
 
-        var sign_02 = Array<UInt8>(input_string.size * 2, item: 0)
-        var (sign_flag_02, sign_len_02)  = rsaPriSign(path_02_pri, input_string, sign_02, NID_md5)
+        var (sign_flag_02, sign_array_02)  = rsaPriSign(path_02_pri, input_string, NID_md5)
         @Expect(sign_flag_02)
-        var verify_ret_02 = rsaPubVerify(path_other_pub, input_string, sign_02, sign_len_02, NID_md5)
+        var verify_ret_02 = rsaPubVerify(path_other_pub, input_string, sign_array_02, NID_md5)
         @Expect(verify_ret_02, false)
 
-        var sign_03 = Array<UInt8>(input_string.size * 2, item: 0)
-        var (sign_flag_03, sign_len_03)  = rsaPriSign(path_other_pri, input_string, sign_03, NID_md5_sha1)
+        var (sign_flag_03, sign_array_03)  = rsaPriSign(path_other_pri, input_string, NID_md5_sha1)
         @Expect(sign_flag_03)
-        var verify_ret_03 = rsaPubVerify(path_02_pub, input_string, sign_03, sign_len_03, NID_md5_sha1)
+        var verify_ret_03 = rsaPubVerify(path_02_pub, input_string, sign_array_03, NID_md5_sha1)
         @Expect(verify_ret_03, false)
     }
 
@@ -111,74 +105,74 @@ public class RSATestE {
         pemWriteRsaPub(path_03_pub, rsa_01, true, 1)
 
         // 签名使用文件中读取的密钥
-        var sign_01 = Array<UInt8>(input_string.size * 2, item: 0)
-        var (sign_flag_01, sign_len_01)  = rsaPriSign(path_03_pri, input_string, sign_01, NID_sha1)
+        var (sign_flag_01, sign_array_01)  = rsaPriSign(path_03_pri, input_string, NID_sha1)
         @Expect(sign_flag_01)
         var uchash_01 = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0) 
         sha1(input_string, uchash_01) //计算摘要
-        var verify_ret_01 = rsaVerify(NID_sha1, uchash_01, UInt32(SHA_DIGEST_LENGTH), sign_01, UInt32(sign_len_01), rsa_01) 
+        var verify_ret_01 = rsaVerify(NID_sha1, uchash_01, UInt32(SHA_DIGEST_LENGTH), sign_array_01, rsa_01) 
         @Expect(verify_ret_01,1)
 
         // 验证使用文件中读取的密钥
-        var sign_02 = Array<UInt8>(input_string.size * 2, item: 0)
         var uchash_02 = Array<UInt8>(MD5_DIGEST_LENGTH, item: 0) //计算的摘要
         md5(input_string, uchash_02)
-        var (sign_flag_02, sign_len_02) = rsaSign(NID_md5, uchash_02, UInt32(MD5_DIGEST_LENGTH), sign_02, rsa_01)
+        var (sign_flag_02, sign_array_02) = rsaSign(NID_md5, uchash_02, UInt32(MD5_DIGEST_LENGTH), rsa_01)
         @Expect(sign_flag_02, 1)
-        var verify_ret_02 = rsaPubVerify(path_03_pub, input_string, sign_02, Int32(sign_len_02), NID_md5)
+        var verify_ret_02 = rsaPubVerify(path_03_pub, input_string, sign_array_02, NID_md5)
         @Expect(verify_ret_02)
     }
 
-    // 私钥签名  filename 证书路径  src 待签名源数据  sign 签名存放
-    func rsaPriSign(filename: String, src: Array<UInt8>, sign: Array<UInt8>, types: RsaTypeId): (Bool, Int32) {
+    // 私钥签名  filename 证书路径  src 待签名源数据 
+    func rsaPriSign(filename: String, src: Array<UInt8>, types: RsaTypeId): (Bool, Array<UInt8>) {
+        var emptyArray = Array<UInt8>(1, item: 0)
         if (types.id() == NID_sha1.id()) {
             var uchash = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0) //计算的摘要
             sha1(src, uchash)
             var rsa: RSA = pemReadRsaPri(filename, false)
-            let (ret, signlen) = rsaSign(NID_sha1, uchash, UInt32(SHA_DIGEST_LENGTH), sign, rsa)
+            let (ret, signArray) = rsaSign(NID_sha1, uchash, UInt32(SHA_DIGEST_LENGTH), sign, rsa)
             if (ret == -1) {
                 println("rsaSign error!")
                 rsaFree(rsa)
-                return (false, Int32(0))
+                return (false, emptyArray)
             }
             rsaFree(rsa)
-            return (true, Int32(signlen))
+            return (true, signArray)
         } else if (types.id() == NID_md5.id()) {
             var uchash = Array<UInt8>(MD5_DIGEST_LENGTH, item: 0) //计算的摘要
             md5(src, uchash)
             var rsa: RSA = pemReadRsaPri(filename, false)
-            let (ret, signlen) = rsaSign(NID_md5, uchash, UInt32(MD5_DIGEST_LENGTH), sign, rsa)
+            let (ret, signArray) = rsaSign(NID_md5, uchash, UInt32(MD5_DIGEST_LENGTH), sign, rsa)
             if (ret == -1) {
                 println("rsaSign error!")
                 rsaFree(rsa)
-                return (false, Int32(0))
+                return (false, emptyArray)
             }
             rsaFree(rsa)
-            return (true, Int32(signlen))
+            return (true, signArray)
         } else if (types.id() == NID_md5_sha1.id()) {
             var uchash = Array<UInt8>(36, item: 0) 
             var rsa: RSA = pemReadRsaPri(filename, false)
-            let (ret, signlen) = rsaSign(NID_md5_sha1, uchash, UInt32(36), sign, rsa)
+            let (ret, signArray) = rsaSign(NID_md5_sha1, uchash, UInt32(36), sign, rsa)
             if (ret == -1) {
                 println("rsaSign error!")
                 rsaFree(rsa)
-                return (false, Int32(0))
+                return (false, emptyArray)
             }
             rsaFree(rsa)
-            return (true, Int32(signlen))
+            return (true, signArray)
         } else {
-            return (false, Int32(0))
+            return (false, emptyArray)
         }
     }
 
-    // 公钥签名验证 filename 证书路径 src 待验签源数据  sign 签名后的数据  signlen 签名长度
-    func rsaPubVerify(filename: String, src: Array<UInt8>, sign: Array<UInt8>, signlen: Int32, types: RsaTypeId): Bool {
+    // 公钥签名验证 filename 证书路径 src 待验签源数据  sign 签名后的数据 
+    func rsaPubVerify(filename: String, src: Array<UInt8>, sign: Array<UInt8>, types: RsaTypeId): Bool {
+        var emptyArray = Array<UInt8>(1, item: 0)
         if (types.id() == NID_sha1.id()) {
             var uchash = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0) //计算的摘要
             sha1(src, uchash)
             var rsa: RSA = pemReadRsaPub(filename, false, 1)
             try { 
-                let ret = rsaVerify(NID_sha1, uchash, UInt32(SHA_DIGEST_LENGTH), sign, UInt32(signlen), rsa)
+                let ret = rsaVerify(NID_sha1, uchash, UInt32(SHA_DIGEST_LENGTH), sign, rsa)
                 if (ret != 1) {
                     println("rsaVerify error!")
                     rsaFree(rsa)
@@ -196,7 +190,7 @@ public class RSATestE {
             md5(src, uchash)
             var rsa: RSA = pemReadRsaPub(filename, false, 1)
             try { 
-                let ret = rsaVerify(NID_md5, uchash, UInt32(MD5_DIGEST_LENGTH), sign, UInt32(signlen), rsa)
+                let ret = rsaVerify(NID_md5, uchash, UInt32(MD5_DIGEST_LENGTH), sign, rsa)
                 if (ret != 1) {
                     println("rsaVerify error!")
                     rsaFree(rsa)
@@ -213,7 +207,7 @@ public class RSATestE {
             var uchash = Array<UInt8>(36, item: 0) 
             var rsa: RSA = pemReadRsaPub(filename, false, 1)
             try { 
-                let ret = rsaVerify(NID_md5_sha1, uchash, UInt32(36), sign, UInt32(signlen), rsa)
+                let ret = rsaVerify(NID_md5_sha1, uchash, UInt32(36), sign, rsa)
                 if (ret != 1) {
                     println("rsaVerify error!")
                     rsaFree(rsa)
