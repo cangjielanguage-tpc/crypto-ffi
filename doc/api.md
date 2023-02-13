@@ -24,6 +24,9 @@ public class MD5CTX {
     public init()
 }
 ```
+
+### 全局函数
+
 #### func md5Update
 
 ```cangjie
@@ -89,7 +92,7 @@ main() {
     //存储hex对应的字符串结果
     var result: String = String(Array<Char>(33, item: '0'))
     var arr: Array<UInt8> = "helloworld".toUtf8Array()
-    var ret = md5(str, md)
+    var ret = md5(arr, md)
     result = md5HexToString(md)
     if(result != "fc5e038d38a57032085441e7fe7010b0") {
         return -1
@@ -165,7 +168,7 @@ public let RC2_BLOCK: Int32 = 8
 public let RC2_KEY_LENGTH: Int32 = 16
 ```
 
-#### struct RC2KEY
+#### class RC2KEY
 
 RC2KEY 类
 
@@ -177,6 +180,9 @@ public class RC2KEY {
     public init()
 }
 ```
+
+### 全局函数
+
 #### func rc2SetKey
 
 ```cangjie
@@ -319,7 +325,7 @@ RC4（Ron Rivest Cipher 4）是一种流加密算法，密钥长度可变。它�
 
 ### 主要接口
 
-#### struct RC4KEY
+#### class RC4KEY
 
 RC4KEY 类
 
@@ -330,6 +336,9 @@ public class RC4KEY {
      */
     public init()
 ```
+
+### 全局函数
+
 #### func rc4SetKey
 
 ```cangjie
@@ -437,6 +446,8 @@ public let SHA_DIGEST_LENGTH: Int64 = 20
 public init()
 ```
 
+### 全局函数
+
 #### func sha1Update
 
 ```
@@ -485,7 +496,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
     var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0'))
     var arr: Array<UInt8> = "helloworld".toUtf8Array()
-    sha1(str, md)
+    sha1(arr, md)
     result = toHexString(md)
     if(result != "6adfb183a4a2c94a2f92dab5ade762a47889a5a1") {
         return -1
@@ -522,6 +533,8 @@ public let SHA224_DIGEST_LENGTH: Int64 = 28
  */
 public init()
 ```
+
+### 全局函数
 
 #### func sha224Update
 
@@ -572,7 +585,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, item: 0)
     var result: String = String(Array<Char>(SHA224_DIGEST_LENGTH * 2 + 1, item: '0'))
     var arr: Array<UInt8> = "helloworld".toUtf8Array()
-    sha224(str, md)
+    sha224(arr, md)
     result = toHexString(md)
     if(result != "b033d770602994efa135c5248af300d81567ad5b59cec4bccbf15bcc") {
         return -1
@@ -609,6 +622,8 @@ public let SHA256_DIGEST_LENGTH: Int64 = 32
  */
 public init()
 ```
+
+### 全局函数
 
 #### func sha256Update
 
@@ -659,7 +674,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
     var result: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, item: '0'))  
     var arr: Array<UInt8> = "helloworld".toUtf8Array()
-    sha256(str, md)
+    sha256(arr, md)
     result = toHexString(md)
     if(result != "936a185caaa266bb9cbe981e9e05cb78cd732b0b3280eb944412bb6f8f8f07af") {
         return -1
@@ -694,6 +709,8 @@ public let SHA384_DIGEST_LENGTH: Int64 = 48
  */
 public init()
 ```
+
+### 全局函数
 
 #### func sha384Update
 
@@ -744,7 +761,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(SHA384_DIGEST_LENGTH, item: 0)
     var result: String = String(Array<Char>(SHA384_DIGEST_LENGTH * 2 + 1, item: '0'))
     var arr: Array<UInt8> = "helloworld".toUtf8Array()
-    sha384(str, md)
+    sha384(arr, md)
     result = toHexString(md)
     if(result != "97982a5b1414b9078103a1c008c4e3526c27b41cdbcf80790560a40f2a9bf2ed4427ab1428789915ed4b3dc07c454bd9") {
         return -1
@@ -779,6 +796,8 @@ public let SHA512_DIGEST_LENGTH: Int64 = 64
  */
 public init()
 ```
+
+### 全局函数
 
 #### func sha512Update
 
@@ -829,7 +848,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(SHA512_DIGEST_LENGTH, item: 0)
     var result: String = String(Array<Char>(SHA512_DIGEST_LENGTH * 2 + 1, item: '0'))
     var arr: Array<UInt8> = "helloworld".toUtf8Array()
-    sha512(str, md)
+    sha512(arr, md)
     result = toHexString(md)
     if(result != "1594244d52f2d8c12b142bb61f47bc2eaf503d6d9ca8480cae9fcf112f66e4967dc5e8fa98285e36db8af1b8ffa8b84cb15e0fbcf836c3deb803c13f37659a60") {
         return -1
@@ -876,12 +895,14 @@ public let AES_BLOCK_SIZE: Int32 = 16
 public init()
 ```
 
-#### func aesSetEncryptKey
+### 全局函数
 
 **<font color='red'> 注意： </font>**
 - userKey 长度 16、24、32
 - bits 长度 对应为 128、192、256
 - 加解密密钥需相同
+
+#### func aesSetEncryptKey
 
 ```
 /*
@@ -896,11 +917,6 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
 ```
 
 #### func aesSetDecryptKey
-
-**<font color='red'> 注意： </font>**
-- userKey 长度 16、24、32
-- bits 长度 对应为 128、192、256
-- 加解密密钥需相同
 
 ```
 /*
@@ -1235,7 +1251,7 @@ public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8
 
 大数一般指的是位数很多的数。计算机表示的数的大小是有限的，精度也是有限的，它不能支持大数运算。密码学中采用了很多大数计算，主要用于非对称算法。
 
-### 主要接口
+### 全局函数
 
 #### 初始化函数
 
@@ -1889,6 +1905,8 @@ public class HMACCJ {
 }
 ```
 
+### 全局函数
+
 #### func hmac
 
 ```cangjie
@@ -2091,6 +2109,8 @@ public class SINSTR {
 
 }
 ```
+
+### 全局函数
 
 #### func dsaNew
 
@@ -2408,7 +2428,7 @@ public class DH {
 }
 ```
 
-#### 核心 API
+### 全局函数
 
 ```
 /*
@@ -2720,6 +2740,8 @@ public class RSA {
     public func getRsa(): UInt64
 }
 ```
+
+### 全局函数
 
 #### func rsaNew
 
@@ -3210,14 +3232,14 @@ public class SINSTR {
      * 参数 s - Signature 值
      * 参数 l - Signature 值 length
      */
-    public init(s: CString, l: Int32)
+    public init(s: Array<UInt8>, l: Int32)
 
     /*
      * 获取签名值
      *
-     * 返回值 CString
+     * 返回值 Array<UInt8>
      */
-    public func getSinStr(): CString
+    public func getSinStr(): Array<UInt8>
 
     /*
      * 获取签名值长度
@@ -3225,15 +3247,10 @@ public class SINSTR {
      * 返回值 Int32 - Signature 值 length
      */
     public func getSinLen(): Int32
-
-    /*
-     * 获取签名值
-     *
-     * 返回值 Array<UInt8>
-     */
-    public func getArrayUtf8(): Array<UInt8>
 }
 ```
+
+### 全局函数
 
 #### func ecKeyNew
 
