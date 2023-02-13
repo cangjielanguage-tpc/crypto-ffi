@@ -1,9 +1,6 @@
 /*
- * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2022. All rights resvered.
  * Description: openssl ec.c for Cangjie API
- * Author:
- * Create: 2023-02-02
- * Notes: 
  */
 #include <stdio.h>
 #include <string.h>
@@ -40,6 +37,9 @@ size_t EC_get_builtin_curves_c(EC_builtin_curve *r, size_t nitems)
 
 EC_builtin_curve *curves_malloc(size_t crv_len)
 {
+    if (crv_len == 0) {
+        return NULL;
+    }
     EC_builtin_curve *curves = (EC_builtin_curve *)malloc(sizeof(EC_builtin_curve) * crv_len);
     return curves;
 }
@@ -71,7 +71,7 @@ int ECDSA_size_c(EC_KEY *ec)
 
 unsigned char *sign_malloc_c(uint32_t size)
 {
-    if (size <= 0) {
+    if (size == 0) {
         return NULL;
     }
     unsigned char *signature = (unsigned char *)malloc(size);
