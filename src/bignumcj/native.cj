@@ -19,7 +19,7 @@ public struct BIGNUM {
 } 
 
 @c
-public struct BN_POOL_ITEM {
+struct BN_POOL_ITEM {
     /* The bignum values */
     var vals0: BIGNUM = BIGNUM()
     var vals1: BIGNUM = BIGNUM()
@@ -44,7 +44,7 @@ public struct BN_POOL_ITEM {
     //struct bignum_pool_item *prev, *next
 }
 @c
-public struct BN_POOL {
+struct BN_POOL {
     /* Linked-list admin */
     var head: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
     var current: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
@@ -55,7 +55,7 @@ public struct BN_POOL {
     var size: UInt32 = 0
 }
 @c
-public struct BN_STACK {
+struct BN_STACK {
     /* Array of indexes into the bignum stack */
     var indexes: CPointer<UInt32> = CPointer<UInt32>()
 
