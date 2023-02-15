@@ -12,9 +12,9 @@
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
 
-cryptocj 是一个安全的密码库，包括常用的密码算法、常用的密钥生成和签名验证。
-该库是对 C 语言的 openSSL 封装的仓颉加密算法 
-地址：https://www.openssl.org/
+cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签名验证。
+该库是对 openSSL 封装的仓颉加密算法 
+地址：https://github.com/openssl/openssl
 
 **特性**：
 
@@ -30,81 +30,97 @@ cryptocj 是一个安全的密码库，包括常用的密码算法、常用的�
 
 - 🚀 RSA 加解密和签名验证
 
-- 🚀 ECC 算法
+- 🚀 ECDSA 签名验证
 
-##    <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
+## <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
 ### 源码目录
 
 ```shell
 .
 ├── doc
-├── gitee_gate.cfg
 ├── lib
-│   └── libcrypto.so
-├── module.json
-├── README.md
-├── CHANGELOG.md
-├── LICENSE
-├── LICENSE.txt
+├── openssl_c
 ├── src
-│   └── aescj
-│   └── bignumcj
-│   └── dhcj
-│   └── dsacj
-│   └── eccj
-│   └── hmaccj
-│   └── md5cj
-│   └── rc2cj
-│   └── rc4cj
-│   └── rsacj
-│   └── sha1cj
-│   └── sha224
-│   └── sha256
-│   └── sha384
-│   └── sha512
+│   ├── aescj
+│   ├── bignumcj
+│   ├── dhcj
+│   ├── dsacj
+│   ├── eccj
+│   ├── hmaccj
+│   ├── md5cj
+│   ├── rc2cj
+│   ├── rc4cj
+│   ├── rsacj
+│   ├── sha1cj
+│   ├── sha224cj
+│   ├── sha256cj
+│   ├── sha384cj
+│   ├── sha512cj
 │   └── utils
 └── test
-    ├── HLT
-    ├── LLT
-    └── UT
+│   ├── HLT
+│   ├── LLT
+│   └── UT
+├── CHANGELOG.md
+├── gitee_gate.cfg
+├── LICENSE.txt
+├── module.json
+├── README.md
+├── README.OpenSource
 ```
 
-- `doc`是库的设计文档、提案、库的使用文档、LLT 用例覆盖报告
-- `src`是库源码目录
-- `test`是存放测试用例，包括 HLT 用例、LLT 用例和 UT 用例
-- `lib`是存放 `copenssl` 的 `crypto`源码动态库
+- `doc` 存放库的设计文档、使用文档、LLT 用例覆盖报告
+- `lib` 存放 `copenssl` 的 `crypto` 源码动态库，和 `openssl_c` 编译出来的动态库(编译方式见 [编译](#编译))
+- `openssl_c` 是存放封装 `openssl` 部分算法的 `c` 代码
+- `src` 是库源码目录
+- `test` 存放 HLT 测试用例、LLT 自测用例和 UT 单元测试用例
 
 ### 接口说明
 
-主要是核心类和成员函数说明,详情见 [API](./doc/api.md)
+主要核心类和全局函数说明,详情见 [API](./doc/feature_api.md)
 
 ## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 使用说明
 
 ### 编译
+-  生成 lib/libcrypto.so
 
-1. 进入 openssl_c/src 目录下
+    ```
+    git clone https://github.com/openssl/openssl.git
+    ./config
+    make all
+    ```
+    会在 `openssl` 根目录下生成 `libcrypto.so`，将其放入 `lib` 目录下
 
-```
-make clean
-make
-```
-若 lib/libmycrypto.so 存在或已更新到最新，忽略此步鄹。
+-  生成 lib/libmycrypto.so
 
-2. 引入 testJekins 包,保持原目录结构
+    进入 openssl_c/src 目录下 
+    ```
+    make clean
+    make
+    ```
 
-地址：https://gitee.com/HW-PLLab/testJekins 将 src 下 ci_test 放入 cryptocj 根目录下
+    若 lib/libmycrypto.so 存在或已更新到最新，忽略此步鄹。
 
-```
-cpm clean
-cpm update
-git clone https://gitee.com/HW-PLLab/testJekins
-apt-get install python3
-python3 ci_test/main.py build
-python3 ci_test/main.py test
-```
+-  引入 testJekins 包
+
+    ```
+    git clone https://gitee.com/HW-PLLab/testJekins
+    ```
+
+    将 src 下 ci_test 放入 cryptocj 根目录下,执行：
+
+    ```
+    cpm clean
+    cpm update
+    python3 ci_test/main.py build    ---> 编译
+    python3 ci_test/main.py test     ---> 执行 test/LLT 用例
+    ```
+    test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
 
 ### 功能示例
+
+注意：用例需放入 `test/LLT` 下，执行步鄹是 [编译](#编译)
 
 ####  MD5使用样例
 
@@ -113,16 +129,12 @@ python3 ci_test/main.py test
 // EXEC: ./main
 
 from cryptocj import md5cj.*
-from encoding import hex.*
 
 main() {    
-    //存储md5的hex结果
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
-    //存储hex对应的字符串结果
     var result: String = String(Array<Char>(33, item: '0'))
-    
     var str: String = "helloworld"
-    var ret = md5(str, md)
+    var ret = md5(str.toUtf8Array(), md)
     result = md5HexToString(md)
     if(result != "fc5e038d38a57032085441e7fe7010b0") {
         return -1
@@ -131,6 +143,13 @@ main() {
 }
 
 ```
+
+执行结果:
+
+```
+0
+```
+
 ####  RC2 使用样例
 
 ```
@@ -139,10 +158,8 @@ main() {
 
 from cryptocj import rc2cj.*
 from cryptocj import utils.*
-from encoding import base64.*
 from encoding import hex.*
 from std import collection.*
-from std import math.*
 
 main() {    
     var rc2key = RC2KEY()
@@ -150,14 +167,11 @@ main() {
     var datas: String = "helloword"
     var iv: Array<UInt8> = "53456637".toUtf8Array()
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
-
     rc2SetKey(rc2key, keys.toUtf8Array(), 0)
-
     // 编码
     var inside: Array<UInt8> = datas.toUtf8Array()
     var insides2: ArrayList<Array<UInt8>> = arrayTo2Array(inside, 8)
     var a: ArrayList<UInt8> = ArrayList<UInt8>()
-   
     for(i in 0..insides2.size) { 
         rc2CbcEncrypt(insides2[i], res, rc2key, iv, RC2_ENCRYPT)
         var b = res
@@ -167,7 +181,6 @@ main() {
     if(resultE != "173e2d3a6ede8c18262920ec196a6cbd") {
         return -1
     }
-
     // 解码
     var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
     var deData = fromHexString(resultE).getOrThrow()
@@ -185,8 +198,13 @@ main() {
     }
     return 0
 }
-```
 
+```
+执行结果:
+
+```
+0
+```
 ####  RC4 使用样例
 
 ```
@@ -196,7 +214,6 @@ main() {
 from cryptocj import rc4cj.*
 from encoding import base64.*
 from std import collection.*
-from std import math.*
 
 main() {    
     var keys: Array<UInt8> = "1234567891111111".toUtf8Array()
@@ -235,6 +252,11 @@ func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     return outdata
 }
 ```
+执行结果:
+
+```
+0
+```
 ####  SHA(SHA1、SHA224、SHA256、SHA384、SHA512) 使用样例
 
 ```
@@ -246,7 +268,7 @@ from encoding import hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
-    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0')) 
+    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0'))
     var str: String = "helloworld"
     sha1(str.toUtf8Array(), md)
     result = toHexString(md)
@@ -255,6 +277,13 @@ main() {
     }
     return 0
 }
+
+```
+
+执行结果:
+
+```
+0
 ```
 
 ####  AES 使用样例
@@ -309,8 +338,13 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     return res.toArray()
 }
 
-```
 
+```
+执行结果:
+
+```
+0
+```
 ####  HMAC 使用样例
 
 ```
@@ -321,18 +355,23 @@ from cryptocj import hmaccj.*
 from encoding import hex.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "test1280".toUtf8Array()
     var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
     hmac(algorithm, key, data, md)
+
     if(toHexString(md) != "5539dccd74dffdb0c671cc88c930bc25") {
         return -1
     }
     return 0
 }
 ```
+执行结果:
 
+```
+0
+```
 #### DSA 使用样例
 
 ```
@@ -361,6 +400,12 @@ main() {
     }
     return 0 
 }
+
+```
+执行结果:
+
+```
+0
 ```
 #### DH 使用样例
 
@@ -406,14 +451,19 @@ main() {
     var sharekey2: SHAREMALLOC = SHAREMALLOC(d2)
     var (len1, sharekey11) = dhComputeKey(sharekey1, d2Pub, d1)
     var (len2, sharekey22) = dhComputeKey(sharekey2, d1Pub, d2)
-    dhParamsPrint(d1)
     var (len3, sharekey33) = dhComputePaddeKey(sharekey1, d2Pub, d1)
     var (len4, sharekey44) = dhComputePaddeKey(sharekey2, d1Pub, d2)
+
     if(len1 != len2 || sharekey11 != sharekey22) {
        return -1
     }
     return 0 
 }
+```
+执行结果:
+
+```
+0
 ```
 #### RSA 使用样例
 
@@ -460,9 +510,34 @@ main() {
     return 0
 }
 ```
-#### ECC 使用样例
+执行结果:
 
 ```
+0
+```
+#### ECC 使用样例
+
+ec_pri.pem 私钥内容
+
+```
+-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIABuIWCDVlRlwTMWil2jjxAOgr3n0f7trsUQ5GDQ1EtwoAoGCCqBHM9V
+AYItoUQDQgAEjQY/9Vs0KoRoRWzFELo+W4ovlSh9xNGDkgM+5FvKmSGg5EsW/DxK
+KnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
+-----END EC PRIVATE KEY-----
+```
+ec_pub.pem 公钥内容
+
+```
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEjQY/9Vs0KoRoRWzFELo+W4ovlSh9
+xNGDkgM+5FvKmSGg5EsW/DxKKnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
+-----END PUBLIC KEY-----
+```
+
+```
+// DEPENDENCE: ec_pri.pem
+// DEPENDENCE: ec_pub.pem
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
@@ -472,52 +547,37 @@ from std import os.posix.*
 
 main() {  
     var path: String = getcwd() 
-    var key1 = ecKeyNew()
-    var key2 = ecKeyNew()
-    var group1 = ecGroup()
-    var group2 = ecGroup()
-    var pubkey1 = ecPoint(EC_GROUP(0))
-    var pubkey2 = ecPoint(EC_GROUP(0))  
-    var ret: Int32 = 0
-    var nid: Int32 = 0
-    var size: Int32 = 0
-    var sig_len: Int32 = 0
-    var i: Int32 = 0
-    var crv_len: Int32 = 0
-    /* 根据选择的椭圆曲线生成密钥参数 group */
-    group1 = ecGroupNewByCurveName(CurvesId.NID_sm2)
-    group2 = ecGroupNewByCurveName(CurvesId.NID_sm2)
-    /* 设置密钥参数 */
-    ecKeySetGroup(key1, group1)
-    ecKeySetGroup(key2, group2)
-    /* 生成密钥 */
-    ecKeyGenerateKey(key1)
-    ecKeyGenerateKey(key2)
-    /* 检查密钥 */
-    ecKeyCheckKey(key1)
-    ecKeyCheckKey(key2)
-    /* 获取密钥大小 */
-    size = ecdsaSize(key1)
-    pemWriteEcPub("${path}/ec_pub.pem", key1)
-    pemWriteEcPri("${path}/ec_pri.pem", key1)
-    pemWriteEcPara("${path}/ec_para.pem", group1)
-    var sigbuf = SIN_MALLOC(size)
     var s: String = "e665c280cf27dacd1f1b6b053cb307f32ee32fd0"
-    var digest: Array<UInt8> = fromHexString(s).getOrThrow()
-    var sinret: SINSTR = ecdsaSign(digest, sigbuf, key1)
-    ret = ecdsaVerify(digest, sinret, key1)
-    /* 获取对方公钥，不能直接引用 */
-    pubkey2 = ecKeyGet0PublicKey(key2)
-    pubkey1 = ecKeyGet0PublicKey(key1)
-    /* 生成一方的共享密钥 */
-    var (len1,sharekey1)= ecdhComputeKey(128, pubkey2, key1)
-    var (len2,sharekey2)= ecdhComputeKey(128, pubkey1, key2)
-    if(len1 != len2 || sharekey1 != sharekey2|| ret != 1) {
-        return -1
+    var dgst: Array<UInt8> = fromHexString(s).getOrThrow()
+    var keyPri: EC_KEY = ecKeyNew()
+    var ret: Int32 = 0
+    // 从文件读取私钥
+    keyPri = pemReadEcPri("${path}/ec_pri.pem")
+    // 获取ECC 密钥大小字节数
+    let buf_len = ecdsaSize(keyPri)
+    //分配内存，buffer用来保存签名后的数据
+    let sigbuf: SIN_MALLOC = SIN_MALLOC(buf_len)
+    //签名
+    let sin: SINSTR = ecdsaSign(dgst, sigbuf, keyPri)
+    // 从文件读取公钥
+    var keyPub: EC_KEY = ecKeyNew()
+    keyPub = pemReadEcPub("${path}/ec_pub.pem")
+    // 验签
+    ret = ecdsaVerify(dgst, sin, keyPub)
+    ecKeyFree(keyPri)
+    ecKeyFree(keyPub)
+    if(ret != 1) {
+       return -1
     }
     return 0 
 }
 ```
+执行结果:
+
+```
+0
+```
+
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 

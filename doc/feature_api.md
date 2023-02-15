@@ -281,8 +281,16 @@ public func sha224Final(md: Array<UInt8>, c: SHA224CTX): Unit
  */
 public func sha224(data: Array<UInt8>, md: Array<UInt8>): Unit
 ```
+##### 1.2.2.3 内部接口 
 
-##### 1.2.2.3 示例
+SHA256 和 SHA224 公用，但是该接口对用户不感知
+
+```
+public struct SHA256_CTX
+```
+
+
+##### 1.2.2.4 示例
 
 ```
 from cryptocj import sha224cj.*
@@ -430,8 +438,15 @@ public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Unit
  */
 public func sha384(data: Array<UInt8>, md: Array<UInt8>): Unit
 ```
+##### 1.2.4.3 内部接口
 
-##### 1.2.4.3 示例
+SHA384 和 SHA512 公用，但是该接口对用户不感知
+
+```
+public struct SHA512_CTX
+```
+
+##### 1.2.4.4 示例
 
 ```
 from cryptocj import sha384cj.*
@@ -529,6 +544,8 @@ main() {
 ```
 
 ### 1.3 HMAC
+
+HMAC 是密钥相关的 哈希运算消息认证码（Hash-based Message Authentication Code），HMAC 运算利用 哈希算法 (SHA1、SHA224、SHA256、SHA384、SHA512、MD5)，以 一个密钥 和 一个消息 为输入，生成一个 消息摘要 作为 输出。
 
 支持多数据和单数据对SHA1、 SHA224 、SHA2567、 SHA384、 SHA512、 MD5的摘要类型进行摘要
 
@@ -697,8 +714,9 @@ func hmacFunc(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, l
 
 ### 2.1 RC2
 
-支持 ecb、cbc、cfb64、ofb64 加解密
 RC2 是一种对称加密算法，所见到的安全解决方案中，使用 RC2 的算法不多，从资料上看，RC2 算法可以替代 DES 算法，而且计算速度快，能在 16 位计算机上实现，密钥长度从 1 到 128 字节都可以。一般采用 16 字节，计算的数据块为 8 字节。
+
+支持 ecb、cbc、cfb64、ofb64 加解密
 
 #### 2.1.1 主要接口
 
@@ -1893,7 +1911,16 @@ public func bnCtxNew(): CPointer<BN_CTX>
 public func bnCtxFree(c: CPointer<BN_CTX>): Unit
 ```
 
-#### 3.1.2 示例
+#### 3.1.2 其他接口
+
+与 c 互操作的结构体，使用方式为 CPointer&lt;BN_CTX&gt; CPointer&lt;BIGNUM&gt;
+
+```
+public struct BIGNUM
+public struct BN_CTX
+```
+
+#### 3.1.3 示例
 
 ```
 from cryptocj import bignumcj.*
@@ -2106,7 +2133,8 @@ public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: Array<UInt8>, dsa
  * 参数 sigbuf - 签名后值（dsaSign 返回值）
  * 参数 siglen - 签名值长度（dsaSign 返回值）
  * 参数 dsa - DSA
- * 返回值 Int32
+ * 返回值 Int32 - 1 验证成功
+ *             -  其他失败
  */
 public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: Array<UInt8>, siglen: Int32, dsa: DSA): Int32
 
@@ -2191,7 +2219,7 @@ public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String, isPrint: Bool): DS
  * 参数 sig - 签名结构（取自 dsaDoSign 返回值）
  * 参数 pub_key_fn - 文件路径
  * 参数 isPrint - 是否打印密钥信息
- * 返回值 DSA
+ * 返回值 DSA - 1 验证成功，其他失败
  */
 public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isPrint: Bool): Int32
 ```
@@ -3160,7 +3188,7 @@ public func ecdsaSign(dgst: Array<UInt8>, sig: SIN_MALLOC, eckey: EC_KEY): SINST
  * 参数 dgst - 待签名值
  * 参数 sig - Allocating memory for signatures
  * 参数 eckey - EC_KEY
- * 返回值 Int32 - 1: 成功
+ * 返回值 Int32 - 1: 成功，其他失败
  */
 public func ecdsaVerify(dgst: Array<UInt8>, sig: SINSTR, eckey: EC_KEY): Int32
 
@@ -3341,4 +3369,34 @@ main() {
 
 ```cangjie
 0
+```
+
+## 5 其他接口
+
+```
+/*
+ * 将 数组转为 bits 位的二维数组
+ *
+ * 参数 arr - 需要转换数组
+ * 参数 bits - 位
+ * 返回值 ArrayList<Array<UInt8>> - 转换后的数组
+ */
+public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8>>
+
+/*
+ * cryptocj  错误处理
+ */
+public class CryptoException <: Exception {
+    /*
+     * 无参构造
+     */
+    public init()
+
+    /*
+     * 构造函数
+     *
+     * 参数 messages - 报错信息
+     */
+    public init(messages: String)
+}
 ```
