@@ -428,3 +428,37 @@ public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isP
     }
     return ret
 }
+
+func cjDsaSign(types: Int32, dgst: Array<UInt8>, sig: CString, siglen: Int32, dsa: UInt64): (Int32, CString, UInt32) {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }   
+    let ptr = unsafe { malloc(4) }
+    let p2 = unsafe {CPointer<UInt32>(ptr)}
+    unsafe { p2.write(UInt32(siglen))}
+    var ret = unsafe { DSA_sign_c(types, p1.pointer, sig, p2, dsa) }
+    var len = unsafe {p2.read()}
+    unsafe { 
+        releaseArrayRawData(p1)
+    }
+    return (ret, sig, len)
+}
+
+func cjDsaVerify(types: Int32, dgst: Array<UInt8>, dgst_len: Int32, sigbuf: CString, siglen: Int32, dsa: UInt64): Int32 {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
+    var ret = unsafe { DSA_verify_c(types, p1.pointer, dgst_len,  sigbuf, siglen, dsa) }
+    unsafe { releaseArrayRawData(p1) }
+    return ret
+}
+
+func cjDsaDoSign(dgst: Array<UInt8>, dlen: Int32, pri_key_fn: String, isPrint: Bool): UInt64 {
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
+    var ret = unsafe { DSA_do_sign_c(p.pointer, dlen, CString(pri_key_fn), isPrint) }
+    unsafe { releaseArrayRawData(p) }
+    return ret
+}
+
+func cjDsaDoVerify(dgst: Array<UInt8>, dgst_len: Int32, sig: UInt64, pub_key_fn: String, isPrint: Bool): Int32 {
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
+    var ret = unsafe { DSA_do_verify_c(p.pointer, dgst_len, sig, CString(pub_key_fn), isPrint) }
+    unsafe { releaseArrayRawData(p) }
+    return ret
+}

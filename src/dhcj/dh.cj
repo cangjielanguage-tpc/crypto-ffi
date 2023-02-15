@@ -195,8 +195,17 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
  */
 public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
     let size: Int32 = dhSize(dh)
-    let (len, arr) = unsafe { cjDhComputekeyc(key.getShareMalloc(), pub_key, dh.getDh()) }
-    return (len, arr)
+    let computeKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key.getShareMalloc()) } 
+    var ret = unsafe { DH_compute_key_c(computeKey.pointer, pub_key, dh.getDh()) }
+    let len: Int64 = Int64(ret)
+    if(len == -1) {
+        throw CryptoException("Failed to generate shared key")
+    }
+    var shareKey: Array<UInt8> = computeKey.array.slice(0, len)
+    unsafe { 
+        releaseArrayRawData(computeKey)
+    }
+    return (ret, shareKey)
 }
 
 /**
@@ -212,11 +221,17 @@ public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (
  */
 public func dhComputePaddeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
     let size: Int32 = dhSize(dh)
-    let (len, arr) =  unsafe { cjDhComputekeyPaddedc(key.getShareMalloc(), pub_key, dh.getDh()) }
+    let computePaddeKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key.getShareMalloc()) } 
+    var ret = unsafe { DH_compute_key_padded_c(computePaddeKey.pointer, pub_key, dh.getDh()) }
+    let len: Int64 = Int64(ret)
     if(len == -1) {
         throw CryptoException("Failed to generate shared key")
     }
-    return (len, arr)
+    var shareKey: Array<UInt8> = computePaddeKey.array.slice(0, len)
+    unsafe { 
+        releaseArrayRawData(computePaddeKey)
+    }
+    return (ret, shareKey)
 }
 
 /**

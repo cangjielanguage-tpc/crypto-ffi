@@ -10,7 +10,7 @@
 package md5cj
 
 @c
-public struct MD5_CTX {
+struct MD5_CTX {
     private init() {}
 
     var A: UInt32 = 0
@@ -49,21 +49,28 @@ foreign func MD5(d: CPointer<UInt8>, n: Int32, md: CPointer<UInt8>): CPointer<UI
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-public func cjMd5Update(c: MD5CTX, data: Array<UInt8>, len: Int32): Unit {    
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-    let ret = unsafe { MD5_Update(c.md5ptr, p.pointer, len) }
-    if(ret != 1) {
-        throw CryptoException("md5Update error")
-    }
-    unsafe { releaseArrayRawData(p) }
-}
+/**
+ * The class is MD5CTX
+ * @author guo_tingtingtekla
+ * @since 0.32.5
+ */
+public class MD5CTX {
+    let md5ptr: CPointer<MD5_CTX>
 
-public func cjMd5Final(md: Array<UInt8>, c: MD5CTX): Unit {
-    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    var ret = unsafe { MD5_Final(p1.pointer, c.md5ptr) }
-    if(ret != 1) {
-        throw CryptoException("md5Final error")
+    /**
+     * The Function is init md5
+     *
+     * @since 0.32.5
+     */
+    public init() {
+        /*
+         * struct MD5_CTX: 
+         * UInt32: 4 * 23 = 92
+         * plus: 92
+         */
+        var ptr = unsafe { malloc(92) }
+        var p = CPointer<MD5_CTX>(ptr) 
+        this.md5ptr = p
+        unsafe { MD5_Init(p) }
     }
-    unsafe { releaseArrayRawData(p1) }
 }
-

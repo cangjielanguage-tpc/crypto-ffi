@@ -28,28 +28,3 @@ foreign func DH_set0_pqg_c(dh: UInt64, p: CPointer<BIGNUM>, q: CPointer<BIGNUM>,
 foreign func DH_set0_key_c(dh: UInt64, pub_key: CPointer<BIGNUM>, priv_key: CPointer<BIGNUM>): Int32
 foreign func PEM_write_bio_DHparams_c(params_fn: CString, fn_type: CString, x: UInt64): Int32
 foreign func PEM_read_bio_DHparams_c(params_fn: CString, fn_type: CString): UInt64
-
-public func cjDhComputekeyc(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: UInt64): (Int32, Array<UInt8>) {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) } 
-    var ret = unsafe { DH_compute_key_c(p.pointer, pub_key, dh) }
-    let len: Int64 = Int64(ret)
-    if(len == -1) {
-        throw CryptoException("Failed to generate shared key")
-    }
-    var shareKey: Array<UInt8> = p.array.slice(0, len)
-    unsafe { 
-        releaseArrayRawData(p)
-    }
-    return (ret, shareKey)
-}
-
-public func cjDhComputekeyPaddedc(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: UInt64): (Int32, Array<UInt8>) {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) } 
-    var ret = unsafe { DH_compute_key_padded_c(p.pointer, pub_key, dh) }
-    let len: Int64 = Int64(ret)
-    var shareKey: Array<UInt8> = p.array.slice(0, len)
-    unsafe { 
-        releaseArrayRawData(p)
-    }
-    return (ret, shareKey)
-}

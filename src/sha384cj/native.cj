@@ -176,21 +176,3 @@ foreign func SHA384_Final(md: CPointer<UInt8>, c: CPointer<SHA512_CTX>): Int32
 foreign func SHA384(d: CPointer<UInt8>, n: Int32, md: CPointer<UInt8>): CPointer<UInt8>
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
-
-public func cjSha384Update(c: SHA384CTX, data: Array<UInt8>, len: Int32): Unit {    
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-    let ret = unsafe { SHA384_Update(c.ptr, p.pointer, len) }
-    if(ret != 1) {
-        throw CryptoException("Update error")
-    }
-    unsafe { releaseArrayRawData(p) }
-}
-
-public func cjSha384Final(md: Array<UInt8>, c: SHA384CTX): Unit {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    var ret = unsafe { SHA384_Final(p.pointer, c.ptr) }
-    if(ret != 1) {
-        throw CryptoException("Final error")
-    }
-    unsafe { releaseArrayRawData(p) }
-}
