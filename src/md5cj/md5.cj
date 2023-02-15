@@ -15,32 +15,6 @@ from std import io.*
 public let MD5_DIGEST_LENGTH: Int64 = 16
 
 /**
- * The class is MD5CTX
- * @author guo_tingtingtekla
- * @since 0.32.5
- */
-public class MD5CTX {
-    let md5ptr: CPointer<MD5_CTX>
-
-    /**
-     * The Function is init md5
-     *
-     * @since 0.32.5
-     */
-    public init() {
-        /*
-         * struct MD5_CTX: 
-         * UInt32: 4 * 23 = 92
-         * plus: 92
-         */
-        var ptr = unsafe { malloc(92) }
-        var p = CPointer<MD5_CTX>(ptr) 
-        this.md5ptr = p
-        unsafe { MD5_Init(p) }
-    }
-}
-
-/**
  * Call this function circularly to add different data together to calculate MD5. If successful, 1 will be returned. If unsuccessful, 0 will be returned
  *
  * @param MD5CTX - init MD5CTX
@@ -109,4 +83,23 @@ public func md5(data: Array<UInt8>, md: Array<UInt8>): Unit {
  */
 public func md5HexToString(md: Array<UInt8>): String {
     return toHexString(md).substring(0, MD5_DIGEST_LENGTH * 2)
+}
+
+
+func cjMd5Update(c: MD5CTX, data: Array<UInt8>, len: Int32): Unit {    
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+    let ret = unsafe { MD5_Update(c.md5ptr, p.pointer, len) }
+    if(ret != 1) {
+        throw CryptoException("md5Update error")
+    }
+    unsafe { releaseArrayRawData(p) }
+}
+
+func cjMd5Final(md: Array<UInt8>, c: MD5CTX): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
+    var ret = unsafe { MD5_Final(p1.pointer, c.md5ptr) }
+    if(ret != 1) {
+        throw CryptoException("md5Final error")
+    }
+    unsafe { releaseArrayRawData(p1) }
 }

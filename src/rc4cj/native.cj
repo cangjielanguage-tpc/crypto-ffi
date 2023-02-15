@@ -9,7 +9,7 @@
 package rc4cj
 
 @c
-public struct RC4_KEY {
+struct RC4_KEY {
     var x: Int32 = 0
     var y: Int32 = 0
     var rc4_data_0: UInt32 = 0
@@ -276,18 +276,28 @@ foreign func RC4( key: CPointer<RC4_KEY>, len: Int32, indata: CPointer<UInt8>, o
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-public func cjRc4SetKey(key: RC4KEY, len: Int32, data: Array<UInt8>): Unit {
-    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-    var ret = unsafe { RC4_set_key(key.rcptr, len, p1.pointer) }
-    unsafe { releaseArrayRawData(p1) }
+/**
+ * The class is RC4KEY
+ * @author guo_tingtingtekla
+ * @since 0.32.5
+ */
+public class RC4KEY {
+    let rcptr: CPointer<RC4_KEY>
+
+    /**
+     * The Function is init constructor
+     *
+     * @since 0.32.5
+     */
+    public init() {
+        /*
+         * struct RC4_KEY: 
+         * UInt32: 4 * 256 = 1024
+         * Int32: 4 * 2 = 8
+         * plus: 1032
+         */
+        var ptr = unsafe { malloc(1032) }
+        var p = CPointer<RC4_KEY>(ptr)
+        this.rcptr = p
+    }
 }
-
-public func cjRc4(key: RC4KEY, len: Int32, indata: Array<UInt8>, outdata: Array<UInt8>): Unit {
-    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(indata) }
-    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outdata) }
-
-    var ret = unsafe { RC4( key.rcptr, len, p1.pointer, p2.pointer) }
-    unsafe { releaseArrayRawData(p1) }
-    unsafe { releaseArrayRawData(p2) }
-}
-

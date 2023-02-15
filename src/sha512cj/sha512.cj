@@ -94,3 +94,22 @@ public func sha512(data: Array<UInt8>, md: Array<UInt8>): Unit {
     }
 
 }
+
+
+func cjSha512Update(c: SHA512CTX, data: Array<UInt8>, len: Int32): Unit {    
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+    let ret = unsafe { SHA512_Update(c.ptr, p.pointer, len) }
+    if(ret != 1) {
+        throw CryptoException("Update error")
+    }
+    unsafe { releaseArrayRawData(p) }
+}
+
+func cjSha512Final(md: Array<UInt8>, c: SHA512CTX): Unit {
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
+    var ret = unsafe { SHA512_Final(p.pointer, c.ptr) }
+    if(ret != 1) {
+        throw CryptoException("Final error")
+    }
+    unsafe { releaseArrayRawData(p) }
+}

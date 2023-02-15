@@ -11,33 +11,6 @@
 package rc4cj
 from cryptocj import utils.*
 
-/**
- * The class is RC4KEY
- * @author guo_tingtingtekla
- * @since 0.32.5
- */
-public class RC4KEY {
-    let rcptr: CPointer<RC4_KEY>
-
-    /**
-     * The Function is init constructor
-     *
-     * @since 0.32.5
-     */
-    public init() {
-        /*
-         * struct RC4_KEY: 
-         * UInt32: 4 * 256 = 1024
-         * Int32: 4 * 2 = 8
-         * plus: 1032
-         */
-        var ptr = unsafe { malloc(1032) }
-        var p = CPointer<RC4_KEY>(ptr)
-        this.rcptr = p
-    }
-
-}
-
 var setKeyFlag: Int32 = 0
 
 /**
@@ -79,3 +52,20 @@ public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit 
     cjRc4(key, Int32(indata.size), indata, outdata)
 }
 
+func cjRc4SetKey(key: RC4KEY, len: Int32, data: Array<UInt8>): Unit {
+    let keys: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+    unsafe { 
+        RC4_set_key(key.rcptr, len, keys.pointer) 
+        releaseArrayRawData(keys)
+    }
+}
+
+func cjRc4(key: RC4KEY, len: Int32, indata: Array<UInt8>, outdata: Array<UInt8>): Unit {
+    let rIndata: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(indata) }
+    let rOutdata: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outdata) }
+    unsafe { 
+        RC4( key.rcptr, len, rIndata.pointer, rOutdata.pointer) 
+        releaseArrayRawData(rIndata) 
+        releaseArrayRawData(rOutdata)
+    }
+}

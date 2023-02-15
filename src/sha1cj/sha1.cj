@@ -15,32 +15,6 @@ from encoding import hex.*
 public let SHA_DIGEST_LENGTH: Int64 = 20
 
 /**
- * The class is SHACTX
- * @author guo_tingtingtekla
- * @since 0.32.5
- */
-public class SHACTX {
-    let ptr: CPointer<SHA_CTX>
-
-    /**
-     * The Function is init SHACTX
-     *
-     * @since 0.32.5
-     */
-    public init() {
-        /*
-         * struct SHA_CTX: 
-         * UInt32: 4 * 24 = 96
-         * plus: 96
-         */
-        var ptr = unsafe { malloc(96) }
-        var p = CPointer<SHA_CTX>(ptr)
-        this.ptr = p
-        unsafe { SHA1_Init(p) }
-    }
-}
-
-/**
  * The Function is sha1Update
  *
  * @param c - SHACTX
@@ -99,4 +73,22 @@ public func sha1(data: Array<UInt8>, md: Array<UInt8>): Unit {
 
     }
     
+}
+
+func cjSha1Update(c: SHACTX, data: Array<UInt8>, len: Int32): Unit {    
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+    let ret = unsafe { SHA1_Update(c.ptr, p.pointer, len) }
+    if(ret != 1) {
+        throw CryptoException("Update error")
+    }
+    unsafe { releaseArrayRawData(p) }
+}
+
+func cjSha1Final(md: Array<UInt8>, c: SHACTX): Unit {
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
+    var ret = unsafe { SHA1_Final(p.pointer, c.ptr) }
+    if(ret != 1) {
+        throw CryptoException("Final error")
+    }
+    unsafe { releaseArrayRawData(p) }
 }

@@ -9,7 +9,7 @@
 package sha1cj
 
 @c
-public struct SHA_CTX {
+struct SHA_CTX {
     var h0: UInt32 = 0
     var h1: UInt32 = 0
     var h2: UInt32 = 0
@@ -48,21 +48,29 @@ foreign func malloc(size: UIntNative): CPointer<Unit>
 
 foreign func free(p: CPointer<Int32>): Unit
 
-public func cjSha1Update(c: SHACTX, data: Array<UInt8>, len: Int32): Unit {    
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-    let ret = unsafe { SHA1_Update(c.ptr, p.pointer, len) }
-    if(ret != 1) {
-        throw CryptoException("Update error")
-    }
-    unsafe { releaseArrayRawData(p) }
-}
+/**
+ * The class is SHACTX
+ * @author guo_tingtingtekla
+ * @since 0.32.5
+ */
+public class SHACTX {
+    let ptr: CPointer<SHA_CTX>
 
-public func cjSha1Final(md: Array<UInt8>, c: SHACTX): Unit {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    var ret = unsafe { SHA1_Final(p.pointer, c.ptr) }
-    if(ret != 1) {
-        throw CryptoException("Final error")
+    /**
+     * The Function is init SHACTX
+     *
+     * @since 0.32.5
+     */
+    public init() {
+        /*
+         * struct SHA_CTX: 
+         * UInt32: 4 * 24 = 96
+         * plus: 96
+         */
+        var ptr = unsafe { malloc(96) }
+        var p = CPointer<SHA_CTX>(ptr)
+        this.ptr = p
+        unsafe { SHA1_Init(p) }
     }
-    unsafe { releaseArrayRawData(p) }
 }
 

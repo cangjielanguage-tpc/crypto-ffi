@@ -14,33 +14,6 @@ public let AES_ENCRYPT: Int32 = 1
 public let AES_DECRYPT: Int32 = 0
 public let AES_BLOCK_SIZE: Int32 = 16 
 let default_iv: Array<UInt8> = [0xA6, 0xA6, 0xA6, 0xA6, 0xA6, 0xA6, 0xA6, 0xA6]
-
-/**
- * The class is AESKEY
- * @author guo_tingtingtekla
- * @since 0.32.5
- */
-public class AESKEY {
-    let ptr: CPointer<AES_KEY>
-
-    /**
-     * The Function is init AESKEY
-     *
-     * @since 0.32.5
-     */
-    public init() {
-        /*
-         * struct AES_KEY: 
-         * UInt32: 4 * 60 = 240
-         * Int32: 4 
-         * plus: 244
-         */
-        var point = unsafe { malloc(244) }
-        var p = CPointer<AES_KEY>(point) 
-        this.ptr = p
-    }
-}
-
 var enFlag: Int32 = 0
 var deFlag: Int32 = 0
 
@@ -56,7 +29,15 @@ var deFlag: Int32 = 0
  */
 public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
     enFlag = 1
-    cjAesSetEncryptKey(userKey, bits, key)
+    let userSetEncryptKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(userKey) } 
+    let ret = unsafe { AES_set_encrypt_key(userSetEncryptKey.pointer, bits, key.ptr) }
+    if(ret == -1) {
+        throw CryptoException("The userKey cannot be empty.")
+    }
+    if(ret == -2) {
+        throw CryptoException("The value of bits should be 128、192、256.")
+    }
+    unsafe { releaseArrayRawData(userSetEncryptKey) }
 }
 
 /**
@@ -71,7 +52,15 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
  */
 public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
     deFlag = 1
-    cjAesSetDecryptKey(userKey, bits, key)
+    let userSetDecryptKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(userKey) } 
+    let ret = unsafe { AES_set_decrypt_key(userSetDecryptKey.pointer, bits, key.ptr) }
+    if(ret == -1) {
+        throw CryptoException("The userKey cannot be empty.")
+    }
+    if(ret == -2) {
+        throw CryptoException("The value of bits should be 128、192、256.")
+    }
+    unsafe { releaseArrayRawData(userSetDecryptKey) }
 }
 
 /**
@@ -91,7 +80,13 @@ public func aesEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
     if(outside.size != Int64(AES_BLOCK_SIZE)) {
         throw CryptoException("outside length is ${AES_BLOCK_SIZE} byte.")
     }
-    cjAesEncrypt(inside, outside, key)
+    let encryptInside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let encryptOutside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    unsafe { 
+        AES_encrypt(encryptInside.pointer, encryptOutside.pointer, key.ptr)
+        releaseArrayRawData(encryptInside) 
+        releaseArrayRawData(encryptOutside)
+    }
 }
 
 /**
@@ -111,7 +106,13 @@ public func aesDecrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY)
     if(outside.size != Int64(AES_BLOCK_SIZE)) {
         throw CryptoException("outside length is ${AES_BLOCK_SIZE} byte.")
     }
-    cjAesDecrypt(inside, outside, key)
+    let decryptInside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let decryptOutside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    unsafe { 
+        AES_decrypt(decryptInside.pointer, decryptOutside.pointer, key.ptr)
+        releaseArrayRawData(decryptInside) 
+        releaseArrayRawData(decryptOutside)
+    }
 }
 
 /**
@@ -138,7 +139,13 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
     if(deFlag == 0 && enc == AES_DECRYPT) {
         throw CryptoException("Please set the decrypto key first.")
     }
-    cjAesEcbEncrypt(inside, outside, key, enc)
+    let ecbInside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let ecbOutside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    unsafe { 
+        AES_ecb_encrypt(ecbInside.pointer, ecbOutside.pointer, key.ptr, enc)
+        releaseArrayRawData(ecbInside)
+        releaseArrayRawData(ecbOutside)
+    }
 }
 
 /**
@@ -169,7 +176,15 @@ public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
     if(deFlag == 0 && enc == AES_DECRYPT) {
         throw CryptoException("Please set the decrypto key first.")
     }
-    cjAesCbcEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
+    let cbcInside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let cbcOutside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let cbcIvec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    unsafe { 
+        AES_cbc_encrypt(cbcInside.pointer, cbcOutside.pointer, Int32(inside.size), key.ptr, cbcIvec.pointer, enc)
+        releaseArrayRawData(cbcInside) 
+        releaseArrayRawData(cbcOutside)
+        releaseArrayRawData(cbcIvec)
+    }
 }
 
 /**
@@ -197,7 +212,20 @@ public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
     if(enFlag != 1) {
         throw CryptoException("Please set the encrypto key first.")
     }
-    cjAesCfb128Encrypt(inside, outside, Int32(inside.size), key, ivec, 0, enc)
+    let cfb128Inside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let cfb128Outside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let cfb128Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    let ptr = unsafe { malloc(4) }
+    let cfb128Num = unsafe {CPointer<Int32>(ptr)}
+    let num: Int32 = 0
+    unsafe { 
+        cfb128Num.write(num)
+        AES_cfb128_encrypt(cfb128Inside.pointer, cfb128Outside.pointer, Int32(inside.size), key.ptr, cfb128Ivec.pointer, cfb128Num, enc)
+        free(cfb128Num) 
+        releaseArrayRawData(cfb128Inside)
+        releaseArrayRawData(cfb128Outside)
+        releaseArrayRawData(cfb128Ivec)
+    }
 }
 
 /**
@@ -225,7 +253,20 @@ public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
     if(enFlag != 1) {
         throw CryptoException("Please set the encrypto key first.")
     }
-    cjAesCfb1Encrypt(inside, outside, Int32(inside.size) * 8, key, ivec, 0, enc)
+    let cfb1Inside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let cfb1Outside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let cfb1Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    let ptr = unsafe { malloc(4) }
+    let cfb1Num = unsafe {CPointer<Int32>(ptr)}
+    let num: Int32 = 0
+    unsafe { 
+        cfb1Num.write(num)
+        AES_cfb1_encrypt(cfb1Inside.pointer, cfb1Outside.pointer, Int32(inside.size) * 8, key.ptr, cfb1Ivec.pointer, cfb1Num, enc)
+        free(cfb1Num) 
+        releaseArrayRawData(cfb1Inside)
+        releaseArrayRawData(cfb1Outside)
+        releaseArrayRawData(cfb1Ivec)
+    }
 }
 
 /**
@@ -253,7 +294,20 @@ public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
     if(enFlag != 1) {
         throw CryptoException("Please set the encrypto key first.")
     }
-    cjAesCfb8Encrypt(inside, outside, Int32(inside.size), key, ivec, 0, enc)
+    let cfb8Inside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let cfb8Outside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let cfb8Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }   
+    let ptr = unsafe { malloc(4) }
+    let cfb8Num = unsafe {CPointer<Int32>(ptr)}
+    let num: Int32 = 0
+    unsafe { 
+        cfb8Num.write(num)
+        AES_cfb8_encrypt(cfb8Inside.pointer, cfb8Outside.pointer, Int32(inside.size), key.ptr, cfb8Ivec.pointer, cfb8Num, enc)
+        free(cfb8Num) 
+        releaseArrayRawData(cfb8Inside)
+        releaseArrayRawData(cfb8Outside)
+        releaseArrayRawData(cfb8Ivec) 
+    }
 }
 
 /**
@@ -280,7 +334,20 @@ public func aesOfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
     if(enFlag != 1) {
         throw CryptoException("Please set the encrypto key first.")
     }
-    cjAesOfb128Encrypt(inside, outside, Int32(inside.size), key, ivec, 0)
+    let ofb128Inside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let ofb128Outside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let ofb128Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }   
+    let ptr = unsafe { malloc(4) }
+    let ofb128Num = unsafe {CPointer<Int32>(ptr)}
+    let num: Int32 = 0
+    unsafe { 
+        ofb128Num.write(num)
+        AES_ofb128_encrypt(ofb128Inside.pointer, ofb128Outside.pointer, Int32(inside.size), key.ptr, ofb128Ivec.pointer, ofb128Num)
+        free(ofb128Num) 
+        releaseArrayRawData(ofb128Inside)
+        releaseArrayRawData(ofb128Outside)
+        releaseArrayRawData(ofb128Ivec)
+    }
 }
 
 /**
@@ -310,7 +377,15 @@ public func aesIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
     if(deFlag == 0 && enc == AES_DECRYPT) {
         throw CryptoException("Please set the decrypto key first.")
     }
-    cjAesIgeEncrypt(inside, outside, Int32(inside.size), key, ivec, enc)
+    let igeInside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let igeOutside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let igeIvec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    unsafe { 
+        AES_ige_encrypt(igeInside.pointer, igeOutside.pointer, Int32(inside.size), key.ptr, igeIvec.pointer, enc)
+        releaseArrayRawData(igeInside) 
+        releaseArrayRawData(igeOutside)
+        releaseArrayRawData(igeIvec)
+    }
 }
 
 /**
@@ -340,7 +415,15 @@ public func aesBiIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AE
     if(deFlag == 0 && enc == AES_DECRYPT) {
         throw CryptoException("Please set the decrypto key first.")
     }
-    cjAesBiIgeEncrypt(inside, outside, Int32(inside.size), key, key, ivec, enc)
+    let biIgeInside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+    let biIgeOutside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let biIgeIvec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
+    unsafe { 
+        AES_bi_ige_encrypt(biIgeInside.pointer, biIgeOutside.pointer, Int32(inside.size), key.ptr, key.ptr, biIgeIvec.pointer, enc)
+        releaseArrayRawData(biIgeInside) 
+        releaseArrayRawData(biIgeOutside)
+        releaseArrayRawData(biIgeIvec)
+    }
 }
 
 /**
@@ -403,3 +486,26 @@ public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UIn
     cjAesUnWrapEncrypt(key, ivec, outside, inside, UInt32(inside.size))
 }
 
+func cjAesWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, inside: Array<UInt8>, length: UInt32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) } 
+    unsafe { 
+        AES_wrap_key(key.ptr, p1.pointer, p2.pointer, p3.pointer, length)
+        releaseArrayRawData(p1) 
+        releaseArrayRawData(p2)
+        releaseArrayRawData(p3)
+    }
+}
+
+func cjAesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, inside: Array<UInt8>, length: UInt32): Unit {
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
+    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) } 
+    unsafe { 
+        AES_unwrap_key(key.ptr, p1.pointer, p2.pointer, p3.pointer, length)
+        releaseArrayRawData(p1) 
+        releaseArrayRawData(p2)
+        releaseArrayRawData(p3)
+    }
+}

@@ -100,3 +100,21 @@ public func sha384(data: Array<UInt8>, md: Array<UInt8>): Unit {
         releaseArrayRawData(p2)
     }
 }
+
+func cjSha384Update(c: SHA384CTX, data: Array<UInt8>, len: Int32): Unit {    
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+    let ret = unsafe { SHA384_Update(c.ptr, p.pointer, len) }
+    if(ret != 1) {
+        throw CryptoException("Update error")
+    }
+    unsafe { releaseArrayRawData(p) }
+}
+
+func cjSha384Final(md: Array<UInt8>, c: SHA384CTX): Unit {
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
+    var ret = unsafe { SHA384_Final(p.pointer, c.ptr) }
+    if(ret != 1) {
+        throw CryptoException("Final error")
+    }
+    unsafe { releaseArrayRawData(p) }
+}

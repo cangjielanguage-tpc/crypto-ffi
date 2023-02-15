@@ -98,3 +98,21 @@ public func sha256(data: Array<UInt8>, md: Array<UInt8>): Unit {
         releaseArrayRawData(p2)
     }
 }
+
+func cjSha256Update(c: SHA256CTX, data: Array<UInt8>, len: Int32): Unit {    
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+    let ret = unsafe { SHA256_Update(c.ptr, p.pointer, len) }
+    if(ret != 1) {
+        throw CryptoException("Update error")
+    }
+    unsafe { releaseArrayRawData(p) }
+}
+
+func cjSha256Final(md: Array<UInt8>, c: SHA256CTX): Unit {
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
+    var ret = unsafe { SHA256_Final(p.pointer, c.ptr) }
+    if(ret != 1) {
+        throw CryptoException("Final error")
+    }
+    unsafe { releaseArrayRawData(p) }
+}
