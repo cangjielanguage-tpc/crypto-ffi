@@ -1,6 +1,7 @@
 IDIR =../include
 CC=gcc
-CFLAGS=-I$(IDIR)
+CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -O2
+LDFLAGS=-Wall -Wextra -Wfloat-equal -Wl,-z,relro,-z,now,-z,noexecstack -std=c11 -std=gnu11 -shared
 
 ODIR=out
 LDIR =../../lib
@@ -17,10 +18,11 @@ OBJ = $(patsubst %,$(ODIR)/%,$(_OBJ))
 EXEC=${LDIR}/libmycrypto.so
 
 $(ODIR)/%.o: %.c $(DEPS)
-	$(CC) -fPIC -Wall -c -o $@ $< $(CFLAGS) -L${LDIR} -lcrypto
+	$(CC) -c -o $@ $< $(CFLAGS) -L${LDIR} -lcrypto
 
 $(EXEC): $(OBJ)
-	$(CC) -shared -o $@ $^ $(CFLAGS) 
+	$(CC) -o $@ $^ $(LDFLAGS)
+	strip -s $(EXEC)
 	@echo "-----------------------------OK-----------------------"
 
 clean:

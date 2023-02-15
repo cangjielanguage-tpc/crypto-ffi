@@ -1,9 +1,6 @@
 /*
- * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2022. All rights resvered.
  * Description: openssl ec.h for Cangjie API
- * Author:
- * Create: 2023-02-02
- * Notes: 
  */
 #ifndef CRYPTOCJ_EC_H
 #define CRYPTOCJ_EC_H
