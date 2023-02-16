@@ -128,7 +128,7 @@ public class RSATestE {
             var uchash = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0) //计算的摘要
             sha1(src, uchash)
             var rsa: RSA = pemReadRsaPri(filename, false)
-            let (ret, signArray) = rsaSign(NID_sha1, uchash, UInt32(SHA_DIGEST_LENGTH), sign, rsa)
+            let (ret, signArray) = rsaSign(NID_sha1, uchash, UInt32(SHA_DIGEST_LENGTH), rsa)
             if (ret == -1) {
                 println("rsaSign error!")
                 rsaFree(rsa)
@@ -140,7 +140,7 @@ public class RSATestE {
             var uchash = Array<UInt8>(MD5_DIGEST_LENGTH, item: 0) //计算的摘要
             md5(src, uchash)
             var rsa: RSA = pemReadRsaPri(filename, false)
-            let (ret, signArray) = rsaSign(NID_md5, uchash, UInt32(MD5_DIGEST_LENGTH), sign, rsa)
+            let (ret, signArray) = rsaSign(NID_md5, uchash, UInt32(MD5_DIGEST_LENGTH), rsa)
             if (ret == -1) {
                 println("rsaSign error!")
                 rsaFree(rsa)
@@ -151,7 +151,7 @@ public class RSATestE {
         } else if (types.id() == NID_md5_sha1.id()) {
             var uchash = Array<UInt8>(36, item: 0) 
             var rsa: RSA = pemReadRsaPri(filename, false)
-            let (ret, signArray) = rsaSign(NID_md5_sha1, uchash, UInt32(36), sign, rsa)
+            let (ret, signArray) = rsaSign(NID_md5_sha1, uchash, UInt32(36), rsa)
             if (ret == -1) {
                 println("rsaSign error!")
                 rsaFree(rsa)
