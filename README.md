@@ -83,44 +83,17 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 ## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 使用说明
 
 ### 编译
--  生成 lib/libcrypto.so
 
+前提：使用 `openssl version` 查看环境下有无 `openssl`, 若无，可参考 `OpenHarmony openssl` 编译,地址：`https://gitee.com/openharmony/third_party_openssl`
+
+- 本项目编译方式
+   
     ```
-    git clone https://github.com/openssl/openssl.git
-    ./config
-    make all
+    ./build.sh
     ```
-    会在 `openssl` 根目录下生成 `libcrypto.so`，将其放入 `lib` 目录下
-
--  生成 lib/libmycrypto.so
-
-    进入 openssl_c/src 目录下 
-    ```
-    make clean
-    make
-    ```
-
-    若 lib/libmycrypto.so 存在或已更新到最新，忽略此步鄹。
-
--  引入 testJekins 包
-
-    ```
-    git clone https://gitee.com/HW-PLLab/testJekins
-    ```
-
-    将 src 下 ci_test 放入 cryptocj 根目录下,执行：
-
-    ```
-    cpm clean
-    cpm update
-    python3 ci_test/main.py build    ---> 编译
-    python3 ci_test/main.py test     ---> 执行 test/LLT 用例
-    ```
-    test/LLT 用例书写参考：https://gitee.com/HW-PLLab/cangjie-library-pages/wikis 的门禁测试脚本使用方式
-
 ### 功能示例
 
-注意：用例需放入 `test/LLT` 下，执行步鄹是 [编译](#编译)
+注意：用例需放入 `test/LLT` 下，执行步鄹是 ` python3 ci_test/main.py test`
 
 ####  MD5使用样例
 
