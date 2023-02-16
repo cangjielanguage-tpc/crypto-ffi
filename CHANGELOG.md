@@ -12,3 +12,5 @@
 - 新增 DH 算法
 - 新增 RSA 算法
 - 新增 ECC 算法
+#### V0.0.6
+- 新增 feature_api.md
