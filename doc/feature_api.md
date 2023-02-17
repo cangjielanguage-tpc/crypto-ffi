@@ -12,13 +12,13 @@ cryptocj 是一个安全的密码库，包括常用的密码算法、常用的�
 1. OHOS， Linux， windows平台下可解析和生成 YAML 数据，支持 YAML1.1和1.2中对锚点，标签，地图合并的支持
 
 约束：
-1. MD5输出16字节
-2. SHA1输出20字节
-3. SHA224输出28字节
-4. SHA256输出32字节
-5. SHA384输出48字节
-6. SHA512输出64字节
-7. HMAC提供MD5和SHA的摘要
+1. MD5 摘要长度为 16
+2. SHA1 摘要长度为 20
+3. SHA224 摘要长度为 28
+4. SHA256 摘要长度为 32
+5. SHA384 摘要长度为 48
+6. SHA512 摘要长度为 64
+7. HMAC 提供 MD5 和 SHA 的摘要
 
 性能：支持版本几何性能持平
 
@@ -62,7 +62,7 @@ public func md5Update(c: MD5CTX, data: String): Unit
 /*
  * 输出 MD5 加密结果数据
  * 
- * 参数 md - 加密后的数据，若转 string 该字符限制为 32 位
+ * 参数 md - 加密后的数据
  * 参数 c - 初始化 MD5CTX
  * 返回值 Unit
  */
@@ -72,7 +72,7 @@ public func md5Final(md: Array<UInt8>, c: MD5CTX): Unit
  * 总的加密算法，可直接使用
  * 
  * 参数 data - 需要加密的数据
- * 参数 md - 加密后的数据，最终结果需要调用 toHexString 转为字符输出，该字符限制为 32 位
+ * 参数 md - 加密后的数据
  * 返回值 Unit
  */
 public func md5(data: Array<UInt8>, md: Array<UInt8>): Unit
@@ -557,12 +557,12 @@ HMAC 摘要类型
 
 ```cangjie
 public enum AlgorithmType <: ToString{
-    | SHA1		
-    | SHA224		
-    | SHA256		
-    | SHA384		
-    | SHA512	
-    | MD5
+    | Sha1		
+    | Sha224		
+    | Sha256		
+    | Sha384		
+    | Sha512	
+    | Md5
 
     /*
      * 获取各类型摘要计算后值
@@ -636,7 +636,7 @@ from cryptocj import hmaccj.*
 from encoding import hex.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "test1280".toUtf8Array()
     var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
@@ -665,11 +665,11 @@ from encoding import hex.*
 from std import collection.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.MD5
+    var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "test1280".toUtf8Array()
     var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
     var resArr: ArrayList<String> = ArrayList<String>()
-    let arr: Array<AlgorithmType> = [AlgorithmType.SHA1, AlgorithmType.SHA224, AlgorithmType.SHA256, AlgorithmType.SHA384, AlgorithmType.SHA512, AlgorithmType.MD5]
+    let arr: Array<AlgorithmType> = [AlgorithmType.Sha1, AlgorithmType.Sha224, AlgorithmType.Sha256, AlgorithmType.Sha384, AlgorithmType.Sha512, AlgorithmType.Md5]
     for(i in 0..arr.size) {
        var res = hmacFunc(arr[i], key, data, arr[i].getBits()) 
        resArr.append(res)
@@ -690,7 +690,6 @@ func hmacFunc(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, l
     hmac.hmacFinal(md)
     return toHexString(md)
 }
-
 ```
 
 运行结果如下：
@@ -806,9 +805,10 @@ public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: R
  * 参数 out - 输出缓存区，一个块的长度 8
  * 参数 schedule - RC2 的密钥类
  * 参数 ivec - 初始化向量
+ * 参数 num - ivec 索引（ 0<= num < RC2_BLOCK）
  * 返回值 Unit
  */
-public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>): Unit
+public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32): Unit
 ```
 
 #### 2.1.3 示例
@@ -1346,7 +1346,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 
 可靠性： NA
 
-### 3.1 RC2BIGNUM
+### 3.1 BIGNUM
 
 大数一般指的是位数很多的数。计算机表示的数的大小是有限的，精度也是有限的，它不能支持大数运算。密码学中采用了很多大数计算，主要用于非对称算法。
 
@@ -1950,7 +1950,7 @@ main() {
 0
 ```
 
-## 4 提供RC2、 RC4 、AES对称加密算法
+## 4 提供 RSA、DSA、EC、DH 非对称加密算法
 
 前置条件：NA 
 
@@ -2074,6 +2074,18 @@ public class SINSTR {
      * 初始化 SINSTR
      */
     public init(s: Array<UInt8>, l: Int32)
+    /*
+     * 获取签名后值得长度
+     *
+     * 返回值 Int32
+     */
+    public func getSinLen(): Int32
+    /*
+     * 获取签名后值
+     *
+     * 返回值 Array<UInt8>
+     */
+    public func getArrayUtf8(): Array<UInt8>
 
 }
 ```
@@ -2120,10 +2132,9 @@ public func dsaGenerateKey(dsa: DSA): Unit
  * 参数 dgst - 签名数据
  * 参数 sig - 签名值缓存区
  * 参数 dsa - DSA
- * 返回值 Array<UInt8> - 签名后实际值，用于验证参数
- *        UInt32 - 签名后长度，用于验证参数
+ * 返回值 SINSTR - 签名后的值
  */
-public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: Array<UInt8>, dsa: DSA): (Array<UInt8>, UInt32)
+public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: SINCALLOC, dsa: DSA): SINSTR
 
 /*
  * DSA 验证
@@ -2131,12 +2142,11 @@ public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: Array<UInt8>, dsa
  * 参数 types - dsa验证类型，同签名类型一致
  * 参数 dgst - 签名数据
  * 参数 sigbuf - 签名后值（dsaSign 返回值）
- * 参数 siglen - 签名值长度（dsaSign 返回值）
  * 参数 dsa - DSA
  * 返回值 Int32 - 1 验证成功
  *             -  其他失败
  */
-public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: Array<UInt8>, siglen: Int32, dsa: DSA): Int32
+public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: SINSTR, dsa: DSA): Int32
 
 /*
  * 获取DSA密钥长度的字节数
@@ -2228,11 +2238,8 @@ public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isP
 
 代码如下：
 
-```cangjie
+```
 from cryptocj import dsacj.*
-from cryptocj import structcj.*
-from encoding import hex.*
-from std import collection.*
 from std import os.posix.*
 
 main() {  
@@ -2245,13 +2252,10 @@ main() {
     pemWriteDsaPara("${path}/dsaParams.pem", dsa, false)
     pemWriteDsaPri("${path}/dsaPri.pem", dsa, true)
     pemWriteDsaPub("${path}/dsaPub.pem", dsa, false)
-    var len = dsaSize(dsa)
-
-    var sign_string: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
-    var sig_len: UInt32 = 0
-    var (data, dataSize) = dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)
-    ret = dsaVerify(DsaTypeId.NID_sha1, input_string, data, Int32(dataSize), dsa)
-    dsaFree(dsa)
+    var sign_string: SINCALLOC = SINCALLOC(dsa)
+    var res: SINSTR = dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)
+    var sinArray: Array<UInt8> = res.getArrayUtf8()
+    ret = dsaVerify(DsaTypeId.NID_sha1, input_string, res, dsa)
     if(ret != 1) {
         return -1
     }
@@ -2259,10 +2263,9 @@ main() {
 }
 
 ```
-
 运行结果如下：
 
-```cangjie
+```
 0
 ```
 
@@ -2279,7 +2282,7 @@ DH算法是W.Diffie和M.Hellman提出的。此算法是最早的公钥算法。�
 密钥参数生成安全素数的生成器，通常选择 2 或 5.
 
 ```cangjie
-public enum AlgorithmType <: ToString{
+public enum DHGENERATOR <: ToString{ 
     | DH_GENERATOR_2		
     | DH_GENERATOR_3		
     | DH_GENERATOR_5		
@@ -2402,7 +2405,7 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit
  * 返回值 Int32 - 生成共享密钥长度，可用于测试生成共享密钥是否成功
  * 返回值 Array<UInt8> - 生成的共享密钥，可用于测试生成共享密钥是否成功
  */
-public func dhComputeKey(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>)
+public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>)
 
 /*
  * 计算共享密钥，用于数据交换。保留前导零字节。
@@ -2413,7 +2416,7 @@ public func dhComputeKey(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: DH): 
  * 返回值 Int32 - 生成共享密钥长度，可用于测试生成共享密钥是否成功
  * 返回值 Array<UInt8> - 生成的共享密钥，可用于测试生成共享密钥是否成功
  */
-public func dhComputePaddeKey(key: Array<UInt8>, pub_key: CPointer<BIGNUM>, dh: UInt64): (Int32, Array<UInt8>)
+public func dhComputePaddeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: UInt64): (Int32, Array<UInt8>)
 
 /*
  * 打印 DH 密钥参数。
@@ -2563,7 +2566,7 @@ main() {
 0
 ```
 
-### 4.3 RC2RSA
+### 4.3 RSA
 
 RSA算法是一个广泛使用的公钥算法。其密钥包括公钥和私钥。它能用于数字签名、身份认证以及密钥交换。RSA密钥长度一般使用1024位或者更高。
 
@@ -2681,9 +2684,9 @@ public func rsaSize(rsa: RSA): Int32
  * 
  * 参数 rsa - RSA
  * 参数 bits - 最小位数为 512，并且是 8 的倍数
- * 返回值 Unit
+ * 返回值 Int32
  */
-public func rsaGenerateKey(rsa: RSA, bits: Int32): Unit
+public func rsaGenerateKey(rsa: RSA, bits: Int32): Int32
 
 /*
  * 验证RSA密钥
@@ -3060,9 +3063,9 @@ public class SIN_MALLOC {
     /*
      * 获取签名值内存
      *
-     * 返回值 CString
+     * 返回值 Array<UInt8>
      */
-    public func getSinMalloc(): CString
+    public func getSinMalloc(): Array<UInt8>
 
 }
 ```
@@ -3307,67 +3310,59 @@ public func ecKeyNewByCurveName(nid: CurvesId): EC_KEY
 
 代码如下：
 
-```cangjie
+ec_pri.pem 私钥内容
+
+```
+-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIABuIWCDVlRlwTMWil2jjxAOgr3n0f7trsUQ5GDQ1EtwoAoGCCqBHM9V
+AYItoUQDQgAEjQY/9Vs0KoRoRWzFELo+W4ovlSh9xNGDkgM+5FvKmSGg5EsW/DxK
+KnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
+-----END EC PRIVATE KEY-----
+```
+ec_pub.pem 公钥内容
+
+```
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEjQY/9Vs0KoRoRWzFELo+W4ovlSh9
+xNGDkgM+5FvKmSGg5EsW/DxKKnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
+-----END PUBLIC KEY-----
+```
+
+```
 from cryptocj import eccj.*
 from encoding import hex.*
 from std import os.posix.*
 
 main() {  
     var path: String = getcwd() 
-    var key1 = ecKeyNew()
-    var key2 = ecKeyNew()
-    var pubkey1 = ecPoint()
-    var pubkey2 = ecPoint()
-    var group1 = ecGroup()
-    var group2 = ecGroup()
-    var ret: Int32 = 0
-    var nid: Int32 = 0
-    var size: Int32 = 0
-    var sig_len: Int32 = 0
-    var i: Int32 = 0
-    var crv_len: Int32 = 0
-
-    /* 根据选择的椭圆曲线生成密钥参数 group */
-    group1 = ecGroupNewByCurveName(CurvesId.NID_sm2)
-    group2 = ecGroupNewByCurveName(CurvesId.NID_sm2)
-    /* 设置密钥参数 */
-    ecKeySetGroup(key1, group1)
-    ecKeySetGroup(key2, group2)
-    /* 生成密钥 */
-    ecKeyGenerateKey(key1)
-    ecKeyGenerateKey(key2)
-    /* 检查密钥 */
-    ecKeyCheckKey(key1)
-    ecKeyCheckKey(key2)
-    /* 获取密钥大小 */
-    size = ecdsaSize(key1)
-
-    pemWriteEcPub("${path}/ec_pub.pem", key1)
-    pemWriteEcPri("${path}/ec_pri.pem", key1)
-    pemWriteEcPara("${path}/ec_para.pem", group1)
-
-    var sigbuf = SIN_MALLOC(size)
     var s: String = "e665c280cf27dacd1f1b6b053cb307f32ee32fd0"
-    var digest: Array<UInt8> = fromHexString(s).getOrThrow()
-    var sinret: SINSTR = ecdsaSign(digest, sigbuf, key1)
-    ret = ecdsaVerify(digest, sinret, key1)
-    /* 获取对方公钥，不能直接引用 */
-    pubkey2 = ecKeyGet0PublicKey(key2)
-    /* 生成一方的共享密钥 */
-    var (len1,sharekey1)= ecdhComputeKey(128, pubkey2, key1)
-    pubkey1 = ecKeyGet0PublicKey(key1)
-    var (len2,sharekey2)= ecdhComputeKey(128, pubkey1, key2)
-    if(len1 != len2 || sharekey1 != sharekey2) {
-        return -1
+    var dgst: Array<UInt8> = fromHexString(s).getOrThrow()
+    var keyPri: EC_KEY = ecKeyNew()
+    var ret: Int32 = 0
+    // 从文件读取私钥
+    keyPri = pemReadEcPri("${path}/ec_pri.pem")
+    // 获取ECC 密钥大小字节数
+    let buf_len = ecdsaSize(keyPri)
+    //分配内存，buffer用来保存签名后的数据
+    let sigbuf: SIN_MALLOC = SIN_MALLOC(buf_len)
+    //签名
+    let sin: SINSTR = ecdsaSign(dgst, sigbuf, keyPri)
+    // 从文件读取公钥
+    var keyPub: EC_KEY = ecKeyNew()
+    keyPub = pemReadEcPub("${path}/ec_pub.pem")
+    // 验签
+    ret = ecdsaVerify(dgst, sin, keyPub)
+    ecKeyFree(keyPri)
+    ecKeyFree(keyPub)
+    if(ret != 1) {
+       return -1
     }
     return 0 
 }
-
 ```
-
 运行结果如下：
 
-```cangjie
+```
 0
 ```
 

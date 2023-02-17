@@ -314,7 +314,7 @@ public class SIN_MALLOC {
     /**
      * Get signature value memory value
      *
-     * @return CString
+     * @return Array<UInt8>
      */
     public func getSinMalloc(): Array<UInt8> {
         this.str
