@@ -132,7 +132,7 @@ public class SINCALLOC {
      *
      * @return UInt64 
      */
-    public func getSinCalloc(): CString {
+    func getSinCalloc(): CString {
         this.str
     }
 
@@ -151,7 +151,7 @@ public class SINSTR {
         this.str = s
         this.len = l
     }
-    public func getSinStr(): CString {
+    func getSinStr(): CString {
         this.str
     }
     public func getSinLen(): Int32 {
