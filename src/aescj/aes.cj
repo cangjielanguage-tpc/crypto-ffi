@@ -200,18 +200,7 @@ public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
  * @since 0.33.3
  */
 public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
-    if(inside.size <= 0) {
-        throw CryptoException("The inside length is greater than 0.")
-    }
-    if(outside.size != inside.size) {
-        throw CryptoException("The outside length should be the same as the inside length.")
-    }
-    if(ivec.size != Int64(AES_BLOCK_SIZE)) {
-        throw CryptoException("The length of ivec must be ${AES_BLOCK_SIZE} bytes.")
-    }
-    if(enFlag != 1) {
-        throw CryptoException("Please set the encrypto key first.")
-    }
+    paramsConstraints(inside, outside, ivec)
     let cfb128Inside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
     let cfb128Outside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
     let cfb128Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
@@ -241,18 +230,7 @@ public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
  * @since 0.33.3
  */
 public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
-    if(inside.size <= 0) {
-        throw CryptoException("The inside length is greater than 0.")
-    }
-    if(outside.size != inside.size) {
-        throw CryptoException("The outside length should be the same as the inside length.")
-    }
-    if(ivec.size != Int64(AES_BLOCK_SIZE)) {
-        throw CryptoException("The length of ivec must be ${AES_BLOCK_SIZE} bytes.")
-    }
-    if(enFlag != 1) {
-        throw CryptoException("Please set the encrypto key first.")
-    }
+    paramsConstraints(inside, outside, ivec)
     let cfb1Inside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
     let cfb1Outside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
     let cfb1Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) } 
@@ -282,18 +260,7 @@ public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
  * @since 0.33.3
  */
 public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32): Unit {
-    if(inside.size <= 0) {
-        throw CryptoException("The inside length is greater than 0.")
-    }
-    if(outside.size != inside.size) {
-        throw CryptoException("The outside length should be the same as the inside length.")
-    }
-    if(ivec.size != Int64(AES_BLOCK_SIZE)) {
-        throw CryptoException("The length of ivec must be ${AES_BLOCK_SIZE} bytes.")
-    }
-    if(enFlag != 1) {
-        throw CryptoException("Please set the encrypto key first.")
-    }
+    paramsConstraints(inside, outside, ivec)
     let cfb8Inside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
     let cfb8Outside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
     let cfb8Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }   
@@ -322,18 +289,7 @@ public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
  * @since 0.33.3
  */
 public func aesOfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>): Unit {
-    if(inside.size <= 0) {
-        throw CryptoException("The inside length is greater than 0.")
-    }
-    if(outside.size != inside.size) {
-        throw CryptoException("The outside length should be the same as the inside length.")
-    }
-    if(ivec.size != Int64(AES_BLOCK_SIZE)) {
-        throw CryptoException("The length of ivec must be ${AES_BLOCK_SIZE} bytes.")
-    }
-    if(enFlag != 1) {
-        throw CryptoException("Please set the encrypto key first.")
-    }
+    paramsConstraints(inside, outside, ivec)
     let ofb128Inside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
     let ofb128Outside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
     let ofb128Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }   
@@ -507,5 +463,19 @@ func cjAesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8>, 
         releaseArrayRawData(p1) 
         releaseArrayRawData(p2)
         releaseArrayRawData(p3)
+    }
+}
+func paramsConstraints(inside: Array<UInt8>, outside: Array<UInt8>, ivec: Array<UInt8>): Unit {
+    if(inside.size <= 0) {
+        throw CryptoException("The inside length is greater than 0.")
+    }
+    if(outside.size != inside.size) {
+        throw CryptoException("The outside length should be the same as the inside length.")
+    }
+    if(ivec.size != Int64(AES_BLOCK_SIZE)) {
+        throw CryptoException("The length of ivec must be ${AES_BLOCK_SIZE} bytes.")
+    }
+    if(enFlag != 1) {
+        throw CryptoException("Please set the encrypto key first.")
     }
 }
