@@ -1,7 +1,15 @@
 IDIR =../include
 CC=gcc
-CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -O2
-LDFLAGS=-Wall -Wextra -Wfloat-equal -Wl,-z,relro,-z,now,-z,noexecstack -std=c11 -std=gnu11 -shared
+
+ifdef OS
+	CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -g -I../../include
+	LDFLAGS=-Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -shared -L../../lib -lcrypto
+else
+	ifeq ($(shell uname), Linux)
+      	CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -O2
+		LDFLAGS=-Wall -Wextra -Wfloat-equal -Wl,-z,relro,-z,now,-z,noexecstack -std=c11 -std=gnu11 -shared
+   endif
+endif	
 
 ODIR=out
 LDIR =../../lib

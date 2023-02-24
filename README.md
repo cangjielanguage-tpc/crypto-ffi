@@ -14,7 +14,7 @@
 
 cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签名验证。
 该库是对 openSSL 封装的仓颉加密算法 
-地址：https://github.com/openssl/openssl
+地址：https://github.com/openssl/openssl  
 
 **特性**：
 
@@ -39,6 +39,7 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 ```shell
 .
 ├── doc
+├── include
 ├── lib
 ├── openssl_c
 ├── src
@@ -71,6 +72,7 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 ```
 
 - `doc` 存放库的设计文档、使用文档、LLT 用例覆盖报告
+- `include` 是编译 C 的时候需要头文件依赖
 - `lib` 存放 `copenssl` 的 `crypto` 源码动态库，和 `openssl_c` 编译出来的动态库(编译方式见 [编译](#编译))
 - `openssl_c` 是存放封装 `openssl` 部分算法的 `c` 代码
 - `src` 是库源码目录
@@ -84,23 +86,29 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 ### 编译
 
-前提：使用 `openssl version` 查看环境下有无 `openssl`, 若无，可参考 `OpenHarmony openssl` 编译,地址：`https://gitee.com/openharmony/third_party_openssl`
+前提：使用 `openssl version` 查看环境下有无 `openssl`, 若无，可参考 https://github.com/openssl/openssl 官网的 `Build and Install`
 
-- 本项目编译方式
-   
+1.linux x86 编译
+
+参考官网 https://github.com/openssl/openssl 的 `1.1.1n` 版本编译生成文件 `libcrypto.so`，放入根目录的 `lib` 文件夹下,之后执行
+ 
     ```
-    ./build.sh
+    ./build_linux.sh
     ```
+
+2.windows x64 编译
+
+参考官网 https://github.com/openssl/openssl 的 `1.1.1n` 版本编译生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下,之后执行
+
+    ```
+    build_windows.bat
+    ```
+
 ### 功能示例
-
-注意：用例需放入 `test/LLT` 下，执行步鄹是 ` python3 ci_test/main.py test`
 
 ####  MD5使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import md5cj.*
 
 main() {    
@@ -126,9 +134,6 @@ main() {
 ####  RC2 使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import rc2cj.*
 from cryptocj import utils.*
 from encoding import hex.*
@@ -181,9 +186,6 @@ main() {
 ####  RC4 使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import rc4cj.*
 from encoding import base64.*
 from std import collection.*
@@ -233,9 +235,6 @@ func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ####  SHA(SHA1、SHA224、SHA256、SHA384、SHA512) 使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import sha1cj.*
 from encoding import hex.*
 
@@ -262,9 +261,6 @@ main() {
 ####  AES 使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import aescj.*
 from cryptocj import utils.*
 from encoding import hex.*
@@ -321,9 +317,6 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ####  HMAC 使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import hmaccj.*
 from encoding import hex.*
 
@@ -348,9 +341,6 @@ main() {
 #### DSA 使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import dsacj.*
 from std import os.posix.*
 
@@ -383,9 +373,6 @@ main() {
 #### DH 使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import dhcj.*
 from cryptocj import bignumcj.*
 from encoding import base64.*
@@ -441,9 +428,6 @@ main() {
 #### RSA 使用样例
 
 ```
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import rsacj.*
 from cryptocj import bignumcj.*
 from cryptocj import utils.*
@@ -509,11 +493,6 @@ xNGDkgM+5FvKmSGg5EsW/DxKKnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
 ```
 
 ```
-// DEPENDENCE: ec_pri.pem
-// DEPENDENCE: ec_pub.pem
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
 from cryptocj import eccj.*
 from encoding import hex.*
 from std import os.posix.*
@@ -550,7 +529,6 @@ main() {
 ```
 0
 ```
-
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
 
