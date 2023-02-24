@@ -36,10 +36,11 @@ public func bnClear(a: CPointer<BIGNUM>): Unit {
  *
  * @return Unit
  */
-public func bnFree(a: CPointer<BIGNUM>): Unit {    
+public func bnFree(a: CPointer<BIGNUM>): Unit {  
     var copy: CPointer<BIGNUM> = a
-    unsafe { BN_free(a) }
-    return copy = bnNew()
+    unsafe { BN_clear(copy) }
+    unsafe { BN_free(copy) }
+    return copy = bnNew()  
 }
 
 /**
@@ -436,8 +437,16 @@ public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32) {
  *
  * @return Unit
  */
-public func bnBin2bin(s: String, len: Int32, ret: CPointer<BIGNUM>): Unit {
-    unsafe { BN_bin2bn(CString(s), len, ret) }
+public func bnBin2bin(data: String, len: Int32, ret: CPointer<BIGNUM>): CPointer<BIGNUM> {
+    let datas: Array<UInt8> = data.toUtf8Array()
+    let cStr = CString(" " * (datas.size))
+    unsafe{
+        let chars = cStr.getChars()
+        for(i in 0..datas.size){
+            chars.write(i, datas[i])
+        }
+    }
+    unsafe { BN_bin2bn(cStr, len, ret) }
 }
 
 /**
