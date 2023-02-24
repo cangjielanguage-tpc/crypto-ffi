@@ -181,12 +181,14 @@ public class SINSTR {
     }
 }
 
+var isSetKey: Bool = false
 /*
  * Generate a DSA data structure
  *
  * @return DSA
  */
 public func dsaNew(): DSA {
+    isSetKey = false
     let dsa = unsafe { DSA_new_c()}
 
     // dsa = 0, malloc failed
@@ -194,7 +196,7 @@ public func dsaNew(): DSA {
         throw CryptoException("error: dsaNew malloc failed")
     }
 
-    return DSA(dsa)
+    return DSA(dsa) 
 }
 
 /*
@@ -217,6 +219,7 @@ public func dsaFree(dsa: DSA): Unit {
  * @return Unit
  */
 public func dsaGenerateParameters(dsa: DSA, bits: Int32): Unit {
+    isSetKey = true
     if(bits < 512 || bits > 1024 || (bits % 64 != 0)) {
         throw CryptoException("Bits are between 512 and 1024 and are multiples of 64.")
     }
@@ -316,6 +319,9 @@ public func dsaPrint(dsa: DSA): Int32 {
  * @return Unit
  */
 public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
+    if(!isSetKey) {
+        throw CryptoException("Please set the dsa key parameters first!")
+    }
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of DSA public key file!")
     }
@@ -339,6 +345,9 @@ public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
  * @return Unit
  */
 public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
+    if(!isSetKey) {
+        throw CryptoException("Please set the dsa key parameters first!")
+    }
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of DSA private key file!")
     }
@@ -362,6 +371,9 @@ public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
  * @return Unit
  */
 public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
+    if(!isSetKey) {
+        throw CryptoException("Please set the dsa key parameters first!")
+    }
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of DSA key parameter file!")
     }
