@@ -112,6 +112,7 @@ public enum DHGENERATOR {
         }
     }
 }
+var isSetKey: Bool = false
 
 /**
  * Generate DH data structure
@@ -155,6 +156,7 @@ public func dhSize(dh: DH): Int32 {
  * @return Unit
  */
 public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATOR): Unit {
+    isSetKey = true
     if(prime_len < DH_MIN_MODULUS_BITS || prime_len > OPENSSL_DH_MAX_MODULUS_BITS) {
         throw CryptoException("The prime_len Len is between 512 and 10000.")
     }
@@ -370,6 +372,9 @@ public func dhSetKey(dh: DH, pubKey: CPointer<BIGNUM>, privKey: CPointer<BIGNUM>
  * @return CPointer<BIGNUM>
  */
 public func pemWriteDHparams(params_fn: String, x: DH): Unit {
+    if(!isSetKey) {
+        throw CryptoException("Please set the dh key parameters first!")
+    }
     if(params_fn.size == 0) {
         throw CryptoException("Please set the file path.")
     }
