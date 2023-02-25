@@ -2,7 +2,7 @@ IDIR =../include
 CC=gcc
 
 ifdef OS
-	CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -g -I../../include
+	CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -O2 -I../../include
 	LDFLAGS=-Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -shared -L../../lib -lcrypto
 else
 	ifeq ($(shell uname), Linux)
