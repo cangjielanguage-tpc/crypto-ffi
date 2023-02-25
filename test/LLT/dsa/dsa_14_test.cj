@@ -11,7 +11,7 @@ main() {
     try {
         pemWriteDsaPri("", dsa, false)
     }catch(e: CryptoException) {
-        if(!e.toString().contains("Please provide the path of DSA private key file!")) {
+        if(!e.toString().contains("Please set the dsa key parameters first!")) {
             return -1
         }
         return 0

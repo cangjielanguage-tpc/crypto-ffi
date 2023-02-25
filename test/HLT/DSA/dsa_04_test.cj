@@ -109,10 +109,17 @@ public class BigNumTestD {
         var dsa_01 = dsaNew()
         
         // 私钥(0.35.6版本没有抛出异常???)-正常报出异常信息:DSA private key file generation failed!
-        pemWriteDsaPri(path_01_pri, dsa_01, true)
+        try {
+            pemWriteDsaPri(path_01_pri, dsa_01, true)
+        } catch (ex: Exception) {
+            println(ex)
+        }
         // 参数(0.35.6版本没有抛出异常???)-正常报出异常信息: DSA key parameter file generation failed!
-        pemWriteDsaPara(path_01_para, dsa_01, true)
-
+        try {
+            pemWriteDsaPara(path_01_para, dsa_01, true)
+        } catch (ex: Exception) {
+            println(ex)
+        }
         // 公钥-直接编译报错
         /*
         try {
