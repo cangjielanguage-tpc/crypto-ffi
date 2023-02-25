@@ -95,12 +95,26 @@ int ECDH_compute_key_c(char *out, size_t outlen, EC_POINT *pub_key, EC_KEY *ecKe
 
 void EC_KEY_free_c(EC_KEY *key)
 {
-    return EC_KEY_free(key);
+    if (key == NULL) {
+        return;
+    }
+    EC_KEY_free(key);
 }
 
 void EC_POINT_free_c(EC_POINT *point)
 {
-    return EC_POINT_free(point);
+    if (point == NULL) {
+        return;
+    }
+    EC_POINT_free(point);
+}
+
+void EC_GROUP_free_c(EC_GROUP *group)
+{
+    if (group == NULL) {
+        return;
+    }
+    EC_GROUP_free(group);
 }
 
 const EC_POINT *EC_KEY_get0_public_key_c(EC_KEY *key)

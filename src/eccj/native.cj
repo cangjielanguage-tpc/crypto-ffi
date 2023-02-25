@@ -23,6 +23,8 @@ foreign func ECDSA_verify_c(`type`: Int32, dgst: CPointer<UInt8>, sig: CPointer<
 foreign func EC_KEY_get0_public_key_c(key: UInt64): UInt64
 foreign func ECDH_compute_key_c(out: CPointer<UInt8>, outlen: Int32, pub_key: UInt64, ecdh: UInt64): Int32
 foreign func EC_KEY_free_c(key: UInt64): Unit
+foreign func EC_POINT_free_c(point: UInt64): Unit
+foreign func EC_GROUP_free_c(group: UInt64): Unit
 foreign func EC_KEY_get0_private_key_c(key: UInt64): CPointer<BIGNUM>
 foreign func ECParameters_print_c(key: UInt64): Int32
 foreign func EC_KEY_print_c(key: UInt64): Int32

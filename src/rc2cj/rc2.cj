@@ -141,8 +141,8 @@ public func rc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: R
 
 func cjRc2SetKey(key: RC2KEY, len: Int32, data: Array<UInt8>, bits: Int32): Unit {
     let datas: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-    unsafe { 
-        RC2_set_key(key.rc2ptr, len, datas.pointer, bits) 
+    unsafe {
+        RC2_set_key(key.rc2ptr, len, datas.pointer, bits)
         releaseArrayRawData(datas)
     }
 }
@@ -150,20 +150,20 @@ func cjRc2SetKey(key: RC2KEY, len: Int32, data: Array<UInt8>, bits: Int32): Unit
 func cjRc2EcbEncrypt(inside: Array<UInt8>, out: Array<UInt8>, key: RC2KEY, enc: Int32): Unit {
     let ecbInside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
     let ecbOut: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-    unsafe { 
+    unsafe {
         RC2_ecb_encrypt(ecbInside.pointer, ecbOut.pointer, key.rc2ptr, enc)
-        releaseArrayRawData(ecbInside) 
-        releaseArrayRawData(ecbOut) 
+        releaseArrayRawData(ecbInside)
+        releaseArrayRawData(ecbOut)
     }
 }
 
 func cjRc2CbcEncrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, ks: RC2KEY, iv: Array<UInt8>, enc: Int32): Unit {
     let cbcInside: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
     let cbcOut: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-    let cbcIv: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(iv) }  
-    unsafe { 
+    let cbcIv: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(iv) }
+    unsafe {
         RC2_cbc_encrypt(cbcInside.pointer, cbcOut.pointer, length, ks.rc2ptr, cbcIv.pointer, enc)
-        releaseArrayRawData(cbcInside) 
+        releaseArrayRawData(cbcInside)
         releaseArrayRawData(cbcOut)
         releaseArrayRawData(cbcIv)
     }
@@ -174,15 +174,18 @@ func cjRc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, s
     let cfb64Out: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
     let cfb64Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
     let ptr = unsafe { malloc(4) }
+    if (ptr.isNull()) {
+        throw CryptoException("Malloc failed.")
+    }
     let cfb64Num = unsafe {CPointer<Int32>(ptr)}
-    unsafe { 
+    unsafe {
         cfb64Num.write(num)
         RC2_cfb64_encrypt(cfb64Inside.pointer, cfb64Out.pointer, length, schedule.rc2ptr, cfb64Ivec.pointer, cfb64Num, enc)
-        free(cfb64Num) 
+        free(cfb64Num)
         releaseArrayRawData(cfb64Inside)
         releaseArrayRawData(cfb64Out)
         releaseArrayRawData(cfb64Ivec)
-    } 
+    }
 }
 
 func cjRc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, schedule: RC2KEY, ivec: Array<UInt8>, num: Int32): Unit {
@@ -190,13 +193,16 @@ func cjRc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, s
     let ofb64Out: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
     let ofb64Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
     let ptr = unsafe { malloc(4) }
+    if (ptr.isNull()) {
+        throw CryptoException("Malloc failed.")
+    }
     let ofb64Num = unsafe {CPointer<Int32>(ptr)}
-    unsafe { 
+    unsafe {
         ofb64Num.write(num)
         RC2_ofb64_encrypt(ofb64Inside.pointer, ofb64Out.pointer, length, schedule.rc2ptr, ofb64Ivec.pointer, ofb64Num)
-        free(ofb64Num) 
+        free(ofb64Num)
         releaseArrayRawData(ofb64Inside)
         releaseArrayRawData(ofb64Out)
         releaseArrayRawData(ofb64Ivec)
-    } 
+    }
 }

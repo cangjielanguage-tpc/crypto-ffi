@@ -29,7 +29,7 @@ public class SHA256CTX {
      */
     public init() {
         /*
-         * struct SHA256_CTX: 
+         * struct SHA256_CTX:
          * UInt32: 4 * 28 = 112
          * plus: 112
          */
@@ -37,6 +37,10 @@ public class SHA256CTX {
         var p = CPointer<SHA256_CTX>(ptr)
         this.ptr = p
         unsafe { SHA256_Init(p) }
+    }
+
+    ~init() {
+        unsafe { free(ptr) }
     }
 }
 
@@ -92,14 +96,14 @@ public func sha256(data: Array<UInt8>, md: Array<UInt8>): Unit {
     }
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { 
-        SHA256(p1.pointer, Int32(data.size), p2.pointer) 
+    unsafe {
+        SHA256(p1.pointer, Int32(data.size), p2.pointer)
         releaseArrayRawData(p1)
         releaseArrayRawData(p2)
     }
 }
 
-func cjSha256Update(c: SHA256CTX, data: Array<UInt8>, len: Int32): Unit {    
+func cjSha256Update(c: SHA256CTX, data: Array<UInt8>, len: Int32): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let ret = unsafe { SHA256_Update(c.ptr, p.pointer, len) }
     if(ret != 1) {

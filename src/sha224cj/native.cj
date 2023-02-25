@@ -37,7 +37,7 @@ public struct SHA256_CTX {
     var sha224_data_14: UInt32 = 0
     var sha224_data_15: UInt32 = 0
     var num: UInt32 = 0
-    var md_len: UInt32 = 0 
+    var md_len: UInt32 = 0
 }
 
 foreign func SHA224_Init(c: CPointer<SHA256_CTX>): Int32
@@ -50,3 +50,4 @@ foreign func SHA224(d: CPointer<UInt8>, n: Int32, md: CPointer<UInt8>): CPointer
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
+foreign func free(p: CPointer<SHA256_CTX>): Unit

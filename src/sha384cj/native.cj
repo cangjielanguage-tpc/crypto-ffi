@@ -176,3 +176,5 @@ foreign func SHA384_Final(md: CPointer<UInt8>, c: CPointer<SHA512_CTX>): Int32
 foreign func SHA384(d: CPointer<UInt8>, n: Int32, md: CPointer<UInt8>): CPointer<UInt8>
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
+
+foreign func free(p: CPointer<SHA512_CTX>): Unit

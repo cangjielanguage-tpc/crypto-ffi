@@ -18,98 +18,98 @@ from cryptocj import bignumcj.*
  */
 public enum CurvesId {
     | NID_secp112r1
-    | NID_secp112r2 
-    | NID_secp128r1 
-    | NID_secp128r2 
-    | NID_secp160k1 
-    | NID_secp160r1 
-    | NID_secp160r2 
-    | NID_secp192k1 
-    | NID_secp224k1 
-    | NID_secp224r1 
-    | NID_secp256k1 
-    | NID_secp384r1 
-    | NID_secp521r1 
+    | NID_secp112r2
+    | NID_secp128r1
+    | NID_secp128r2
+    | NID_secp160k1
+    | NID_secp160r1
+    | NID_secp160r2
+    | NID_secp192k1
+    | NID_secp224k1
+    | NID_secp224r1
+    | NID_secp256k1
+    | NID_secp384r1
+    | NID_secp521r1
     /* X9.62 curves */
-    | NID_X9_62_prime192v1 
-    | NID_X9_62_prime192v2 
-    | NID_X9_62_prime192v3 
-    | NID_X9_62_prime239v1 
-    | NID_X9_62_prime239v2 
-    | NID_X9_62_prime239v3 
-    | NID_X9_62_prime256v1 
+    | NID_X9_62_prime192v1
+    | NID_X9_62_prime192v2
+    | NID_X9_62_prime192v3
+    | NID_X9_62_prime239v1
+    | NID_X9_62_prime239v2
+    | NID_X9_62_prime239v3
+    | NID_X9_62_prime256v1
     /* characteristic two field curves */
     /* NIST/SECG curves */
-    | NID_sect113r1 
-    | NID_sect113r2 
-    | NID_sect131r1 
-    | NID_sect131r2 
-    | NID_sect163k1 
-    | NID_sect163r1 
-    | NID_sect163r2 
-    | NID_sect193r1 
-    | NID_sect193r2 
-    | NID_sect233k1 
-    | NID_sect233r1 
-    | NID_sect239k1 
-    | NID_sect283k1 
-    | NID_sect283r1 
-    | NID_sect409k1 
-    | NID_sect409r1 
-    | NID_sect571k1 
-    | NID_sect571r1 
+    | NID_sect113r1
+    | NID_sect113r2
+    | NID_sect131r1
+    | NID_sect131r2
+    | NID_sect163k1
+    | NID_sect163r1
+    | NID_sect163r2
+    | NID_sect193r1
+    | NID_sect193r2
+    | NID_sect233k1
+    | NID_sect233r1
+    | NID_sect239k1
+    | NID_sect283k1
+    | NID_sect283r1
+    | NID_sect409k1
+    | NID_sect409r1
+    | NID_sect571k1
+    | NID_sect571r1
     /* X9.62 curves */
-    | NID_X9_62_c2pnb163v1 
-    | NID_X9_62_c2pnb163v2 
-    | NID_X9_62_c2pnb163v3 
-    | NID_X9_62_c2pnb176v1 
-    | NID_X9_62_c2tnb191v1 
-    | NID_X9_62_c2tnb191v2 
-    | NID_X9_62_c2tnb191v3 
-    | NID_X9_62_c2pnb208w1 
-    | NID_X9_62_c2tnb239v1 
-    | NID_X9_62_c2tnb239v2 
-    | NID_X9_62_c2tnb239v3 
-    | NID_X9_62_c2pnb272w1 
-    | NID_X9_62_c2pnb304w1 
-    | NID_X9_62_c2tnb359v1 
-    | NID_X9_62_c2pnb368w1 
-    | NID_X9_62_c2tnb431r1 
+    | NID_X9_62_c2pnb163v1
+    | NID_X9_62_c2pnb163v2
+    | NID_X9_62_c2pnb163v3
+    | NID_X9_62_c2pnb176v1
+    | NID_X9_62_c2tnb191v1
+    | NID_X9_62_c2tnb191v2
+    | NID_X9_62_c2tnb191v3
+    | NID_X9_62_c2pnb208w1
+    | NID_X9_62_c2tnb239v1
+    | NID_X9_62_c2tnb239v2
+    | NID_X9_62_c2tnb239v3
+    | NID_X9_62_c2pnb272w1
+    | NID_X9_62_c2pnb304w1
+    | NID_X9_62_c2tnb359v1
+    | NID_X9_62_c2pnb368w1
+    | NID_X9_62_c2tnb431r1
     /*
      * the WAP/WTLS curves [unlike SECG, spec has its own OIDs for curves
      * from X9.62]
      */
-    | NID_wap_wsg_idm_ecid_wtls1 
-    | NID_wap_wsg_idm_ecid_wtls3 
-    | NID_wap_wsg_idm_ecid_wtls4 
-    | NID_wap_wsg_idm_ecid_wtls5 
-    | NID_wap_wsg_idm_ecid_wtls6 
-    | NID_wap_wsg_idm_ecid_wtls7 
-    | NID_wap_wsg_idm_ecid_wtls8 
-    | NID_wap_wsg_idm_ecid_wtls9 
-    | NID_wap_wsg_idm_ecid_wtls10 
-    | NID_wap_wsg_idm_ecid_wtls11 
-    | NID_wap_wsg_idm_ecid_wtls12 
+    | NID_wap_wsg_idm_ecid_wtls1
+    | NID_wap_wsg_idm_ecid_wtls3
+    | NID_wap_wsg_idm_ecid_wtls4
+    | NID_wap_wsg_idm_ecid_wtls5
+    | NID_wap_wsg_idm_ecid_wtls6
+    | NID_wap_wsg_idm_ecid_wtls7
+    | NID_wap_wsg_idm_ecid_wtls8
+    | NID_wap_wsg_idm_ecid_wtls9
+    | NID_wap_wsg_idm_ecid_wtls10
+    | NID_wap_wsg_idm_ecid_wtls11
+    | NID_wap_wsg_idm_ecid_wtls12
     /* IPSec curves */
-    | NID_ipsec3 
-    | NID_ipsec4 
+    | NID_ipsec3
+    | NID_ipsec4
     /* brainpool curves */
-    | NID_brainpoolP160r1 
-    | NID_brainpoolP160t1 
-    | NID_brainpoolP192r1 
-    | NID_brainpoolP192t1 
-    | NID_brainpoolP224r1 
-    | NID_brainpoolP224t1 
-    | NID_brainpoolP256r1 
-    | NID_brainpoolP256t1 
-    | NID_brainpoolP320r1 
-    | NID_brainpoolP320t1 
-    | NID_brainpoolP384r1 
-    | NID_brainpoolP384t1 
-    | NID_brainpoolP512r1 
-    | NID_brainpoolP512t1 
+    | NID_brainpoolP160r1
+    | NID_brainpoolP160t1
+    | NID_brainpoolP192r1
+    | NID_brainpoolP192t1
+    | NID_brainpoolP224r1
+    | NID_brainpoolP224t1
+    | NID_brainpoolP256r1
+    | NID_brainpoolP256t1
+    | NID_brainpoolP320r1
+    | NID_brainpoolP320t1
+    | NID_brainpoolP384r1
+    | NID_brainpoolP384t1
+    | NID_brainpoolP512r1
+    | NID_brainpoolP512t1
     /* SM2 curve */
-    | NID_sm2 
+    | NID_sm2
 
     /*
      * Get elliptic curve id
@@ -165,7 +165,7 @@ public enum CurvesId {
             case NID_X9_62_c2tnb191v3 => 690
             case NID_X9_62_c2pnb208w1 => 693
             case NID_X9_62_c2tnb239v1 => 694
-            case NID_X9_62_c2tnb239v2 => 695 
+            case NID_X9_62_c2tnb239v2 => 695
             case NID_X9_62_c2tnb239v3 => 696
             case NID_X9_62_c2pnb272w1 => 699
             case NID_X9_62_c2pnb304w1 => 700
@@ -222,7 +222,7 @@ public class EC_KEY {
     }
 
     /**
-     * Get ECC key value
+     * Get EC key value
      *
      * @return UInt64
      */
@@ -231,12 +231,17 @@ public class EC_KEY {
     }
 
     /*
-     * Release ECC key value
+     * free EC key value
      *
-     * @return UInt64
+     * @return Unit
      */
     public func free(): Unit {
+        unsafe { EC_KEY_free_c(this.getEcKey()) }
         this.ecKey = 0
+    }
+
+    ~init() {
+        unsafe { EC_KEY_free_c(ecKey) }
     }
 }
 
@@ -246,7 +251,7 @@ public class EC_KEY {
  * @since 0.34.3
  */
 public class EC_POINT {
-    let ecPoint: UInt64
+    var ecPoint: UInt64
 
     /**
      * initialization EC_POINT
@@ -265,6 +270,20 @@ public class EC_POINT {
     public func getEcPoint(): UInt64 {
         return this.ecPoint
     }
+
+    /*
+     * free EC point value
+     *
+     * @return Unit
+     */
+    public func free(): Unit {
+        unsafe { EC_POINT_free_c(this.getEcPoint()) }
+        this.ecPoint = 0
+    }
+
+    ~init() {
+        unsafe { EC_POINT_free_c(ecPoint) }
+    }
 }
 
 /**
@@ -273,7 +292,7 @@ public class EC_POINT {
  * @since 0.34.3
  */
 public class EC_GROUP {
-    let ecGroup: UInt64
+    var ecGroup: UInt64
 
     /**
      * initialization EC_GROUP
@@ -291,6 +310,20 @@ public class EC_GROUP {
      */
     public func getEcGroup(): UInt64 {
         return this.ecGroup
+    }
+
+    /*
+     * free group value
+     *
+     * @return Unit
+     */
+    func free(): Unit {
+        unsafe { EC_GROUP_free_c(this.getEcGroup()) }
+        this.ecGroup = 0
+    }
+
+    ~init() {
+        unsafe { EC_GROUP_free_c(ecGroup) }
     }
 }
 
@@ -310,7 +343,7 @@ public class SIN_MALLOC {
     public init(size: Int32) {
         this.str = Array<UInt8>(Int64(size), item: 0)
     }
-    
+
     /**
      * Get signature value memory value
      *
@@ -367,8 +400,14 @@ public class SINSTR {
  * @return EC_KEY
  */
 public func ecKeyNew(): EC_KEY {
-    let ret = unsafe { EC_KEY_new_c() }
-    return EC_KEY(ret)
+    let key = unsafe { EC_KEY_new_c() }
+
+    // key = 0, malloc failed
+    if (key == 0) {
+        throw CryptoException("Error: ec_key new malloc failed")
+    }
+
+    return EC_KEY(key)
 }
 
 /**
@@ -377,8 +416,15 @@ public func ecKeyNew(): EC_KEY {
  * @return EC_POINT
  */
 public func ecPoint(group: EC_GROUP): EC_POINT {
-    let ret = unsafe { EC_POINT_new_c(group.getEcGroup()) }
-    return EC_POINT(ret)
+    let point = unsafe { EC_POINT_new_c(group.getEcGroup()) }
+
+    // point = 0, malloc failed
+    if (point == 0) {
+        group.free()
+        throw CryptoException("Error: ec_point new malloc failed")
+    }
+
+    return EC_POINT(point)
 }
 
 /**
@@ -387,8 +433,14 @@ public func ecPoint(group: EC_GROUP): EC_POINT {
  * @return EC_GROUP
  */
 public func ecGroup(): EC_GROUP {
-    let ret = unsafe { EC_GROUP_new_c() }
-    return EC_GROUP(ret)
+    let group = unsafe { EC_GROUP_new_c() }
+
+    // group = 0, malloc failed
+    if (group == 0) {
+        throw CryptoException("Error: ec_group new malloc failed")
+    }
+
+    return EC_GROUP(group)
 }
 
 /**
@@ -442,7 +494,7 @@ public func ecKeyGenerateKey(key: EC_KEY): Unit {
     if(ret != 1) {
         throw CryptoException("Failed to generate ECC public and private keys according to key parameters.")
     }
-}   
+}
 
 /**
  * Verifies that a private and/or public key is valid.
@@ -467,6 +519,10 @@ public func ecKeyCheckKey(key: EC_KEY): Unit {
  */
 public func ecdsaSize(eckey: EC_KEY): Int32 {
     let ret = unsafe { ECDSA_size_c(eckey.getEcKey()) }
+    if (ret <= 0) {
+        eckey.free()
+        throw CryptoException("Invalid key size.")
+    }
     return ret
 }
 
@@ -483,7 +539,7 @@ public func ecdsaSign(dgst: Array<UInt8>, sig: SIN_MALLOC, eckey: EC_KEY): SINST
     if(dgst.size <= 0) {
         throw CryptoException("The dgst cannot be empty!")
     }
-    let (ret, sinStr, siglen) = ecdsaSignC(0, dgst, sig.getSinMalloc(), 0, eckey.getEcKey()) 
+    let (ret, sinStr, siglen) = ecdsaSignC(0, dgst, sig.getSinMalloc(), 0, eckey.getEcKey())
     if(ret != 1) {
         throw CryptoException("Sign error!")
     }
@@ -503,7 +559,7 @@ public func ecdsaVerify(dgst: Array<UInt8>, sig: SINSTR, eckey: EC_KEY): Int32 {
     if(dgst.size <= 0) {
         throw CryptoException(" The dgst cannot be empty!")
     }
-    let ret = ecdsaVerifyC(0, dgst, sig.getSinStr(), sig.getSinLen(), eckey.getEcKey()) 
+    let ret = ecdsaVerifyC(0, dgst, sig.getSinStr(), sig.getSinLen(), eckey.getEcKey())
     if(ret != 1) {
         throw CryptoException("Verify error!")
     }
@@ -544,9 +600,9 @@ public func ecKeyGet0PrivateKey(key: EC_KEY): CPointer<BIGNUM> {
  * @return Int32 - Shared key length
  *         Array<UInt8> - Shared key
  */
-public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, ecdh: EC_KEY): (Int32, Array<UInt8>) {
+public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, eckey: EC_KEY): (Int32, Array<UInt8>) {
     let out: Array<UInt8> = Array<UInt8>(Int64(outlen), item: 0)
-    let (len, arr) = unsafe { ecdhComputeKeyC(out, outlen, pub_key.getEcPoint(), ecdh.getEcKey()) }
+    let (len, arr) = unsafe { ecdhComputeKeyC(out, outlen, pub_key.getEcPoint(), eckey.getEcKey()) }
     if(len == 0) {
        throw CryptoException("Failed to generate shared key")
     }
@@ -561,8 +617,7 @@ public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, ecdh: EC_KEY): (Int
  * @return Unit
  */
 public func ecKeyFree(key: EC_KEY): Unit {
-    unsafe { EC_KEY_free_c(key.getEcKey()) }
-    key.free()
+        key.free()
 }
 
 /**
@@ -735,8 +790,8 @@ public func ecKeyNewByCurveName(nid: CurvesId): EC_KEY {
 }
 
 func ecdsaSignC(types: Int32, dgst: Array<UInt8>, sig: Array<UInt8>, siglen: UInt32, eckey: UInt64):  (Int32, Array<UInt8>, UInt32) {
-    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }   
-    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sig) }   
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
+    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sig) }
     let ptr = unsafe { malloc(4) }
     let p2 = unsafe {CPointer<UInt32>(ptr)}
     unsafe { p2.write(UInt32(siglen))}
@@ -744,10 +799,10 @@ func ecdsaSignC(types: Int32, dgst: Array<UInt8>, sig: Array<UInt8>, siglen: UIn
     var len = unsafe {p2.read()}
     var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
     for(i in 0..Int64(len)) {
-        let item = unsafe { p3.pointer.read(i) } 
+        let item = unsafe { p3.pointer.read(i) }
         res.append(item)
     }
-    unsafe { 
+    unsafe {
         releaseArrayRawData(p1)
         releaseArrayRawData(p3)
     }
@@ -758,19 +813,19 @@ func ecdsaVerifyC(types: Int32, dgst: Array<UInt8>, sig: Array<UInt8>, siglen: I
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sig) }
     var ret = unsafe { ECDSA_verify_c(types, p1.pointer, p2.pointer, siglen, eckey) }
-    unsafe { 
-        releaseArrayRawData(p1) 
-        releaseArrayRawData(p2) 
+    unsafe {
+        releaseArrayRawData(p1)
+        releaseArrayRawData(p2)
     }
     return ret
 }
 
 func ecdhComputeKeyC(out: Array<UInt8>, outlen: Int32, pub_key: UInt64, ecdh: UInt64): (Int32, Array<UInt8>) {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) } 
+    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
     var ret = unsafe { ECDH_compute_key_c(p.pointer, outlen, pub_key, ecdh) }
     let len: Int64 = Int64(ret)
     var shareKey: Array<UInt8> = p.array.slice(0, len)
-    unsafe { 
+    unsafe {
         releaseArrayRawData(p)
     }
     return (ret, shareKey)

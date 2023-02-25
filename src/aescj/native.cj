@@ -121,13 +121,17 @@ public class AESKEY {
      */
     public init() {
         /*
-         * struct AES_KEY: 
+         * struct AES_KEY:
          * UInt32: 4 * 60 = 240
-         * Int32: 4 
+         * Int32: 4
          * plus: 244
          */
         var point = unsafe { malloc(244) }
-        var p = CPointer<AES_KEY>(point) 
+        var p = CPointer<AES_KEY>(point)
         this.ptr = p
+    }
+
+    ~init() {
+        unsafe { free(CPointer<Int32>(ptr)) }
     }
 }

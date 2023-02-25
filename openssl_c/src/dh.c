@@ -15,7 +15,10 @@ DH *DH_new_c(void)
 
 void DH_free_c(DH *r)
 {
-    return DH_free(r);
+    if (r == NULL) {
+        return;
+    }
+    DH_free(r);
 }
 
 int DH_size_c(const DH *dh)

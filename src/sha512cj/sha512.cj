@@ -33,6 +33,10 @@ public class SHA512CTX {
         this.ptr = p
         unsafe { SHA512_Init(p) }
     }
+
+    ~init() {
+        unsafe { free(ptr) }
+    }
 }
 
 /**
@@ -71,7 +75,7 @@ public func sha512Final(md: Array<UInt8>, c: SHA512CTX): Unit {
 /**
  * sha512
  *
- * @param data - input data 
+ * @param data - input data
  * @param n -  input data length
  * @param md - output data
  *
@@ -87,8 +91,8 @@ public func sha512(data: Array<UInt8>, md: Array<UInt8>): Unit {
     }
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { 
-        SHA512(p1.pointer,  Int32(data.size), p2.pointer) 
+    unsafe {
+        SHA512(p1.pointer,  Int32(data.size), p2.pointer)
         releaseArrayRawData(p1)
         releaseArrayRawData(p2)
     }
@@ -96,7 +100,7 @@ public func sha512(data: Array<UInt8>, md: Array<UInt8>): Unit {
 }
 
 
-func cjSha512Update(c: SHA512CTX, data: Array<UInt8>, len: Int32): Unit {    
+func cjSha512Update(c: SHA512CTX, data: Array<UInt8>, len: Int32): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let ret = unsafe { SHA512_Update(c.ptr, p.pointer, len) }
     if(ret != 1) {
