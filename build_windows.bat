@@ -7,8 +7,4 @@ make clean
 make 
 
 cd ../../
-cd lib
-ren libmycrypto.so libmycrypto.dll
-cd ..
 cpm build -V
-pause

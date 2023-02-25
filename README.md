@@ -86,11 +86,11 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 ### 编译
 
-前提：使用 `openssl version` 查看环境下有无 `openssl`, 若无，可参考 https://github.com/openssl/openssl 官网的 `Build and Install`
+前提：使用 `openssl version` 查看环境下有无 `openssl`, 版本为 `OpenSSL 1.1.1t`,若无，可参考 https://github.com/openssl/openssl 官网的 `Build and Install`
 
 1.linux x86 编译
 
-参考官网 https://github.com/openssl/openssl 的 `1.1.1n` 版本编译生成文件 `libcrypto.so`，放入根目录的 `lib` 文件夹下,之后执行
+参考官网 https://github.com/openssl/openssl 的 `1.1.1t` 版本编译生成文件 `libcrypto.so`，放入根目录的 `lib` 文件夹下,之后执行
  
     ```
     ./build_linux.sh
@@ -98,7 +98,7 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 2.windows x64 编译
 
-参考官网 https://github.com/openssl/openssl 的 `1.1.1n` 版本编译生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下,之后执行
+参考官网 https://github.com/openssl/openssl 的 `1.1.1t` 版本编译生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下,之后执行
 
     ```
     build_windows.bat
