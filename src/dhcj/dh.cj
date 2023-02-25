@@ -203,6 +203,9 @@ public func dhGenerateKey(dh: DH): Unit {
  * @return Unit
  */
 public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
+    if(pub_key.isNull()) {
+        throw CryptoException("Pub key too small.")
+    }
     let ret = unsafe { DH_check_pub_key_c(dh.getDh(), pub_key, 0) }
     if(ret != 1) {
         throw CryptoException("Pub key too small or large.")
