@@ -16,11 +16,11 @@ from cryptocj import utils.*
  * @since 0.34.3
  */
 public enum AlgorithmType <: ToString{
-    | Sha1		
-    | Sha224		
-    | Sha256		
-    | Sha384		
-    | Sha512	
+    | Sha1
+    | Sha224
+    | Sha256
+    | Sha384
+    | Sha512
     | Md5
 
     public func toString(): String {
@@ -32,7 +32,7 @@ public enum AlgorithmType <: ToString{
             case Sha512 => "Sha512"
             case Md5 => "Md5"
         }
-    } 
+    }
     public func getBits(): Int32 {
         match (this) {
             case Sha1 => 20
@@ -42,7 +42,7 @@ public enum AlgorithmType <: ToString{
             case Sha512 => 64
             case Md5 => 16
         }
-    }	
+    }
 
 }
 
@@ -59,16 +59,21 @@ public class HMACCJ {
      * Initialize HMACCJ
      */
     public init() {
-        this.ctxPtr = unsafe { HMAC_CTX_new_c() }
+        var ctxPtr = unsafe { HMAC_CTX_new_c() }
+        // ctxPtr = 0, malloc failed
+        if (ctxPtr == 0) {
+            throw CryptoException("error: hmac malloc failed")
+        }
+        this.ctxPtr = ctxPtr
     }
 
     /*
      * Hmac digest calculation initialization
-     * 
+     *
      * @params key - secret key
      * @params algorithm - Summary Type
      *
-     * @return Unit 
+     * @return Unit
      */
     public func hmacInit(key: Array<UInt8>, algorithm: AlgorithmType): Unit {
         if(key.size <= 0) {
@@ -80,10 +85,10 @@ public class HMACCJ {
 
     /*
      * Perform summary calculation. This function can be run multiple times to summarize multiple data.
-     * 
+     *
      * @params data - Data requiring HMAC operation
      *
-     * @return Unit 
+     * @return Unit
      */
     public func hmacUpdate(data: Array<UInt8>): Unit {
         if(data.size <= 0) {
@@ -94,10 +99,10 @@ public class HMACCJ {
 
     /*
      * Perform summary calculation and use it together with hmacInit and hmacUpdate.
-     * 
+     *
      * @params md - Store HMAC values
      *
-     * @return Unit 
+     * @return Unit
      */
     public func hmacFinal(md: Array<UInt8>): Unit {
         if(md.size != Int64(this.algorithmPtr.getBits())) {
@@ -110,7 +115,7 @@ public class HMACCJ {
 
 /*
  * Total digest algorithm
- * 
+ *
  * @params algorithm - Summary Type
  * @params key - secret key
  * @params data - Data requiring HMAC operation

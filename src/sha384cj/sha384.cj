@@ -29,7 +29,7 @@ public class SHA384CTX {
      */
     public init() {
         /*
-         * struct SHA256_CTX: 
+         * struct SHA256_CTX:
          * UInt64: 8 * 26 = 112
          * UInt8: 1 * 128 = 128
          * UInt32: 4 * 2 = 8
@@ -39,6 +39,10 @@ public class SHA384CTX {
         var p = CPointer<SHA512_CTX>(ptr)
         this.ptr = p
         unsafe { SHA384_Init(p) }
+    }
+
+    ~init() {
+        unsafe { free(ptr) }
     }
 }
 
@@ -78,7 +82,7 @@ public func sha384Final(md: Array<UInt8>, c: SHA384CTX): Unit {
 /**
  * sha384
  *
- * @param data - input data 
+ * @param data - input data
  * @param n - input data len
  * @param md - output data
  *
@@ -94,14 +98,14 @@ public func sha384(data: Array<UInt8>, md: Array<UInt8>): Unit {
     }
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { 
-        SHA384(p1.pointer, Int32(data.size), p2.pointer) 
+    unsafe {
+        SHA384(p1.pointer, Int32(data.size), p2.pointer)
         releaseArrayRawData(p1)
         releaseArrayRawData(p2)
     }
 }
 
-func cjSha384Update(c: SHA384CTX, data: Array<UInt8>, len: Int32): Unit {    
+func cjSha384Update(c: SHA384CTX, data: Array<UInt8>, len: Int32): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let ret = unsafe { SHA384_Update(c.ptr, p.pointer, len) }
     if(ret != 1) {

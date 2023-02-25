@@ -31,6 +31,8 @@ int ECDH_compute_key_c(char *out, size_t outlen,
                        EC_KEY *ecKey);
 
 void EC_KEY_free_c(EC_KEY *key);
+void EC_POINT_free_c(EC_POINT *point);
+void EC_GROUP_free_c(EC_GROUP *group);
 const BIGNUM *EC_KEY_get0_private_key_c(EC_KEY *key);
 int ECParameters_print_c(EC_KEY *key);
 int EC_KEY_print_c(EC_KEY *key);

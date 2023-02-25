@@ -29,7 +29,10 @@ int DSA_verify_c(int type, const unsigned char *dgst, int dgst_len,
 
 void DSA_free_c(DSA *r)
 {
-    return DSA_free(r);
+    if (r == NULL) {
+        return;
+    }
+    DSA_free(r);
 }
 
 DSA *DSA_new_c(void)

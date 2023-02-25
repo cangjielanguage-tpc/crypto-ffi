@@ -19,4 +19,4 @@ foreign func SHA512(d: CPointer<UInt8>, n: Int32, md: CPointer<UInt8>): CPointer
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-
+foreign func free(p: CPointer<SHA512_CTX>): Unit

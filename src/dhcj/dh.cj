@@ -20,7 +20,7 @@ let DH_MIN_MODULUS_BITS: Int32 = 512
  * @since 0.34.3
  */
 public class DH {
-    let dh: UInt64
+    var dh: UInt64
 
     /**
      * Structure Initialization
@@ -32,7 +32,7 @@ public class DH {
     /**
      * Structure Initialization
      *
-     * @params d 
+     * @params d
      */
     public init(d: UInt64) {
         this.dh = d
@@ -41,10 +41,24 @@ public class DH {
     /**
      * Get DH value
      *
-     * @return UInt64 
+     * @return UInt64
      */
     public func getDh(): UInt64 {
         return this.dh
+    }
+
+    /*
+     * free DH value
+     *
+     * @return Unit
+     */
+    func free(): Unit {
+        unsafe { DH_free_c(this.dh) }
+        this.dh = 0
+    }
+
+    ~init() {
+        unsafe { DH_free_c(dh) }
     }
 }
 
@@ -67,7 +81,7 @@ public class SHAREMALLOC {
     /*
      * Get SHAREMALLOC value
      *
-     * @return UInt64 
+     * @return UInt64
      */
     public func getShareMalloc(): Array<UInt8> {
         this.str
@@ -102,28 +116,39 @@ public enum DHGENERATOR {
 /**
  * Generate DH data structure
  *
- * @return DH 
+ * @return DH
  */
 public func dhNew(): DH {
     let dh =  unsafe { DH_new_c() }
+
+    // dh = 0, malloc failed
+    if (dh == 0) {
+        throw CryptoException("error: dh malloc failed.")
+    }
+
     return DH(dh)
 }
 
 /**
  * Gets the number of bytes of DH key length.
  *
- * @params dh 
+ * @params dh
  *
  * @return Int32 - Number of bytes
  */
 public func dhSize(dh: DH): Int32 {
-    return unsafe { DH_size_c(dh.getDh()) }
+    let size = unsafe { DH_size_c(dh.getDh()) }
+    if (size <= 0) {
+        throw CryptoException("error: dh size is invalid.")
+    }
+
+    return size
 }
 
 /**
  * Generate DH key params.
  *
- * @params dh 
+ * @params dh
  * @params prime_len - Length of generated safe prime
  * @params generator - generator
  *
@@ -133,7 +158,7 @@ public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATO
     if(prime_len < DH_MIN_MODULUS_BITS || prime_len > OPENSSL_DH_MAX_MODULUS_BITS) {
         throw CryptoException("The prime_len Len is between 512 and 10000.")
     }
-    let ret = unsafe { DH_generate_parameters_ex_c(dh.getDh(), prime_len, generator.getNum()) } 
+    let ret = unsafe { DH_generate_parameters_ex_c(dh.getDh(), prime_len, generator.getNum()) }
     if(ret != 1) {
         throw CryptoException("Key parameter generation failed.")
     }
@@ -184,7 +209,7 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
 
 /**
  * Calculate the shared key for data exchange.
- * The padding style is RFC 5246 (8.1.2) that strips leading zero bytes. It is not constant time due to the leading zero bytes being stripped. 
+ * The padding style is RFC 5246 (8.1.2) that strips leading zero bytes. It is not constant time due to the leading zero bytes being stripped.
  *
  * @params key - Key, the key length should be dhSize (dh)
  * @params pub_key - Shared Public Key
@@ -194,15 +219,14 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
  * @return Array<UInt8> - Generate shared key, Can be used to test whether the shared key generation is successful
  */
 public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
-    let size: Int32 = dhSize(dh)
-    let computeKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key.getShareMalloc()) } 
+    let computeKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key.getShareMalloc()) }
     var ret = unsafe { DH_compute_key_c(computeKey.pointer, pub_key, dh.getDh()) }
     let len: Int64 = Int64(ret)
     if(len == -1) {
         throw CryptoException("Failed to generate shared key")
     }
     var shareKey: Array<UInt8> = computeKey.array.slice(0, len)
-    unsafe { 
+    unsafe {
         releaseArrayRawData(computeKey)
     }
     return (ret, shareKey)
@@ -210,7 +234,7 @@ public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (
 
 /**
  * Calculate the shared key for data exchange.
- * The padding style is NIST SP 800-56A (C.1) that retains leading zero bytes. It is constant time due to the leading zero bytes being retained. 
+ * The padding style is NIST SP 800-56A (C.1) that retains leading zero bytes. It is constant time due to the leading zero bytes being retained.
  *
  * @params key - Key, the key length should be dhSize (dh)
  * @params pub_key - Shared Public Key
@@ -220,15 +244,14 @@ public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (
  * @return Array<UInt8> - Generate shared key, Can be used to test whether the shared key generation is successful
  */
 public func dhComputePaddeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
-    let size: Int32 = dhSize(dh)
-    let computePaddeKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key.getShareMalloc()) } 
+    let computePaddeKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key.getShareMalloc()) }
     var ret = unsafe { DH_compute_key_padded_c(computePaddeKey.pointer, pub_key, dh.getDh()) }
     let len: Int64 = Int64(ret)
     if(len == -1) {
         throw CryptoException("Failed to generate shared key")
     }
     var shareKey: Array<UInt8> = computePaddeKey.array.slice(0, len)
-    unsafe { 
+    unsafe {
         releaseArrayRawData(computePaddeKey)
     }
     return (ret, shareKey)

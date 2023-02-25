@@ -60,17 +60,17 @@ public class DSASIG {
 
     /*
      * initialization DSASIG
-     * 
-     * @params r - DSASIG 
+     *
+     * @params r - DSASIG
      */
     public init(r: UInt64) {
         this.r = r
-    } 
+    }
 
     /*
      * Get DSASIG value
      *
-     * @return UInt64 
+     * @return UInt64
      */
     public func getDsaSign(): UInt64 {
         this.r
@@ -83,7 +83,7 @@ public class DSASIG {
  * @since 0.34.3
  */
 public class DSA {
-    let dsa: UInt64
+    var dsa: UInt64
 
     /*
      * Initialize DSA
@@ -94,7 +94,7 @@ public class DSA {
 
     /*
      * Initialize DSA
-     * 
+     *
      * @params d - DSA 值
      */
     public init(d: UInt64) {
@@ -104,10 +104,24 @@ public class DSA {
     /*
      * Get DSA value
      *
-     * @return UInt64 
+     * @return UInt64
      */
     public func getDsa(): UInt64 {
         this.dsa
+    }
+
+    /*
+     * free DSA value
+     *
+     * @return Unit
+     */
+    func free(): Unit {
+        unsafe { DSA_free_c(this.getDsa()) }
+        this.dsa = 0
+    }
+
+    ~init() {
+        unsafe { DSA_free_c(dsa) }
     }
 }
 
@@ -130,16 +144,15 @@ public class SINCALLOC {
     /*
      * Get SINCALLOC value
      *
-     * @return UInt64 
+     * @return UInt64
      */
     func getSinCalloc(): CString {
         this.str
     }
-
 }
 
 /**
- * Signature value of dsaSin 
+ * Signature value of dsaSin
  *
  * @since 0.34.3
  */
@@ -161,7 +174,7 @@ public class SINSTR {
         let size: Int64 = this.str.size()
         var res: ArrayList<UInt8> = ArrayList<UInt8>(size)
         for(i in 0..size) {
-            let item = unsafe { this.str.getChars().read(i) } 
+            let item = unsafe { this.str.getChars().read(i) }
             res.append(item)
         }
         return res.toArray()
@@ -173,27 +186,33 @@ public class SINSTR {
  *
  * @return DSA
  */
-public func dsaNew(): DSA {  
-    let ret = unsafe { DSA_new_c()}
-    return DSA(ret)
+public func dsaNew(): DSA {
+    let dsa = unsafe { DSA_new_c()}
+
+    // dsa = 0, malloc failed
+    if (dsa == 0) {
+        throw CryptoException("error: dsaNew malloc failed")
+    }
+
+    return DSA(dsa)
 }
 
 /*
  * Release DSA data structure
- * 
+ *
  * @params dsa - DSA
  *
  * @return Unit
  */
 public func dsaFree(dsa: DSA): Unit {
-    unsafe { DSA_free_c(dsa.getDsa()) }
+    dsa.free()
 }
 
 /*
  * Generate Key Parameters
- * 
+ *
  * @params dsa - DSA
- * @params bits - bits 512 ~ 1024 , bits % 64 = 0 
+ * @params bits - bits 512 ~ 1024 , bits % 64 = 0
  *
  * @return Unit
  */
@@ -206,7 +225,7 @@ public func dsaGenerateParameters(dsa: DSA, bits: Int32): Unit {
 
 /*
  * Generate public and private keys according to key parameters
- * 
+ *
  * @params dsa - DSA
  *
  * @return Unit
@@ -217,7 +236,7 @@ public func dsaGenerateKey(dsa: DSA): Unit {
 
 /*
  * DSA signature
- * 
+ *
  * @params types - Dsa signature type
  * @params dgst - Signature data
  * @params sig - Signature value buffer
@@ -230,7 +249,7 @@ public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: SINCALLOC, dsa: D
     if(dgst.size <= 0) {
         throw CryptoException("The dgst cannot be empty!")
     }
-    let (ret, sinStr, siglen) = cjDsaSign(types.getNum(), dgst, sig.getSinCalloc(), 0, dsa.getDsa()) 
+    let (ret, sinStr, siglen) = cjDsaSign(types.getNum(), dgst, sig.getSinCalloc(), 0, dsa.getDsa())
     if(ret != 1) {
         throw CryptoException("Sign error!")
     }
@@ -239,7 +258,7 @@ public func dsaSign(types: DsaTypeId, dgst: Array<UInt8>, sig: SINCALLOC, dsa: D
 
 /*
  * DSA validation
- * 
+ *
  * @params types - The dsa verification type is consistent with the signature type
  * @params dgst - Signature data
  * @params sigbuf - Value after signing --> dsaSign return
@@ -252,7 +271,7 @@ public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: SINSTR, dsa:
     if(dgst.size <= 0) {
         throw CryptoException(" The dgst cannot be empty!")
     }
-    let ret = cjDsaVerify(types.getNum(), dgst, Int32(dgst.size), sigbuf.getSinStr(), sigbuf.getSinLen(), dsa.getDsa()) 
+    let ret = cjDsaVerify(types.getNum(), dgst, Int32(dgst.size), sigbuf.getSinStr(), sigbuf.getSinLen(), dsa.getDsa())
     if(ret != 1) {
         throw CryptoException("Verify error!")
     }
@@ -261,18 +280,24 @@ public func dsaVerify(types: DsaTypeId, dgst: Array<UInt8>, sigbuf: SINSTR, dsa:
 
 /*
  * Get the number of bytes of DSA key length
- * 
+ *
  * @params dsa - DSA
  *
  * @return Int32
  */
 public func dsaSize(dsa: DSA): Int32 {
-    return unsafe { DSA_size_c(dsa.getDsa()) }
+    let size = unsafe { DSA_size_c(dsa.getDsa()) }
+    if (size <= 0) {
+        dsaFree(dsa)
+        throw CryptoException("error: dsa size is invalid")
+    }
+
+    return size
 }
 
 /*
  * Output DSA key and related parameters
- * 
+ *
  * @params dsa - DSA
 *
  * @return Int32 - success 1,error 0
@@ -283,7 +308,7 @@ public func dsaPrint(dsa: DSA): Int32 {
 
 /*
  * Generate DSA public key pem file
- * 
+ *
  * @params pub_key_fn - File Path
  * @params dsa - DSA
  * @params isPrint - Whether to print key information
@@ -306,7 +331,7 @@ public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
 
 /*
  * Generate DSA private key pem file
- * 
+ *
  * @params pub_key_fn - File Path
  * @params dsa - DSA
  * @params isPrint - Whether to print key information
@@ -329,7 +354,7 @@ public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
 
 /*
  * Generate DSA key parameter pem file
- * 
+ *
  * @params pub_key_fn - File Path
  * @params dsa - DSA
  * @params isPrint - Whether to print key information
@@ -352,7 +377,7 @@ public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
 
 /*
  * Read DSA private key from private key file
- * 
+ *
  * @params pri_key_fn - File Path
  * @params isPrint - Whether to print key information
  *
@@ -368,7 +393,7 @@ public func pemReadDsaPri(pri_key_fn: String, isPrint: Bool): DSA {
 
 /*
  * Read DSA public key from public key file
- * 
+ *
  * @params pub_key_fn - File Path
  * @params isPrint - Whether to print key information
  *
@@ -384,7 +409,7 @@ public func pemReadDsaPub(pub_key_fn: String, isPrint: Bool): DSA {
 
 /*
  * DSA DSA Digital Signature
- * 
+ *
  * @params dgst - Signature data
  * @params pri_key_fn - File Path
  * @params isPrint - Whether to print key information
@@ -407,7 +432,7 @@ public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String, isPrint: Bool): DS
 
 /*
  * DSA digital signature verification
- * 
+ *
  * @params dgst - Signature data
  * @params sig - Signature structure (taken from the returned value of dsaDoSign)
  * @params pub_key_fn - File Path
@@ -430,13 +455,13 @@ public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isP
 }
 
 func cjDsaSign(types: Int32, dgst: Array<UInt8>, sig: CString, siglen: Int32, dsa: UInt64): (Int32, CString, UInt32) {
-    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }   
+    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
     let ptr = unsafe { malloc(4) }
     let p2 = unsafe {CPointer<UInt32>(ptr)}
     unsafe { p2.write(UInt32(siglen))}
     var ret = unsafe { DSA_sign_c(types, p1.pointer, sig, p2, dsa) }
     var len = unsafe {p2.read()}
-    unsafe { 
+    unsafe {
         releaseArrayRawData(p1)
     }
     return (ret, sig, len)

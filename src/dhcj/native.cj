@@ -12,6 +12,7 @@ from std import collection.*
 
 foreign func DH_new_c(): UInt64
 foreign func DH_size_c(dh: UInt64): Int32
+foreign func  DH_free_c(dh: UInt64): Unit
 foreign func DH_generate_parameters_ex_c(dh: UInt64, prime_len: Int32, generator: Int32): Int32
 foreign func DH_check_c(dh: UInt64, codes: Int32): Int32
 foreign func DH_generate_key_c(dh: UInt64): Int32

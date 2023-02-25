@@ -17,6 +17,9 @@ RSA *RSA_new_c(void)
 
 void RSA_free_c(RSA *r)
 {
+    if (r == NULL) {
+        return;
+    }
     RSA_free(r);
 }
 

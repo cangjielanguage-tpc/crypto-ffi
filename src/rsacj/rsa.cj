@@ -13,8 +13,8 @@ from std import collection.*
  * @since 0.34.3
  */
 public enum PADDING {
-| RSA_PKCS1_PADDING 
-| RSA_NO_PADDING 
+| RSA_PKCS1_PADDING
+| RSA_NO_PADDING
 | RSA_X931_PADDING
 
     /*
@@ -80,7 +80,7 @@ public enum RsaTypeId {
  * @since 0.34.3
  */
 public class RSA {
-    let rsa: UInt64
+    var rsa: UInt64
 
     /*
      * Initialize RSA
@@ -91,7 +91,7 @@ public class RSA {
 
     /*
      * Initialize RSA
-     * 
+     *
      * @params d - RSA ֵ
      */
     public init(d: UInt64) {
@@ -101,10 +101,24 @@ public class RSA {
     /*
      * Get RSA value
      *
-     * @return UInt64 
+     * @return UInt64
      */
     public func getRsa(): UInt64 {
         this.rsa
+    }
+
+    /*
+     * free RSA value
+     *
+     * @return Unit
+     */
+    func free(): Unit {
+        unsafe { RSA_free_c(this.getRsa()) }
+        this.rsa = 0
+    }
+
+    ~init() {
+        unsafe { RSA_free_c(rsa) }
     }
 }
 
@@ -114,36 +128,44 @@ public class RSA {
  * return UInt64
  */
 public func rsaNew(): RSA {
-    let ret = unsafe { RSA_new_c() }    
-    RSA(ret)
+    let rsa = unsafe { RSA_new_c() }
+    // rsa = 0, malloc failed
+    if (rsa == 0) {
+        throw CryptoException("Rsa malloc failed")
+    }
+    RSA(rsa)
 }
 
 /*
  * Release RSA data structure
- * 
+ *
  * @params rsa - RSA
  *
  * @return Unit
  */
 public func rsaFree(rsa: RSA): Unit {
-    unsafe { RSA_free_c(rsa.getRsa()) }
+    rsa.free()
 }
 
 /*
  * Get the number of bytes of RSA key length
- * 
+ *
  * @params rsa - RSA
  *
  * @return Int32
  */
 public func rsaSize(rsa: RSA): Int32 {
-    let ret = unsafe { RSA_size_c(rsa.getRsa()) }    
-    ret
+    let ret = unsafe { RSA_size_c(rsa.getRsa()) }
+    if (ret <= 0) {
+        rsaFree(rsa)
+        throw CryptoException("Rsa size is invalid")
+    }
+    return ret
 }
 
 /*
  * Generate public and private keys according to key parameters
- * 
+ *
  * @params rsa - RSA
  * @params bits - bits(RSA length = bits/8)
  *
@@ -159,10 +181,10 @@ public func rsaGenerateKey(rsa: RSA, bits: Int32): Int32 {
 
 /*
  * This function validates RSA keys.
- * 
+ *
  * @params rsa - RSA
  *
- * @return Int32 - returns 1 if rsa is a valid RSA key, and 0 otherwise. 
+ * @return Int32 - returns 1 if rsa is a valid RSA key, and 0 otherwise.
  *                 -1 is returned if an error occurs while checking the key.
  */
 public func rsaCheckKey(key: RSA): Int32 {
@@ -175,7 +197,7 @@ public func rsaCheckKey(key: RSA): Int32 {
 
 /*
  * RSA encrypt with public keys.
- * 
+ *
  * @params flen - The length of the plaintext
  * @params inside - plaintext to be encrypted
  * @params outside - stores the ciphertext
@@ -199,7 +221,7 @@ public func rsaPublicEncrypt(flen: Int32, inside: Array<UInt8>, outside: Array<U
 
 /*
  * RSA encrypt with private keys.
- * 
+ *
  * @params flen - The length of the plaintext
  * @params inside - plaintext to be encrypted
  * @params outside - stores the ciphertext
@@ -223,7 +245,7 @@ public func rsaPrivateEncrypt(flen: Int32, inside: Array<UInt8>, outside: Array<
 
 /*
  * RSA decrypt with private keys.
- * 
+ *
  * @params flen - The length of the ciphertext
  * @params inside - ciphertext to be decrypted
  * @params outside - stores the plaintext
@@ -247,7 +269,7 @@ public func rsaPrivateDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<
 
 /*
  * RSA decrypt with public keys.
- * 
+ *
  * @params flen - The length of the ciphertext
  * @params inside - ciphertext to be decrypted
  * @params outside - stores the plaintext
@@ -271,7 +293,7 @@ public func rsaPublicDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<U
 
 /*
  * RSA signature
- * 
+ *
  * @params types - Rsa signature type
  * @params m - Signature data
  * @params m_len - Signature data length
@@ -289,7 +311,7 @@ public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, rsa: RSA):
     let ptr = unsafe { malloc(4) }
     let p3 = unsafe {CPointer<UInt32>(ptr)}
     unsafe { p3.write(siglen)}
-    
+
     let ret = unsafe { RSA_sign_c(types.id(), p1.pointer, m_len, p2.pointer, p3, rsa.getRsa()) }
     if(ret != 1) {
         unsafe { free(ptr) }
@@ -298,7 +320,7 @@ public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, rsa: RSA):
     var sigretlen = unsafe {p3.read()}
     var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(sigretlen))
     for(i in 0..Int64(sigretlen)) {
-        let item = unsafe { p2.pointer.read(i) } 
+        let item = unsafe { p2.pointer.read(i) }
         res.append(item)
     }
     unsafe { releaseArrayRawData(p1) }
@@ -309,7 +331,7 @@ public func rsaSign(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, rsa: RSA):
 
 /*
  * RSA validation
- * 
+ *
  * @params types - The rsa verification type is consistent with the signature type
  * @params m - Signature data
  * @params m_len - Signature data length
@@ -335,7 +357,7 @@ public func rsaVerify(types: RsaTypeId, m: Array<UInt8>, m_len: UInt32, sigbuf: 
 
 /*
  * Generate RSA public key pem file
- * 
+ *
  * @params pub_key_fn - File Path
  * @params rsa - RSA
  * @params isPrint - Whether to print key information
@@ -359,7 +381,7 @@ public func pemWriteRsaPub(pub_key_fn: String, rsa: RSA, isPrint: Bool, format: 
 
 /*
  * Generate RSA private key pem file
- * 
+ *
  * @params pub_key_fn - File Path
  * @params rsa - RSA
  * @params isPrint - Whether to print key information
@@ -382,7 +404,7 @@ public func pemWriteRsaPri(pub_key_fn: String, rsa: RSA, isPrint: Bool): Unit {
 
 /*
  * Read RSA private key from private key file
- * 
+ *
  * @params pri_key_fn - File Path
  * @params isPrint - Whether to print key information
  *
@@ -402,7 +424,7 @@ public func pemReadRsaPri(pri_key_fn: String, isPrint: Bool): RSA {
 
 /*
  * Read RSA public key from public key file
- * 
+ *
  * @params pub_key_fn - File Path
  * @params isPrint - Whether to print key information
  * @params format - 1: call PEM_read_bio_RSAPublicKey()

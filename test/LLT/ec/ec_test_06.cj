@@ -6,14 +6,12 @@ from cryptocj import utils.*
 from encoding import hex.*
 from std import os.posix.*
 
-main() {  
-    var path: String = getcwd() 
+main() {
+    var path: String = getcwd()
     var key1 = ecKeyNew()
     var key2 = ecKeyNew()
     var group1 = ecGroup()
     var group2 = ecGroup()
-    var pubkey1 = ecPoint(EC_GROUP(0))
-    var pubkey2 = ecPoint(EC_GROUP(0))  
     var ret: Int32 = 0
     var nid: Int32 = 0
     var size: Int32 = 0
@@ -57,7 +55,5 @@ main() {
         }
     }
 
-    return 0 
+    return 0
 }
-
-
