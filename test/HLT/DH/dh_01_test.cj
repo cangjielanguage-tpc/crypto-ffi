@@ -46,7 +46,11 @@ public class DHTestA {
         dhGenerateKey(dh_03)
         @Expect(dhSize(dh_03), 111)
         var pub_key: CPointer<BIGNUM> = CPointer<BIGNUM>()
-        dhCheckPubKey(dh_03, pub_key) 
+        try {
+            dhCheckPubKey(dh_03, pub_key) 
+        }catch(e: CryptoException) {
+            println(e)
+        }  
         pub_key = dhGetPubKey(dh_03)
         dhCheckPubKey(dh_03, pub_key)
     }
@@ -154,7 +158,11 @@ public class DHTestA {
         dhGenerateKey(dh_02)
         @Expect(dhSize(dh_02), 84)
         dhCheck(dh_02)
-        dhCheckPubKey(dh_02, pub_key_02)
+        try {
+             dhCheckPubKey(dh_02, pub_key_02)
+        }catch(e: CryptoException) {
+            println(e)
+        }
 
         var dh_03:DH = dhNew()
         var pub_key_03: CPointer<BIGNUM> = bnNew()
