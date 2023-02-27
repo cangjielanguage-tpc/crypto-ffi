@@ -133,7 +133,7 @@ public func hmac(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>
     if(md.size != Int64(algorithm.getBits())) {
         throw CryptoException("The md size should be ${algorithm.getBits()}.")
     }
-    hmacC(algorithm, key, Int32(key.size), data, Int32(data.size), md, 0)
+    hmacC(algorithm, key, Int32(key.size), data, UInt64(data.size), md, 0)
 }
 
 func hmacInitC(ctx: UInt64, key: Array<UInt8>, len: Int32, algorithm: String): Int32 {
@@ -143,7 +143,7 @@ func hmacInitC(ctx: UInt64, key: Array<UInt8>, len: Int32, algorithm: String): I
     return res
 }
 
-func hmacUpdateC(ctx: UInt64, data: Array<UInt8>, len: Int32): Int32 {    
+func hmacUpdateC(ctx: UInt64, data: Array<UInt8>, len: Int32): Int32 {
     let dataptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let res = unsafe { HMAC_Update_c(ctx, dataptr.pointer, len) }
     unsafe { releaseArrayRawData(dataptr) }
@@ -158,14 +158,14 @@ func hmacFinalC(ctx: UInt64, md: Array<UInt8>, len: UInt32): Int32 {
 }
 
 func hmacC(algorithm: AlgorithmType, key: Array<UInt8>, key_len: Int32,
-                    data: Array<UInt8>, data_len: Int32,
+                    data: Array<UInt8>, data_len: UInt64,
                     md: Array<UInt8>, md_len: UInt32): Unit {
     let keyptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
     let dataptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let mdptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    unsafe { 
+    unsafe {
         HMAC_c(CString(algorithm.toString()), keyptr.pointer, key_len, dataptr.pointer, data_len, mdptr.pointer, md_len)
-        releaseArrayRawData(keyptr) 
+        releaseArrayRawData(keyptr)
         releaseArrayRawData(dataptr)
         releaseArrayRawData(mdptr)
     }
