@@ -12,6 +12,7 @@ if [ -f "${cryptocj_path}/lib/libmycrypto.so" ];then
     echo "lib/libmycrypto.so existence"
     else
     cd  ${cryptocj_path}/openssl_c/src
+    mkdir out
     echo make libmycrypto.so start
     make clean
     make
