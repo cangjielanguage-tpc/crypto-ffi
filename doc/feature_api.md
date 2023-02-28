@@ -2101,14 +2101,6 @@ public class SINSTR {
 public func dsaNew(): DSA
 
 /*
- * 释放DSA数据结构
- * 
- * 参数 dsa - DSA
- * 返回值 Unit
- */
-public func dsaFree(dsa: DSA): Unit
-
-/*
  * 生成密钥参数。
  * 
  * 参数 dsa - DSA
@@ -2991,13 +2983,6 @@ public class EC_KEY {
      * 返回值 UInt64
      */
     public func getEcKey(): UInt64
-
-    /*
-     * Release ECC key 值
-     *
-     * 返回值 UInt64
-     */
-    public func free(): Unit
 }
 ```
 

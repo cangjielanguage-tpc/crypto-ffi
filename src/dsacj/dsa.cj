@@ -206,7 +206,7 @@ public func dsaNew(): DSA {
  *
  * @return Unit
  */
-public func dsaFree(dsa: DSA): Unit {
+func dsaFree(dsa: DSA): Unit {
     dsa.free()
 }
 
