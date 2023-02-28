@@ -235,7 +235,7 @@ public class EC_KEY {
      *
      * @return Unit
      */
-    public func free(): Unit {
+    func free(): Unit {
         unsafe { EC_KEY_free_c(this.getEcKey()) }
         this.ecKey = 0
     }
@@ -276,7 +276,7 @@ public class EC_POINT {
      *
      * @return Unit
      */
-    public func free(): Unit {
+    func free(): Unit {
         unsafe { EC_POINT_free_c(this.getEcPoint()) }
         this.ecPoint = 0
     }

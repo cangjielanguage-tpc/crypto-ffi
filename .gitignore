@@ -8,5 +8,4 @@ ci_test/
 ci_lib/
 bin/
 tool/
-lib/libcrypto.so
-lib/libmycrypto.so
+lib/
