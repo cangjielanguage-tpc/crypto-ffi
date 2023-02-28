@@ -2032,20 +2032,6 @@ public class DSA {
      * 初始化 DSA
      */
     public init()
-
-    /*
-     * 初始化 DSA
-     * 
-     * 参数 d - DSA 值
-     */
-    public init(d: UInt64)
-
-    /*
-     * 获取 DSA 值
-     *
-     * 返回值 UInt64 
-     */
-    public func getDsa(): UInt64
 }
 ```
 
@@ -2317,20 +2303,6 @@ public class DH {
      * 初始化
      */
     public init()
-
-    /*
-     * 初始化
-     *
-     * 参数 d 
-     */
-    public init(d: UInt64)
-
-    /*
-     * 获取 DH 值
-     *
-     * 返回值 UInt64 
-     */
-    public func getDh(): UInt64
 }
 ```
 

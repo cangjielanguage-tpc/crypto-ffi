@@ -97,7 +97,7 @@ public class DSA {
      *
      * @params d - DSA 值
      */
-    public init(d: UInt64) {
+    init(d: UInt64) {
         this.dsa = d
     }
 
@@ -106,7 +106,7 @@ public class DSA {
      *
      * @return UInt64
      */
-    public func getDsa(): UInt64 {
+    func getDsa(): UInt64 {
         this.dsa
     }
 
