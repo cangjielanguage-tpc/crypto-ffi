@@ -26,7 +26,14 @@ public class DH {
      * Structure Initialization
      */
     public init() {
-        this.dh = 0
+        let dh =  unsafe { DH_new_c() }
+
+        // dh = 0, malloc failed
+        if (dh == 0) {
+            throw CryptoException("error: dh malloc failed.")
+        }
+        this.dh = dh
+
     }
 
     /**
@@ -34,7 +41,7 @@ public class DH {
      *
      * @params d
      */
-    public init(d: UInt64) {
+    init(d: UInt64) {
         this.dh = d
     }
 
@@ -43,7 +50,7 @@ public class DH {
      *
      * @return UInt64
      */
-    public func getDh(): UInt64 {
+    func getDh(): UInt64 {
         return this.dh
     }
 
@@ -120,14 +127,7 @@ var isSetKey: Bool = false
  * @return DH
  */
 public func dhNew(): DH {
-    let dh =  unsafe { DH_new_c() }
-
-    // dh = 0, malloc failed
-    if (dh == 0) {
-        throw CryptoException("error: dh malloc failed.")
-    }
-
-    return DH(dh)
+    return DH()
 }
 
 /**

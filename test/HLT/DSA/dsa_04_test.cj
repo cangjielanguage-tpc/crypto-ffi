@@ -138,7 +138,7 @@ public class BigNumTestD {
         var dsa_01 = dsaNew()
         dsaGenerateParameters(dsa_01, 512)
         dsaGenerateKey(dsa_01)
-        var dsaData_01 = dsa_01.getDsa()
+        //var dsaData_01 = dsa_01.getDsa()
         if (num == 0) {
             try {
                 pemWriteDsaPri(path, dsa_01, isPrint)
