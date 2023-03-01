@@ -2600,20 +2600,6 @@ public class RSA {
      * 初始化 RSA
      */
     public init()
-
-    /*
-     * 初始化 RSA
-     * 
-     * 参数 d - RSA 值
-     */
-    public init(d: UInt64)
-
-    /*
-     * 获取 RSA 值
-     *
-     * 返回值 UInt64 
-     */
-    public func getRsa(): UInt64
 }
 ```
 

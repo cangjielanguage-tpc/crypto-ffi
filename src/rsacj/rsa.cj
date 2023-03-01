@@ -94,7 +94,7 @@ public class RSA {
      *
      * @params d - RSA ֵ
      */
-    public init(d: UInt64) {
+    init(d: UInt64) {
         this.rsa = d
     }
 
@@ -103,7 +103,7 @@ public class RSA {
      *
      * @return UInt64
      */
-    public func getRsa(): UInt64 {
+    func getRsa(): UInt64 {
         this.rsa
     }
 
