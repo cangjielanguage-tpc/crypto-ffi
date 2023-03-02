@@ -1,9 +1,9 @@
 {
-  "cjc_version": "0.36.4",
+  "cjc_version": "0.37.2",
   "organization": "cangjie",
   "name": "cryptocj",
   "description": "nothing here",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "requires": {},
   "package_requires": {},
   "foreign_requires": {
