@@ -9,3 +9,4 @@ ci_lib/
 bin/
 tool/
 lib/
+temp_ci_lib/
