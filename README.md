@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.7-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.6-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.37.2-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-91.1%25-brightgreen" style="display: inline-block;" />
@@ -86,11 +86,11 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 ### 编译
 
-前提：使用 `openssl version` 查看环境下有无 `openssl`, 版本为 `OpenSSL 1.1.1t`,若无，可参考 https://github.com/openssl/openssl 官网的 `Build and Install`
+前提：参考 https://github.com/openssl/openssl 官网安装 `openssl`,版本为 `OpenSSL 1.1.1n 15 Mar 2022`。
 
-1.linux x86 编译
+1.linux x86_64 编译
 
-参考官网 https://github.com/openssl/openssl 的 `1.1.1t` 版本编译生成文件 `libcrypto.so`，放入根目录的 `lib` 文件夹下,之后执行
+参考官网 https://github.com/openssl/openssl 编译生成文件 `libcrypto.so`，放入根目录的 `lib` 文件夹下,之后执行
  
     ```
     ./build_linux.sh
@@ -98,7 +98,7 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 2.windows x64 编译
 
-参考官网 https://github.com/openssl/openssl 的 `1.1.1t` 版本编译生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下,之后执行
+参考官网 https://github.com/openssl/openssl 编译生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下,之后执行
 
     ```
     build_windows.bat
