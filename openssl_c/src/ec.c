@@ -142,7 +142,7 @@ int PEM_write_bio_EC_PUBKEY_c(const char *pub_key_fn, EC_KEY *ecKey)
     BIO *out = NULL;
     out = BIO_new_file(pub_key_fn, "wb+");
     int ret = PEM_write_bio_EC_PUBKEY(out, ecKey);
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free(out);
     return ret;
 }
@@ -152,7 +152,7 @@ int PEM_write_bio_ECPrivateKey_c(const char *pri_key_fn, EC_KEY *ecKey)
     BIO *out = NULL;
     out = BIO_new_file(pri_key_fn, "wb+");
     int ret = PEM_write_bio_ECPrivateKey(out, ecKey, NULL, NULL, 0, NULL, NULL);
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free(out);
     return ret;
 }
@@ -162,7 +162,7 @@ int PEM_write_bio_ECParams_c(const char *para_key_fn, EC_GROUP *ecGroup)
     BIO *out = NULL;
     out = BIO_new_file(para_key_fn, "wb+");
     int ret = PEM_write_bio_ECPKParameters(out, ecGroup);
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free(out);
     return ret;
 }

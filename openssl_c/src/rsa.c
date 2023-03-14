@@ -91,7 +91,7 @@ int PEM_write_bio_RSA_PUBKEY_c(const char *pub_key_fn, RSA *p_rsa, _Bool print, 
         ret = PEM_write_bio_RSA_PUBKEY(out, p_rsa);
     }
 
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free_all(out);
     return ret;
 }
@@ -104,7 +104,7 @@ int PEM_write_bio_RSAPrivateKey_c(const char *pub_key_fn, RSA *p_rsa, _Bool prin
     BIO *out = NULL;
     out = BIO_new_file(pub_key_fn, "w");
     int ret = PEM_write_bio_RSAPrivateKey(out, p_rsa, NULL, NULL, 0, NULL, NULL);
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free_all(out);
     return ret;
 }

@@ -95,7 +95,7 @@ int PEM_write_bio_DSAPublicKey_c(const char *pub_key_fn, DSA *p_dsa, _Bool print
     BIO *out = NULL;
     out = BIO_new_file(pub_key_fn, "w");
     int ret = PEM_write_bio_DSA_PUBKEY(out, p_dsa);
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free(out);
     return ret;
 }
@@ -107,7 +107,7 @@ int PEM_write_bio_DSAPrivateKey_c(const char *pub_key_fn, DSA *p_dsa, _Bool prin
     BIO *out = NULL;
     out = BIO_new_file(pub_key_fn, "w");
     int ret = PEM_write_bio_DSAPrivateKey(out, p_dsa, NULL, NULL, 0, NULL, NULL);
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free(out);
     return ret;
 }
@@ -119,7 +119,7 @@ int PEM_write_bio_DSAparams_c(const char *pub_key_fn, DSA *p_dsa, _Bool print)
     BIO *out = NULL;
     out = BIO_new_file(pub_key_fn, "w");
     int ret = PEM_write_bio_DSAparams(out, p_dsa);
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free(out);
     return ret;
 }

@@ -3,7 +3,7 @@ CC=gcc
 
 ifdef OS
 	CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -O2 -I../../include
-	LDFLAGS=-Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -Wl,--nxcompat -Wl,--dynamicbase -Wl,--no-seh -shared -L../../lib -lcrypto
+	LDFLAGS=-Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -Wl,--nxcompat -Wl,--dynamicbase -Wl,--no-seh -shared
 	EXE=dll
 else
 	ifeq ($(shell uname), Linux)
@@ -28,10 +28,10 @@ OBJ = $(patsubst %,$(ODIR)/%,$(_OBJ))
 EXEC=${LDIR}/libmycrypto.${EXE}
 
 $(ODIR)/%.o: %.c $(DEPS)
-	$(CC) -c -o $@ $< $(CFLAGS) -L${LDIR} -lcrypto
+	$(CC) -c -o $@ $< $(CFLAGS)
 
 $(EXEC): $(OBJ)
-	$(CC) -o $@ $^ $(LDFLAGS)
+	$(CC) -o $@ $^ $(LDFLAGS) -L${LDIR} -lcrypto
 	strip -s $(EXEC)
 	@echo "-----------------------------OK-----------------------"
 
