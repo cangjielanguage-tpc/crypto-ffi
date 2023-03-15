@@ -116,7 +116,7 @@ int PEM_write_bio_DHparams_c(const char *params_fn, char *fn_type, DH *x)
     BIO *out = NULL;
     out = BIO_new_file(params_fn, fn_type);
     int ret = PEM_write_bio_DHparams(out, x);
-    BIO_flush(out);
+    (void)BIO_flush(out);
     BIO_free(out);
     return ret;
 }
