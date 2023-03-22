@@ -88,21 +88,69 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 前提：参考 https://github.com/openssl/openssl 官网安装 `openssl`,版本为 `OpenSSL 1.1.1n 15 Mar 2022`。
 
-1.linux x86_64 编译
+#### **openssl编译**
 
-参考官网 https://github.com/openssl/openssl 编译生成文件 `libcrypto.so`，放入根目录的 `lib` 文件夹下,之后执行
- 
-    ```
-    ./build_linux.sh
-    ```
+进入openssl根目录，在Linux或mysys2中执行以下命令
 
-2.windows x64 编译
+```shell
+sed -i 's/SHARED_NAME\[\([a-z].*\)\]=\([a-z].*\).*mingw64.*\}/SHARED_NAME[\1]=\1/g' build.info
+var=`awk '/"linux-generic32".*=>/{print NR}' Configurations/10-main.conf` && sed -i ''"$var"',/\.so\./{s/\.so\..*)/\.so/}' Configurations/10-main.conf
+```
 
-参考官网 https://github.com/openssl/openssl 编译生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下,之后执行
+1. linux x86_64 编译
 
-    ```
-    build_windows.bat
-    ```
+   进入openssl根目录，执行下面语句
+
+   ```shell
+   ./config -no-asm
+   make
+   ```
+   
+2. Windows编译
+
+   进入openssl根目录，执行下面语句
+
+   ```
+   ./config -no-asm
+   make
+   ```
+
+
+3. ohos编译
+
+   进入openssl根目录，执行下面语句（其中`/usr1/ohos/llvm/bin/`是ohos编译器路径，`/usr1/ohos/llvm/include/aarch64-linux-ohos`是ohos的头文件，请自行设置）
+
+   ```shell
+   ./Configure -fPIC no-asm shared no-async linux-aarch64 --cross-compile-prefix="/usr1/ohos/llvm/bin/llvm-"
+   make CFLAGS="-I/usr1/ohos/llvm/include/aarch64-linux-ohos --target=aarch64-linux-ohos" LDFLAGS="--target=aarch64-linux-ohos" CC="/usr1/ohos/llvm/bin/clang"
+   ```
+   
+
+#### **cryptocj编译**
+
+1. linux x86_64 编译
+
+   将上面生成文件 `libcrypto.so`，放入根目录的 `lib` 文件夹下，之后执行
+
+   ```
+   ./build_linux.sh
+   ```
+
+2. windows x64 编译
+
+   将上面生成文件 `libcrypto.dll`，放入根目录的 `lib` 文件夹下，修改`build_windows.bat`中msys2的路径，之后执行
+
+   ```
+   build_windows.bat
+   ```
+
+3. ohos编译
+
+   将上面生成ohos版本的文件 `libcrypto.so`，放入根目录的 `lib` 文件夹下，之后执行
+
+   ```shell
+   ./build_ohos.sh
+   ```
 
 ### 功能示例
 
@@ -337,7 +385,7 @@ main() {
 
 ```
 0
-``` 
+```
 #### DSA 使用样例
 
 ```

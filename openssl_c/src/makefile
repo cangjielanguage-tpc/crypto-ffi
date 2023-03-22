@@ -1,39 +1,41 @@
-IDIR =../include
+# Makefile for mycrypto
+
 CC=gcc
 
-ifdef OS
-	CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -O2 -I../../include
-	LDFLAGS=-Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -Wl,--nxcompat -Wl,--dynamicbase -Wl,--no-seh -shared
-	EXE=dll
-else
-	ifeq ($(shell uname), Linux)
-      	CFLAGS=-I$(IDIR) -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -O2 -I../../include
-		LDFLAGS=-Wall -Wextra -Wfloat-equal -Wl,-z,relro,-z,now,-z,noexecstack -std=c11 -std=gnu11 -shared
-		EXE=so
-   endif
-endif
+CFLAGS= -fPIC -Wall -Wextra -Wfloat-equal -std=c11 -std=gnu11 -fstack-protector-strong -O2
 
-ODIR=out
-LDIR =../../lib
+SFLAGS=-O
+LDFLAGS= -L../../lib -lcrypto -Wl,--nxcompat -Wl,--dynamicbase -Wl,--no-seh
+LDSHARED=gcc -shared
+STRIP=strip
 
-SRCS=$(wildcard *.c)
-OBJS=$(patsubst %.c, %.o, $(SRCS))
+SHAREDLIB=../../lib/libmycrypto.dll
+LDIR=../../lib
 
-_DEPS = *.h
-DEPS = $(patsubst %,$(IDIR)/%,$(_DEPS))
+SHELL=/bin/sh
 
-_OBJ = $(OBJS)
-OBJ = $(patsubst %,$(ODIR)/%,$(_OBJ))
+SRCDIR=
+INC=-I../include -I../../include
 
-EXEC=${LDIR}/libmycrypto.${EXE}
+SRCS=$(wildcard $(SRCDIR)*.c)
+OBJS=$(notdir $(patsubst %.c, %.o, $(SRCS)))
 
-$(ODIR)/%.o: %.c $(DEPS)
-	$(CC) -c -o $@ $< $(CFLAGS)
+%.o: $(SRCDIR)%.c
+	$(CC) $(CFLAGS) $(INC) -c -o $@ $<
 
-$(EXEC): $(OBJ)
-	$(CC) -o $@ $^ $(LDFLAGS) -L${LDIR} -lcrypto
-	strip -s $(EXEC)
-	@echo "-----------------------------OK-----------------------"
+$(SHAREDLIB): $(OBJS)
+	$(shell mkdir -p $(dir $(SHAREDLIB)))
+	$(LDSHARED) $(CFLAGS) -o $@ $(OBJS) $(LDSHAREDLIBC) $(LDFLAGS)
+	$(STRIP) -s $(SHAREDLIB)
+
+all: ../../lib/libmycrypto.dll
 
 clean:
-	rm -rf $(EXEC) $(OBJ)
+	rm -f *.o $(SHAREDLIB)
+
+distclean: clean
+	rm -f Makefile configure.log
+	@if [ -f Makefile.in ]; then \
+	printf 'all:\n\t-@echo "Please use ./configure first.  Thank you."\n' > Makefile ; \
+	printf '\ndistclean:\n\tmake -f Makefile.in distclean\n' >> Makefile ; \
+	touch -r $(SRCDIR)Makefile.in Makefile ; fi
