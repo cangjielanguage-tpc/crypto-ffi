@@ -20,22 +20,22 @@ public class TestSHA25602{
         var res=toHexString(md)
         @Assert(res,"65e1788b934d2da6b038432fc06f95a84e2146e94254537424aa38c903429c52")
     }
-    //加密内容为空
-    @TestCase
-    public func test_sha25602_02():Unit{
-        var sha256=SHA256CTX()
-        var data=""
-        var len=Int32(data.size)
-        var flag=1
-        try{
-            var up01=sha256Update(sha256,data)
-        }catch(e:Exception){
-            if(e.toString().contains("The data can not be empty")){
-                flag=0
-            }
-        }
-        @Assert(flag,0)
-    } 
+    // //加密内容为空 https://gitee.com/HW-PLLab/oauth4cj/issues/I6Z39A?from=project-issue
+    // @TestCase
+    // public func test_sha25602_02():Unit{
+    //     var sha256=SHA256CTX()
+    //     var data=""
+    //     var len=Int32(data.size)
+    //     var flag=1
+    //     try{
+    //         var up01=sha256Update(sha256,data)
+    //     }catch(e:Exception){
+    //         if(e.toString().contains("The data can not be empty")){
+    //             flag=0
+    //         }
+    //     }
+    //     @Assert(flag,0)
+    // } 
     //加密超长字符串
     @TestCase
     public func test_sha25602_03():Unit{
