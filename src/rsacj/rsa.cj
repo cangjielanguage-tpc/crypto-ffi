@@ -419,6 +419,10 @@ public func pemReadRsaPri(pri_key_fn: String, isPrint: Bool): RSA {
         throw CryptoException("The end of the file name is .pem")
     }
     let ret = unsafe { PEM_read_bio_RSAPrivateKey_c(CString(pri_key_fn), isPrint)}
+
+    if(ret == 0) {
+        throw CryptoException("Please check the key")
+    }
     return RSA(ret)
 }
 
@@ -441,5 +445,8 @@ public func pemReadRsaPub(pub_key_fn: String, isPrint: Bool, format: Int32): RSA
         throw CryptoException("The end of the file name is .pem")
     }
     let ret = unsafe { PEM_read_bio_RSA_PUBKEY_c(CString(pub_key_fn), isPrint, format)}
+    if(ret == 0) {
+        throw CryptoException("Please check the key")
+    }
     return RSA(ret)
 }
