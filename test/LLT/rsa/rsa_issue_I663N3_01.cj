@@ -10,11 +10,10 @@ main() {
     var path: String = getcwd()
     var path_01_pri = "${path}/rsa_issue_I663N3_pri.pem"
 
-    var rsaRead_01 = pemReadRsaPri(path_01_pri, false) 
     try {
-        rsaCheckKey(rsaRead_01)
+        pemReadRsaPri(path_01_pri, false) 
     } catch (ex: CryptoException) {
-        if(!ex.toString().contains("Please check the public and private keys")) {
+        if(!ex.toString().contains("Please check the key")) {
             return -1
         }
         return 0

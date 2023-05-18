@@ -233,12 +233,19 @@ public class RSATestA {
         var input_string_03 = "abcdefgh12345678"
         var input_array_03 = input_string_03.toUtf8Array()
         var pub_encrypt_03:Array<UInt8> = pubEncrypt(input_array_03, rsa_03_1, RSA_NO_PADDING)
-        var pri_decrypt_03:Array<UInt8> = priDecrypt(pub_encrypt_03, rsa_03_2, RSA_NO_PADDING, input_array_03.size)
+
         flag = false
-        for (i in 0..input_array_03.size) {
-            if(input_array_03[i] != pri_decrypt_03[i]){
+        try {
+            var pri_decrypt_03:Array<UInt8> = priDecrypt(pub_encrypt_03, rsa_03_2, RSA_NO_PADDING, input_array_03.size)
+            for (i in 0..input_array_03.size) {
+                if(input_array_03[i] != pri_decrypt_03[i]){
+                    flag = true
+                    break
+                }
+            }
+        } catch (e: Exception) {
+            if(e.toString().contains("RSA_private_decrypt_c error")) {
                 flag = true
-                break
             }
         }
         @Expect(flag)
