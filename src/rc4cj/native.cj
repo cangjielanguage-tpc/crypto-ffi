@@ -8,7 +8,7 @@
  */
 package rc4cj
 
-@c
+@C
 struct RC4_KEY {
     var x: Int32 = 0
     var y: Int32 = 0

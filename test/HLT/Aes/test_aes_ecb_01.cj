@@ -37,15 +37,13 @@ public class TestAesEcb01{
     //要解密的数据未经过加密
     @TestCase
     public func test_aesEcb01_02():Unit{
-        var keystr="1234567812345678".toUtf8Array()
 
         var inside ="skfhafahglkahglahglkahgalgfssffe"
-        var expStr="faTgaUjBkOz2M2JVF8HnywEddm2/Jdhh69sv8o4kfIQ="
 
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultDe=ecbDe(keyde,inside,inside)
+            ecbDe(keyde,inside,inside)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -66,7 +64,7 @@ public class TestAesEcb01{
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultDe=ecbDe(keyde,expStr,inside)
+            ecbDe(keyde,expStr,inside)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -101,7 +99,7 @@ public class TestAesEcb01{
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultDe=ecbDe(keyde,expStr,inside)
+            ecbDe(keyde,expStr,inside)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -115,7 +113,6 @@ public class TestAesEcb01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var inside ="skfhafahglkahglahglkahgalgfssffe".toUtf8Array()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
-        var expStr="faTgaUjBkOz2M2JVF8HnywEddm2/Jdhh69sv8o4kfIQ="
         var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
@@ -131,7 +128,6 @@ public class TestAesEcb01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var inside ="skfhafahglkahglahglkahgalgfssffe".toUtf8Array()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
-        var expStr="faTgaUjBkOz2M2JVF8HnywEddm2/Jdhh69sv8o4kfIQ="
         var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
@@ -147,7 +143,6 @@ public class TestAesEcb01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var inside ="skfhafahglkahglahglkahgalgfssffe".toUtf8Array()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
-        var expStr="faTgaUjBkOz2M2JVF8HnywEddm2/Jdhh69sv8o4kfIQ="
         var outside: Array<UInt8> = Array<UInt8>(0, item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         var exceptionFlag=1

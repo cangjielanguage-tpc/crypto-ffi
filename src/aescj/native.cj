@@ -9,7 +9,7 @@
 
 package aescj
 
-@c
+@C
 public struct AES_KEY {
     var rd_key_0: UInt32 = 0
     var rd_key_1: UInt32 = 0

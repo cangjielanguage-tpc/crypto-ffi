@@ -13,7 +13,7 @@ main() {
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)
     var sign_string: SINCALLOC = SINCALLOC(dsa)
-    var res: SINSTR = SINSTR(CString(""), 0) 
+    var res: SINSTR = SINSTR(unsafe { LibC.mallocCString("") }, 0) 
     try {
         dsaVerify(DsaTypeId.NID_sha1, input_string, res, dsa)
     }catch(e: CryptoException) {

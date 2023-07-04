@@ -23,7 +23,7 @@ public class TestRC2Ecb02{
     public func test_rc2ecb02_01():Unit{
         var exceptionFlag=1
         try{
-            var testResult=ecbEncrypt(rc201,originStr,expStr)
+            ecbEncrypt(rc201,originStr,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("Please set the key first")){
                 exceptionFlag=0
@@ -38,7 +38,7 @@ public class TestRC2Ecb02{
     public func test_rc2ecb02_02():Unit{
         var exceptionFlag=1
         try{
-            var testResult=ecbDecrypt(rc201,expStr,originStr)
+            ecbDecrypt(rc201,expStr,originStr)
         }catch(e:CryptoException){
             if(e.toString().contains("Please set the key first")){
                 exceptionFlag=0

@@ -60,7 +60,7 @@ public class TestRC2Ofb6401{
         var outside=Array<UInt8>(9,item:0)
         var exceptionFlag=1
         try{
-            var testResult=ofb64Encrypt(rc2en,originStr,expStr,out:outside)
+            ofb64Encrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:Exception){
             if(e.toString().contains("The out length should be 8 byte.")){
                 exceptionFlag=0
@@ -70,7 +70,7 @@ public class TestRC2Ofb6401{
         exceptionFlag=1
         outside=Array<UInt8>(7,item:0)
         try{
-            var testResult=ofb64Encrypt(rc2en,originStr,expStr,out:outside)
+            ofb64Encrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:Exception){
             if(e.toString().contains("The out length should be 8 byte.")){
                 exceptionFlag=0
@@ -83,7 +83,7 @@ public class TestRC2Ofb6401{
     public func test_rc2ofb6401_04():Unit{
         var exceptionFlag=1
         try{
-            var testResult=ofb64Encrypt(rc2en,originStr,expStr,iv:"")
+            ofb64Encrypt(rc2en,originStr,expStr,iv:"")
         }catch(e:Exception){
             if(e.toString().contains("The inside or iv cannot be empty")){
                 exceptionFlag=0
@@ -110,7 +110,7 @@ public class TestRC2Ofb6401{
     public func test_rc2ofb6401_07():Unit{
         var exceptionFlag=1
         try{
-            var testResult=ofb64Encrypt(rc2en,originStr,expStr,num:Int32(8))
+            ofb64Encrypt(rc2en,originStr,expStr,num:Int32(8))
         }catch(e:Exception){
             if(e.toString().contains("0 <= num < 8")){
                 exceptionFlag=0
@@ -123,7 +123,7 @@ public class TestRC2Ofb6401{
     public func test_rc2ofb6401_08():Unit{
         var exceptionFlag=1
         try{
-            var testResult=ofb64Encrypt(rc2en,originStr,expStr,num:Int32(-1))
+            ofb64Encrypt(rc2en,originStr,expStr,num:Int32(-1))
         }catch(e:Exception){
             if(e.toString().contains("0 <= num < 8")){
                 exceptionFlag=0

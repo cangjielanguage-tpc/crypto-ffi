@@ -67,7 +67,7 @@ public class BigNumTestE {
         createOtherKey() // 生成另一个秘钥文件
         var dsaSin_03: DSASIG = dsaDoSign(input_array, path_01_pri, false)
         try {
-            var result_03 = dsaDoVerify(input_array, dsaSin_03, path_other_pub, false)
+            dsaDoVerify(input_array, dsaSin_03, path_other_pub, false)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -77,7 +77,7 @@ public class BigNumTestE {
 
         var dsaSin_04: DSASIG = dsaDoSign(input_array, path_other_pri, true)
         try {
-            var result_04 = dsaDoVerify(input_array, dsaSin_04, path_01_pub, true)
+            dsaDoVerify(input_array, dsaSin_04, path_01_pub, true)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -85,10 +85,9 @@ public class BigNumTestE {
         @Expect(flag)
         flag = false
 
-        var dsaSin_05: DSASIG = dsaDoSign(input_array, path_01_pri, true)
         var dsaSin_05_other: DSASIG = dsaDoSign(other1, path_other_pri, true)
         try {
-            var result_05 = dsaDoVerify(input_array, dsaSin_05_other, path_01_pub, true)
+            dsaDoVerify(input_array, dsaSin_05_other, path_01_pub, true)
         } catch (ex: Exception) {
             println(ex)
             flag = true

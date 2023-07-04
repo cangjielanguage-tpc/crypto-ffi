@@ -63,7 +63,7 @@ public class TestRC401{
         setRC4Key(rc4De,otherkey)
         var exceptionFlag=1
         try{
-            var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
+            rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -83,7 +83,7 @@ public class TestRC401{
         setRC4Key(rc4De,otherkey)
         var exceptionFlag=1
         try{
-            var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
+            rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -100,7 +100,7 @@ public class TestRC401{
         originStr=""
         var exceptionFlag=1
         try{
-            var resultEn=rc4Encrypt(rc4En,originStr,originStr.size,secureStr)
+            rc4Encrypt(rc4En,originStr,originStr.size,secureStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The indata or outdata cannot be empty")){
                  exceptionFlag=0
@@ -114,7 +114,7 @@ public class TestRC401{
         setRC4Key(rc4En,key)
         var exceptionFlag=1
         try{
-            var resultEn=rc4Encrypt(rc4En,originStr,0,secureStr)
+            rc4Encrypt(rc4En,originStr,0,secureStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The indata or outdata cannot be empty")){
                  exceptionFlag=0
@@ -134,7 +134,7 @@ public class TestRC401{
 
         var exceptionFlag=1
         try{
-            var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size-1,originStr)
+            rc4Decrypt(rc4De,secureStr,originStr.size-1,originStr)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -156,7 +156,7 @@ public class TestRC401{
 
         var exceptionFlag=1
         try{
-            var resultDe=rc4Decrypt(rc4De,secureStr,originStr.size+1,originStr)
+            rc4Decrypt(rc4De,secureStr,originStr.size+1,originStr)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0

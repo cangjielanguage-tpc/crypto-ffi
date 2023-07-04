@@ -41,7 +41,7 @@ public class TestRC2Ofb6401{
 
         var exceptionFlag=1
         try{
-            var testResultDe=ofb64Decrypt(rc2de,expStr,originStr)
+            ofb64Decrypt(rc2de,expStr,originStr)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0

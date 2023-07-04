@@ -8,7 +8,7 @@
  */
 package rc2cj
 
-@c
+@C
 struct RC2_KEY {
     var rc2_data_0: UInt32 = 0
     var rc2_data_1: UInt32 = 0

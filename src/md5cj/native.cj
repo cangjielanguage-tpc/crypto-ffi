@@ -9,7 +9,7 @@
 
 package md5cj
 
-@c
+@C
 struct MD5_CTX {
     private init() {}
 

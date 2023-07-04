@@ -32,7 +32,7 @@ public class RSATestB {
         var encrypt_out_text_01: Array<UInt8> = Array<UInt8>(Int64(len_01), item: 0) 
         let encrypt_length_01 = rsaPrivateEncrypt(RSA_X931_PADDING.getFlen(len_01), input_array_01, encrypt_out_text_01, rsa_01, RSA_X931_PADDING) 
         var decrypt_out_text_01: Array<UInt8> = Array<UInt8>(Int64(len_01), item: 0) 
-        var decrypt_length_01 = rsaPublicDecrypt(encrypt_length_01, encrypt_out_text_01, decrypt_out_text_01, rsa_01, RSA_X931_PADDING)
+        rsaPublicDecrypt(encrypt_length_01, encrypt_out_text_01, decrypt_out_text_01, rsa_01, RSA_X931_PADDING)
         var out_string_01: String = unsafe{ String.fromUtf8Unchecked(decrypt_out_text_01).slice(0, Int64(input_array_01.size))}
         @Expect(input_string_01, out_string_01)
 
@@ -44,7 +44,7 @@ public class RSATestB {
         var encrypt_out_text_02: Array<UInt8> = Array<UInt8>(Int64(len_02), item: 0) 
         let encrypt_length_02 = rsaPrivateEncrypt(RSA_PKCS1_PADDING.getFlen(len_02), input_array_02, encrypt_out_text_02, rsa_02, RSA_PKCS1_PADDING) 
         var decrypt_out_text_02: Array<UInt8> = Array<UInt8>(Int64(len_02), item: 0) 
-        var decrypt_length_02 = rsaPublicDecrypt(encrypt_length_02, encrypt_out_text_02, decrypt_out_text_02, rsa_02, RSA_PKCS1_PADDING)
+        rsaPublicDecrypt(encrypt_length_02, encrypt_out_text_02, decrypt_out_text_02, rsa_02, RSA_PKCS1_PADDING) 
         var out_string_02: String = unsafe{ String.fromUtf8Unchecked(decrypt_out_text_02).slice(0, Int64(input_array_02.size))}
         @Expect(input_string_02, out_string_02)
 
@@ -56,7 +56,7 @@ public class RSATestB {
         var encrypt_out_text_03: Array<UInt8> = Array<UInt8>(Int64(len_03), item: 0) 
         let encrypt_length_03 = rsaPrivateEncrypt(RSA_NO_PADDING.getFlen(len_03), input_array_03, encrypt_out_text_03, rsa_03, RSA_NO_PADDING) 
         var decrypt_out_text_03: Array<UInt8> = Array<UInt8>(Int64(len_03), item: 0) 
-        var decrypt_length_03 = rsaPublicDecrypt(encrypt_length_03, encrypt_out_text_03, decrypt_out_text_03, rsa_03, RSA_NO_PADDING)
+        rsaPublicDecrypt(encrypt_length_03, encrypt_out_text_03, decrypt_out_text_03, rsa_03, RSA_NO_PADDING)
         var out_string_03: String = unsafe{ String.fromUtf8Unchecked(decrypt_out_text_03).slice(0, Int64(input_array_03.size))}
         @Expect(input_string_03, out_string_03)
     }

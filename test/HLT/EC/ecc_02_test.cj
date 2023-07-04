@@ -40,7 +40,6 @@ public class ECCTestB {
     @TestCase
     public func ecc_test_004():Unit{
         var path_pub_01 = "${path}/ecc_test_004_pub_01.pem"
-        var path_pub_02 = "${path}/ecc_test_004_pub_02.pem"
         var path_pub_03 = "${path}/ecc_test_004_pub_03.txt"
         var path_pub_04 = ""
 
@@ -48,13 +47,10 @@ public class ECCTestB {
         ecc_key = ecKeyNewByCurveName(NID_wap_wsg_idm_ecid_wtls8)
         ecKeyGenerateKey(ecc_key)
         ecKeyCheckKey(ecc_key)
-        var ecc_pub:EC_POINT = ecKeyGet0PublicKey(ecc_key)
-        var ecc_pri:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key)
 
         // 正常路径写入和读取
         pemWriteEcPub(path_pub_01, ecc_key)
         var ecc_get_key: EC_KEY = pemReadEcPub(path_pub_01)
-        var ecc_get_pub: EC_POINT = ecKeyGet0PublicKey(ecc_get_key)
         ecKeyCheckKey(ecc_get_key)
         //@Expect(ecc_get_pub.getEcPoint(), ecc_pub.getEcPoint()) //不能用值比较,这个对应c的结构体,打印值可能是内存地址的信息
 
@@ -74,7 +70,7 @@ public class ECCTestB {
         flag = false
 
         try {
-            var ecc_get_key_03: EC_KEY = pemReadEcPub(path_pub_03)
+            pemReadEcPub(path_pub_03)
         }catch(e: CryptoException) {
             println(e)
             flag = true
@@ -117,7 +113,6 @@ public class ECCTestB {
         ecc_key = ecKeyNewByCurveName(NID_wap_wsg_idm_ecid_wtls8)
         ecKeyGenerateKey(ecc_key)
         ecKeyCheckKey(ecc_key)
-        var ecc_pub:EC_POINT = ecKeyGet0PublicKey(ecc_key)
         var ecc_pri:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key)
 
         // 正常路径写入和读取
@@ -150,7 +145,7 @@ public class ECCTestB {
         flag = false
 
         try {
-            var ecc_get_key_03: EC_KEY = pemReadEcPri(path_pri_03)
+            pemReadEcPri(path_pri_03)
         }catch(e: CryptoException) {
             println(e)
             flag = true
@@ -197,13 +192,11 @@ public class ECCTestB {
 
         ecKeyGenerateKey(ecc_key)
         ecKeyCheckKey(ecc_key)
-        var ecc_pub:EC_POINT = ecKeyGet0PublicKey(ecc_key)
         var ecc_pri:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key)
         ecKeyPrint(ecc_key)
 
         // 正常路径写入-读取后生成的key 和之前的是不同的
         pemWriteEcPara(path_para_01, ecc_group)
-        var ecc_get_group: EC_GROUP = pemReadEcPara(path_para_01)
         var ecc_get_key:EC_KEY = ecKeyNew()
         ecKeySetGroup(ecc_get_key, ecc_group)
         ecKeyGenerateKey(ecc_get_key)
@@ -212,7 +205,6 @@ public class ECCTestB {
         @Expect(bnCmp(ecc_pri, ecc_get_pri) != 0)
 
         // 空group的写入-直接coredump
-        var ecc_key_null:EC_KEY = ecKeyNew()
         var ecc_group_null:EC_GROUP = ecGroup()
         try {
             pemWriteEcPara(path_para_02, ecc_group_null)
@@ -234,7 +226,7 @@ public class ECCTestB {
         flag = false
 
         try {
-            var ecc_get_group_03: EC_GROUP = pemReadEcPara(path_para_03) //???读取没有对后缀名进行判断
+            pemReadEcPara(path_para_03) //???读取没有对后缀名进行判断
         }catch(e: CryptoException) {
             println(e)
             flag = true
@@ -253,7 +245,7 @@ public class ECCTestB {
         flag = false
 
         try {
-            var ecc_get_group_04: EC_GROUP = pemReadEcPara(path_para_03)
+            pemReadEcPara(path_para_03)
         }catch(e: CryptoException) {
             println(e)
             flag = true

@@ -66,6 +66,8 @@ public class DHTestE {
 
         var (len1, sharekey_A) = dhComputeKey(key_A, pub_key_read_B, dh_read_A)
         var (len2, sharekey_B) = dhComputeKey(key_B, pub_key_read_A, dh_read_B)
+        println(len1)
+        println(len2)
         //@Expect((sharekey_A == sharekey_B), false)
         @Expect(sharekey_A, sharekey_B)
         
@@ -74,6 +76,8 @@ public class DHTestE {
 
         var (len3, sharekey_C) = dhComputeKey(key_C, pub_key_B, dh_A)
         var (len4, sharekey_D) = dhComputeKey(key_D, pub_key_A, dh_B)
+        println(len3)
+        println(len4)
         //@Expect((sharekey_C == sharekey_D), false)
         @Expect(sharekey_C, sharekey_D)
     }

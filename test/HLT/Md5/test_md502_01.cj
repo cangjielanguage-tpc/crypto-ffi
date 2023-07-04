@@ -13,7 +13,7 @@ public class TestMD502{
     public func test_md502_01():Unit{
         var md501=MD5CTX()
         var data="34fsdfsdf"
-        var up01=md5Update(md501,data)        
+        md5Update(md501,data)        
         var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
@@ -24,7 +24,7 @@ public class TestMD502{
     public func test_md502_02():Unit{
         var md501=MD5CTX()
         var data="34fsdfsdf"
-        var up01=md5Update(md501,data)
+        md5Update(md501,data)
         var md=Array<UInt8>(32,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
@@ -35,7 +35,7 @@ public class TestMD502{
     public func test_md502_03():Unit{
         var md501=MD5CTX()
         var data="34fsdfsdf"
-        var up01=md5Update(md501,data)
+        md5Update(md501,data)
         var md=Array<UInt8>(15,item:15)
         var flag=1
         try{
@@ -53,7 +53,7 @@ public class TestMD502{
     public func test_md502_04():Unit{
         var md501=MD5CTX()
         var data="34fsdfsdf"
-        var up01=md5Update(md501,data)
+        md5Update(md501,data)
         var md=Array<UInt8>(0,item:15)
         var flag=1
         try{
@@ -71,8 +71,8 @@ public class TestMD502{
     public func test_md502_05():Unit{
         var md501=MD5CTX()
         var data="34fsdfsdf"
-        var up01=md5Update(md501,data)
-        var up02=md5Update(md501,data)
+        md5Update(md501,data)
+        md5Update(md501,data)
         var md=Array<UInt8>(32,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
@@ -100,7 +100,7 @@ public class TestMD502{
     public func test_md502_07():Unit{
         var md501=MD5CTX()
         var data="gfsg %&*sdgsf  g"
-        var up01=md5Update(md501,data)
+        md5Update(md501,data)
         var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
@@ -115,7 +115,7 @@ public class TestMD502{
         for(i in 0..1000){
            data=data+i.toString()
         }
-        var up01=md5Update(md501,data)
+        md5Update(md501,data)
         var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)

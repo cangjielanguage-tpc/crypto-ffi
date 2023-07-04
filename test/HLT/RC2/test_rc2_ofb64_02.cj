@@ -29,7 +29,7 @@ public class TestRC2Ofb6402{
     public func test_rc2ofb6402_01():Unit{
         var exceptionFlag=1
         try{
-            var testResult=ofb64Encrypt(rc2en,originStr,expStr)
+            ofb64Encrypt(rc2en,originStr,expStr)
         }catch(e:Exception){
             if(e.toString().contains("Please set the key first.")){
                 exceptionFlag=0
@@ -42,7 +42,7 @@ public class TestRC2Ofb6402{
     public func test_rc2ofb6402_02():Unit{
         var exceptionFlag=1
         try{
-            var testResultDe=ofb64Decrypt(rc2de,expStr,originStr)
+            ofb64Decrypt(rc2de,expStr,originStr)
         }catch(e:Exception){
             if(e.toString().contains("Please set the key first.")){
                 exceptionFlag=0

@@ -47,8 +47,6 @@ public class ECCTestC {
         ecKeyGenerateKey(ecc_key)
         ecKeyCheckKey(ecc_key)
         var key_size = ecdsaSize(ecc_key)
-        var ecc_pub:EC_POINT = ecKeyGet0PublicKey(ecc_key)
-        var ecc_pri:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key)
 
         var sign_buffer:SIN_MALLOC = SIN_MALLOC(key_size)
         try {

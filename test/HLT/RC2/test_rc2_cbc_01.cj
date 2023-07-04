@@ -86,7 +86,7 @@ public class TestRC2Cbc01{
         var outside=Array<UInt8>(9,item:13)
         var exceptionFlag=1
         try{
-            var testResult=cbcEncrypt(rc2en,originStr,expStr,out:outside)
+            cbcEncrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:CryptoException){
             if(e.toString().contains("The out length should be 8 byte")){
                 exceptionFlag=0
@@ -102,7 +102,7 @@ public class TestRC2Cbc01{
         var outside=Array<UInt8>(7,item:13)
         var exceptionFlag=1
         try{
-            var testResult=cbcEncrypt(rc2en,originStr,expStr,out:outside)
+            cbcEncrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:CryptoException){
             if(e.toString().contains("The out length should be 8 byte")){
                 exceptionFlag=0

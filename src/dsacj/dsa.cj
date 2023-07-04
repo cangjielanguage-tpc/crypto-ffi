@@ -329,7 +329,7 @@ public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_DSAPublicKey_c(CString(pub_key_fn), dsa.getDsa(), isPrint)}
+    let ret = unsafe { PEM_write_bio_DSAPublicKey_c(unsafe { LibC.mallocCString(pub_key_fn) }, dsa.getDsa(), isPrint)}
     if(ret != 1) {
         throw CryptoException("DSA public key file generation failed!")
     }
@@ -355,7 +355,7 @@ public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_DSAPrivateKey_c(CString(pub_key_fn), dsa.getDsa(), isPrint)}
+    let ret = unsafe { PEM_write_bio_DSAPrivateKey_c(unsafe { LibC.mallocCString(pub_key_fn) }, dsa.getDsa(), isPrint)}
     if(ret != 1) {
         throw CryptoException("DSA private key file generation failed!")
     }
@@ -381,7 +381,7 @@ public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_DSAparams_c(CString(pub_key_fn), dsa.getDsa(), isPrint)}
+    let ret = unsafe { PEM_write_bio_DSAparams_c(unsafe { LibC.mallocCString(pub_key_fn) }, dsa.getDsa(), isPrint)}
     if(ret != 1) {
         throw CryptoException("DSA key parameter file generation failed!")
     }
@@ -399,7 +399,7 @@ public func pemReadDsaPri(pri_key_fn: String, isPrint: Bool): DSA {
     if(pri_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of DSA private key file!")
     }
-    let ret = unsafe { PEM_read_bio_DSAPrivateKey_c(CString(pri_key_fn), isPrint)}
+    let ret = unsafe { PEM_read_bio_DSAPrivateKey_c(unsafe { LibC.mallocCString(pri_key_fn) }, isPrint)}
     return DSA(ret)
 }
 
@@ -415,7 +415,7 @@ public func pemReadDsaPub(pub_key_fn: String, isPrint: Bool): DSA {
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of DSA public key file!")
     }
-    let ret = unsafe { PEM_read_bio_DSA_PUBKEY_c(CString(pub_key_fn), isPrint)}
+    let ret = unsafe { PEM_read_bio_DSA_PUBKEY_c(unsafe { LibC.mallocCString(pub_key_fn) }, isPrint)}
     return DSA(ret)
 }
 
@@ -488,14 +488,14 @@ func cjDsaVerify(types: Int32, dgst: Array<UInt8>, dgst_len: Int32, sigbuf: CStr
 
 func cjDsaDoSign(dgst: Array<UInt8>, dlen: Int32, pri_key_fn: String, isPrint: Bool): UInt64 {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
-    var ret = unsafe { DSA_do_sign_c(p.pointer, dlen, CString(pri_key_fn), isPrint) }
+    var ret = unsafe { DSA_do_sign_c(p.pointer, dlen, unsafe { LibC.mallocCString(pri_key_fn) }, isPrint) }
     unsafe { releaseArrayRawData(p) }
     return ret
 }
 
 func cjDsaDoVerify(dgst: Array<UInt8>, dgst_len: Int32, sig: UInt64, pub_key_fn: String, isPrint: Bool): Int32 {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
-    var ret = unsafe { DSA_do_verify_c(p.pointer, dgst_len, sig, CString(pub_key_fn), isPrint) }
+    var ret = unsafe { DSA_do_verify_c(p.pointer, dgst_len, sig, unsafe { LibC.mallocCString(pub_key_fn) }, isPrint) }
     unsafe { releaseArrayRawData(p) }
     return ret
 }

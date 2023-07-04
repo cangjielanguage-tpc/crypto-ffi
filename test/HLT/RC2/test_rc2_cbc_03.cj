@@ -27,7 +27,7 @@ public class TestRC2Cbc03{
     public func test_rc2cbc03_01():Unit{
         var exceptionFlag=1
         try{
-            var testResult=cbcEncrypt(rc2en,originStr,expStr)
+            cbcEncrypt(rc2en,originStr,expStr)
         }catch(e:Exception){
             if(e.toString().contains("Please set the key first.")){
                 exceptionFlag=0
@@ -41,7 +41,7 @@ public class TestRC2Cbc03{
     public func test_rc2cbc03_02():Unit{
         var exceptionFlag=1
         try{
-            var testResultDe=cbcDecrypt(rc2de,expStr,originStr)
+            cbcDecrypt(rc2de,expStr,originStr)
         }catch(e:Exception){
             if(e.toString().contains("Please set the key first.")){
                 exceptionFlag=0

@@ -8,7 +8,7 @@
  */
 package sha224cj
 
-@c
+@C
 public struct SHA256_CTX {
     var N1: UInt32 = 0
     var Nh: UInt32 = 0

@@ -166,7 +166,6 @@ public class RSATestE {
 
     // 公钥签名验证 filename 证书路径 src 待验签源数据  sign 签名后的数据 
     func rsaPubVerify(filename: String, src: Array<UInt8>, sign: Array<UInt8>, types: RsaTypeId): Bool {
-        var emptyArray = Array<UInt8>(1, item: 0)
         if (types.id() == NID_sha1.id()) {
             var uchash = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0) //计算的摘要
             sha1(src, uchash)

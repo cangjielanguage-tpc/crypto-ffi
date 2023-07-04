@@ -77,7 +77,7 @@ public class ECCTestD {
             // 公钥签名
             var sign_result_pub:SINSTR = ecdsaSign(input_string, sign_buffer, read_ecc_key_pub)
             // 私钥签名验证
-            var verify_result_pri:Int32 = ecdsaVerify(input_string, sign_result_pub, read_ecc_key_pri)
+            ecdsaVerify(input_string, sign_result_pub, read_ecc_key_pri)
         }catch(ex: CryptoException) {
             println(ex)
             flag = true
@@ -106,9 +106,6 @@ public class ECCTestD {
         ecKeySetGroup(ecc_key, ecc_group)
         ecKeyGenerateKey(ecc_key)
         ecKeyCheckKey(ecc_key)
-        var key_size = ecdsaSize(ecc_key)
-        var ecc_pub:EC_POINT = ecKeyGet0PublicKey(ecc_key)
-        var ecc_pri:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key)
         pemWriteEcPub(path_pub, ecc_key)
         pemWriteEcPri(path_pri, ecc_key)
         return ecc_key

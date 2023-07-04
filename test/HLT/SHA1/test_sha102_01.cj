@@ -13,10 +13,9 @@ public class TestSHA102{
     public func test_sha02_01():Unit{
         var sha=SHACTX()
         var data="34fsdfsdf"
-        var len=Int32(data.size)
-        var up01=sha1Update(sha,data)
+        sha1Update(sha,data)
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
-        var res_array=sha1Final(md,sha)
+        sha1Final(md,sha)
         var res=toHexString(md)
         @Assert(res,"b42f2f36b8bc7bcdc56879e504fc60984f04c1d2")
     }
@@ -25,10 +24,9 @@ public class TestSHA102{
     public func test_sha02_02():Unit{
         var sha=SHACTX()
         var data=""
-        var len=Int32(data.size)
         var flag=1
         try{
-            var up01=sha1Update(sha,data)
+            sha1Update(sha,data)
         }catch(e:Exception){
             if(e.toString().contains("The data can not be empty")){
                 flag=0
@@ -44,10 +42,9 @@ public class TestSHA102{
         for (i in 0..1000){
             data+=i.toString()
         }
-        var len=Int32(data.size)
-        var up01=sha1Update(sha,data)
+        sha1Update(sha,data)
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
-        var res_array=sha1Final(md,sha)
+        sha1Final(md,sha)
         var res=toHexString(md)
         @Assert(res,"fcf671e89fb905364a64b6f42704b86ec1a5a3b8")
     }
@@ -56,10 +53,9 @@ public class TestSHA102{
     public func test_sha02_04():Unit{
         var sha=SHACTX()
         var data="fs 43 f^&%dsf"
-        var len=Int32(data.size)
-        var up01=sha1Update(sha,data)
+        sha1Update(sha,data)
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
-        var res_array=sha1Final(md,sha)
+        sha1Final(md,sha)
         var res=toHexString(md)
         @Assert(res,"7147d3ed24069346853cca526649af49b0508420")
     }
@@ -68,12 +64,11 @@ public class TestSHA102{
     public func test_sha02_05():Unit{
         var sha=SHACTX()
         var data="fs 43 f^&%dsf"
-        var len=Int32(data.size)
-        var up01=sha1Update(sha,data)
+        sha1Update(sha,data)
         var md=Array<UInt8>(0,item:15)
         var flag=1
         try{
-            var res_array=sha1Final(md,sha)
+            sha1Final(md,sha)
         }catch(e:Exception){
             if(e.toString().contains("The length of md should be 20")){
                 flag=0
@@ -87,13 +82,12 @@ public class TestSHA102{
     public func test_sha02_06():Unit{
         var sha=SHACTX()
         var data="fs 43 f^&%dsf"
-        var len=Int32(data.size)
         sha1Update(sha,data)
         sha1Update(sha,data)
         var md=Array<UInt8>(21,item:15)
         var flag=1
         try{
-            var res_array=sha1Final(md,sha)
+            sha1Final(md,sha)
         }catch(e:Exception){
             if(e.toString().contains("The length of md should be 20")){
                 flag=0
@@ -107,11 +101,10 @@ public class TestSHA102{
     public func test_sha02_07():Unit{
         var sha=SHACTX()
         var data="fs 43 f^&%dsf"
-        var len=Int32(data.size)
         sha1Update(sha,data)
         sha1Update(sha,data)
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
-        var res_array=sha1Final(md,sha)
+        sha1Final(md,sha)
         var res=toHexString(md)
         @Assert(res,"cdeb2d21655ac8168e789e5cc56544652cc3dd58")
     }

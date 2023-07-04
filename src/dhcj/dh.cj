@@ -385,7 +385,7 @@ public func pemWriteDHparams(params_fn: String, x: DH): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_DHparams_c(CString(params_fn), CString("w"), x.getDh()) }
+    let ret = unsafe { PEM_write_bio_DHparams_c(unsafe { LibC.mallocCString(params_fn) }, unsafe { LibC.mallocCString("w") }, x.getDh()) }
     if(ret != 1) {
         throw CryptoException("Failed to generate file.")
     }
@@ -407,6 +407,6 @@ public func pemReadDHparams(params_fn: String): DH {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret =  unsafe { PEM_read_bio_DHparams_c(CString(params_fn), CString("rb")) }
+    let ret =  unsafe { PEM_read_bio_DHparams_c(unsafe { LibC.mallocCString(params_fn) }, unsafe { LibC.mallocCString("rb") }) }
     return DH(ret)
 }
