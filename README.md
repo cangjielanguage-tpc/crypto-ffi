@@ -32,6 +32,8 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 - 🚀 ECDSA 签名验证
 
+- 🚀 DES、SM4 对称加密算法
+
 ## <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
 ### 源码目录
@@ -45,9 +47,11 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 ├── src
 │   ├── aescj
 │   ├── bignumcj
+│   ├── descj
 │   ├── dhcj
 │   ├── dsacj
 │   ├── eccj
+│   ├── evpcj
 │   ├── hmaccj
 │   ├── md5cj
 │   ├── rc2cj
@@ -58,6 +62,7 @@ cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签�
 │   ├── sha256cj
 │   ├── sha384cj
 │   ├── sha512cj
+│   ├── sm4cj
 │   └── utils
 └── test
 │   ├── HLT
@@ -576,6 +581,90 @@ main() {
 
 ```
 0
+```
+
+#### 3DES 使用样例
+
+```
+from cryptocj import descj.*
+from cryptocj import evpcj.*
+from encoding import hex.*
+
+main() {   
+    let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+    let encryptData: Array<UInt8> = encrypt(DES.desEde3Cbc, input)
+    let decryptData: Array<UInt8> = decrypt(DES.desEde3Cbc,encryptData) 
+    println("---DES.desEde3Cbc---")
+    println("原数据: ${input.toString()}") 
+    println("加密后数据: ${encryptData.toString()}") 
+    println("解密后数据: ${decryptData.toString()}") 
+    println("加密后数据 hex:${toHexString(encryptData)}")
+    return 0
+}
+
+public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "012345670123456701234567".toUtf8Array()
+    let iv: Array<UInt8> = "12345678".toUtf8Array()
+    return  DES.encrypt(c, input, key, iv)    
+}
+
+public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "012345670123456701234567".toUtf8Array()
+    let iv: Array<UInt8> = "12345678".toUtf8Array()
+    return  DES.decrypt(c, input, key, iv)   
+}
+```
+
+执行结果:
+
+```
+---DES.desEde3Cbc---
+原数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据: [91, 68, 112, 118, 226, 212, 143, 240, 80, 163, 215, 34, 229, 128, 106, 181, 103, 96, 135, 83, 53, 247, 89, 68]
+解密后数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据 hex:5b447076e2d48ff050a3d722e5806ab56760875335f75944
+```
+
+#### SM4 使用样例
+
+```
+from cryptocj import sm4cj.*
+from cryptocj import evpcj.*
+from encoding import hex.*
+
+main() {   
+    let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+    let encryptData: Array<UInt8> = encrypt(SM4.sm4Cbc, input)
+    let decryptData: Array<UInt8> = decrypt(SM4.sm4Cbc,encryptData) 
+    println("---SM4.sm4Cbc---")
+    println("原数据: ${input.toString()}") 
+    println("加密后数据: ${encryptData.toString()}") 
+    println("解密后数据: ${decryptData.toString()}") 
+    println("加密后数据 hex:${toHexString(encryptData)}")
+    return 0
+}
+
+public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "0123456701234567".toUtf8Array()
+    let iv: Array<UInt8> = "1234567812345678".toUtf8Array()
+    return  SM4.encrypt(c, input, key, iv)    
+}
+
+public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "0123456701234567".toUtf8Array()
+    let iv: Array<UInt8> = "1234567812345678".toUtf8Array()
+    return  SM4.decrypt(c, input, key, iv)   
+}
+```
+
+执行结果:
+
+```
+---SM4.sm4Cbc---
+原数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据: [168, 44, 163, 211, 249, 104, 5, 67, 99, 179, 252, 68, 168, 233, 45, 247, 215, 54, 83, 245, 236, 12, 94, 12, 218, 66, 162, 29, 128, 102, 51, 234]
+解密后数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据 hex:a82ca3d3f968054363b3fc44a8e92df7d73653f5ec0c5e0cda42a21d806633ea
 ```
 
 ## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献

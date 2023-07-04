@@ -16,7 +16,7 @@ main() {
     testDes.desEde3Cfb1() 
     testDes.desEde3Cfb8() 
     testDes.desEde3Ofb()
-    testDes.desEde3Ccbc()
+    testDes.desEde3Cbc()
     testDes.desxCbc()
  
     return 0
@@ -79,10 +79,10 @@ public class TestDes3 {
     }
 
     @TestCase
-    public func desEde3Ccbc(): Unit {
+    public func desEde3Cbc(): Unit {
         let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
-        let encryptData: Array<UInt8> = encrypt(DES.desEde3Ccbc, input)
-        let decryptData: Array<UInt8> = decrypt(DES.desEde3Ccbc,encryptData)  
+        let encryptData: Array<UInt8> = encrypt(DES.desEde3Cbc, input)
+        let decryptData: Array<UInt8> = decrypt(DES.desEde3Cbc,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
         @Assert(decryptData.toString(), input.toString())
     }
