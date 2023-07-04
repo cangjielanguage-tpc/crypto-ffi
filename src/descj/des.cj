@@ -41,7 +41,7 @@ public class DES {
 
     public static let desEde3Ofb: CIPHER = CIPHER(unsafe { EVP_des_ede3_ofb() }, "desEde3Ofb")
 
-    public static let desEde3Ccbc: CIPHER = CIPHER(unsafe { EVP_des_ede3_cbc() }, "desEde3Ccbc")
+    public static let desEde3Cbc: CIPHER = CIPHER(unsafe { EVP_des_ede3_cbc() }, "desEde3Cbc")
 
     // DESX
     public static let desxCbc: CIPHER = CIPHER(unsafe { EVP_desx_cbc() }, "desxCbc")

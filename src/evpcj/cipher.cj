@@ -6,7 +6,7 @@ public class CIPHER {
     var cipher: UInt64 = 0
     var name: String = ""
 
-    public init(){
+    init(){
         let c: UInt64 = unsafe { EVP_enc_null() }
         this.cipher = c
         this.name = ""
@@ -21,7 +21,7 @@ public class CIPHER {
         this.name = name
     }
     
-    public func free() {
+    func free() {
         unsafe { EVP_CIPHER_CTX_free(this.cipher) }
     }
     public func getCipher(): UInt64 {

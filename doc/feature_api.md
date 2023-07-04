@@ -3309,7 +3309,256 @@ main() {
 0
 ```
 
-## 5 其他接口
+## 5 提供 DES、SM4 对称加密算法
+
+### 5.1 DES
+
+#### 5.1.1 主要接口
+
+##### class DES
+
+加密和解密密钥 key 和偏移量 iv不能使用同一个变量。
+
+```
+public class DES {
+    // DES
+    public static let desEcb: CIPHER
+    public static let desCbc: CIPHER
+    public static let desCfb64: CIPHER
+    public static let desCfb1: CIPHER
+    public static let desCfb8: CIPHER
+    public static let desOfb: CIPHER
+
+    // DES 两重数据加密算法
+    public static let desEde: CIPHER
+    public static let desEdeEcb: CIPHER
+    public static let desEdeCfb64: CIPHER
+    public static let desEdeOfb: CIPHER
+    public static let desEdeCbc: CIPHER
+
+    // DES 三重数据加密算法
+    public static let desEde3: CIPHER
+    public static let desEde3Ecb: CIPHER
+    public static let desEde3Cfb64: CIPHER
+    public static let desEde3Cfb1: CIPHER
+    public static let desEde3Cfb8: CIPHER
+    public static let desEde3Ofb: CIPHER
+    public static let desEde3Cbc: CIPHER
+
+    // DESX
+    public static let desxCbc: CIPHER
+
+    /*
+     * 加密
+     *
+     * 参数 cipher - DES算法类型（见 DES 的静态成员变量）
+     * 参数 input - 加密数据
+     * 参数 key - 密钥
+     *            DES - 密钥为 8 字节
+     *            2DES - 密钥为 16 字节
+     *            3DES - 密钥为 24 字节
+     * 参数 iv - 偏移量
+     *          一般为 8 字节，使用 ecb 方式，设置 iv 无效 
+     * 返回值 Array<UInt8> - 加密后的数据
+     */    
+    public static func encrypt(cipher: CIPHER, 
+                        input: Array<UInt8>,
+                        key: Array<UInt8>, 
+                        iv: Array<UInt8>): Array<UInt8>
+
+    /*
+     * 加密
+     *
+     * 参数 cipher - DES算法类型（见 DES 的静态成员变量）
+     * 参数 input - 解密数据
+     * 参数 key - 密钥
+     *            DES - 密钥为 8 字节
+     *            2DES - 密钥为 16 字节
+     *            3DES - 密钥为 24 字节
+     * 参数 iv - 偏移量
+     *          一般为 8 字节，使用 ecb 方式，设置 iv 无效 
+     * 返回值 Array<UInt8> - 解密后的数据
+     */
+    public static func decrypt(cipher: CIPHER, 
+                        input: Array<UInt8>, 
+                        key: Array<UInt8>, 
+                        iv: Array<UInt8>): Array<UInt8>
+   
+}
+```
+
+#### 5.1.2 示例
+
+代码如下
+
+```
+from cryptocj import descj.*
+from cryptocj import evpcj.*
+from encoding import hex.*
+
+main() {   
+    desEcb() 
+    desCbc()
+    return 0
+}
+
+public func desEcb(): Unit {
+    let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+    let encryptData: Array<UInt8> = encrypt(DES.desEcb, input)
+    let decryptData: Array<UInt8> = decrypt(DES.desEcb,encryptData) 
+    println("原数据: ${input.toString()}") 
+    println("加密后数据: ${encryptData.toString()}") 
+    println("解密后数据: ${decryptData.toString()}") 
+    println("加密后数据 hex:${toHexString(encryptData)}")
+}
+
+public func desCbc(): Unit {
+    let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+    let encryptData: Array<UInt8> = encrypt(DES.desCbc, input)
+    let decryptData: Array<UInt8> = decrypt(DES.desCbc,encryptData)  
+    println("原数据: ${input.toString()}") 
+    println("加密后数据: ${encryptData.toString()}") 
+    println("解密后数据: ${decryptData.toString()}") 
+    println("加密后数据 hex:${toHexString(encryptData)}")
+}
+
+public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "01234567".toUtf8Array()
+    let iv: Array<UInt8> = "12345678".toUtf8Array()
+    return  DES.encrypt(c, input, key, iv)    
+}
+
+public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "01234567".toUtf8Array()
+    let iv: Array<UInt8> = "12345678".toUtf8Array()
+    return  DES.decrypt(c, input, key, iv)   
+}
+```
+运行结果如下：
+
+```
+---DES.desEcb---
+原数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据: [36, 82, 249, 162, 92, 4, 28, 106, 168, 179, 12, 138, 9, 12, 53, 136, 8, 187, 93, 182, 179, 124, 6, 215]
+解密后数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据 hex:2452f9a25c041c6aa8b30c8a090c358808bb5db6b37c06d7
+---DES.desCbc---
+原数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据: [91, 68, 112, 118, 226, 212, 143, 240, 80, 163, 215, 34, 229, 128, 106, 181, 103, 96, 135, 83, 53, 247, 89, 68]
+解密后数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据 hex:5b447076e2d48ff050a3d722e5806ab56760875335f75944
+```
+
+### 5.2 SM4
+
+#### 5.2.1 主要接口
+
+##### class SM4
+
+加密和解密密钥 key 和偏移量 iv 不能使用同一个变量。
+
+```
+public class SM4 {
+    public static let sm4Ecb: CIPHER
+    public static let sm4Cbc: CIPHER
+    public static let sm4Cfb128: CIPHER
+    public static let sm4Ofb: CIPHER
+    public static let sm4Ctr: CIPHER
+
+    /*
+     * 加密
+     *
+     * 参数 cipher - SM4算法类型（见 SM4 的静态成员变量）
+     * 参数 input - 加密数据
+     * 参数 key - 密钥 一般为 16 字节
+     * 参数 iv - 偏移量 一般为 16 字节,使用 ecb 方式，设置 iv 无效 
+     * 返回值 Array<UInt8> - 加密后的数据
+     */
+    public static func encrypt(cipher: CIPHER, 
+                        input: Array<UInt8>,
+                        key: Array<UInt8>, 
+                        iv: Array<UInt8>): Array<UInt8>
+
+    /*
+     * 加密
+     *
+     * 参数 cipher - SM4算法类型（见 SM4 的静态成员变量）
+     * 参数 input - 解密数据
+     * 参数 key - 密钥 一般为 16 字节
+     * 参数 iv - 偏移量 一般为 16 字节，使用 ecb 方式，设置 iv 无效 
+     * 返回值 Array<UInt8> - 解密后的数据
+     */
+    public static func decrypt(cipher: CIPHER, 
+                        input: Array<UInt8>, 
+                        key: Array<UInt8>, 
+                        iv: Array<UInt8>): Array<UInt8>
+}
+```
+
+#### 5.2.1 示例
+
+代码如下
+
+```
+from cryptocj import sm4cj.*
+from cryptocj import evpcj.*
+from encoding import hex.*
+
+main() {   
+    sm4Ecb() 
+    sm4Cbc()
+    return 0
+}
+
+public func sm4Ecb(): Unit {
+    let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+    let encryptData: Array<UInt8> = encrypt(SM4.sm4Ecb, input)
+    let decryptData: Array<UInt8> = decrypt(SM4.sm4Ecb,encryptData) 
+    println("---SM4.sm4Ecb---")
+    println("原数据: ${input.toString()}") 
+    println("加密后数据: ${encryptData.toString()}") 
+    println("解密后数据: ${decryptData.toString()}") 
+    println("加密后数据 hex:${toHexString(encryptData)}")
+}
+
+public func sm4Cbc(): Unit {
+    let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+    let encryptData: Array<UInt8> = encrypt(SM4.sm4Cbc, input)
+    let decryptData: Array<UInt8> = decrypt(SM4.sm4Cbc,encryptData) 
+    println("---SM4.sm4Cbc---") 
+    println("原数据: ${input.toString()}") 
+    println("加密后数据: ${encryptData.toString()}") 
+    println("解密后数据: ${decryptData.toString()}") 
+    println("加密后数据 hex:${toHexString(encryptData)}")
+}
+public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "0123456701234567".toUtf8Array()
+    let iv: Array<UInt8> = "1234567812345678".toUtf8Array()
+    return  SM4.encrypt(c, input, key, iv)    
+}
+
+public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "0123456701234567".toUtf8Array()
+    let iv: Array<UInt8> = "1234567812345678".toUtf8Array()
+    return  SM4.decrypt(c, input, key, iv)   
+}
+```
+运行结果如下：
+
+```
+---SM4.sm4Ecb---
+原数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据: [231, 213, 83, 105, 17, 146, 181, 136, 159, 185, 88, 9, 203, 208, 252, 132, 115, 113, 219, 174, 143, 164, 131, 44, 94, 35, 247, 224, 214, 47, 126, 107]
+解密后数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据 hex:e7d553691192b5889fb95809cbd0fc847371dbae8fa4832c5e23f7e0d62f7e6b
+---SM4.sm4Cbc---
+原数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据: [176, 148, 189, 89, 205, 185, 143, 5, 209, 122, 32, 97, 118, 94, 179, 117, 170, 47, 139, 193, 151, 244, 78, 183, 161, 91, 96, 84, 105, 229, 182, 166]
+解密后数据: [104, 101, 108, 108, 111, 119, 111, 108, 114, 116, 121, 104, 106, 104, 121, 117]
+加密后数据 hex:b094bd59cdb98f05d17a2061765eb375aa2f8bc197f44eb7a15b605469e5b6a6
+```
+
+## 6 其他接口
 
 ```
 /*
@@ -3336,5 +3585,31 @@ public class CryptoException <: Exception {
      * 参数 messages - 报错信息
      */
     public init(messages: String)
+}
+
+/*
+ * 此类在算法使用中没有实际作用，仅作为辅助类
+ */
+public class CIPHER {
+    public init(c: UInt64)
+    public init(c: UInt64, name: String)
+    public func getCipher(): UInt64
+    public func getName(): String
+}
+
+/*
+ * 此类在算法使用中不会使用，仅作为辅助类
+ */
+public class EVP {
+    public init()
+    public func encrypt(cipher: CIPHER, 
+                        input: Array<UInt8>,
+                        key: Array<UInt8>, 
+                        iv: Array<UInt8>): Array<UInt8>
+    public func decrypt(cipher: CIPHER, 
+                        input: Array<UInt8>,
+                        key: Array<UInt8>, 
+                        iv: Array<UInt8>): Array<UInt8>
+
 }
 ```

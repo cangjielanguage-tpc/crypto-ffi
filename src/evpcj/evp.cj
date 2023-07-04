@@ -2,6 +2,8 @@ package evpcj
 
 from std import collection.*
 
+let EVP_PADDING_PKCS7: Int32 = 1
+
 public class EVP {
     var evp: UInt64 = 0
     var enoutLen: Int32 = 0
@@ -9,7 +11,6 @@ public class EVP {
     var deoutLen: Int32 = 0
     var deoutput: ArrayList<UInt8>
     
-
     public init(){
         let e: UInt64 = unsafe { EVP_CIPHER_CTX_new() }
         this.evp = e
