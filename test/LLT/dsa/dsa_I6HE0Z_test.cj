@@ -8,8 +8,6 @@ from cryptocj import utils.*
 main() {  
     var path: String = getcwd()
     var path_01_pri = "${path}/dsa_test_009_pri.pem"
-    var path_01_pub = "${path}/dsa_test_009_pub.pem"
-    var path_01_para = "${path}/dsa_test_009_para.pem"
     var dsa_01 = dsaNew()
    
     try {

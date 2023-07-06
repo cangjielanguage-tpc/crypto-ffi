@@ -12,7 +12,7 @@ main() {
     var inside: Array<UInt8> = "skfhafahglkahglahglkahgalg".toUtf8Array()
     var key = AESKEY()
     var outside: Array<UInt8> = Array<UInt8>(9, item: 0)
-    var keyRet = aesSetEncryptKey(keys, 128, key)
+    aesSetEncryptKey(keys, 128, key)
     try{
         aesEncrypt(inside, outside, key)
     }catch(e: Exception) {

@@ -21,9 +21,7 @@ main() {
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)
-    var len = dsaSize(dsa)
     var sign_string: SINCALLOC  = SINCALLOC(dsa)
-    var sig_len: UInt32 = 0
     var res: SINSTR = dsaSign(DsaTypeId.NULL, input_string, sign_string, dsa)
     ret = dsaVerify(DsaTypeId.NULL, input_string, res, dsa)
     if(ret != 1) {

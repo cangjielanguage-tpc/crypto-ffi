@@ -12,11 +12,7 @@ main() {
     var group1 = ecGroup()
     var group2 = ecGroup()
     var ret: Int32 = 0
-    var nid: Int32 = 0
     var size: Int32 = 0
-    var sig_len: Int32 = 0
-    var i: Int32 = 0
-    var crv_len: Int32 = 0
     println(key1.getEcKey())
     println(key2.getEcKey())
 

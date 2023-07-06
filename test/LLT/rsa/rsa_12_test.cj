@@ -12,11 +12,10 @@ main() {
     var r: RSA = rsaNew()
     var bit: Int32 = 1024
 
-    let ret = rsaGenerateKey(r, bit) 
+    rsaGenerateKey(r, bit) 
 
     var len: Int32
     var flen: Int32 
-    var padding: Int32
     flen = rsaSize(r)
 
     let inside: Array<UInt8> = Array<UInt8>(Int64(flen) , item: 0)

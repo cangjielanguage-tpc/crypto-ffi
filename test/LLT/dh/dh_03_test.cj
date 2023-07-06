@@ -9,7 +9,6 @@ main() {
     var path: String = getcwd()
     let d1: DH = dhNew()
     let d2: DH = dhNew()
-    var ret: Int32 = 0
     var size1: Int32 = 0
     var size2: Int32 = 0
     var p: CPointer<BIGNUM> = CPointer<BIGNUM>()
@@ -40,8 +39,8 @@ main() {
     /* 计算共享密钥 */
     var sharekey1: SHAREMALLOC = SHAREMALLOC(d1)
     var sharekey2: SHAREMALLOC = SHAREMALLOC(d2)
-    var (len1, sharekey11) = dhComputeKey(sharekey1, d2Pub, d1)
-    var (len2, sharekey22) = dhComputeKey(sharekey2, d1Pub, d2)
+    dhComputeKey(sharekey1, d2Pub, d1)
+    dhComputeKey(sharekey2, d1Pub, d2)
     dhParamsPrint(d1)
 
     return 0 

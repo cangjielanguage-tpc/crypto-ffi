@@ -6,7 +6,6 @@ from std import collection.*
 from std import format.*
 
 main() {    
-    var s: Int32 = 12345
     var pBNa: CPointer<BIGNUM> = bnNew()
     bnSetWord(pBNa, 12345)   
     try {

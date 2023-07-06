@@ -223,7 +223,7 @@ public func dsaGenerateParameters(dsa: DSA, bits: Int32): Unit {
     if(bits < 512 || bits > 1024 || (bits % 64 != 0)) {
         throw CryptoException("Bits are between 512 and 1024 and are multiples of 64.")
     }
-    let ret = unsafe { DSA_generate_parameters_ex_c(dsa.getDsa(), bits) }
+    unsafe { DSA_generate_parameters_ex_c(dsa.getDsa(), bits) }
 }
 
 /*

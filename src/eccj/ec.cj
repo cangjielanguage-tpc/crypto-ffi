@@ -271,16 +271,6 @@ public class EC_POINT {
         return this.ecPoint
     }
 
-    /*
-     * free EC point value
-     *
-     * @return Unit
-     */
-    func free(): Unit {
-        unsafe { EC_POINT_free_c(this.getEcPoint()) }
-        this.ecPoint = 0
-    }
-
     ~init() {
         unsafe { EC_POINT_free_c(ecPoint) }
     }

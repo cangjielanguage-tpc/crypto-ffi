@@ -12,7 +12,7 @@ main() {
     bnSetWord(pBNb, 2)
     bnAdd(pBNr, pBNa, pBNb)
     var res = bnGetWord(pBNr)
-    var ret = bnBn2dec(pBNr)
+    bnBn2dec(pBNr)
     //println(ret)
     //println(res)
     bnFree(pBNa)

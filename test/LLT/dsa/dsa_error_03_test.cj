@@ -7,8 +7,6 @@ from std import os.posix.*
 
 main() {  
     var path: String = getcwd()
-    var ret: Int32 = 0
-    var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)

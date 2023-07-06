@@ -7,13 +7,8 @@ from encoding import hex.*
 
 main() {
     var key1 = ecKeyNew()
-    var group1 = ecGroup()
     var ret: Int32 = 0
-    var nid: Int32 = 0
     var size: Int32 = 0
-    var sig_len: Int32 = 0
-    var i: Int32 = 0
-    var crv_len: Int32 = 0
 
     /* 根据选择的椭圆曲线生成密钥 */
     key1 = ecKeyNewByCurveName(CurvesId.NID_sm2)

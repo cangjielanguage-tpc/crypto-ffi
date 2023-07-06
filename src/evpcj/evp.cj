@@ -22,9 +22,6 @@ public class EVP {
     func free() {
         unsafe { EVP_CIPHER_CTX_free(this.evp) }
     }
-    func getEvp(): UInt64 {
-        this.evp
-    }
     ~init() {
         unsafe { EVP_CIPHER_CTX_free(evp) }
     }

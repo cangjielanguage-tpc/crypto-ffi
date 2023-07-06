@@ -13,7 +13,7 @@ main() {
     var ivec: Array<UInt8> = "0000000000000000".toUtf8Array()
     var key = AESKEY()
     var outside: Array<UInt8> = Array<UInt8>(18, item: 0)
-    var keyRet = aesSetEncryptKey(keys, 128, key)
+    aesSetEncryptKey(keys, 128, key)
     
     try {
         aesCbcEncrypt(inside, outside, key, ivec, AES_ENCRYPT)

@@ -5,14 +5,11 @@ from cryptocj import dsacj.*
 from cryptocj import utils.*
 
 main() {  
-    var ret: Int32 = 0
     var input_string: Array<UInt8> = []
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)
-    var len = dsaSize(dsa)
     var sign_string: SINCALLOC = SINCALLOC(dsa)
-    var sig_len: UInt32 = 0
     
     try {
         dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)

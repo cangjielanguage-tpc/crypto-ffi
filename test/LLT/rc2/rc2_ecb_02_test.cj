@@ -12,7 +12,6 @@ main() {
     var rc2key = RC2KEY()
     var keys: String = "1234567896465451"
     var datas: String = ""
-    var iv: Array<UInt8> = "12134567".toUtf8Array()
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
 
     rc2SetKey(rc2key, keys.toUtf8Array(), 0)
