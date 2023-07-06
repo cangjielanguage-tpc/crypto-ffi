@@ -29,25 +29,20 @@ public class DHTestD {
         dhGenerateKey(dh_A)
         var p: CPointer<BIGNUM> = dhGetP(dh_A)
         var g: CPointer<BIGNUM> = dhGetG(dh_A)
-        var q_A: CPointer<BIGNUM> = dhGetQ(dh_A)
         var pub_key_A: CPointer<BIGNUM>  = dhGetPubKey(dh_A)
-        var pri_key_A: CPointer<BIGNUM>  = dhGetPrivKey(dh_A)
 
         var q_B: CPointer<BIGNUM> = CPointer<BIGNUM>()
         var dh_B: DH = dhNew()
         dnSetPQG(dh_B, p, q_B, g) 
         dhGenerateKey(dh_B)
-        var p_B: CPointer<BIGNUM> = dhGetP(dh_B)
-        var g_B: CPointer<BIGNUM> = dhGetG(dh_B)
-        var q_B_get: CPointer<BIGNUM> = dhGetQ(dh_B)
         var pub_key_B: CPointer<BIGNUM>  = dhGetPubKey(dh_B)
-        var pri_key_B: CPointer<BIGNUM>  = dhGetPrivKey(dh_B)
 
         var key_A: SHAREMALLOC = SHAREMALLOC(dh_A)
         var key_B: SHAREMALLOC = SHAREMALLOC(dh_B)
         var (len1, sharekey_A) = dhComputeKey(key_A, pub_key_B, dh_A)
         var (len2, sharekey_B) = dhComputeKey(key_B, pub_key_A, dh_B)
-
+        println(len1)
+        println(len2)
         @Expect(sharekey_A, sharekey_B)
     }
 
@@ -63,24 +58,20 @@ public class DHTestD {
         dhGenerateKey(dh_A)
         var p: CPointer<BIGNUM> = dhGetP(dh_A)
         var g: CPointer<BIGNUM> = dhGetG(dh_A)
-        var q_A: CPointer<BIGNUM> = dhGetQ(dh_A)
         var pub_key_A: CPointer<BIGNUM>  = dhGetPubKey(dh_A)
-        var pri_key_A: CPointer<BIGNUM>  = dhGetPrivKey(dh_A)
 
         var q_B: CPointer<BIGNUM> = CPointer<BIGNUM>()
         var dh_B: DH = dhNew()
         dnSetPQG(dh_B, p, q_B, g) 
         dhGenerateKey(dh_B)
-        var p_B: CPointer<BIGNUM> = dhGetP(dh_B)
-        var g_B: CPointer<BIGNUM> = dhGetG(dh_B)
-        var q_B_get: CPointer<BIGNUM> = dhGetQ(dh_B)
         var pub_key_B: CPointer<BIGNUM>  = dhGetPubKey(dh_B)
-        var pri_key_B: CPointer<BIGNUM>  = dhGetPrivKey(dh_B)
 
         var key_A: SHAREMALLOC = SHAREMALLOC(dh_A)
         var key_B: SHAREMALLOC = SHAREMALLOC(dh_B)
         var (len1, sharekey_A) = dhComputePaddeKey(key_A, pub_key_B, dh_A)
         var (len2, sharekey_B) = dhComputePaddeKey(key_B, pub_key_A, dh_B)
+        println(len1)
+        println(len2)
 
         @Expect(sharekey_A, sharekey_B)
     }
@@ -91,11 +82,8 @@ public class DHTestD {
         var dh_A: DH = dhNew()
         dhGenerateParameters(dh_A, 888, DH_GENERATOR_5)
         dhGenerateKey(dh_A)
-        var p_A: CPointer<BIGNUM> = dhGetP(dh_A)
         var g_A: CPointer<BIGNUM> = dhGetG(dh_A)
-        var q_A: CPointer<BIGNUM> = dhGetQ(dh_A)
         var pub_key_A: CPointer<BIGNUM>  = dhGetPubKey(dh_A)
-        var pri_key_A: CPointer<BIGNUM>  = dhGetPrivKey(dh_A)
 
         var dh_other: DH = dhNew() //提供符合格式的素数p,注意位数最好相同, 不同位数在计算时会报长度错误
         dhGenerateParameters(dh_other, 888, DH_GENERATOR_5)
@@ -106,17 +94,15 @@ public class DHTestD {
         var dh_B: DH = dhNew()
         dnSetPQG(dh_B, p_other, q_B, g_A) 
         dhGenerateKey(dh_B)
-        var p_B: CPointer<BIGNUM> = dhGetP(dh_B)
-        var g_B: CPointer<BIGNUM> = dhGetG(dh_B)
-        var q_B_get: CPointer<BIGNUM> = dhGetQ(dh_B)
         var pub_key_B: CPointer<BIGNUM>  = dhGetPubKey(dh_B)
-        var pri_key_B: CPointer<BIGNUM>  = dhGetPrivKey(dh_B)
 
         var key_A: SHAREMALLOC = SHAREMALLOC(dh_A)
         var key_B: SHAREMALLOC = SHAREMALLOC(dh_B)
         try {
             var (len1, sharekey_A) = dhComputeKey(key_A, pub_key_B, dh_A)
             var (len2, sharekey_B) = dhComputeKey(key_B, pub_key_A, dh_B)
+            println(len1)
+            println(len2)
             @Expect((sharekey_A == sharekey_B), false)
         }catch(e: Exception) { //因为是两个不同的DH, 随机的素数长度可能会不一致,计算密钥时可能会报边界溢出的异常
             println(e)
@@ -125,6 +111,8 @@ public class DHTestD {
         try {
             var (len3, sharekey_C) = dhComputePaddeKey(key_A, pub_key_B, dh_A)
             var (len4, sharekey_D) = dhComputePaddeKey(key_B, pub_key_A, dh_B)
+            println(len3)
+            println(len4)
             @Expect((sharekey_C == sharekey_D), false)
         }catch(e: Exception) {
             println(e)
@@ -138,10 +126,7 @@ public class DHTestD {
         dhGenerateParameters(dh_A, 888, DH_GENERATOR_5)
         dhGenerateKey(dh_A)
         var p_A: CPointer<BIGNUM> = dhGetP(dh_A)
-        var g_A: CPointer<BIGNUM> = dhGetG(dh_A)
-        var q_A: CPointer<BIGNUM> = dhGetQ(dh_A)
         var pub_key_A: CPointer<BIGNUM>  = dhGetPubKey(dh_A)
-        var pri_key_A: CPointer<BIGNUM>  = dhGetPrivKey(dh_A)
 
         var dh_other: DH = dhNew() //提供符合格式的素数p
         dhGenerateParameters(dh_other, 888, DH_GENERATOR_3)
@@ -152,20 +137,20 @@ public class DHTestD {
         var dh_B: DH = dhNew()
         dnSetPQG(dh_B, p_A, q_B, g_other) 
         dhGenerateKey(dh_B)
-        var p_B: CPointer<BIGNUM> = dhGetP(dh_B)
-        var g_B: CPointer<BIGNUM> = dhGetG(dh_B)
-        var q_B_get: CPointer<BIGNUM> = dhGetQ(dh_B)
         var pub_key_B: CPointer<BIGNUM>  = dhGetPubKey(dh_B)
-        var pri_key_B: CPointer<BIGNUM>  = dhGetPrivKey(dh_B)
 
         var key_A: SHAREMALLOC = SHAREMALLOC(dh_A)
         var key_B: SHAREMALLOC = SHAREMALLOC(dh_B)
         var (len1, sharekey_A) = dhComputeKey(key_A, pub_key_B, dh_A)
         var (len2, sharekey_B) = dhComputeKey(key_B, pub_key_A, dh_B)
+        println(len1)
+        println(len2)
         @Expect((sharekey_A == sharekey_B), false)  
 
         var (len3, sharekey_C) = dhComputePaddeKey(key_A, pub_key_B, dh_A)
         var (len4, sharekey_D) = dhComputePaddeKey(key_B, pub_key_A, dh_B)
+        println(len3)
+        println(len4)
         @Expect((sharekey_C == sharekey_D), false)
     }
 
@@ -177,19 +162,13 @@ public class DHTestD {
         dhGenerateKey(dh_A)
         var p_A: CPointer<BIGNUM> = dhGetP(dh_A)
         var g_A: CPointer<BIGNUM> = dhGetG(dh_A)
-        var q_A: CPointer<BIGNUM> = dhGetQ(dh_A)
         var pub_key_A: CPointer<BIGNUM>  = dhGetPubKey(dh_A)
-        var pri_key_A: CPointer<BIGNUM>  = dhGetPrivKey(dh_A)
 
         var q_B: CPointer<BIGNUM> = CPointer<BIGNUM>()
         var dh_B: DH = dhNew()
         dnSetPQG(dh_B, p_A, q_B, g_A) 
         dhGenerateKey(dh_B)
-        var p_B: CPointer<BIGNUM> = dhGetP(dh_B)
-        var g_B: CPointer<BIGNUM> = dhGetG(dh_B)
-        var q_B_get: CPointer<BIGNUM> = dhGetQ(dh_B)
         var pub_key_B: CPointer<BIGNUM>  = dhGetPubKey(dh_B)
-        var pri_key_B: CPointer<BIGNUM>  = dhGetPrivKey(dh_B)
         var key_A: SHAREMALLOC = SHAREMALLOC(dh_A)
         var key_B: SHAREMALLOC = SHAREMALLOC(dh_B)
 

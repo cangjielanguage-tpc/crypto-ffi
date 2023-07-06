@@ -48,7 +48,7 @@ public class BigNumTestE {
 
         createInputNull() // 读取需要签名的文件-空文件
         try {
-            var dsaSin_03: DSASIG = dsaDoSign(input_file, path_01_pri, false)
+            dsaDoSign(input_file, path_01_pri, false)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -57,7 +57,7 @@ public class BigNumTestE {
         flag = false
 
         try {
-            var dsaSin_04: DSASIG = dsaDoSign(input_file, path_01_pri, true)
+            dsaDoSign(input_file, path_01_pri, true)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -83,7 +83,7 @@ public class BigNumTestE {
 
         input_array = Array<UInt8>()
         try {
-            var dsaSin_03: DSASIG = dsaDoSign(input_array, path_01_pri, false)
+            dsaDoSign(input_array, path_01_pri, false)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -92,7 +92,7 @@ public class BigNumTestE {
         flag = false
 
         try {
-            var dsaSin_04: DSASIG = dsaDoSign(input_array, path_01_pri, true)
+            dsaDoSign(input_array, path_01_pri, true)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -109,7 +109,7 @@ public class BigNumTestE {
         createKey() // 生成秘钥文件
         input_array = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,23,54,55,56,57,48,78,89,90] 
         try {
-            var dsaSin_01: DSASIG = dsaDoSign(input_array, path_03, false)
+            dsaDoSign(input_array, path_03, false)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -118,7 +118,7 @@ public class BigNumTestE {
         flag = false
 
         try {
-            var dsaSin_02: DSASIG = dsaDoSign(input_array, path_03, true)
+            dsaDoSign(input_array, path_03, true)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -167,7 +167,7 @@ public class BigNumTestE {
         createOtherKey() // 生成另一个秘钥文件
         var dsaSin_03: DSASIG = dsaDoSign(input_array, path_01_pri, false)
         try {
-            var result_03 = dsaDoVerify(input_array, dsaSin_03, path_other_pub, false)
+            dsaDoVerify(input_array, dsaSin_03, path_other_pub, false)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -177,7 +177,7 @@ public class BigNumTestE {
 
         var dsaSin_04: DSASIG = dsaDoSign(input_array, path_other_pri, true)
         try {
-            var result_04 = dsaDoVerify(input_array, dsaSin_04, path_01_pub, true)
+            dsaDoVerify(input_array, dsaSin_04, path_01_pub, true)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -185,10 +185,9 @@ public class BigNumTestE {
         @Expect(flag)
         flag = false
 
-        var dsaSin_05: DSASIG = dsaDoSign(input_array, path_01_pri, true)
         var dsaSin_05_other: DSASIG = dsaDoSign(other1, path_other_pri, true)
         try {
-            var result_05 = dsaDoVerify(input_array, dsaSin_05_other, path_01_pub, true)
+            dsaDoVerify(input_array, dsaSin_05_other, path_01_pub, true)
         } catch (ex: Exception) {
             println(ex)
             flag = true

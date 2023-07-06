@@ -29,7 +29,7 @@ public class TestRC2Cfb6403{
     public func test_rc2cfb6403_01():Unit{
         var exceptionFlag=1
         try{
-            var testResult=cfb64Encrypt(rc2en,originStr,expStr)
+            cfb64Encrypt(rc2en,originStr,expStr)
         }catch(e:Exception){
             if(e.toString().contains("Please set the key first.")){
                 exceptionFlag=0
@@ -43,7 +43,7 @@ public class TestRC2Cfb6403{
     public func test_rc2cfb6403_02():Unit{
         var exceptionFlag=1
         try{
-            var testResultDe=cfb64Decrypt(rc2de,expStr,originStr)
+            cfb64Decrypt(rc2de,expStr,originStr)
         }catch(e:Exception){
             if(e.toString().contains("Please set the key first.")){
                 exceptionFlag=0

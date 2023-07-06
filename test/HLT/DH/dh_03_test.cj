@@ -26,7 +26,6 @@ public class DHTestC {
         dhGenerateKey(dh_A)
         var p_A: CPointer<BIGNUM> = dhGetP(dh_A)
         var g_A: CPointer<BIGNUM> = dhGetG(dh_A)
-        var q_A: CPointer<BIGNUM> = dhGetQ(dh_A)
         
         var q_B: CPointer<BIGNUM> = CPointer<BIGNUM>()
         var dh_B: DH = dhNew()
@@ -44,7 +43,6 @@ public class DHTestC {
         dhGenerateKey(dh_C)
         var p_C: CPointer<BIGNUM> = dhGetP(dh_C)
         var g_C: CPointer<BIGNUM> = dhGetG(dh_C)
-        var q_C: CPointer<BIGNUM> = dhGetQ(dh_C)
 
         var q_D: CPointer<BIGNUM> = CPointer<BIGNUM>()
         var dh_D: DH = dhNew()

@@ -8,7 +8,7 @@
  */
 package sha1cj
 
-@c
+@C
 struct SHA_CTX {
     var h0: UInt32 = 0
     var h1: UInt32 = 0

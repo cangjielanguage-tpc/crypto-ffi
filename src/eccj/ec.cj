@@ -664,7 +664,7 @@ public func pemWriteEcPub(pub_key_fn: String, ecKey: EC_KEY): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_EC_PUBKEY_c(CString(pub_key_fn), ecKey.getEcKey())}
+    let ret = unsafe { PEM_write_bio_EC_PUBKEY_c(unsafe { LibC.mallocCString(pub_key_fn) }, ecKey.getEcKey())}
     if(ret != 1) {
         throw CryptoException("EC public key file generation failed!")
     }
@@ -686,7 +686,7 @@ public func pemWriteEcPri(pri_key_fn: String, ecKey: EC_KEY): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_ECPrivateKey_c(CString(pri_key_fn), ecKey.getEcKey())}
+    let ret = unsafe { PEM_write_bio_ECPrivateKey_c(unsafe { LibC.mallocCString(pri_key_fn) }, ecKey.getEcKey())}
     if(ret != 1) {
         throw CryptoException("EC private key file generation failed!")
     }
@@ -708,7 +708,7 @@ public func pemWriteEcPara(para_key_fn: String, ecGroup: EC_GROUP): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_ECParams_c(CString(para_key_fn), ecGroup.getEcGroup())}
+    let ret = unsafe { PEM_write_bio_ECParams_c(unsafe { LibC.mallocCString(para_key_fn) }, ecGroup.getEcGroup())}
     if(ret != 1) {
         throw CryptoException("EC parameter key file generation failed!")
     }
@@ -729,7 +729,7 @@ public func pemReadEcPri(pri_key_fn: String): EC_KEY {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_read_bio_ECPrivateKey_c(CString(pri_key_fn))}
+    let ret = unsafe { PEM_read_bio_ECPrivateKey_c(unsafe { LibC.mallocCString(pri_key_fn) })}
     if(ret == 0) {
         throw CryptoException("Read private failed!")
     }
@@ -751,7 +751,7 @@ public func pemReadEcPub(pub_key_fn: String): EC_KEY {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_read_bio_EC_PUBKEY_c(CString(pub_key_fn))}
+    let ret = unsafe { PEM_read_bio_EC_PUBKEY_c(unsafe { LibC.mallocCString(pub_key_fn) })}
     if(ret == 0) {
         throw CryptoException("Read public failed!")
     }
@@ -773,7 +773,7 @@ public func pemReadEcPara(para_key_fn: String): EC_GROUP {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_read_bio_ECPKParameters_c(CString(para_key_fn))}
+    let ret = unsafe { PEM_read_bio_ECPKParameters_c(unsafe { LibC.mallocCString(para_key_fn) })}
     return EC_GROUP(ret)
 }
 

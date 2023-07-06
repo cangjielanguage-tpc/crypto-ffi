@@ -122,7 +122,7 @@ public class RSATestC {
         @Expect(flag)
         flag = false
         try {
-            var rsaRead_01 = pemReadRsaPri(path_01_pri, true)
+            pemReadRsaPri(path_01_pri, true)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -141,7 +141,7 @@ public class RSATestC {
         @Expect(flag)
         flag = false
         try {
-            var rsaRead_02 = pemReadRsaPub(path_01_pub, true, 1)
+            pemReadRsaPub(path_01_pub, true, 1)
         } catch (ex: Exception) {
             println(ex)
             flag = true

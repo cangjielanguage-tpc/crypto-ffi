@@ -102,9 +102,6 @@ public class BigNumTestG {
         bnGcd(nullNum_10_r, nullNum_10_a, nullNum_10_b, context)
         @Expect(bnGetWord(nullNum_10_r), 1)
 
-        var nullNum_11_a: CPointer<BIGNUM> = bnNew()
-        var nullNum_11_b: CPointer<BIGNUM> = bnNew()
-        var nullNum_11_r: CPointer<BIGNUM> = bnNew()
         bnSetWord(nullNum_07_a, 1234)
         bnSetWord(nullNum_07_b, 5678)
         bnGcd(nullNum_07_r, nullNum_07_a, nullNum_07_b, context)

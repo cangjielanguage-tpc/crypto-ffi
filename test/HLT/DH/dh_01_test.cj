@@ -32,8 +32,6 @@ public class DHTestA {
     // 验证: 创建-获取长度-检查-打印   创建-生成参数-获取长度-检查-打印  创建-生成参数-检查-生成公私钥-创建空大数-检查公钥-获取公钥赋值-检查公钥 
     @TestCase
     public func dh_test_001():Unit{
-        var dh_01:DH = dhNew()
-        //@Expect(dhSize(dh_01), -1) 
 
         var dh_02:DH = dhNew()
         dhGenerateParameters(dh_02, 513, DH_GENERATOR_2)
@@ -148,9 +146,6 @@ public class DHTestA {
     // 验证dh和pub_key: 1.dh空, pub_key空  2.dh正常, pub_key空  3.dh空, pub_key赋值  4.dh1和dh2的pub_key 素数不同  5.dh1和dh2的pub_key 构造器不同 
     @TestCase
     public func dh_test_004():Unit{
-        var dh_01:DH = dhNew()
-        var pub_key_01: CPointer<BIGNUM> = CPointer<BIGNUM>()
-        //dhCheck(dh_01)// c侧crash
 
         var dh_02:DH = dhNew()
         var pub_key_02: CPointer<BIGNUM> = CPointer<BIGNUM>()
@@ -164,7 +159,7 @@ public class DHTestA {
             println(e)
         }
 
-        var dh_03:DH = dhNew()
+        
         var pub_key_03: CPointer<BIGNUM> = bnNew()
         bnSetWord(pub_key_03, 100)
         //dhCheck(dh_03)// c侧crash

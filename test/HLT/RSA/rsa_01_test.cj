@@ -73,7 +73,7 @@ public class RSATestA {
         var encrypt_out_text_01: Array<UInt8> = Array<UInt8>(Int64(len_01), item: 0) 
         let encrypt_length_01 = rsaPublicEncrypt(RSA_PKCS1_PADDING.getFlen(len_01), input_array_01, encrypt_out_text_01, rsa_01, RSA_PKCS1_PADDING) 
         var decrypt_out_text_01: Array<UInt8> = Array<UInt8>(Int64(len_01), item: 0) 
-        var decrypt_length_01 = rsaPrivateDecrypt(encrypt_length_01, encrypt_out_text_01, decrypt_out_text_01, rsa_01, RSA_PKCS1_PADDING)
+        rsaPrivateDecrypt(encrypt_length_01, encrypt_out_text_01, decrypt_out_text_01, rsa_01, RSA_PKCS1_PADDING)
         var out_string_01: String = unsafe{ String.fromUtf8Unchecked(decrypt_out_text_01).slice(0, Int64(input_array_01.size))}
         @Expect(input_string_01, out_string_01)
 
@@ -85,7 +85,7 @@ public class RSATestA {
         var encrypt_out_text_02: Array<UInt8> = Array<UInt8>(Int64(len_02), item: 0) 
         let encrypt_length_02 = rsaPublicEncrypt(RSA_NO_PADDING.getFlen(len_02), input_array_02, encrypt_out_text_02, rsa_02, RSA_NO_PADDING) 
         var decrypt_out_text_02: Array<UInt8> = Array<UInt8>(Int64(len_02), item: 0) 
-        var decrypt_length_02 = rsaPrivateDecrypt(encrypt_length_02, encrypt_out_text_02, decrypt_out_text_02, rsa_02, RSA_NO_PADDING)
+        rsaPrivateDecrypt(encrypt_length_02, encrypt_out_text_02, decrypt_out_text_02, rsa_02, RSA_NO_PADDING)
         var out_string_02: String = unsafe{ String.fromUtf8Unchecked(decrypt_out_text_02).slice(0, Int64(input_array_02.size))}
         @Expect(input_string_02, out_string_02)
     }
@@ -192,7 +192,7 @@ public class RSATestA {
         var input_array_01 = input_string_01.toUtf8Array()
         flag = false
         try {
-            var pub_encrypt_01:Array<UInt8> = pubEncrypt(input_array_01, rsa_01, RSA_X931_PADDING)
+            pubEncrypt(input_array_01, rsa_01, RSA_X931_PADDING)
         } catch (e: CryptoException) {
             if(e.toString().contains("RSA_public_encrypt_c error")) {
                 flag = true

@@ -41,21 +41,21 @@ public class BigNumTestD {
         // 私钥
         // 正确路径
         pemWriteDsaPri(path_01_pri, dsa_01, true)
-        var dsaRead_01 = pemReadDsaPri(path_01_pri, true)
+        //var dsaRead_01 = pemReadDsaPri(path_01_pri, true)
         //@Expect(dsaRead_01.getDsa(), dsaData_01)
 
         pemWriteDsaPri(path_01_pri, dsa_01, false)
-        var dsaRead_02 = pemReadDsaPri(path_01_pri, false)
+        //var dsaRead_02 = pemReadDsaPri(path_01_pri, false)
         //@Expect(dsaRead_02.getDsa(), dsaData_01)
 
         //公钥
         // 正确路径
         pemWriteDsaPub(path_01_pub, dsa_01, true)
-        var dsaRead_03 = pemReadDsaPub(path_01_pub, true)
+       // var dsaRead_03 = pemReadDsaPub(path_01_pub, true)
         //@Expect(dsaRead_03.getDsa(), dsaData_01)
 
         pemWriteDsaPub(path_01_pub, dsa_01, false)
-        var dsaRead_04 = pemReadDsaPub(path_01_pub, false)
+        //var dsaRead_04 = pemReadDsaPub(path_01_pub, false)
         //@Expect(dsaRead_04.getDsa(), dsaData_01)
 
         //参数
@@ -66,10 +66,8 @@ public class BigNumTestD {
         //非私钥格式文件
         // 预期应该是非.pem 格式不可用, 但实际情况是什么格式文件都可以
         var result_01 = writeDsa(0, path_02, true)
-        var resultRead_01 = pemReadDsaPri(path_01_pri, true)
         @Expect(result_01,false)
         var result_02 = writeDsa(0, path_02, false)
-        var resultRead_02 = pemReadDsaPri(path_01_pri, true)
 
         @Expect(result_02,false)
         var result_03 = writeDsa(0, path_03, true)
@@ -79,10 +77,8 @@ public class BigNumTestD {
 
         //非公钥格式文件
         var result_05 = writeDsa(1, path_02, true)
-        var resultRead_05 = pemReadDsaPub(path_01_pub, true)
         @Expect(result_05,false)
         var result_06 = writeDsa(1, path_02, false)
-        var resultRead_06 = pemReadDsaPub(path_01_pub, true)
         @Expect(result_06,false)
         var result_07 = writeDsa(1, path_03, true)
         @Expect(result_07,false)
@@ -104,7 +100,6 @@ public class BigNumTestD {
     @TestCase
     public func dsa_test_010():Unit{
         var path_01_pri = "${path}/dsa_test_009_pri.pem"
-        var path_01_pub = "${path}/dsa_test_009_pub.pem"
         var path_01_para = "${path}/dsa_test_009_para.pem"
         var dsa_01 = dsaNew()
         

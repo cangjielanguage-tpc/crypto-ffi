@@ -39,11 +39,10 @@ public class TestAesEcb02{
     @TestCase
     public func test_aesEcb02_02():Unit{
         var inside ="skfhafahglkahglahglkahgalgfssffe"
-        var ivec="0000000000000000"
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
         setEncryptKeyAes(keyen,keyStr,Int32(128))
-        var resultEn=ecbEn(keyen,inside,expStr)
+        ecbEn(keyen,inside,expStr)
         var exceptionFlag=1
         try{
             ecbDe(keyde,expStr,inside)

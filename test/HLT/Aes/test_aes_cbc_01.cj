@@ -40,12 +40,11 @@ public class TestAesCbc01{
     public func test_aesCbc01_02():Unit{
         var inside ="skfhafahglkahglahglkahgalgfssffe"
         var ivec="0000000000000000"
-        var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultDe=cbcDe(keyde,inside,ivec,inside)
+            cbcDe(keyde,inside,ivec,inside)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -67,7 +66,7 @@ public class TestAesCbc01{
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultDe=cbcDe(keyde,expStr, ivec,inside)
+            cbcDe(keyde,expStr, ivec,inside)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -100,7 +99,7 @@ public class TestAesCbc01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultEn=cbcEn(keyen,inside, ivec,expStr)
+            cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
                 exceptionFlag=0
@@ -117,12 +116,12 @@ public class TestAesCbc01{
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
         setEncryptKeyAes(keyen,keyStr,Int32(128))
-        var resultEn=cbcEn(keyen,inside, ivec,expStr)
+        cbcEn(keyen,inside, ivec,expStr)
         ivec="00000000000000000"
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultDe=cbcDe(keyde,expStr, ivec,inside)
+            cbcDe(keyde,expStr, ivec,inside)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
                 exceptionFlag=0
@@ -139,7 +138,7 @@ public class TestAesCbc01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultEn=cbcEn(keyen,inside, ivec,expStr)
+            cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
                 exceptionFlag=0
@@ -155,12 +154,12 @@ public class TestAesCbc01{
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
         setEncryptKeyAes(keyen,keyStr,Int32(128))
-        var resultEn=cbcEn(keyen,inside, ivec,expStr)
+        cbcEn(keyen,inside, ivec,expStr)
         ivec=""
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultEn=cbcEn(keyen,inside, ivec,expStr)
+            cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
                  exceptionFlag=0
@@ -177,7 +176,7 @@ public class TestAesCbc01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultEn=cbcEn(keyen,inside, ivec,expStr)
+            cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
                 exceptionFlag=0
@@ -194,12 +193,12 @@ public class TestAesCbc01{
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
         setEncryptKeyAes(keyen,keyStr,Int32(128))
-        var resultEn=cbcEn(keyen,inside, ivec,expStr)
+        cbcEn(keyen,inside, ivec,expStr)
         ivec="000000000000000"
         setDecryptKeyAes(keyde,keyStr,Int32(128))
         var exceptionFlag=1
         try{
-            var resultDe=cbcDe(keyde,expStr, ivec,inside)
+            cbcDe(keyde,expStr, ivec,inside)
         }catch(e:CryptoException){
             if(e.toString().contains("The length of ivec must be 16 bytes")){
                 exceptionFlag=0

@@ -49,13 +49,8 @@ public class ECCTestA {
         var ecc_group_01:EC_GROUP = ecGroup()
         ecc_group_01 = ecGroupNewByCurveName(NID_secp112r1)
         ecKeySetGroup(ecc_key_01, ecc_group_01)
-        var ecc_get_group_01:EC_GROUP = ecKeyGetGroup(ecc_key_01) 
         ecKeyGenerateKey(ecc_key_01)
         ecKeyCheckKey(ecc_key_01)
-        var ecc_point_01:EC_POINT = ecPoint(ecc_group_01)
-        var key_size_01:Int32 = ecdsaSize(ecc_key_01)
-        var ecc_pub_01:EC_POINT = ecKeyGet0PublicKey(ecc_key_01)
-        var ecc_pri_01:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key_01)
         ecKeyFree(ecc_key_01)
         var resultBool:Bool = false
         for (i in 0..curvesIdArray.size) {
@@ -100,9 +95,6 @@ public class ECCTestA {
         ecc_key_01 = ecKeyNewByCurveName(NID_wap_wsg_idm_ecid_wtls8)
         ecKeyGenerateKey(ecc_key_01)
         ecKeyCheckKey(ecc_key_01)
-        var key_size_01:Int32 = ecdsaSize(ecc_key_01)
-        var ecc_pub_01:EC_POINT = ecKeyGet0PublicKey(ecc_key_01)
-        var ecc_pri_01:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key_01)
         ecKeyFree(ecc_key_01)
         var resultBool:Bool = false
         for (i in 0..curvesIdArray.size) {
@@ -120,13 +112,8 @@ public class ECCTestA {
         try {
             ecc_group = ecGroupNewByCurveName(id)
             ecKeySetGroup(ecc_key, ecc_group)
-            var ecc_get_group:EC_GROUP = ecKeyGetGroup(ecc_key) 
             ecKeyGenerateKey(ecc_key)
             ecKeyCheckKey(ecc_key)
-            var ecc_point:EC_POINT = ecPoint(ecc_group)
-            var key_size:Int32 = ecdsaSize(ecc_key)
-            var ecc_pub:EC_POINT = ecKeyGet0PublicKey(ecc_key)
-            var ecc_pri:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key)
             ecKeyFree(ecc_key)
             return true
         }catch(ex: CryptoException) {
@@ -144,9 +131,6 @@ public class ECCTestA {
             ecc_key = ecKeyNewByCurveName(id)
             ecKeyGenerateKey(ecc_key)
             ecKeyCheckKey(ecc_key)
-            var key_size:Int32 = ecdsaSize(ecc_key)
-            var ecc_pub:EC_POINT = ecKeyGet0PublicKey(ecc_key)
-            var ecc_pri:CPointer<BIGNUM> = ecKeyGet0PrivateKey(ecc_key)
             ecKeyFree(ecc_key)
             return true
         }catch(ex: CryptoException) {

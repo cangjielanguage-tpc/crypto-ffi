@@ -28,7 +28,7 @@ public class TestAesCbc02{
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
         var exceptionFlag=1
         try{
-            var resultEn=cbcEn(keyen,inside, ivec,expStr)
+            cbcEn(keyen,inside, ivec,expStr)
         }catch(e:CryptoException){
             if(e.toString().contains("Please set the encrypto key first")){
                 exceptionFlag=0
@@ -48,7 +48,7 @@ public class TestAesCbc02{
         @Assert(resultEn,0)
         var exceptionFlag=1
         try{
-            var resultDe=cbcDe(keyde,expStr, ivec,inside)
+            cbcDe(keyde,expStr, ivec,inside)
         }catch(e:CryptoException){
             if(e.toString().contains("Please set the decrypto key first")){
                 exceptionFlag=0

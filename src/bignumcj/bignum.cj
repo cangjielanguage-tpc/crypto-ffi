@@ -420,11 +420,11 @@ public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): U
  * @return Int32 - length
  */
 public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32) {
-    var too = CString("")
+    var too = unsafe { LibC.mallocCString("") }
     var str: String = ""
     let res =  unsafe { BN_bn2bin(a, too) }
     str = too.toString()
-    unsafe { too.free() }
+    unsafe { LibC.free(too) }
     return (str, res)
 }
 
@@ -439,7 +439,7 @@ public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32) {
  */
 public func bnBin2bin(data: String, len: Int32, ret: CPointer<BIGNUM>): CPointer<BIGNUM> {
     let datas: Array<UInt8> = data.toUtf8Array()
-    let cStr = CString(" " * (datas.size))
+    let cStr = unsafe { LibC.mallocCString(" " * (datas.size)) }
     unsafe{
         let chars = cStr.getChars()
         for(i in 0..datas.size){
@@ -469,7 +469,7 @@ public func bnBn2hex(a: CPointer<BIGNUM>): String {
  * @return Unit
  */
 public func bnHex2bn(a: CPointer<BIGNUM>, str: String): Unit {
-    var s = CString(str)
+    var s = unsafe { LibC.mallocCString(str) }
     let ptr = unsafe { malloc(24) }
     if (ptr.isNull()) {
         throw CryptoException("Malloc failed.")
@@ -482,7 +482,7 @@ public func bnHex2bn(a: CPointer<BIGNUM>, str: String): Unit {
             throw CryptoException("Str is not a hexadecimal string!")
         }
     } finally {
-        unsafe { s.free() }
+        unsafe { LibC.free(s) }
         unsafe { free(p) }
     }
 }
@@ -496,7 +496,7 @@ public func bnHex2bn(a: CPointer<BIGNUM>, str: String): Unit {
  * @return Unit
  */
 public func bnDec2bn(a: CPointer<BIGNUM>, str: String): Unit {
-    var s = CString(str)
+    var s = unsafe { LibC.mallocCString(str) }
     let ptr = unsafe { malloc(24) }
     if (ptr.isNull()) {
         throw CryptoException("Malloc failed.")
@@ -509,7 +509,7 @@ public func bnDec2bn(a: CPointer<BIGNUM>, str: String): Unit {
             throw CryptoException("Str is not a decimal string!")
         }
     } finally {
-        unsafe { s.free() }
+        unsafe { LibC.free(s) }
         unsafe { free(p) }
     }
 }

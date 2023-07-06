@@ -9,7 +9,7 @@
 
 package bignumcj
 
-@c
+@C
 public struct BIGNUM {
     var d: CPointer<UInt64> = CPointer<UInt64>()
     var top: Int32 = 0
@@ -18,7 +18,7 @@ public struct BIGNUM {
     var flags: Int32 = 0
 } 
 
-@c
+@C
 struct BN_POOL_ITEM {
     /* The bignum values */
     var vals0: BIGNUM = BIGNUM()
@@ -43,7 +43,7 @@ struct BN_POOL_ITEM {
     var next: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
     //struct bignum_pool_item *prev, *next
 }
-@c
+@C
 struct BN_POOL {
     /* Linked-list admin */
     var head: CPointer<BN_POOL_ITEM> = CPointer<BN_POOL_ITEM>()
@@ -54,7 +54,7 @@ struct BN_POOL {
     var used: UInt32 = 0
     var size: UInt32 = 0
 }
-@c
+@C
 struct BN_STACK {
     /* Array of indexes into the bignum stack */
     var indexes: CPointer<UInt32> = CPointer<UInt32>()
@@ -63,7 +63,7 @@ struct BN_STACK {
     var depth: UInt32 = 0
     var size: UInt32 = 0
 }
-@c 
+@C 
 public struct BN_CTX {
    /* The bignum bundles */
     var pool: BN_POOL = BN_POOL()

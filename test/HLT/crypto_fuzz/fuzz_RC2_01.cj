@@ -16,11 +16,11 @@ func call_fuzz(input:Int32){
 }
 
 func unboundTest():Unit{
-    var case_name = CString("fuzz_RC2_01.rc2SetKey")
+    var case_name = unsafe { LibC.mallocCString("fuzz_RC2_01.rc2SetKey") }
     unsafe{
         // 根据 call_fuzz的入参类型，选择fuzz方法，例如DF_FUZZ_Int64。其他方法见secodeFuzz.cj。其中100000为定义测试次数。其他参数可不变
         DT_FUZZ_Int32(0,100000,case_name,0,call_fuzz)
-        case_name.free()
+        LibC.free(case_name)
     }
 }
 

@@ -76,7 +76,7 @@ public class DSATestA {
         var print_result_01 = dsaPrint(dsa_01)
         @Expect(print_result_01, 1)
 
-        var dsa_02 = dsaNew()
+       // var dsa_02 = dsaNew()
         //0.35.6版本dsaGenerateKey方法检测空dsa会coredump
         //dsaGenerateKey(dsa_02)
         //var print_result_02 = dsaPrint(dsa_02)

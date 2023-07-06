@@ -53,8 +53,7 @@ public class AesBilgeEncryptTestC {
         /***** 不同key反复加密  *******/
         var outAndInC_1: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
         var outResultC_1: Array<UInt8> = Array<UInt8>(outAndInC_1.size, item:0)
-        var outAndInC_2: Array<UInt8> = Array<UInt8>(outAndInC_1.size, item:0) 
-        var outResultC_2: Array<UInt8> = Array<UInt8>(outAndInC_2.size, item:0)
+        var outAndInC_2: Array<UInt8> = Array<UInt8>(outAndInC_1.size, item:0)
         var outAndInC_3: Array<UInt8> = Array<UInt8>(outAndInC_2.size, item:0) 
         var outResultC_3: Array<UInt8> = Array<UInt8>(outAndInC_3.size, item:0)
         aesSetEncryptKey(userKeyA, 128 ,keyA) 

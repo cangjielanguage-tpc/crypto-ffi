@@ -45,7 +45,7 @@ public class TestRC2Cfb6402{
     public func test_rc2cfb6402_02():Unit{
         var exceptionFlag=1
         try{
-            var testResult=cfb64Encrypt(rc2en,originStr,expStr,iv:"")
+            cfb64Encrypt(rc2en,originStr,expStr,iv:"")
         }catch(e:CryptoException){
             if(e.toString().contains("The inside or iv cannot be empty")){
                 exceptionFlag=0

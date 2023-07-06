@@ -45,7 +45,7 @@ public class TestRC2Cbc02{
     public func test_rc2cbc02_02():Unit{
         var exceptionFlag=1
         try{
-            var testResult=cbcEncrypt(rc2en,originStr,expStr,iv:"")
+            cbcEncrypt(rc2en,originStr,expStr,iv:"")
         }catch(e:CryptoException){
             if(e.toString().contains("The inside or iv cannot be empty")){
                 exceptionFlag=0

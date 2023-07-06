@@ -10,3 +10,7 @@ bin/
 tool/
 lib/
 temp_ci_lib/
+log/
+report/
+tmp/
+cj_test/

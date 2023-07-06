@@ -138,7 +138,7 @@ public func hmac(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>
 
 func hmacInitC(ctx: UInt64, key: Array<UInt8>, len: Int32, algorithm: String): Int32 {
     let keyptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
-    let res = unsafe { HMAC_Init_c(ctx, keyptr.pointer, len, CString(algorithm)) }
+    let res = unsafe { HMAC_Init_c(ctx, keyptr.pointer, len, unsafe { LibC.mallocCString(algorithm) }) }
     unsafe { releaseArrayRawData(keyptr) }
     return res
 }
@@ -164,7 +164,7 @@ func hmacC(algorithm: AlgorithmType, key: Array<UInt8>, key_len: Int32,
     let dataptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let mdptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     unsafe {
-        HMAC_c(CString(algorithm.toString()), keyptr.pointer, key_len, dataptr.pointer, data_len, mdptr.pointer, md_len)
+        HMAC_c(unsafe { LibC.mallocCString(algorithm.toString()) }, keyptr.pointer, key_len, dataptr.pointer, data_len, mdptr.pointer, md_len)
         releaseArrayRawData(keyptr)
         releaseArrayRawData(dataptr)
         releaseArrayRawData(mdptr)

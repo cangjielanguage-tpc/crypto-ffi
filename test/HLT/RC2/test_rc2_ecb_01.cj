@@ -79,7 +79,7 @@ public class TestRC2Ecb01{
         var outside=Array<UInt8>(9,item:0)
         var exceptionFlag=1
         try{
-            var testResult=ecbEncrypt(rc2en,originStr,expStr,out:outside)
+            ecbEncrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:CryptoException){
             if(e.toString().contains("The out length should be 8 byte")){
                 println(e.toString())
@@ -96,7 +96,7 @@ public class TestRC2Ecb01{
         var outside=Array<UInt8>(0,item:0)
         var exceptionFlag=1
         try{
-            var testResult=ecbEncrypt(rc2en,originStr,expStr,out:outside)
+            ecbEncrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:CryptoException){
             if(e.toString().contains("The out length should be 8 byte")){
                 exceptionFlag=0
@@ -122,7 +122,7 @@ public class TestRC2Ecb01{
 
         var exceptionFlag=1
         try{
-            var testResult=ecbDecrypt(rc2de,expStr,originStr)
+            ecbDecrypt(rc2de,expStr,originStr)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0

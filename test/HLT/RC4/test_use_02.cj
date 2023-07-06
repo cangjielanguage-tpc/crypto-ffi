@@ -30,7 +30,7 @@ public class TestRC402{
         secureStr="aGVsbG93b3Jk"
         var exceptionFlag=0
         try{
-            var resultEn=rc4Encrypt(rc4EnNew,originStr,originStr.size,secureStr)
+            rc4Encrypt(rc4EnNew,originStr,originStr.size,secureStr)
         }catch(e:CryptoException){
             if(e.toString().contains("Please set the key first")){
                  exceptionFlag=1
@@ -38,7 +38,7 @@ public class TestRC402{
         }
         @Assert(exceptionFlag,1)
         try{
-            var resultDe=rc4Decrypt(rc4DeNew,secureStr,originStr.size,originStr)
+            rc4Decrypt(rc4DeNew,secureStr,originStr.size,originStr)
         }catch(e:CryptoException){
             if(e.toString().contains("Please set the key first")){
                  exceptionFlag=2

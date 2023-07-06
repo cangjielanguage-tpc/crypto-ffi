@@ -373,7 +373,7 @@ public func pemWriteRsaPub(pub_key_fn: String, rsa: RSA, isPrint: Bool, format: 
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_RSA_PUBKEY_c(CString(pub_key_fn), rsa.getRsa(), isPrint, format)}
+    let ret = unsafe { PEM_write_bio_RSA_PUBKEY_c(unsafe { LibC.mallocCString(pub_key_fn) }, rsa.getRsa(), isPrint, format)}
     if(ret != 1) {
         throw CryptoException("RSA public key file generation failed!")
     }
@@ -396,7 +396,7 @@ public func pemWriteRsaPri(pub_key_fn: String, rsa: RSA, isPrint: Bool): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_RSAPrivateKey_c(CString(pub_key_fn), rsa.getRsa(), isPrint)}
+    let ret = unsafe { PEM_write_bio_RSAPrivateKey_c(unsafe { LibC.mallocCString(pub_key_fn) }, rsa.getRsa(), isPrint)}
     if(ret != 1) {
         throw CryptoException("RSA private key file generation failed!")
     }
@@ -418,7 +418,7 @@ public func pemReadRsaPri(pri_key_fn: String, isPrint: Bool): RSA {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_read_bio_RSAPrivateKey_c(CString(pri_key_fn), isPrint)}
+    let ret = unsafe { PEM_read_bio_RSAPrivateKey_c(unsafe { LibC.mallocCString(pri_key_fn) }, isPrint)}
 
     if(ret == 0) {
         throw CryptoException("Please check the key")
@@ -444,7 +444,7 @@ public func pemReadRsaPub(pub_key_fn: String, isPrint: Bool, format: Int32): RSA
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_read_bio_RSA_PUBKEY_c(CString(pub_key_fn), isPrint, format)}
+    let ret = unsafe { PEM_read_bio_RSA_PUBKEY_c(unsafe { LibC.mallocCString(pub_key_fn) }, isPrint, format)}
     if(ret == 0) {
         throw CryptoException("Please check the key")
     }

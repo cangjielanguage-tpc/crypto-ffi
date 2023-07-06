@@ -51,7 +51,7 @@ public class TestRC2Cfb6401{
         setRC2Key(rc2de,key,bits)
         var exceptionFlag=1
         try{
-            testResult=cfb64Decrypt(rc2de,expStr,originStr)
+            cfb64Decrypt(rc2de,expStr,originStr)
         }catch(e:IllegalArgumentException){
             if(e.toString().contains("Invalid utf8 byte sequence")){
                 exceptionFlag=0
@@ -83,7 +83,7 @@ public class TestRC2Cfb6401{
         var outside=Array<UInt8>(9,item:13)
         var exceptionFlag=1
         try{
-            var testResult=cfb64Encrypt(rc2en,originStr,expStr,out:outside)
+            cfb64Encrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:CryptoException){
             if(e.toString().contains("The out length should be 8 byte")){
                 exceptionFlag=0
@@ -99,7 +99,7 @@ public class TestRC2Cfb6401{
         var outside=Array<UInt8>(7,item:13)
         var exceptionFlag=1
         try{
-            var testResult=cfb64Encrypt(rc2en,originStr,expStr,out:outside)
+            cfb64Encrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:CryptoException){
             if(e.toString().contains("The out length should be 8 byte")){
                 exceptionFlag=0
@@ -114,7 +114,7 @@ public class TestRC2Cfb6401{
     public func test_rc2cfb6401_06():Unit{
         var exceptionFlag=1
         try{
-            var testResult=cfb64Encrypt(rc2en,originStr,expStr,iv:"88888888",num:8)
+            cfb64Encrypt(rc2en,originStr,expStr,iv:"88888888",num:8)
         }catch(e:CryptoException){
             if(e.toString().contains("The num is not in the index of ivec")){
                 exceptionFlag=0
@@ -129,7 +129,7 @@ public class TestRC2Cfb6401{
     public func test_rc2cfb6401_07():Unit{
         var exceptionFlag=1
         try{
-            var testResult=cfb64Encrypt(rc2en,originStr,expStr,num:-1)
+            cfb64Encrypt(rc2en,originStr,expStr,num:-1)
         }catch(e:CryptoException){
             if(e.toString().contains("The num is not in the index of ivec")){
                 exceptionFlag=0
