@@ -26,7 +26,6 @@ func rsaPriEncrypt(clear_text: Array<UInt8>, pri_key:String, padtype: PADDING): 
     // 申请内存：存贮加密后的密文数据
     var sub_text: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
     var pos: Int64 = 0
-    var ret: Int64 = 0
     var sub_str = Array<UInt8>()
     // 对数据进行分段加密（返回值是加密后数据的长度）
     while (pos < clear_text.size) {
@@ -99,7 +98,6 @@ func rsaPubEncrypt(clear_text: Array<UInt8>, pub_key: String, padtype: PADDING):
     // 申请内存：存贮加密后的密文数据
     var sub_text: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
     var pos: Int64 = 0
-    var ret: Int64 = 0
     var sub_str = Array<UInt8>()
     // 对数据进行分段加密（返回值是加密后数据的长度）
     while (pos < clear_text.size) {

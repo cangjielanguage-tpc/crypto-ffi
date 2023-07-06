@@ -11,7 +11,6 @@ main() {
     dhGenerateKey(dh_A)
     var p: CPointer<BIGNUM> = dhGetP(dh_A)
     var g: CPointer<BIGNUM> = dhGetG(dh_A)
-    var q_A: CPointer<BIGNUM> = dhGetQ(dh_A)
     var pub_key_A: CPointer<BIGNUM>  = dhGetPubKey(dh_A)
     var pri_key_A: CPointer<BIGNUM>  = dhGetPrivKey(dh_A)
 
@@ -21,11 +20,7 @@ main() {
     var dh_B: DH = dhNew()
     dnSetPQG(dh_B, p, q_B, g) 
     dhSetKey(dh_B, pub_key_A, pri_key_A)
-    var p_B: CPointer<BIGNUM> = dhGetP(dh_B)
-    var g_B: CPointer<BIGNUM> = dhGetG(dh_B)
-    var q_B_get: CPointer<BIGNUM> = dhGetQ(dh_B)
     var pub_key_B: CPointer<BIGNUM>  = dhGetPubKey(dh_B)
-    var pri_key_B: CPointer<BIGNUM>  = dhGetPrivKey(dh_B)
 
     var key_A: SHAREMALLOC = SHAREMALLOC(dh_A)
     var key_B: SHAREMALLOC = SHAREMALLOC(dh_B)

@@ -12,7 +12,7 @@ main() {
     var r: RSA = rsaNew()
     var bit: Int32 = 1024
 
-    var rst = rsaGenerateKey(r, bit) 
+    rsaGenerateKey(r, bit) 
 
     let data: Array<UInt8> = Array<UInt8>(100 , item: 0)
     for (i in 0..100) {

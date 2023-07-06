@@ -54,16 +54,6 @@ public class DH {
         return this.dh
     }
 
-    /*
-     * free DH value
-     *
-     * @return Unit
-     */
-    func free(): Unit {
-        unsafe { DH_free_c(this.dh) }
-        this.dh = 0
-    }
-
     ~init() {
         unsafe { DH_free_c(dh) }
     }

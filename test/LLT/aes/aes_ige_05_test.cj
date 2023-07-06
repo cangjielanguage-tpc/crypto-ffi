@@ -8,7 +8,6 @@ from std import collection.*
 from std import unicode.*
 
 main() { 
-    var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
     var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssffeskfhafahglkahglahglkahgalgfssffe".toUtf8Array()
     var ivec: Array<UInt8> = "00000000000000000000000000000000".toUtf8Array()
     var key = AESKEY()

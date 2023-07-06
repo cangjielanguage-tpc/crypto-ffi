@@ -6,7 +6,6 @@ from encoding import hex.*
 from std import collection.*
 
 main() { 
-    var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "test1280".toUtf8Array()
     var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
     var resArr: ArrayList<String> = ArrayList<String>()

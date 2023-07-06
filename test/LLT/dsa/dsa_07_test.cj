@@ -11,7 +11,6 @@ from std import os.posix.*
 
 main() {  
     let path: String = getcwd()
-    var ret: Int32 = 0
     let input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     
     let pri: DSA = pemReadDsaPri("${path}/dsa_07_test_pri.pem", false)

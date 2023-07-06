@@ -13,8 +13,7 @@ main(){
     var inside ="skfhafahglkahglahglkahgalgfssffe"
     var ivec="0000000000000000" 
     var res_en= cbcEn(inside.toUtf8Array(),keys.toUtf8Array(),ivec.toUtf8Array() )  
-    var str_en=toBase64String(res_en)
-    var res_de=cbcDeNoKey(res_en,keys.toUtf8Array(),ivec.toUtf8Array())
+    var res_de=cbcDeNoKey(res_en,ivec.toUtf8Array())
     if(res_de != 0){
         return 1
     }
@@ -24,7 +23,7 @@ public func cbcEn(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>):
     var key = AESKEY()
     var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
 
-    var keyRet = aesSetEncryptKey(keys, 128, key)
+    aesSetEncryptKey(keys, 128, key)
 
     var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
@@ -35,7 +34,7 @@ public func cbcEn(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>):
     return res.toArray()
 }
 
-public func cbcDeNoKey(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>):Int64{
+public func cbcDeNoKey(inside: Array<UInt8>, ivec: Array<UInt8>):Int64{
     var key = AESKEY()
     var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
     try {

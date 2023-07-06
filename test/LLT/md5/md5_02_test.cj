@@ -6,7 +6,6 @@ from std import convert.*
 from encoding import hex.*
 
 main() {   
-    var ret: Int32 = -1
     var md: Array<UInt8> = Array<UInt8>(MD5_DIGEST_LENGTH, item: 0)
     var buf: String = String(Array<Char>((MD5_DIGEST_LENGTH * 2 + 1), item: '0'))
     var data1: String = "微信运动"

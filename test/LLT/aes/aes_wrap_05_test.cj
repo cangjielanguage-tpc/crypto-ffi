@@ -7,8 +7,7 @@ from encoding import base64.*
 from std import collection.*
 from std import unicode.*
 
-main() { 
-    var keys: Array<UInt8> = "1234567812345678".toUtf8Array()  
+main() {   
     var inside: Array<UInt8> = "123dkahdsdfghjkldadadads".toUtf8Array()
     var iv: Array<UInt8> = "12345678".toUtf8Array()
     var key = AESKEY()

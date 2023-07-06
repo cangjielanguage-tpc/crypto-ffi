@@ -213,7 +213,7 @@ public func rsaPublicEncrypt(flen: Int32, inside: Array<UInt8>, outside: Array<U
     if(len <= 0) {
         throw CryptoException("RSA_public_encrypt_c error")
     }
-    var arrTo: Array<UInt8> = p2.array
+    
     unsafe { releaseArrayRawData(p1) }
     unsafe { releaseArrayRawData(p2) }
     len
@@ -237,7 +237,7 @@ public func rsaPrivateEncrypt(flen: Int32, inside: Array<UInt8>, outside: Array<
     if(len <= 0) {
         throw CryptoException("RSA_private_encrypt_c error")
     }
-    var arrTo: Array<UInt8> = p2.array
+    
     unsafe { releaseArrayRawData(p1) }
     unsafe { releaseArrayRawData(p2) }
     len
@@ -261,7 +261,7 @@ public func rsaPrivateDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<
     if(len <= 0) {
         throw CryptoException("RSA_private_decrypt_c error")
     }
-    var arrTo: Array<UInt8> = p2.array
+    
     unsafe { releaseArrayRawData(p1) }
     unsafe { releaseArrayRawData(p2) }
     len
@@ -285,7 +285,7 @@ public func rsaPublicDecrypt(flen: Int32, inside: Array<UInt8>, outside: Array<U
     if(len <= 0) {
         throw CryptoException("RSA_public_decrypt_c error")
     }
-    var arrTo: Array<UInt8> = p2.array
+    
     unsafe { releaseArrayRawData(p1) }
     unsafe { releaseArrayRawData(p2) }
     len

@@ -21,9 +21,6 @@ public class CIPHER {
         this.name = name
     }
     
-    func free() {
-        unsafe { EVP_CIPHER_CTX_free(this.cipher) }
-    }
     public func getCipher(): UInt64 {
         this.cipher
     }
