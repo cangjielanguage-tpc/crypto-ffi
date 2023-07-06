@@ -6,11 +6,6 @@ public class CIPHER {
     var cipher: UInt64 = 0
     var name: String = ""
 
-    init(){
-        let c: UInt64 = unsafe { EVP_enc_null() }
-        this.cipher = c
-        this.name = ""
-    }
     public init(c: UInt64){
         this.cipher = c
         this.name = ""
