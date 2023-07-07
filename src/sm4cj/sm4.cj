@@ -19,9 +19,7 @@ public class SM4 {
                         input: Array<UInt8>,
                         key: Array<UInt8>, 
                         iv: Array<UInt8>): Array<UInt8> {
-        if(key.size != 16 || iv.size != 16) {
-            throw CryptoException("Please enter an 16-byte key or iv")
-        }
+        judgeKeyIvLenth(iv, key)
         var evp_encrypt: EVP = EVP()
         var encryptData: Array<UInt8> = evp_encrypt.encrypt(cipher, input, key, iv)
         return encryptData              
@@ -30,11 +28,15 @@ public class SM4 {
                         input: Array<UInt8>, 
                         key: Array<UInt8>, 
                         iv: Array<UInt8>): Array<UInt8>{
-        if(key.size != 16 || iv.size != 16) {
-            throw CryptoException("Please enter an 16-byte key or iv")
-        }
+        judgeKeyIvLenth(iv, key)
         var evp_decrypt: EVP = EVP()
         var decryptData: Array<UInt8> = evp_decrypt.decrypt(cipher, input, key, iv)  
         return decryptData              
+    }
+    
+    static func judgeKeyIvLenth(iv: Array<UInt8>, key: Array<UInt8>): Unit {
+        if(key.size != 16 || iv.size != 16) {
+            throw CryptoException("Please enter an 16-byte key or iv")
+        }
     }
 }
