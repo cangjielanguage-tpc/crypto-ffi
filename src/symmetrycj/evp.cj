@@ -1,4 +1,4 @@
-package evpcj
+package symmetrycj
 
 from std import collection.*
 
@@ -11,7 +11,7 @@ public class EVP {
     var deoutLen: Int32 = 0
     var deoutput: ArrayList<UInt8>
     
-    public init(){
+    init(){
         let e: UInt64 = unsafe { EVP_CIPHER_CTX_new() }
         this.evp = e
         this.enoutLen = 0
@@ -157,33 +157,5 @@ public class EVP {
         this.deoutput.appendAll(padOut)
         return this.deoutput.toArray()
     }
-
-
-    public func encrypt(cipher: CIPHER, 
-                        input: Array<UInt8>,
-                        key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8> {
-
-        encryptInit(cipher, key, iv)      
-        setPadding(EVP_PADDING_PKCS7)
-        encryptUpdate(input)
-        let result: Array<UInt8> = encryptFinal()
-        free()  
-        return result
-    }
-
-    public func decrypt(cipher: CIPHER, 
-                        input: Array<UInt8>,
-                        key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8> {
-
-        decryptInit(cipher, key, iv)      
-        setPadding(EVP_PADDING_PKCS7)
-        decryptUpdate(input)
-        let result: Array<UInt8> = decryptFinal()
-        free()  
-        return result
-    }
-
 
 }

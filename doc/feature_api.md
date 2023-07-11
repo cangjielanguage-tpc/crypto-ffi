@@ -3392,8 +3392,7 @@ public class DES {
 代码如下
 
 ```
-from cryptocj import descj.*
-from cryptocj import evpcj.*
+from cryptocj import symmetrycj.*
 from encoding import hex.*
 
 main() {   
@@ -3500,8 +3499,7 @@ public class SM4 {
 代码如下
 
 ```
-from cryptocj import sm4cj.*
-from cryptocj import evpcj.*
+from cryptocj import symmetrycj.*
 from encoding import hex.*
 
 main() {   
@@ -3587,29 +3585,4 @@ public class CryptoException <: Exception {
     public init(messages: String)
 }
 
-/*
- * 此类在算法使用中没有实际作用，仅作为辅助类
- */
-public class CIPHER {
-    public init(c: UInt64)
-    public init(c: UInt64, name: String)
-    public func getCipher(): UInt64
-    public func getName(): String
-}
-
-/*
- * 此类在算法使用中不会使用，仅作为辅助类
- */
-public class EVP {
-    public init()
-    public func encrypt(cipher: CIPHER, 
-                        input: Array<UInt8>,
-                        key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8>
-    public func decrypt(cipher: CIPHER, 
-                        input: Array<UInt8>,
-                        key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8>
-
-}
 ```

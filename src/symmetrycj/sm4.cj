@@ -1,6 +1,4 @@
-package sm4cj
-from cryptocj import evpcj.*
-from cryptocj import utils.*
+package symmetrycj
 
 public class SM4 {
 
@@ -20,8 +18,12 @@ public class SM4 {
                         key: Array<UInt8>, 
                         iv: Array<UInt8>): Array<UInt8> {
         judgeKeyIvLenth(iv, key)
-        var evp_encrypt: EVP = EVP()
-        var encryptData: Array<UInt8> = evp_encrypt.encrypt(cipher, input, key, iv)
+        var sm4_encrypt: EVP = EVP()
+        sm4_encrypt.encryptInit(cipher, key, iv)      
+        sm4_encrypt.setPadding(EVP_PADDING_PKCS7)
+        sm4_encrypt.encryptUpdate(input)
+        var encryptData: Array<UInt8> = sm4_encrypt.encryptFinal()
+        sm4_encrypt.free() 
         return encryptData              
     }
     public static func decrypt(cipher: CIPHER, 
@@ -29,8 +31,12 @@ public class SM4 {
                         key: Array<UInt8>, 
                         iv: Array<UInt8>): Array<UInt8>{
         judgeKeyIvLenth(iv, key)
-        var evp_decrypt: EVP = EVP()
-        var decryptData: Array<UInt8> = evp_decrypt.decrypt(cipher, input, key, iv)  
+        var sm4_decrypt: EVP = EVP()
+        sm4_decrypt.decryptInit(cipher, key, iv)      
+        sm4_decrypt.setPadding(EVP_PADDING_PKCS7)
+        sm4_decrypt.decryptUpdate(input)
+        var decryptData: Array<UInt8> = sm4_decrypt.decryptFinal()
+        sm4_decrypt.free()  
         return decryptData              
     }
     
