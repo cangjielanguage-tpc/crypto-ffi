@@ -586,8 +586,7 @@ main() {
 #### 3DES 使用样例
 
 ```
-from cryptocj import descj.*
-from cryptocj import evpcj.*
+from cryptocj import symmetrycj.*
 from encoding import hex.*
 
 main() {   
@@ -628,8 +627,7 @@ public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
 #### SM4 使用样例
 
 ```
-from cryptocj import sm4cj.*
-from cryptocj import evpcj.*
+from cryptocj import symmetrycj.*
 from encoding import hex.*
 
 main() {   

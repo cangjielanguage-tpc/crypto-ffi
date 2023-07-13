@@ -1,8 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import sm4cj.*
-from cryptocj import evpcj.*
+from cryptocj import symmetrycj.*
 from cryptocj import utils.*
 
 main() {   

@@ -1,6 +1,5 @@
-package descj
-from cryptocj import evpcj.*
-from cryptocj import utils.*
+package symmetrycj
+
 from std import core.*
 
 public class DES {
@@ -51,8 +50,12 @@ public class DES {
                         key: Array<UInt8>, 
                         iv: Array<UInt8>): Array<UInt8> {
         judgeKeyIvLenth(cipher, iv, key)      
-        var evp_encrypt: EVP = EVP()
-        var encryptData: Array<UInt8> = evp_encrypt.encrypt(cipher, input, key, iv)
+        var des_encrypt: EVP = EVP()
+        des_encrypt.encryptInit(cipher, key, iv)      
+        des_encrypt.setPadding(EVP_PADDING_PKCS7)
+        des_encrypt.encryptUpdate(input)
+        var encryptData: Array<UInt8> = des_encrypt.encryptFinal()
+        des_encrypt.free() 
         return encryptData              
     }
     public static func decrypt(cipher: CIPHER, 
@@ -60,8 +63,12 @@ public class DES {
                         key: Array<UInt8>, 
                         iv: Array<UInt8>): Array<UInt8>{
         judgeKeyIvLenth(cipher, iv, key)
-        var evp_decrypt: EVP = EVP()
-        var decryptData: Array<UInt8> = evp_decrypt.decrypt(cipher, input, key, iv)  
+        var des_decrypt: EVP = EVP()
+        des_decrypt.decryptInit(cipher, key, iv)      
+        des_decrypt.setPadding(EVP_PADDING_PKCS7)
+        des_decrypt.decryptUpdate(input)
+        var decryptData: Array<UInt8> = des_decrypt.decryptFinal()
+        des_decrypt.free() 
         return decryptData              
     }
 
