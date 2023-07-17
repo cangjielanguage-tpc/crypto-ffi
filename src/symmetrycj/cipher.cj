@@ -16,7 +16,7 @@ public class CIPHER {
         this.name = name
     }
     
-    func getCipher(): UInt64 {
+    public func getCipher(): UInt64 {
         this.cipher
     }
     func getName(): String {
