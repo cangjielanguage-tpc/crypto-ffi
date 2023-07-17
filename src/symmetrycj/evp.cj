@@ -6,10 +6,12 @@ let EVP_PADDING_PKCS7: Int32 = 1
 
 public class EVP {
     var evp: UInt64 = 0
+    var enbuf: Array<UInt8>
     var enoutLen: Int32 = 0
     var enoutput: ArrayList<UInt8>
     var deoutLen: Int32 = 0
     var deoutput: ArrayList<UInt8>
+    var debuf: Array<UInt8>
     
     init(){
         let e: UInt64 = unsafe { EVP_CIPHER_CTX_new() }
@@ -18,6 +20,8 @@ public class EVP {
         this.enoutput = ArrayList<UInt8>()
         this.deoutLen = 0
         this.deoutput = ArrayList<UInt8>()
+        this.enbuf = Array<UInt8>()
+        this.debuf = Array<UInt8>()
     }
     func free() {
         unsafe { EVP_CIPHER_CTX_free(this.evp) }
@@ -42,11 +46,11 @@ public class EVP {
         }
     }
 
-    func encryptUpdate(input: Array<UInt8>): Array<UInt8> {
-        let len: Int64 = input.size
+    func encryptUpdate(input: Array<UInt8>): Unit {
+        let len: Int64 = ((input.size >> 4 ) + 1) << 4
         let i: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(input) }
-        var e: Array<UInt8> = Array<UInt8>(len, item: 0)
-        let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(e) }
+        this.enbuf = Array<UInt8>(len, item: 0)
+        let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(this.enbuf) }
         let l: Int32 = 0
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
@@ -66,13 +70,13 @@ public class EVP {
             releaseArrayRawData(o)
             free(outl)
         }
-        this.enoutput = res
-        return this.enoutput.toArray()
+        this.enoutput.appendAll(res.toArray())
+       
     }
 
     
     func encryptFinal(): Array<UInt8> {
-        var e: Array<UInt8> = Array<UInt8>(Int64(this.enoutLen), item: 0)
+        var e: Array<UInt8> = Array<UInt8>(this.enbuf.size + Int64(this.enoutLen), item: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(e) }
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
@@ -105,11 +109,11 @@ public class EVP {
         }
     }
 
-    func decryptUpdate(input: Array<UInt8>): Array<UInt8> {
+    func decryptUpdate(input: Array<UInt8>): Unit {
         let len: Int64 = input.size
         let i: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(input) }
-        var d: Array<UInt8> = Array<UInt8>(len, item: 0)
-        let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(d) }
+        this.debuf = Array<UInt8>(len, item: 0)
+        let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(this.debuf) }
         let l: Int32 = 0
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
@@ -118,9 +122,9 @@ public class EVP {
         if(ret != 1) {
             throw CryptoException("decrypt update error")
         }
-        this.enoutLen = unsafe { outl.read()}
-        var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(this.enoutLen))
-        for(i in 0..Int64(this.enoutLen)) {
+        this.deoutLen = unsafe { outl.read()}
+        var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(this.deoutLen))
+        for(i in 0..Int64(this.deoutLen)) {
             let item = unsafe { o.pointer.read(i) }
             res.append(item)
         }
@@ -129,17 +133,17 @@ public class EVP {
             releaseArrayRawData(o)
             free(outl)
         }
-        this.deoutput = res
-        return this.deoutput.toArray()
+  
+       this.deoutput.appendAll(res.toArray())
     }
 
     
     func decryptFinal(): Array<UInt8> {
-        var d: Array<UInt8> = Array<UInt8>(Int64(this.enoutLen), item: 0)
+        var d: Array<UInt8> = Array<UInt8>(this.debuf.size + Int64(this.deoutLen), item: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(d) }
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
-        unsafe { outl.write(this.enoutLen)}
+        unsafe { outl.write(this.deoutLen)}
         let ret: Int32 = unsafe { EVP_DecryptFinal(this.evp, o.pointer, outl) }
         if(ret != 1) {
             throw CryptoException("decrypt final error")
