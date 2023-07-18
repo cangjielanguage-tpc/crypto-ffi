@@ -1,6 +1,6 @@
 package symmetrycj
 
-from cryptocj import utils.*
+from crypto4cj import utils.*
 
 public class CIPHER {
     var cipher: UInt64 = 0

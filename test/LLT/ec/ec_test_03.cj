@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import eccj.*
-from cryptocj import bignumcj.*
+from crypto4cj import eccj.*
+from crypto4cj import bignumcj.*
 from encoding import hex.*
 
 main() {

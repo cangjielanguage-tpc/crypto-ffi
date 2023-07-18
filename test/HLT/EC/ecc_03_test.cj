@@ -1,14 +1,14 @@
-//3rd_party_lib:cryptocj/build/cryptocj
+//3rd_party_lib:crypto4cj/build/crypto4cj
 //data_file:ecc_test_007.txt
 
 from std import unittest.*
 from std import unittest.testmacro.*
 from std import os.posix.*
-from cryptocj import eccj.*
+from crypto4cj import eccj.*
 from encoding import hex.*
 from std import fs.*
-from cryptocj import bignumcj.*
-from cryptocj import utils.*
+from crypto4cj import bignumcj.*
+from crypto4cj import utils.*
 
 /**
  * 验证 签名和验证

@@ -8,7 +8,7 @@
  */
 package dsacj
 
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from std import collection.*
 
 /**

@@ -1,4 +1,4 @@
-//3rd_party_lib:cryptocj/build/cryptocj
+//3rd_party_lib:crypto4cj/build/crypto4cj
 //data_file:dsa_test_009_pri.pem
 //data_file:dsa_test_009_pub.pem
 //data_file:dsa_test_009_para.pem
@@ -6,7 +6,7 @@
 
 from std import unittest.*
 from std import unittest.testmacro.*
-from cryptocj import dsacj.*
+from crypto4cj import dsacj.*
 from std import fs.*
 from std import os.posix.*
 

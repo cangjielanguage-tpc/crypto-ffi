@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import sha256cj.*
+from crypto4cj import sha256cj.*
 
 main() {   
     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)

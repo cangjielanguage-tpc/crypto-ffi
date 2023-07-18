@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import symmetrycj.*
-from cryptocj import utils.*
+from crypto4cj import symmetrycj.*
+from crypto4cj import utils.*
 
 main() {   
     let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()   

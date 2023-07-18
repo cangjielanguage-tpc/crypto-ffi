@@ -1,10 +1,10 @@
-//3rd_party_lib:cryptocj/build/cryptocj
+//3rd_party_lib:crypto4cj/build/crypto4cj
 
 import secodeFuzz.*
 from std import unittest.*
 from std import unittest.testmacro.*
 from std import collection.ArrayList
-from cryptocj import rc2cj.*
+from crypto4cj import rc2cj.*
 
 func call_fuzz(input:Int32){
     let rc201=RC2KEY()

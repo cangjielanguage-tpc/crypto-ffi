@@ -2,8 +2,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import dhcj.*
-from cryptocj import bignumcj.*
+from crypto4cj import dhcj.*
+from crypto4cj import bignumcj.*
 from encoding import base64.*
 from std import os.posix.*
 

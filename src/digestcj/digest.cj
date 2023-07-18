@@ -1,6 +1,6 @@
 package digestcj
 from std import collection.*
-from cryptocj import utils.*
+from crypto4cj import utils.*
 
 public class Digest {
     var ctx: UInt64 = 0

@@ -8,7 +8,7 @@
  */
 package hmaccj
 
-from cryptocj import utils.*
+from crypto4cj import utils.*
 
 /**
  * Summary Type

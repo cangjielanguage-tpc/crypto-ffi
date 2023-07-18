@@ -8,7 +8,7 @@
  */
 
 package rc2cj
-from cryptocj import utils.*
+from crypto4cj import utils.*
 
 public let RC2_ENCRYPT: Int32 = 1
 public let RC2_DECRYPT: Int32 = 0

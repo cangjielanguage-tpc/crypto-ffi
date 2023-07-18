@@ -1,5 +1,5 @@
 <div align="center">
-<h1>cryptocj</h1>
+<h1>crypto4cj</h1>
 </div>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
 
-cryptocj 是一个安全的密码库，包括密码算法、密钥生成和签名验证。 
+crypto4cj 是一个安全的密码库，包括密码算法、密钥生成和签名验证。 
 该库是对 openSSL 封装的仓颉加密算法 
 地址：https://github.com/openssl/openssl  
 
@@ -162,7 +162,7 @@ var=`awk '/"linux-generic32".*=>/{print NR}' Configurations/10-main.conf` && sed
 ####  MD5使用样例
 
 ```
-from cryptocj import md5cj.*
+from crypto4cj import md5cj.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
@@ -187,8 +187,8 @@ main() {
 ####  RC2 使用样例
 
 ```
-from cryptocj import rc2cj.*
-from cryptocj import utils.*
+from crypto4cj import rc2cj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from std import collection.*
 
@@ -239,7 +239,7 @@ main() {
 ####  RC4 使用样例
 
 ```
-from cryptocj import rc4cj.*
+from crypto4cj import rc4cj.*
 from encoding import base64.*
 from std import collection.*
 
@@ -288,7 +288,7 @@ func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ####  SHA(SHA1、SHA224、SHA256、SHA384、SHA512) 使用样例
 
 ```
-from cryptocj import sha1cj.*
+from crypto4cj import sha1cj.*
 from encoding import hex.*
 
 main() {    
@@ -314,8 +314,8 @@ main() {
 ####  AES 使用样例
 
 ```
-from cryptocj import aescj.*
-from cryptocj import utils.*
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from std import collection.*
 from std import unicode.*
@@ -370,7 +370,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ####  HMAC 使用样例
 
 ```
-from cryptocj import hmaccj.*
+from crypto4cj import hmaccj.*
 from encoding import hex.*
 
 main() { 
@@ -394,7 +394,7 @@ main() {
 #### DSA 使用样例
 
 ```
-from cryptocj import dsacj.*
+from crypto4cj import dsacj.*
 from std import os.posix.*
 
 main() {  
@@ -426,8 +426,8 @@ main() {
 #### DH 使用样例
 
 ```
-from cryptocj import dhcj.*
-from cryptocj import bignumcj.*
+from crypto4cj import dhcj.*
+from crypto4cj import bignumcj.*
 from encoding import base64.*
 main() {  
     let d1: DH = dhNew()
@@ -481,9 +481,9 @@ main() {
 #### RSA 使用样例
 
 ```
-from cryptocj import rsacj.*
-from cryptocj import bignumcj.*
-from cryptocj import utils.*
+from crypto4cj import rsacj.*
+from crypto4cj import bignumcj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from std import collection.*
 from std import unicode.*
@@ -546,7 +546,7 @@ xNGDkgM+5FvKmSGg5EsW/DxKKnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
 ```
 
 ```
-from cryptocj import eccj.*
+from crypto4cj import eccj.*
 from encoding import hex.*
 from std import os.posix.*
 
@@ -586,7 +586,7 @@ main() {
 #### 3DES 使用样例
 
 ```
-from cryptocj import symmetrycj.*
+from crypto4cj import symmetrycj.*
 from encoding import hex.*
 
 main() {   
@@ -627,7 +627,7 @@ public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
 #### SM4 使用样例
 
 ```
-from cryptocj import symmetrycj.*
+from crypto4cj import symmetrycj.*
 from encoding import hex.*
 
 main() {   

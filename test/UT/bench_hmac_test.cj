@@ -1,8 +1,8 @@
-//3rd_party_lib:cryptocj/build/cryptocj
+//3rd_party_lib:crypto4cj/build/crypto4cj
 
 from std import unittest.*
 from std import unittest.testmacro.*
-from cryptocj import hmaccj.*
+from crypto4cj import hmaccj.*
 from encoding import hex.*
 
 @Test

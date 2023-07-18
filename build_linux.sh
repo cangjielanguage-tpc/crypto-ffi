@@ -1,22 +1,22 @@
 #! /bin/bash
-cryptocj_path=$(cd `dirname $0`; pwd)
-#cryptocj_path=$(pwd)
+crypto4cj_path=$(cd `dirname $0`; pwd)
+#crypto4cj_path=$(pwd)
 
 
 # check libcryto.so
-if [ ! -d "${cryptocj_path}/lib/" ];then
-    mkdir ${cryptocj_path}/lib
-    echo "Please copy libcryto.so to the folder ${cryptocj_path}/lib."
+if [ ! -d "${crypto4cj_path}/lib/" ];then
+    mkdir ${crypto4cj_path}/lib
+    echo "Please copy libcryto.so to the folder ${crypto4cj_path}/lib."
     exit 1
 fi
 
-if [ ! -f "${cryptocj_path}/lib/libcrypto.so" ];then
-    echo "Please copy libcryto.so to the folder ${cryptocj_path}/lib."
+if [ ! -f "${crypto4cj_path}/lib/libcrypto.so" ];then
+    echo "Please copy libcryto.so to the folder ${crypto4cj_path}/lib."
     exit 1
 fi
 
 # libmycrypto.so
-cd ${cryptocj_path}/openssl_c/src
+cd ${crypto4cj_path}/openssl_c/src
 if [ -f "Makefile" ];then
     make clean
 fi
@@ -24,9 +24,9 @@ fi
 ./configure
 make
 
-# cryptocj
-cd  ${cryptocj_path}/
-echo start build cryptocj
+# crypto4cj
+cd  ${crypto4cj_path}/
+echo start build crypto4cj
 cpm build -V
-cp ${cryptocj_path}/lib/*.so ${cryptocj_path}/build/cryptocj/
-echo end build cryptocj
+cp ${crypto4cj_path}/lib/*.so ${crypto4cj_path}/build/crypto4cj/
+echo end build crypto4cj

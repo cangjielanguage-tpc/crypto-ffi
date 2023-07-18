@@ -1,11 +1,11 @@
-//3rd_party_lib:cryptocj/build/cryptocj
+//3rd_party_lib:crypto4cj/build/crypto4cj
 //dependence:commonAes.cj
 
 from std import unittest.*
 from std import unittest.testmacro.*
 from std import collection.*
-from cryptocj import aescj.*
-from cryptocj import utils.*
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from encoding import base64.*
 

@@ -9,7 +9,7 @@
  */
 
 package sha512cj
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from encoding import hex.*
 
 public let SHA512_DIGEST_LENGTH: Int64 = 64

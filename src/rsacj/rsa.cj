@@ -4,10 +4,10 @@
 
 
 package rsacj
-from cryptocj import utils.*
-from cryptocj import biocj.*
-from cryptocj import digestcj.*
-from cryptocj import symmetrycj.*
+from crypto4cj import utils.*
+from crypto4cj import biocj.*
+from crypto4cj import digestcj.*
+from crypto4cj import symmetrycj.*
 from std import collection.*
 
 /**

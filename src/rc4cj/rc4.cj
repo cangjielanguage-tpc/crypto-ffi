@@ -9,7 +9,7 @@
  */
 
 package rc4cj
-from cryptocj import utils.*
+from crypto4cj import utils.*
 
 var setKeyFlag: Int32 = 0
 

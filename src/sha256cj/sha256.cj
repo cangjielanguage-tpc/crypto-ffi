@@ -9,7 +9,7 @@
  */
 
 package sha256cj
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from encoding import hex.*
 
 public let SHA256_DIGEST_LENGTH: Int64 = 32

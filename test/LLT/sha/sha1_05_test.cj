@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import sha1cj.*
+from crypto4cj import sha1cj.*
 from encoding import hex.*
 
 main() {    

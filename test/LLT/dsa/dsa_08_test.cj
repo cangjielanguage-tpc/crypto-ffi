@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import dsacj.*
-from cryptocj import utils.*
+from crypto4cj import dsacj.*
+from crypto4cj import utils.*
 
 main() {  
     var input_string: Array<UInt8> = []
