@@ -203,4 +203,4 @@ foreign func BN_mod_exp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BI
 
 foreign func BN_gcd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
 
-
+foreign func BN_mod_inverse(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32

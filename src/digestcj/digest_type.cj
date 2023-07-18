@@ -4,7 +4,7 @@ public class DigestType {
     public static let mdNull: DigestType = DigestType(unsafe { EVP_md_null() }) 
     public static let md4: DigestType = DigestType(unsafe { EVP_md4() })
     public static let md5: DigestType = DigestType(unsafe { EVP_md5() })
-    public static let md5_sha1 = DigestType(unsafe { EVP_md5_sha1() })
+    public static let md5_sha1: DigestType = DigestType(unsafe { EVP_md5_sha1() })
     public static let blake2b512: DigestType = DigestType(unsafe { EVP_blake2b512() })
     public static let blake2s256: DigestType = DigestType(unsafe { EVP_blake2s256() })
     public static let sha1: DigestType = DigestType(unsafe { EVP_sha1() })

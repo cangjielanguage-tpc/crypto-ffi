@@ -39,14 +39,14 @@ foreign func PEM_write_bio_RSAPublicKey(bp: UInt64, x: UInt64): Int32
 foreign func PEM_write_bio_RSAPrivateKey(bp: UInt64, 
                                         x: UInt64, 
                                         enc: UInt64,
-                                        kstr: CPointer<UInt8>, 
+                                        kstr: CString, 
                                         klen: Int32,
                                         cb: CFunc<(CString, Int32, Int32, CString) -> Int32>,
                                         u: CPointer<Unit>): Int32
 foreign func PEM_read_bio_RSAPrivateKey(bp: UInt64,
                                         x: CPointer<UInt64>,
                                         cb: CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>,
-                                        u: CPointer<UInt8>): UInt64
+                                        u: CString): UInt64
 
 foreign func PEM_read_bio_RSAPublicKey(bp: UInt64,
                                         x: CPointer<UInt64>,
