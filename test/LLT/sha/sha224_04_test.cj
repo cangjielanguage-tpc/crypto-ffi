@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import sha224cj.*
+from crypto4cj import sha224cj.*
 from std import convert.*
 from encoding import hex.*
 

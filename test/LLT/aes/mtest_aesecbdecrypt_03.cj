@@ -4,8 +4,8 @@
 from std import unittest.*
 from std import collection.*
 from std import unittest.testmacro.*
-from cryptocj import aescj.*
-from cryptocj import utils.*
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from encoding import base64.*
 

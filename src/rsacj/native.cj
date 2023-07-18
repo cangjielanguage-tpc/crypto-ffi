@@ -7,7 +7,7 @@
  * This file is about Interoperate with c language
  */
 package rsacj
-from cryptocj import bignumcj.*
+from crypto4cj import bignumcj.*
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(p: CPointer<UInt64>): Unit

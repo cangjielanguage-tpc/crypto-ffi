@@ -9,7 +9,7 @@
  */
 
 package sha224cj
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from encoding import hex.*
 
 public let SHA224_DIGEST_LENGTH: Int64 = 28

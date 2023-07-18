@@ -9,7 +9,7 @@
  */
 
 package sha384cj
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from encoding import hex.*
 
 public let SHA384_DIGEST_LENGTH: Int64 = 48

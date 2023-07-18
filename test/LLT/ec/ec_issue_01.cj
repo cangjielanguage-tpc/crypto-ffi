@@ -4,8 +4,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import eccj.*
-from cryptocj import utils.*
+from crypto4cj import eccj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from std import os.posix.*
 

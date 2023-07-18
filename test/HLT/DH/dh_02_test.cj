@@ -1,4 +1,4 @@
-//3rd_party_lib:cryptocj/build/cryptocj
+//3rd_party_lib:crypto4cj/build/crypto4cj
 //data_file:dh_test_006_01.pem
 //data_file:dh_test_006_02.pem
 //data_file:dh_test_006_03.pem
@@ -9,10 +9,10 @@
 from std import unittest.*
 from std import unittest.testmacro.*
 
-from cryptocj import dhcj.*
-from cryptocj import bignumcj.*
+from crypto4cj import dhcj.*
+from crypto4cj import bignumcj.*
 from encoding import base64.*
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from std import fs.*
 from std import os.posix.*
 

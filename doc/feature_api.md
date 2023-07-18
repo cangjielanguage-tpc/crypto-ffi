@@ -93,7 +93,7 @@ public func md5HexToString(md: Array<UInt8>): String
 代码如下：
 
 ```cangjie
-from cryptocj import md5cj.*
+from crypto4cj import md5cj.*
 from encoding import hex.*
 
 main() {    
@@ -121,7 +121,7 @@ main() {
 代码如下：
 
 ```cangjie
-from cryptocj import md5cj.*
+from crypto4cj import md5cj.*
 from std import convert.*
 from encoding import hex.*
 
@@ -209,7 +209,7 @@ public func sha1(data: Array<UInt8>, md: Array<UInt8>): Unit
 ##### 1.2.1.3 示例
 
 ```
-from cryptocj import sha1cj.*
+from crypto4cj import sha1cj.*
 from encoding import hex.*
 
 main() {    
@@ -293,7 +293,7 @@ public struct SHA256_CTX
 ##### 1.2.2.4 示例
 
 ```
-from cryptocj import sha224cj.*
+from crypto4cj import sha224cj.*
 from encoding import hex.*
 
 main() {    
@@ -368,7 +368,7 @@ public func sha256(data: Array<UInt8>, md: Array<UInt8>): Unit
 ##### 1.2.3.3 示例
 
 ```
-from cryptocj import sha256cj.*
+from crypto4cj import sha256cj.*
 from encoding import hex.*
 
 main() {    
@@ -449,7 +449,7 @@ public struct SHA512_CTX
 ##### 1.2.4.4 示例
 
 ```
-from cryptocj import sha384cj.*
+from crypto4cj import sha384cj.*
 from encoding import hex.*
 
 main() {    
@@ -522,7 +522,7 @@ public func sha512(data: Array<UInt8>, md: Array<UInt8>): Unit
 ##### 1.2.5.3 示例
 
 ```
-from cryptocj import sha512cj.*
+from crypto4cj import sha512cj.*
 from encoding import hex.*
 
 main() {    
@@ -632,7 +632,7 @@ public class HMACCJ {
 代码如下：
 
 ```cangjie
-from cryptocj import hmaccj.*
+from crypto4cj import hmaccj.*
 from encoding import hex.*
 
 main() { 
@@ -660,7 +660,7 @@ main() {
 代码如下：
 
 ```cangjie
-from cryptocj import hmaccj.*
+from crypto4cj import hmaccj.*
 from encoding import hex.*
 from std import collection.*
 
@@ -814,8 +814,8 @@ public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: R
 #### 2.1.3 示例
 
 ```
-from cryptocj import rc2cj.*
-from cryptocj import utils.*
+from crypto4cj import rc2cj.*
+from crypto4cj import utils.*
 from encoding import base64.*
 from encoding import hex.*
 from std import collection.*
@@ -913,7 +913,7 @@ public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit
 #### 2.1.3 示例
 
 ```
-from cryptocj import rc4cj.*
+from crypto4cj import rc4cj.*
 from encoding import base64.*
 from std import collection.*
 from std import math.*
@@ -1275,8 +1275,8 @@ public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UIn
 #### 2.3.3 示例
 
 ```
-from cryptocj import aescj.*
-from cryptocj import utils.*
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from std import collection.*
 from std import unicode.*
@@ -1923,7 +1923,7 @@ public struct BN_CTX
 #### 3.1.3 示例
 
 ```
-from cryptocj import bignumcj.*
+from crypto4cj import bignumcj.*
 from std import collection.*
 
 main() {    
@@ -2217,7 +2217,7 @@ public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isP
 代码如下：
 
 ```
-from cryptocj import dsacj.*
+from crypto4cj import dsacj.*
 from std import os.posix.*
 
 main() {  
@@ -2474,8 +2474,8 @@ public func pemReadDHparams(params_fn: String): DH
 代码如下：
 
 ```cangjie
-from cryptocj import dhcj.*
-from cryptocj import bignumcj.*
+from crypto4cj import dhcj.*
+from crypto4cj import bignumcj.*
 from encoding import base64.*
 main() {  
     let d1: DH = dhNew()
@@ -2765,9 +2765,9 @@ public func pemReadRsaPub(pub_key_fn: String, isPrint: Bool, format: Int32): RSA
 代码如下：
 
 ```cangjie
-from cryptocj import rsacj.*
-from cryptocj import bignumcj.*
-from cryptocj import utils.*
+from crypto4cj import rsacj.*
+from crypto4cj import bignumcj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from std import collection.*
 from std import unicode.*
@@ -3272,7 +3272,7 @@ xNGDkgM+5FvKmSGg5EsW/DxKKnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
 ```
 
 ```
-from cryptocj import eccj.*
+from crypto4cj import eccj.*
 from encoding import hex.*
 from std import os.posix.*
 
@@ -3392,7 +3392,7 @@ public class DES {
 代码如下
 
 ```
-from cryptocj import symmetrycj.*
+from crypto4cj import symmetrycj.*
 from encoding import hex.*
 
 main() {   
@@ -3499,7 +3499,7 @@ public class SM4 {
 代码如下
 
 ```
-from cryptocj import symmetrycj.*
+from crypto4cj import symmetrycj.*
 from encoding import hex.*
 
 main() {   

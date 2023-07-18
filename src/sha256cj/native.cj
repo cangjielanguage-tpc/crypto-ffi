@@ -7,7 +7,7 @@
  * This file is about Interoperate with c language
  */
 package sha256cj
-from cryptocj import sha224cj.*
+from crypto4cj import sha224cj.*
 
 foreign func SHA256_Init(c: CPointer<SHA256_CTX>): Int32
 

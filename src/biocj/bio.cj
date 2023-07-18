@@ -1,5 +1,5 @@
 package biocj
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from std import collection.*
 
 foreign func malloc(size: UIntNative): CPointer<Unit>

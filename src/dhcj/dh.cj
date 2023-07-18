@@ -8,8 +8,8 @@
  */
 package dhcj
 
-from cryptocj import utils.*
-from cryptocj import bignumcj.*
+from crypto4cj import utils.*
+from crypto4cj import bignumcj.*
 
 let OPENSSL_DH_MAX_MODULUS_BITS: Int32 = 10000
 let DH_MIN_MODULUS_BITS: Int32 = 512

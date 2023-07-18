@@ -8,8 +8,8 @@
  */
 package eccj
 
-from cryptocj import utils.*
-from cryptocj import bignumcj.*
+from crypto4cj import utils.*
+from crypto4cj import bignumcj.*
 
 /**
  * elliptic curve

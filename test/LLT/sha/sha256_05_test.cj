@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import sha256cj.*
+from crypto4cj import sha256cj.*
 from encoding import hex.*
 
 //https://gitee.com/HW-PLLab/oauth4cj/issues/I6Z39A?from=project-issue

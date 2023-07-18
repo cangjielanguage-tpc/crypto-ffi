@@ -3,7 +3,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from cryptocj import eccj.*
+from crypto4cj import eccj.*
 from encoding import hex.*
 from std import os.posix.*
 

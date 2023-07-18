@@ -1,10 +1,10 @@
-//3rd_party_lib:cryptocj/build/cryptocj
+//3rd_party_lib:crypto4cj/build/crypto4cj
 
 from std import unittest.*
 from std import unittest.testmacro.*
-from cryptocj import dsacj.*
+from crypto4cj import dsacj.*
 from std import os.posix.*
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from std import collection.*
 
 @Test

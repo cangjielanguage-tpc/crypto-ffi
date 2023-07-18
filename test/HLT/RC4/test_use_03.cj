@@ -1,9 +1,9 @@
-//3rd_party_lib:cryptocj/build/cryptocj
+//3rd_party_lib:crypto4cj/build/crypto4cj
 
 from std import unittest.*
 from std import unittest.testmacro.*
-from cryptocj import rc4cj.*
-from cryptocj import utils.*
+from crypto4cj import rc4cj.*
+from crypto4cj import utils.*
 from encoding import hex.*
 from encoding import base64.*
 //dependence:commonRC4.cj

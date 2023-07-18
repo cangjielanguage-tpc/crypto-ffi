@@ -9,7 +9,7 @@
  */
 
 package sha1cj
-from cryptocj import utils.*
+from crypto4cj import utils.*
 from encoding import hex.*
 
 public let SHA_DIGEST_LENGTH: Int64 = 20
