@@ -6,7 +6,7 @@ public class CIPHER {
     var cipher: UInt64 = 0
     var name: String = ""
 
-    init(c: UInt64){
+    public init(c: UInt64){
         this.cipher = c
         this.name = ""
     }

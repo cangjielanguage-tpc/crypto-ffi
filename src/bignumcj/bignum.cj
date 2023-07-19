@@ -845,3 +845,46 @@ public func bnModExp(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, p: CPointer<BIGNU
 public func bnGcd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
     unsafe { BN_gcd(r, a, b, ctx) }
 }
+
+/**
+ * Calculate the inverse of a modulo n places the result in r ((a*r)%n==1)
+ * r = (a ^ -1) % n
+ * 
+ * @params r: CPointer<BIGNUM>  - value
+ * @params a: CPointer<BIGNUM>  - bignum
+ * @params n: CPointer<BIGNUM>  - bignum
+ * @params ctx: CPointer<BN_CTX> - BN_CTX
+ *
+ * @return Unit
+ */
+public func bnModInverse(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, n: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit {
+    unsafe { BN_mod_inverse(r, a, n, ctx) }
+}
+
+public func bnToArray(a: CPointer<BIGNUM>): Array<UInt8> {
+    let len = Int64(unsafe{ bnNumBits(a) / 8 })
+    var too = unsafe { LibC.mallocCString(" " * (len + 1))}
+    let retLen =  Int64(unsafe { BN_bn2bin(a, too) })
+    let result = Array<UInt8>(retLen, item:0)
+    var chars = too.getChars()
+    unsafe {
+        for(i in 0..retLen){
+            result[i] = chars.read(i)
+        }
+        LibC.free(too)
+    }
+    return result
+}
+
+
+public func arrayToBn(data: Array<UInt8>): CPointer<BIGNUM> {
+    let cStr = unsafe { LibC.mallocCString(" " * (data.size)) }
+    unsafe{
+        let chars = cStr.getChars()
+        for(i in 0..data.size){
+            chars.write(i, data[i])
+        }
+    }
+    let ret: CPointer<BIGNUM> = bnNew()
+    return unsafe { BN_bin2bn(cStr, Int32(data.size), ret) }    
+}

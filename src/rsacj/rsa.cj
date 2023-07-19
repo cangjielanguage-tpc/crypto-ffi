@@ -4,9 +4,10 @@
 
 
 package rsacj
+
 from crypto4cj import utils.*
-from crypto4cj import biocj.*
 from crypto4cj import digestcj.*
+from crypto4cj import bignumcj.*
 from crypto4cj import symmetrycj.*
 from std import collection.*
 
@@ -26,12 +27,12 @@ public enum PADDING {
      *
      * @return Int32 - Returns values of each type
      */
-    public func getFlen(flen: Int32): Int32 {
+    public func getFlen(rsaSize: Int32): Int32 {
         match (this) {
-            case RSA_PKCS1_PADDING => flen - 11
-            case RSA_NO_PADDING => flen
-            case RSA_PKCS1_OAEP_PADDING => flen - 42
-            case RSA_X931_PADDING => flen - 2
+            case RSA_PKCS1_PADDING => rsaSize - 11
+            case RSA_NO_PADDING => rsaSize
+            case RSA_PKCS1_OAEP_PADDING => rsaSize - 42
+            case RSA_X931_PADDING => rsaSize - 2
         }
     }
     /*
@@ -39,7 +40,7 @@ public enum PADDING {
      *
      * @return Int32 - Returns values of each type
      */
-    public func getPadding(): Int32 {
+    func getPadding(): Int32 {
         match (this) {
             case RSA_PKCS1_PADDING => 1
             case RSA_NO_PADDING => 3
@@ -47,34 +48,6 @@ public enum PADDING {
             case RSA_X931_PADDING => 5
         }
     }
-}
-
-func bnBn2bin(a: CPointer<BIGNUM>): Array<UInt8> {
-    let len = Int64(unsafe{ bnNumBits(a) / 8 })
-    var too = unsafe { LibC.mallocCString(" " * (len + 1))}
-    let retLen =  Int64(unsafe { BN_bn2bin(a, too) })
-    let result = Array<UInt8>(retLen, item:0)
-    var chars = too.getChars()
-    unsafe {
-        for(i in 0..retLen){
-            result[i] = chars.read(i)
-        }
-        LibC.free(too)
-    }
-    return result
-}
-
-
-func bnBin2bn(data: Array<UInt8>): CPointer<BIGNUM> {
-    let cStr = unsafe { LibC.mallocCString(" " * (data.size)) }
-    unsafe{
-        let chars = cStr.getChars()
-        for(i in 0..data.size){
-            chars.write(i, data[i])
-        }
-    }
-    let ret: CPointer<BIGNUM> = bnNew()
-    return unsafe { BN_bin2bn(cStr, Int32(data.size), ret) }    
 }
 
 public class RSA {
@@ -125,14 +98,14 @@ public class RSA {
                             dmp: Array<UInt8>,
                             dmq: Array<UInt8>,
                             iqmp: Array<UInt8>): RSAPrivateKey {
-        let n0: CPointer<BIGNUM> = bnBin2bn(n)           
-        let e0: CPointer<BIGNUM> = bnBin2bn(e)           
-        let d0: CPointer<BIGNUM> = bnBin2bn(d)           
-        let p0: CPointer<BIGNUM> = bnBin2bn(p)           
-        let q0: CPointer<BIGNUM> = bnBin2bn(q)           
-        let dmp0: CPointer<BIGNUM> = bnBin2bn(dmp)           
-        let dmq0: CPointer<BIGNUM> = bnBin2bn(dmq)           
-        let iqmp0: CPointer<BIGNUM> = bnBin2bn(iqmp)   
+        let n0: CPointer<BIGNUM> = arrayToBn(n)           
+        let e0: CPointer<BIGNUM> = arrayToBn(e)           
+        let d0: CPointer<BIGNUM> = arrayToBn(d)           
+        let p0: CPointer<BIGNUM> = arrayToBn(p)           
+        let q0: CPointer<BIGNUM> = arrayToBn(q)           
+        let dmp0: CPointer<BIGNUM> = arrayToBn(dmp)           
+        let dmq0: CPointer<BIGNUM> = arrayToBn(dmq)           
+        let iqmp0: CPointer<BIGNUM> = arrayToBn(iqmp)   
         var ret: Int32 = 0
         var key: RSA = RSA()
         ret = unsafe { RSA_set0_key(key.getRsa(), n0, e0, d0) }
@@ -146,8 +119,7 @@ public class RSA {
     }
 
     public static func setPrivateKey(key: Array<UInt8>): RSAPrivateKey {
-        var bio: BIO = BIO()
-        bio.write(key)
+        var bio: BIO = BIO.newMemBuf(key)
         var priKey: RSA = RSA()
 
         let ptr = CPointer<UInt64>(unsafe { malloc(8) })
@@ -164,8 +136,7 @@ public class RSA {
 
 
     public static func setPublicKey(key: Array<UInt8>): RSAPublicKey {
-        var bio: BIO = BIO()
-        bio.write(key)
+        var bio: BIO = BIO.newMemBuf(key)
         var pubKey: RSA = RSA()
         let ptr = CPointer<UInt64>(unsafe { malloc(8) })
         unsafe { ptr.write(pubKey.getRsa()) }
@@ -175,14 +146,19 @@ public class RSA {
         RSAPublicKey(t)
     }
 
-    public static func readPriKeyfromFile(f: String, password: Array<UInt8>): RSAPrivateKey {
+    public static func readPriKeyfromFile(f: String, password!: String = ""): RSAPrivateKey {
         var bio: BIO = BIO.newFile(f, "rb")
-        let pass: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(password) }
-        let t: UInt64 = unsafe { PEM_read_bio_RSAPrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), pass.pointer) }
-        bio.free()
-        unsafe {
-            releaseArrayRawData(pass)
+        var t: UInt64 = 0
+        if(password.size == 0) {
+            t = unsafe { PEM_read_bio_RSAPrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CString(CPointer<UInt8>())) }      
+        } else {
+            let pass: CString = unsafe {LibC.mallocCString(password)} 
+            t = unsafe { PEM_read_bio_RSAPrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), pass) }
+             unsafe {
+                LibC.free(pass)
+            }
         }
+        bio.free() 
         return RSAPrivateKey(t)
     }
 
@@ -378,7 +354,7 @@ public class RSAPrivateKey {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var n: CPointer<BIGNUM> = bnNew()
         n = unsafe { RSA_get0_n(pk) }
-        let ret: Array<UInt8> = bnBn2bin(n)
+        let ret: Array<UInt8> = bnToArray(n)
         bnFree(n)
         return ret
     }
@@ -387,7 +363,7 @@ public class RSAPrivateKey {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var e: CPointer<BIGNUM> = bnNew()
         e = unsafe { RSA_get0_e(pk) }
-        let ret: Array<UInt8> = bnBn2bin(e)
+        let ret: Array<UInt8> = bnToArray(e)
         bnFree(e)
         return ret
     }
@@ -396,7 +372,7 @@ public class RSAPrivateKey {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var d: CPointer<BIGNUM> = bnNew()
         d = unsafe { RSA_get0_d(pk) }
-        let ret: Array<UInt8> = bnBn2bin(d)
+        let ret: Array<UInt8> = bnToArray(d)
         bnFree(d)
         return ret
     }
@@ -405,7 +381,7 @@ public class RSAPrivateKey {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var p: CPointer<BIGNUM> = bnNew()
         p = unsafe { RSA_get0_p(pk) }
-        let ret: Array<UInt8> = bnBn2bin(p)
+        let ret: Array<UInt8> = bnToArray(p)
         bnFree(p)
         return ret
     }
@@ -414,7 +390,7 @@ public class RSAPrivateKey {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var q: CPointer<BIGNUM> = bnNew()
         q = unsafe { RSA_get0_q(pk) }
-        let ret: Array<UInt8> = bnBn2bin(q)
+        let ret: Array<UInt8> = bnToArray(q)
         bnFree(q)
         return ret
     }
@@ -423,7 +399,7 @@ public class RSAPrivateKey {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var dmp: CPointer<BIGNUM> = bnNew()
         dmp = unsafe { RSA_get0_dmp1(pk) }
-        let ret: Array<UInt8> = bnBn2bin(dmp)
+        let ret: Array<UInt8> = bnToArray(dmp)
         bnFree(dmp)
         return ret
     }
@@ -432,7 +408,7 @@ public class RSAPrivateKey {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var dmq: CPointer<BIGNUM> = bnNew()
         dmq = unsafe { RSA_get0_dmq1(pk) }
-        let ret: Array<UInt8> = bnBn2bin(dmq)
+        let ret: Array<UInt8> = bnToArray(dmq)
         bnFree(dmq)
         return ret
     }
@@ -441,7 +417,7 @@ public class RSAPrivateKey {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var iqmp: CPointer<BIGNUM> = bnNew()
         iqmp = unsafe { RSA_get0_iqmp(pk) }
-        let ret: Array<UInt8> = bnBn2bin(iqmp)
+        let ret: Array<UInt8> = bnToArray(iqmp)
         bnFree(iqmp)
         return ret
     }
@@ -455,13 +431,24 @@ public class RSAPrivateKey {
         return ret
     }
 
-    public func writePriKeyToFile(f: String, enc: CIPHER, password: Array<UInt8>): Unit {
+    public func writePriKeyToFile(f: String, enc!: CIPHER = CIPHER(0), password!: String = ""): Unit {
         var bio: BIO = BIO.newFile(f, "w")
-        let psd: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(password) }
-        let ret: Int32 = unsafe { PEM_write_bio_RSAPrivateKey(bio.getBio(), this.prikey.getRsa(), enc.getCipher(), psd.pointer, Int32(password.size), CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
+        var ret: Int32 = 0
+        if(password.size == 0) {
+            ret = unsafe { PEM_write_bio_RSAPrivateKey(bio.getBio(), this.prikey.getRsa(), 0, CString(CPointer<UInt8>()), 0, CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
+        } else {
+            if(password.size < 4 ) {
+                throw CryptoException("Password length must be at least 4")
+            }
+            let psd: CString = unsafe {LibC.mallocCString(password)} 
+            ret = unsafe { PEM_write_bio_RSAPrivateKey(bio.getBio(), this.prikey.getRsa(), enc.getCipher(), psd, Int32(password.size), CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }    
+            unsafe {
+                LibC.free(psd)
+            }
+        }
         if(ret != 1) {
             throw CryptoException("PEM_write_bio_RSAPrivateKey error")
-        }
+        }  
         bio.free()
     }
 
@@ -505,7 +492,7 @@ public class RSAPublicKey {
         let pub: UInt64 = unsafe { RSAPublicKey_dup(this.pubkey.getRsa()) }
         var n: CPointer<BIGNUM> = bnNew()
         n = unsafe { RSA_get0_n(pub) }
-        let ret: Array<UInt8> = bnBn2bin(n)
+        let ret: Array<UInt8> = bnToArray(n)
         bnFree(n)
         return ret
     }
@@ -514,7 +501,7 @@ public class RSAPublicKey {
         let pub: UInt64 = unsafe { RSAPublicKey_dup(this.pubkey.getRsa()) }
         var e: CPointer<BIGNUM> = bnNew()
         e = unsafe { RSA_get0_e(pub) }
-        let ret: Array<UInt8> = bnBn2bin(e)
+        let ret: Array<UInt8> = bnToArray(e)
         bnFree(e)
         return ret
     }
