@@ -29,11 +29,6 @@ public class DigestType {
     public static let sm3: DigestType = DigestType(unsafe { EVP_sm3() }) 
     var evpmd: UInt64 = 0
 
-    init(){
-        let c: UInt64 = unsafe { EVP_MD_CTX_new() }
-        let m: UInt64 = unsafe { EVP_MD_CTX_md(c) }
-        this.evpmd = m
-    }
     init(m: UInt64){
         this.evpmd = m
     }

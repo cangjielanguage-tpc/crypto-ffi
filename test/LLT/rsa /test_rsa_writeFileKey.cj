@@ -2,12 +2,13 @@
 // EXEC: ./main
 
 from crypto4cj import rsacj.*
-from crypto4cj import bignumcj.*
-from crypto4cj import utils.*
-from std import collection.*
-from encoding import base64.*
+from crypto4cj import symmetrycj.*
+from std import os.posix.*
+from std import fs.*
 
-main() {       
+main() {    
+    var path: String = getcwd()
+ 
     let pri: Array<UInt8> =[
         48, 130, 2, 92, 2, 1, 0, 2, 129, 129, 0, 218, 135, 227, 194, 105, 61, 238, 229, 
         234, 42, 72, 144, 42, 250, 38, 137, 107, 132, 38, 111, 123, 19, 214, 35, 166, 15,
@@ -57,44 +58,13 @@ main() {
         227, 33, 2, 27, 185, 2, 1, 3
     ]
     var prik: RSAPrivateKey = RSA.setPrivateKey(pri)
-    // println("prikey: ${prik.getPrivateKey()}")
-    // println("prikey: ${prik.getPublicKey()}")
-    // println("prikey: ${prik.getSize()}")
-
-    let n1: Array<UInt8> = prik.getN()
-    let e1: Array<UInt8> = prik.getE()
-    let d1: Array<UInt8> = prik.getD()
-    let p1: Array<UInt8> = prik.getP()
-    let q1: Array<UInt8> = prik.getQ()
-    let dmp1: Array<UInt8> = prik.getDmp()
-    let dmq1: Array<UInt8> = prik.getDmq()
-    let iqmp1: Array<UInt8> = prik.getIqmp()
-    println("n: ${n1}")
-    println("e: ${e1}")
-    println("d: ${d1}")
-    println("p: ${p1}")
-    println("q: ${q1}")
-    println("dmp: ${dmp1}")
-    println("dmq: ${dmq1}")
-    println("iqmp: ${iqmp1}")
-
-    // println("--------")
     var pubk: RSAPublicKey = RSA.setPublicKey(pub)
-    // println("pubkey: ${pubk.getPublicKey()}")
-    // println("pubkey: ${pubk.getSize()}")
 
-    let n2: Array<UInt8> = pubk.getN()
-    let e2: Array<UInt8> = pubk.getE()
-    println("n: ${n2}")
-    println("e: ${e2}")
-    if(
-        n1 != n2 ||
-        e1 != e2 ||
-        prik.getPublicKey() != pubk.getPublicKey()
-    ) {
-        return -1
-    }
-    pubk.free()
-    prik.free()
+    prik.writePriKeyToFile("${path}/private.pem", enc: DES.desEde3Ofb, password:"12345678")
+    prik.writePriKeyToFile("${path}/private2.pem")
+    prik.writePubKeyToFile("${path}/public1.pem")
+    pubk.writePubKeyToFile("${path}/public2.pem")
+     
     return 0
 }
+
