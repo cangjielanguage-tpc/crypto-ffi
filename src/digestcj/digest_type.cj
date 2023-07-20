@@ -1,5 +1,8 @@
 package digestcj
 
+/*
+ * Digest Type
+ */
 public class DigestType {
     public static let mdNull: DigestType = DigestType(unsafe { EVP_md_null() }) 
     public static let md4: DigestType = DigestType(unsafe { EVP_md4() })
@@ -38,11 +41,20 @@ public class DigestType {
     func getEvpMd(): UInt64 {
         this.evpmd
     }
-
+    /*
+     * Length after obtaining summary
+     * 
+     * @return Int32
+     */
     public func getDigestSize(): Int32 {
         return unsafe { EVP_MD_size(this.evpmd) }
     }
 
+    /*
+     * Get Summary Type Long ID
+     * 
+     * @return Int32
+     */
     public func getDigestTypeId(): Int32 {
         return unsafe { EVP_MD_type(this.evpmd) }
     }

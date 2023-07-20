@@ -50,6 +50,9 @@ public enum PADDING {
     }
 }
 
+/*
+ * RSA
+ */
 public class RSA {
     var rsa: UInt64
 
@@ -78,6 +81,12 @@ public class RSA {
         unsafe { RSA_free(rsa) }
     }
 
+    /*
+     * Generate private key
+     *
+     * @param bits - Generate private key digits
+     * @return RSAPrivateKey - private key
+     */
     public static func generateKey(bits: Int32): RSAPrivateKey {
         if(bits <= 0) {
             throw CryptoException("Bits should be greater than 0.")
@@ -89,7 +98,19 @@ public class RSA {
         }
         RSAPrivateKey(rsa)
     }
-
+    /*
+     * Set private key based on param
+     *
+     * @param n - 模数
+     * @param e - Public key index
+     * @param d - Private key index
+     * @param p - prime number
+     * @param q - prime number
+     * @param dmp = (e^-1) % (p - 1) Can be used bignum  bnModInverse
+     * @param dmq = (e^-1) % (q - 1) Can be used bignum  bnModInverse
+     * @param iqmp - = (q^-1) % p Can be used bignum  bnModInverse
+     * @return RSAPrivateKey - private key
+     */
     public static func setKey(n: Array<UInt8>,
                             e: Array<UInt8>,
                             d: Array<UInt8>,
@@ -117,7 +138,12 @@ public class RSA {
         }
         RSAPrivateKey(key.getRsa())
     }
-
+    /*
+     * Setting a private key through a key array
+     *
+     * @param key - Private key array
+     * @return RSAPrivateKey - key
+     */
     public static func setPrivateKey(key: Array<UInt8>): RSAPrivateKey {
         var bio: BIO = BIO.newMemBuf(key)
         var priKey: RSA = RSA()
@@ -134,7 +160,12 @@ public class RSA {
         RSAPrivateKey(t)
     }
 
-
+    /*
+     * Set public key through key array
+     *
+     * @param key - Public key array
+     * @return RSAPublicKey - public key
+     */
     public static func setPublicKey(key: Array<UInt8>): RSAPublicKey {
         var bio: BIO = BIO.newMemBuf(key)
         var pubKey: RSA = RSA()
@@ -146,6 +177,13 @@ public class RSA {
         RSAPublicKey(t)
     }
 
+    /*
+     * Set the private key by reading the Keyfile
+     *
+     * @param f - Private key file path
+     * @param password - Private key file password (optional)
+     * @return RSAPrivateKey - Private key
+     */
     public static func readPriKeyfromFile(f: String, password!: String = ""): RSAPrivateKey {
         var bio: BIO = BIO.newFile(f, "rb")
         var t: UInt64 = 0
@@ -161,7 +199,12 @@ public class RSA {
         bio.free() 
         return RSAPrivateKey(t)
     }
-
+    /*
+     * Set public key by reading public key file
+     *
+     * @param f - Public key file path
+     * @return RSAPublicKey - public key
+     */
     public static func readPubKeyfromFile(f: String): RSAPublicKey {
         var bio: BIO = BIO.newFile(f, "rb")
         let t: UInt64 = unsafe { PEM_read_bio_RSAPublicKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
@@ -169,7 +212,19 @@ public class RSA {
         return RSAPublicKey(t)
     }  
 
-    // RSA_PKCS1_PADDING RSA_PKCS1_OAEP_PADDING RSA_NO_PADDING
+    /*
+     * Public key encryption
+     *
+     * @param inside - Data to be encrypted
+     *       1. small data (inside.size < padding.getFlen(rsa.getSize())) Direct encryption
+     *       2. Big data (inside.size > padding.getFlen(rsa.getSize())) Segmented encryption
+     *          padding.getFlen(len) Maximum length of single encrypted data
+     *             
+     * @param padding - Fill mode,
+     *      choose: RSA_PKCS1_PADDING/RSA_PKCS1_OAEP_PADDING/RSA_NO_PADDING
+     * @param rsa - Public key
+     * @return Array<UInt8> - Result after public key encryption
+     */
     public static func publicKeyEncrypt(inside: Array<UInt8>, padding: PADDING, rsa: RSAPublicKey): Array<UInt8> {
         if(inside.size == 0) {
             throw CryptoException("Please provide the data that needs to be encrypted")
@@ -193,7 +248,18 @@ public class RSA {
         }
         return res.toArray()
     }
-
+    /*
+     * Private key decryption
+     *
+     * @param inside - Data to be decrypted
+     *       1. small data (inside.size < rsa.getSize()) Direct decryption
+     *       2. big data (inside.size > rsa.getSize()) Segmented decryption
+     *          len = rsa.getSize() Maximum length of single decrypted data
+     *
+     * @param padding - The filling mode needs to be consistent with the encrypted filling mode
+     * @param rsa - Private key
+     * @return Array<UInt8> - Result after decryption of private key
+     */
     public static func privateKeyDecrypt(inside: Array<UInt8>, padding: PADDING, rsa: RSAPrivateKey): Array<UInt8> {
         if(inside.size == 0) {
             throw CryptoException("Please provide the data that needs to be decrypted")
@@ -218,7 +284,17 @@ public class RSA {
         return res.toArray()
     }
 
-    // RSA_PKCS1_PADDING  RSA_X931_PADDING RSA_NO_PADDING
+    /*
+     * private-key encryption
+     *       1. small data (inside.size < padding.getFlen(rsa.getSize())) Direct encryption
+     *       2. big data (inside.size > padding.getFlen(rsa.getSize())) Segmented encryption
+     *          padding.getFlen(len) Maximum length of single encrypted data
+     *
+     * @param inside - Data to be encrypted
+     * @param padding - Fill mode, optional RSA_PKCS1_PADDING/RSA_X931_PADDING/RSA_NO_PADDING
+     * @param rsa - private-key
+     * @return Array<UInt8> - Result after private key encryption
+     */
     public static func privateKeyEncrypt(inside: Array<UInt8>, padding: PADDING, rsa: RSAPrivateKey): Array<UInt8> {
         if(inside.size == 0) {
             throw CryptoException("Please provide the data that needs to be encrypted")
@@ -242,7 +318,17 @@ public class RSA {
         }
         return res.toArray()
     }
-
+    /*
+     * Public key decryption
+     *       1. small data (inside.size < rsa.getSize()) Direct decryption
+     *       2. big data (inside.size > rsa.getSize()) Segmented decryption
+     *          len = rsa.getSize() Maximum length of single decrypted data
+     *
+     * @param inside - Data to be decrypted
+     * @param padding - The filling mode needs to be consistent with the encrypted filling mode
+     * @param rsa - Public Key
+     * @return Array<UInt8> - Result after public key decryption
+     */
     public static func publicKeyDecrypt(inside: Array<UInt8>, padding: PADDING, rsa: RSAPublicKey): Array<UInt8> {
         if(inside.size == 0) {
             throw CryptoException("Please provide the data that needs to be decrypted")
@@ -267,7 +353,14 @@ public class RSA {
         return res.toArray()
     }
 
-    //私钥签名
+    /*
+     * Private Key Signature
+     *
+     * @param types - Signature type
+     * @param data - Summary data to be signed
+     * @param rsa - key
+     * @return Array<UInt8> - Signed data
+     */
     public static func sign(types: DigestType, data: Array<UInt8>, rsa: RSAPrivateKey): Array<UInt8> {
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         var sigret: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
@@ -296,7 +389,16 @@ public class RSA {
         }
         return res.toArray()
     }
-
+    /*
+     * Public key verification
+     *
+     * @param types - Signature type
+     * @param data - Summary data to be signed
+     * @param sigRet - Signed data
+     * @param rsa - Public Key
+     * @return Unit - Signature successfully returned Unit 
+     *              error: rsa verify error
+     */
     public static func verify(types: DigestType, data: Array<UInt8>, sigRet: Array<UInt8>, rsa: RSAPublicKey): Unit {
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigRet) }
@@ -313,6 +415,9 @@ public class RSA {
     }
 }
 
+/*
+ * RSAPrivateKey
+ */
 public class RSAPrivateKey {
     var prikey: RSA = RSA()
 
@@ -323,7 +428,11 @@ public class RSAPrivateKey {
     func getNum(): UInt64 {
         return this.prikey.getRsa()
     }
-
+    /*
+     * Get private key array
+     *
+     * @return Array<UInt8>
+     */
     public func getPrivateKey(): Array<UInt8> {
         let pri: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var bio: BIO = BIO()
@@ -336,7 +445,11 @@ public class RSAPrivateKey {
         bio.free()
         return arr
     }
-
+    /*
+     * Get public key array
+     *
+     * @return Array<UInt8>
+     */
     public func getPublicKey(): Array<UInt8> {
         let pub: UInt64 = unsafe { RSAPublicKey_dup(this.prikey.getRsa()) }
         var bio: BIO = BIO()
@@ -349,7 +462,11 @@ public class RSAPrivateKey {
         bio.free()
         return arr
     }
-
+    /*
+     * Obtain param n
+     *
+     * @return Array<UInt8>
+     */
     public func getN(): Array<UInt8> {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var n: CPointer<BIGNUM> = bnNew()
@@ -358,7 +475,11 @@ public class RSAPrivateKey {
         bnFree(n)
         return ret
     }
-
+    /*
+     * Obtain param e
+     *
+     * @return Array<UInt8>
+     */
     public func getE(): Array<UInt8> {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var e: CPointer<BIGNUM> = bnNew()
@@ -367,7 +488,11 @@ public class RSAPrivateKey {
         bnFree(e)
         return ret
     }
-
+    /*
+     * Obtain param d
+     *
+     * @return Array<UInt8>
+     */
     public func getD(): Array<UInt8> {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var d: CPointer<BIGNUM> = bnNew()
@@ -376,7 +501,11 @@ public class RSAPrivateKey {
         bnFree(d)
         return ret
     }
-
+    /*
+     * Obtain param p
+     *
+     * @return Array<UInt8>
+     */
     public func getP(): Array<UInt8> {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var p: CPointer<BIGNUM> = bnNew()
@@ -385,7 +514,11 @@ public class RSAPrivateKey {
         bnFree(p)
         return ret
     }
-
+    /*
+     * Obtain param q
+     *
+     * @return Array<UInt8>
+     */
     public func getQ(): Array<UInt8> {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var q: CPointer<BIGNUM> = bnNew()
@@ -394,7 +527,11 @@ public class RSAPrivateKey {
         bnFree(q)
         return ret
     }
-
+    /*
+     * Obtain param dmp
+     *
+     * @return Array<UInt8>
+     */
     public func getDmp(): Array<UInt8> {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var dmp: CPointer<BIGNUM> = bnNew()
@@ -403,7 +540,11 @@ public class RSAPrivateKey {
         bnFree(dmp)
         return ret
     }
-
+    /*
+     * Obtain param dmq
+     *
+     * @return Array<UInt8>
+     */
     public func getDmq(): Array<UInt8> {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var dmq: CPointer<BIGNUM> = bnNew()
@@ -412,7 +553,11 @@ public class RSAPrivateKey {
         bnFree(dmq)
         return ret
     }
-
+    /*
+     * Obtain param iqmp
+     *
+     * @return Array<UInt8>
+     */
     public func getIqmp(): Array<UInt8> {
         let pk: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
         var iqmp: CPointer<BIGNUM> = bnNew()
@@ -421,7 +566,11 @@ public class RSAPrivateKey {
         bnFree(iqmp)
         return ret
     }
-
+    /*
+     * Obtain private key length
+     *
+     * @return Int32
+     */
     public func getSize(): Int32 {
         let ret: Int32 = unsafe { RSA_size(this.prikey.getRsa()) }
         if (ret <= 0) {
@@ -430,7 +579,14 @@ public class RSAPrivateKey {
         }
         return ret
     }
-
+    /*
+     * Write private key to file
+     *
+     * @param f - File Path
+     * @param enc - Encryption
+     * @param password - File password
+     * @return Unit
+     */
     public func writePriKeyToFile(f: String, enc!: CIPHER = CIPHER(0), password!: String = ""): Unit {
         var bio: BIO = BIO.newFile(f, "w")
         var ret: Int32 = 0
@@ -451,7 +607,12 @@ public class RSAPrivateKey {
         }  
         bio.free()
     }
-
+    /*
+     * Write public key to file
+     *
+     * @param f - File Path
+     * @return Unit
+     */
     public func writePubKeyToFile(f: String): Unit {
         var bio: BIO = BIO.newFile(f, "w")
         let ret: Int32 = unsafe { PEM_write_bio_RSAPublicKey(bio.getBio(), this.prikey.getRsa()) }
@@ -460,12 +621,19 @@ public class RSAPrivateKey {
         }
         bio.free()
     }
-
+    /*
+     * Release private key
+     *
+     * @return Unit
+     */
     public func free(): Unit {
         this.prikey.free()
     }
 }
 
+/*
+ * RSAPublicKey
+ */
 public class RSAPublicKey {
     var pubkey: RSA = RSA()
 
@@ -475,6 +643,11 @@ public class RSAPublicKey {
     func getNum(): UInt64 {
         return this.pubkey.getRsa()
     }
+    /*
+     * Get public key array
+     *
+     * @return Array<UInt8>
+     */
     public func getPublicKey(): Array<UInt8> {
         let pub: UInt64 = unsafe { RSAPublicKey_dup(this.pubkey.getRsa()) }
         var bio: BIO = BIO()
@@ -487,7 +660,11 @@ public class RSAPublicKey {
         bio.free()
         return arr
     }
-
+    /*
+     * Obtain param n
+     *
+     * @return Array<UInt8>
+     */
     public func getN(): Array<UInt8> {
         let pub: UInt64 = unsafe { RSAPublicKey_dup(this.pubkey.getRsa()) }
         var n: CPointer<BIGNUM> = bnNew()
@@ -496,7 +673,11 @@ public class RSAPublicKey {
         bnFree(n)
         return ret
     }
-
+    /*
+     * Obtain param e
+     *
+     * @return Array<UInt8>
+     */
     public func getE(): Array<UInt8> {
         let pub: UInt64 = unsafe { RSAPublicKey_dup(this.pubkey.getRsa()) }
         var e: CPointer<BIGNUM> = bnNew()
@@ -505,7 +686,11 @@ public class RSAPublicKey {
         bnFree(e)
         return ret
     }
-
+    /*
+     * Obtain public key length
+     *
+     * @return Int32
+     */
     public func getSize(): Int32 {
         let ret: Int32 = unsafe { RSA_size(this.pubkey.getRsa()) }
         if (ret <= 0) {
@@ -514,7 +699,12 @@ public class RSAPublicKey {
         }
         return ret
     }
-
+    /*
+     * Write public key to file
+     *
+     * @param f - file path
+     * @return Unit
+     */
     public func writePubKeyToFile(f: String): Unit {
         var bio: BIO = BIO.newFile(f, "w")
         let ret: Int32 = unsafe { PEM_write_bio_RSAPublicKey(bio.getBio(), this.pubkey.getRsa()) }
@@ -523,7 +713,11 @@ public class RSAPublicKey {
         }
         bio.free()
     }
-
+    /*
+     * Release public key
+     *
+     * @return Unit
+     */
     public func free(): Unit {
         this.pubkey.free()
     }

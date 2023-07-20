@@ -41,14 +41,25 @@ class BIO {
     ~init() {
         unsafe { BIO_free_all(bio) }
     }
-
+    /*
+     * Write data from buf to BIO
+     *
+     * @param buf - data
+     * @return BIO
+     */
     static func newMemBuf(buf: Array<UInt8>): BIO {
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(buf) }
         let bio: UInt64 = unsafe { BIO_new_mem_buf(p.pointer, Int32(buf.size)) }
         unsafe { releaseArrayRawData(p) }
         BIO(bio)
     }
-
+    /*
+     * Write data from file to BIO
+     *
+     * @param filename - file path
+     * @param mode 
+     * @return BIO
+     */
     static func newFile(filename: String, mode: String): BIO {
         let file: CString = unsafe {LibC.mallocCString(filename) }
         let m: CString = unsafe { LibC.mallocCString(mode) }
@@ -60,6 +71,11 @@ class BIO {
         BIO(ret)
     } 
 
+    /*
+     * Reading data from BIO
+     *
+     * @return Array<UInt8>
+     */
     func read(): Array<UInt8> {
         let output: Array<UInt8> = Array<UInt8>(1024*1024, item: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(output) }

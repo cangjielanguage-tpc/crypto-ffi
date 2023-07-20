@@ -1,5 +1,8 @@
 package symmetrycj
 
+/*
+ * SM4
+ */
 public class SM4 {
 
     public static let sm4Ecb: CIPHER = CIPHER(unsafe { EVP_sm4_ecb() })
@@ -12,7 +15,17 @@ public class SM4 {
 
     public static let sm4Ctr: CIPHER = CIPHER(unsafe { EVP_sm4_ctr() })
 
-
+    /*
+     * encrypt
+     *
+     * @param cipher - SM4 algorithm type (see static Member variable of SM4)
+     * @param input - Encrypted data
+     * @param key - secret key
+     *             The key is 16 bytes
+     * @param iv - offset
+     *         Usually 16 bytes, using ECB mode, setting iv is invalid
+     * @return Array<UInt8> - Encrypted data
+     */ 
     public static func encrypt(cipher: CIPHER, 
                         input: Array<UInt8>,
                         key: Array<UInt8>, 
@@ -26,6 +39,17 @@ public class SM4 {
         sm4_encrypt.free() 
         return encryptData              
     }
+    /*
+     * decrypt
+     *
+     * @param cipher - SM4 algorithm type (see static Member variable of SM4)
+     * @param input - Decrypting data
+     * @param key - secret key
+     *             The key is 16 bytes
+     * @param iv - offset
+     *          Usually 16 bytes, using ECB mode, setting iv is invalid
+     * @return Array<UInt8> - Decrypted data
+     */
     public static func decrypt(cipher: CIPHER, 
                         input: Array<UInt8>, 
                         key: Array<UInt8>, 

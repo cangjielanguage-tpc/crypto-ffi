@@ -2,6 +2,9 @@ package symmetrycj
 
 from std import core.*
 
+/*
+ * DES
+ */
 public class DES {
     // DES
     public static let desEcb: CIPHER = CIPHER(unsafe { EVP_des_ecb() }, "desEcb")
@@ -45,6 +48,19 @@ public class DES {
     // DESX
     public static let desxCbc: CIPHER = CIPHER(unsafe { EVP_desx_cbc() }, "desxCbc")
 
+    /*
+     * encrypt
+     *
+     * @param cipher - DES algorithm type (see static Member variable of DES)
+     * @param input - Encrypted data
+     * @param key - secret key
+     *            DES - The key is 8 bytes
+     *            2DES - The key is 16 bytes
+     *            3DES - The key is 24 bytes
+     * @param iv - offset
+     *         Usually 8 bytes, using ECB mode, setting iv is invalid
+     * @return Array<UInt8> - Encrypted data
+     */ 
     public static func encrypt(cipher: CIPHER, 
                         input: Array<UInt8>,
                         key: Array<UInt8>, 
@@ -58,6 +74,19 @@ public class DES {
         des_encrypt.free() 
         return encryptData              
     }
+    /*
+     * decrypt
+     *
+     * @param cipher - DES algorithm type (see static Member variable of DES)
+     * @param input - Decrypting data
+     * @param key - secret key
+     *            DES - The key is 8 bytes
+     *            2DES - The key is 16 bytes
+     *            3DES - The key is 24 bytes
+     * @param iv - offset
+     *          Usually 8 bytes, using ECB mode, setting iv is invalid
+     * @return Array<UInt8> - Decrypted data
+     */
     public static func decrypt(cipher: CIPHER, 
                         input: Array<UInt8>, 
                         key: Array<UInt8>, 

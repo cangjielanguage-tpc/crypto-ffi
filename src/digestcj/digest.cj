@@ -5,7 +5,11 @@ from crypto4cj import utils.*
 public class Digest {
     var ctx: UInt64 = 0
     var types: DigestType = DigestType.mdNull
-
+    /*
+     * Initialization Summary
+     *
+     * @param types - Summary Type
+     */
     public init(types: DigestType) {
         this.ctx = unsafe { EVP_MD_CTX_new() }
         this.types = types
@@ -14,7 +18,12 @@ public class Digest {
             throw CryptoException("digest init error")
         }
     }
-
+    /*
+     * Summary Calculation
+     *
+     * @param data - Data that needs to be summarized
+     * @return Unit
+     */
     public func update(data: Array<UInt8>): Unit {
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         let ret: Int32 = unsafe { EVP_DigestUpdate(this.ctx, p1.pointer, Int32(data.size)) }
@@ -22,7 +31,11 @@ public class Digest {
             throw CryptoException("digest update error")
         }
     }
-
+    /*
+     * Summary Results
+     *
+     * @return Array<UInt8>
+     */
     public func final(): Array<UInt8> {
         let outLen: Int32 = this.types.getDigestSize()
         let outside: Array<UInt8> = Array<UInt8>(Int64(outLen), item: 0)
@@ -46,7 +59,13 @@ public class Digest {
         }
         return res.toArray()
     }
-   
+    /*
+     * Summary Calculation
+     *
+     * @param types - Summary Type
+     * @param data - Data that requires a summary
+     * @return Array<UInt8>
+     */
     public static func digest(types: DigestType, data: Array<UInt8>): Array<UInt8> {
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         let outLen: Int32 = types.getDigestSize()
