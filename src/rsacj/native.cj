@@ -60,7 +60,7 @@ foreign func RSA_set0_factors(r: UInt64, p: CPointer<BIGNUM>, q: CPointer<BIGNUM
 foreign func RSA_set0_crt_params(r: UInt64, dmp1: CPointer<BIGNUM>, dmq1: CPointer<BIGNUM>, iqmp: CPointer<BIGNUM>): Int32
 
 foreign func RSA_public_encrypt(flen: Int32, 
-                                `from`: CPointer<UInt8>,
+                                `from`: CString,
                                 to: CPointer<UInt8>, 
                                 rsa: UInt64, 
                                 padding: Int32): Int32
@@ -72,7 +72,7 @@ foreign func RSA_private_decrypt(flen: Int32,
                                 padding: Int32): Int32
 
 foreign func RSA_private_encrypt(flen: Int32, 
-                                `from`: CPointer<UInt8>,
+                                `from`: CString,
                                 to: CPointer<UInt8>, 
                                 rsa: UInt64, 
                                 padding: Int32): Int32
