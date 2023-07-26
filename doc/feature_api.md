@@ -3412,7 +3412,7 @@ public class RSA {
     /*
      * 生成私钥
      *
-     * 参数 bits - 生成私钥位数
+     * 参数 bits - 生成私钥位数,一般为 1024、2048 比较安全
      * 返回值 RSAPrivateKey - 私钥
      */
     public static func generateKey(bits: Int32): RSAPrivateKey

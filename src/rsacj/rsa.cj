@@ -11,6 +11,9 @@ from crypto4cj import bignumcj.*
 from crypto4cj import symmetrycj.*
 from std import collection.*
 
+let  RSA_MIN_MODULUS_BITS: Int32 = 512
+let  RSA_MAX_MODULUS_BITS: Int32 = 16384
+
 /**
  * RSA encrypt decrypt padding modes
  *
@@ -88,8 +91,11 @@ public class RSA {
      * @return RSAPrivateKey - private key
      */
     public static func generateKey(bits: Int32): RSAPrivateKey {
-        if(bits <= 0) {
-            throw CryptoException("Bits should be greater than 0.")
+        if(bits < RSA_MIN_MODULUS_BITS) {
+            throw CryptoException("Low security level.")
+        }
+        if(bits > RSA_MAX_MODULUS_BITS) {
+            throw CryptoException("Bits are too long.")
         }
         var rsa: UInt64 = unsafe { RSA_generate_key(bits, 65537, CFunc<(Int32, Int32, CPointer<Unit>) -> CPointer<Unit>>(CPointer<Unit>()), CPointer<Unit>()) }
         let ret = unsafe { RSA_check_key(rsa) }
@@ -151,11 +157,14 @@ public class RSA {
         let ptr = CPointer<UInt64>(unsafe { malloc(8) })
         unsafe { ptr.write(priKey.getRsa()) }
         let t: UInt64 = unsafe { d2i_RSAPrivateKey_bio(bio.getBio(), ptr) }
+        if(t <= 0) {
+            throw CryptoException("Illegal RSA private key.")
+        }
         bio.free()
         unsafe { free(ptr) }
         let ret = unsafe { RSA_check_key(t) }
         if(ret != 1) {
-            throw CryptoException("Illegal RSA PrivateK key.")
+            throw CryptoException("Illegal RSA private key.")
         }
         RSAPrivateKey(t)
     }
@@ -172,6 +181,9 @@ public class RSA {
         let ptr = CPointer<UInt64>(unsafe { malloc(8) })
         unsafe { ptr.write(pubKey.getRsa()) }
         let t: UInt64 = unsafe { d2i_RSAPublicKey_bio(bio.getBio(), ptr) }
+        if(t <= 0) {
+            throw CryptoException("Illegal RSA publicKey key.")
+        }
         bio.free()
         unsafe { free(ptr) }
         RSAPublicKey(t)
