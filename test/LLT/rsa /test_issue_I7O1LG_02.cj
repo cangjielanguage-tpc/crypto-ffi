@@ -10,7 +10,7 @@ main() {
     try {
         RSA.setPublicKey(key)
     }catch(e: CryptoException) {
-        if(!e.toString().contains("Illegal RSA publicKey key.")) {
+        if(!e.toString().contains("Illegal RSA public key.")) {
             return -1
         }
         return 0

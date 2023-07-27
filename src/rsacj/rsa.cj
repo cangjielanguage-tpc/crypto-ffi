@@ -10,6 +10,7 @@ from crypto4cj import digestcj.*
 from crypto4cj import bignumcj.*
 from crypto4cj import symmetrycj.*
 from std import collection.*
+from std import fs.*
 
 let  RSA_MIN_MODULUS_BITS: Int32 = 512
 let  RSA_MAX_MODULUS_BITS: Int32 = 16384
@@ -182,10 +183,10 @@ public class RSA {
         unsafe { ptr.write(pubKey.getRsa()) }
         let t: UInt64 = unsafe { d2i_RSAPublicKey_bio(bio.getBio(), ptr) }
         if(t <= 0) {
-            throw CryptoException("Illegal RSA publicKey key.")
+            throw CryptoException("Illegal RSA public key.")
         }
         bio.free()
-        unsafe { free(ptr) }
+        unsafe { free(ptr) }   
         RSAPublicKey(t)
     }
 
@@ -197,6 +198,9 @@ public class RSA {
      * @return RSAPrivateKey - Private key
      */
     public static func readPriKeyfromFile(f: String, password!: String = ""): RSAPrivateKey {
+        if(!File.exists(f)) {
+            throw CryptoException("The file does not exist")
+        }
         var bio: BIO = BIO.newFile(f, "rb")
         var t: UInt64 = 0
         if(password.size == 0) {
@@ -218,6 +222,9 @@ public class RSA {
      * @return RSAPublicKey - public key
      */
     public static func readPubKeyfromFile(f: String): RSAPublicKey {
+        if(!File.exists(f)) {
+            throw CryptoException("The file does not exist")
+        }
         var bio: BIO = BIO.newFile(f, "rb")
         let t: UInt64 = unsafe { PEM_read_bio_RSAPublicKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
         bio.free()
@@ -462,7 +469,7 @@ public class RSAPrivateKey {
         let ret: Int32 = unsafe { i2d_RSAPublicKey_bio(bio.getBio(), pub)}
         if(ret != 1) {
             bio.free()
-            throw CryptoException("RSA prublic key acquisition failed.") 
+            throw CryptoException("RSA public key acquisition failed.") 
         }
         let arr: Array<UInt8> = bio.read()
         bio.free()
@@ -660,7 +667,7 @@ public class RSAPublicKey {
         let ret: Int32 = unsafe { i2d_RSAPublicKey_bio(bio.getBio(), pub)}
         if(ret != 1) {
             bio.free()
-            throw CryptoException("RSA prublic key acquisition failed.") 
+            throw CryptoException("RSA public key acquisition failed.") 
         }
         let arr: Array<UInt8> = bio.read()
         bio.free()
