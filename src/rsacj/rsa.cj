@@ -238,14 +238,11 @@ public class RSA {
      * @return Array<UInt8> - Result after public key encryption
      */
     public static func publicKeyEncrypt(inside: Array<UInt8>, padding: PADDING, rsa: RSAPublicKey): Array<UInt8> {
-        if(inside.size == 0) {
-            throw CryptoException("Please provide the data that needs to be encrypted")
-        }
-        let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+        let p1: CString = unsafe { LibC.mallocCString(String.fromUtf8Unchecked(inside)) } 
         let flen: Int32 = padding.getFlen(rsa.getSize())
         let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
-        let len = unsafe { RSA_public_encrypt(flen, p1.pointer, p2.pointer, rsa.getNum(), padding.getPadding()) }
+        let len = unsafe { RSA_public_encrypt(flen, p1, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
             throw CryptoException("RSA_public_encrypt error")
         }
@@ -255,7 +252,7 @@ public class RSA {
             res.append(item)
         }
         unsafe {
-            releaseArrayRawData(p1)
+            LibC.free(p1)
             releaseArrayRawData(p2)
         }
         return res.toArray()
@@ -308,14 +305,11 @@ public class RSA {
      * @return Array<UInt8> - Result after private key encryption
      */
     public static func privateKeyEncrypt(inside: Array<UInt8>, padding: PADDING, rsa: RSAPrivateKey): Array<UInt8> {
-        if(inside.size == 0) {
-            throw CryptoException("Please provide the data that needs to be encrypted")
-        }
-        let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
+        let p1: CString = unsafe { LibC.mallocCString(String.fromUtf8Unchecked(inside)) } 
         let flen: Int32 = padding.getFlen(rsa.getSize())
         let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
-        let len = unsafe { RSA_private_encrypt(flen, p1.pointer, p2.pointer, rsa.getNum(), padding.getPadding()) }
+        let len = unsafe { RSA_private_encrypt(flen, p1, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
             throw CryptoException("RSA_private_encrypt error")
         }
@@ -325,7 +319,7 @@ public class RSA {
             res.append(item)
         }
         unsafe {
-            releaseArrayRawData(p1)
+            LibC.free(p1)
             releaseArrayRawData(p2)
         }
         return res.toArray()
