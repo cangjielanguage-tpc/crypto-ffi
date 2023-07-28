@@ -29,11 +29,15 @@ public class SM4 {
     public static func encrypt(cipher: CIPHER, 
                         input: Array<UInt8>,
                         key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8> {
+                        iv: Array<UInt8>,
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8> {
+        if(padding < EVP_PADDING_NO || padding > EVP_PADDING_ZERO) {
+            throw CryptoException("Invalid padding setting")
+        }
         judgeKeyIvLenth(iv, key)
         var sm4_encrypt: EVP = EVP()
         sm4_encrypt.encryptInit(cipher, key, iv)      
-        sm4_encrypt.setPadding(EVP_PADDING_PKCS7)
+        sm4_encrypt.setPadding(padding)
         sm4_encrypt.encryptUpdate(input)
         var encryptData: Array<UInt8> = sm4_encrypt.encryptFinal()
         sm4_encrypt.free() 
@@ -53,11 +57,15 @@ public class SM4 {
     public static func decrypt(cipher: CIPHER, 
                         input: Array<UInt8>, 
                         key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8>{
+                        iv: Array<UInt8>,
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8>{
+        if(padding < EVP_PADDING_NO || padding > EVP_PADDING_ZERO) {
+            throw CryptoException("Invalid padding setting")
+        }
         judgeKeyIvLenth(iv, key)
         var sm4_decrypt: EVP = EVP()
         sm4_decrypt.decryptInit(cipher, key, iv)      
-        sm4_decrypt.setPadding(EVP_PADDING_PKCS7)
+        sm4_decrypt.setPadding(padding)
         sm4_decrypt.decryptUpdate(input)
         var decryptData: Array<UInt8> = sm4_decrypt.decryptFinal()
         sm4_decrypt.free()  

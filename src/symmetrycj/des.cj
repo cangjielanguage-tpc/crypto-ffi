@@ -64,11 +64,15 @@ public class DES {
     public static func encrypt(cipher: CIPHER, 
                         input: Array<UInt8>,
                         key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8> {
+                        iv: Array<UInt8>,
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8> {
+        if(padding < EVP_PADDING_NO || padding > EVP_PADDING_ZERO) {
+            throw CryptoException("Invalid padding setting")
+        }
         judgeKeyIvLenth(cipher, iv, key)      
         var des_encrypt: EVP = EVP()
         des_encrypt.encryptInit(cipher, key, iv)      
-        des_encrypt.setPadding(EVP_PADDING_PKCS7)
+        des_encrypt.setPadding(padding)
         des_encrypt.encryptUpdate(input)
         var encryptData: Array<UInt8> = des_encrypt.encryptFinal()
         des_encrypt.free() 
@@ -90,11 +94,15 @@ public class DES {
     public static func decrypt(cipher: CIPHER, 
                         input: Array<UInt8>, 
                         key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8>{
+                        iv: Array<UInt8>,
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8>{
+        if(padding < EVP_PADDING_NO || padding > EVP_PADDING_ZERO) {
+            throw CryptoException("Invalid padding setting")
+        }
         judgeKeyIvLenth(cipher, iv, key)
         var des_decrypt: EVP = EVP()
         des_decrypt.decryptInit(cipher, key, iv)      
-        des_decrypt.setPadding(EVP_PADDING_PKCS7)
+        des_decrypt.setPadding(padding)
         des_decrypt.decryptUpdate(input)
         var decryptData: Array<UInt8> = des_decrypt.decryptFinal()
         des_decrypt.free() 
