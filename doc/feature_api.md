@@ -3031,6 +3031,17 @@ main() {
 
 加密和解密密钥 key 和偏移量 iv不能使用同一个变量。
 
+填充方式 padding 可选值如下：
+
+```
+public let EVP_PADDING_NO: Int32 = 0        // 如果加密的数据是 8(DES 加密数据块长) 的倍数，用此 padding 比较准确
+public let EVP_PADDING_PKCS7: Int32 = 1     // 安全填充方式
+public let EVP_PADDING_ISO7816_4: Int32 = 2 // 安全填充方式
+public let EVP_PADDING_ANSI923: Int32 = 3
+public let EVP_PADDING_ISO10126: Int32 = 4
+public let EVP_PADDING_ZERO: Int32 = 5
+```
+
 ```
 public class DES {
     // DES
@@ -3071,12 +3082,15 @@ public class DES {
      *            3DES - 密钥为 24 字节
      * 参数 iv - 偏移量
      *          一般为 8 字节，使用 ecb 方式，设置 iv 无效 
+     * 参数 padding - 填充方式
+     *          默认 EVP_PADDING_PKCS7，建议选择安全填充方式
      * 返回值 Array<UInt8> - 加密后的数据
      */    
     public static func encrypt(cipher: CIPHER, 
                         input: Array<UInt8>,
                         key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8>
+                        iv: Array<UInt8>,
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8>
 
     /*
      * 加密
@@ -3089,12 +3103,15 @@ public class DES {
      *            3DES - 密钥为 24 字节
      * 参数 iv - 偏移量
      *          一般为 8 字节，使用 ecb 方式，设置 iv 无效 
+     * 参数 padding - 填充方式
+     *          默认 EVP_PADDING_PKCS7，建议选择安全填充方式
      * 返回值 Array<UInt8> - 解密后的数据
      */
     public static func decrypt(cipher: CIPHER, 
                         input: Array<UInt8>, 
                         key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8>
+                        iv: Array<UInt8>,
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8>
    
 }
 ```
@@ -3168,6 +3185,17 @@ public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
 
 加密和解密密钥 key 和偏移量 iv 不能使用同一个变量。
 
+填充方式 padding 可选值如下：
+
+```
+public let EVP_PADDING_NO: Int32 = 0        // 如果加密的数据是 16（SM4 加密数据块长） 的倍数，用此 padding 比较准确
+public let EVP_PADDING_PKCS7: Int32 = 1     // 安全填充方式
+public let EVP_PADDING_ISO7816_4: Int32 = 2 // 安全填充方式
+public let EVP_PADDING_ANSI923: Int32 = 3
+public let EVP_PADDING_ISO10126: Int32 = 4
+public let EVP_PADDING_ZERO: Int32 = 5
+```
+
 ```
 public class SM4 {
     public static let sm4Ecb: CIPHER
@@ -3183,12 +3211,15 @@ public class SM4 {
      * 参数 input - 加密数据
      * 参数 key - 密钥 一般为 16 字节
      * 参数 iv - 偏移量 一般为 16 字节,使用 ecb 方式，设置 iv 无效 
+     * 参数 padding - 填充方式
+     *          默认 EVP_PADDING_PKCS7，建议选择安全填充方式
      * 返回值 Array<UInt8> - 加密后的数据
      */
     public static func encrypt(cipher: CIPHER, 
                         input: Array<UInt8>,
                         key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8>
+                        iv: Array<UInt8>,
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8>
 
     /*
      * 加密
@@ -3197,12 +3228,15 @@ public class SM4 {
      * 参数 input - 解密数据
      * 参数 key - 密钥 一般为 16 字节
      * 参数 iv - 偏移量 一般为 16 字节，使用 ecb 方式，设置 iv 无效 
+     * 参数 padding - 填充方式
+     *          默认 EVP_PADDING_PKCS7，建议选择安全填充方式
      * 返回值 Array<UInt8> - 解密后的数据
      */
     public static func decrypt(cipher: CIPHER, 
                         input: Array<UInt8>, 
                         key: Array<UInt8>, 
-                        iv: Array<UInt8>): Array<UInt8>
+                        iv: Array<UInt8>,
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8>
 }
 ```
 

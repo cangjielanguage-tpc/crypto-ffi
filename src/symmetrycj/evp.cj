@@ -1,8 +1,14 @@
 package symmetrycj
 
 from std import collection.*
+from encoding import hex.*
 
-let EVP_PADDING_PKCS7: Int32 = 1
+public let EVP_PADDING_NO: Int32 = 0
+public let EVP_PADDING_PKCS7: Int32 = 1
+public let EVP_PADDING_ISO7816_4: Int32 = 2
+public let EVP_PADDING_ANSI923: Int32 = 3
+public let EVP_PADDING_ISO10126: Int32 = 4
+public let EVP_PADDING_ZERO: Int32 = 5
 
 public class EVP {
     var evp: UInt64 = 0
@@ -133,13 +139,12 @@ public class EVP {
             releaseArrayRawData(o)
             free(outl)
         }
-  
        this.deoutput.appendAll(res.toArray())
     }
 
     
     func decryptFinal(): Array<UInt8> {
-        var d: Array<UInt8> = Array<UInt8>(this.debuf.size + Int64(this.deoutLen), item: 0)
+        var d: Array<UInt8> = Array<UInt8>(this.debuf.size, item: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(d) }
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
