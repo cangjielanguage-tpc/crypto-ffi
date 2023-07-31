@@ -1110,6 +1110,7 @@ public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
 - CFB128 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
 - CFB128 模式可一次性加解密。
 - 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+- CFB128 单词中的 128 属于 cfb 模式中加解密时分组继续分段的段的大小，与密钥 128 无关
 
 ```
 /*
@@ -1131,6 +1132,7 @@ public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
 - CFB1 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
 - CFB1 模式可一次性加解密。
 - 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+- CFB1 单词中的 1 属于 cfb 模式中加解密时分组继续分段的段的大小，与密钥 128 无关
 
 ```
 /*
@@ -1152,6 +1154,7 @@ public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
 - CFB8 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
 - CFB8 模式可一次性加解密。
 - 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+- CFB8 单词中的 8 属于 cfb 模式中加解密时分组继续分段的段的大小，与密钥 128 无关
 
 ```
 /*
@@ -1174,6 +1177,7 @@ public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
 - OFB128 模式可一次性加解密。
 - 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节。
 - aesOfb128Encrypt函数既是加密，又是解密。当 inside 为明文时，执行的是加密操作；当 inside 为密文时，执行的是解密操作。
+- OFB128 单词中的 128 属于 Ofb 模式中加解密时分组继续分段的段的大小，与密钥 128 无关
 
 ```
 /*
