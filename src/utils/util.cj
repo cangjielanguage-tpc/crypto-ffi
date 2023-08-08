@@ -49,3 +49,16 @@ public class CryptoException <: Exception {
     }
 }
 
+// Which version of the API is loaded 
+foreign func OSSL_PROVIDER_load(libctx: UInt64, name: CString): UInt64
+
+public func loadProvider(): Unit {
+    let str: CString = unsafe {LibC.mallocCString("legacy")}  
+    let r: UInt64 = unsafe { OSSL_PROVIDER_load(0, str) } 
+    if (r == 0) {
+        throw CryptoException("Failed to load Legacy provider")
+    }
+    unsafe {
+        LibC.free(str)
+    }
+}

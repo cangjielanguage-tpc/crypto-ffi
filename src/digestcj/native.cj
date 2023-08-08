@@ -45,8 +45,11 @@ foreign func EVP_shake256(): UInt64
 foreign func EVP_mdc2(): UInt64
 foreign func EVP_ripemd160(): UInt64
 foreign func EVP_whirlpool(): UInt64
-foreign func EVP_sm3(): UInt64    
+foreign func EVP_sm3(): UInt64  
 
-foreign func EVP_MD_size(md: UInt64): Int32
 foreign func EVP_MD_block_size(md: UInt64): Int32
-foreign func EVP_MD_type(md: UInt64): Int32
+
+// Which version of the API is loade
+foreign func EVP_MD_get_size(md: UInt64): Int32
+foreign func EVP_MD_get_type(md: UInt64): Int32
+foreign func EVP_MD_get0_name(md: UInt64): CString

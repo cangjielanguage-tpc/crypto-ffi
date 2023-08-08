@@ -11,6 +11,7 @@ public class Digest {
      * @param types - Summary Type
      */
     public init(types: DigestType) {
+        loadLowApi(types)
         this.ctx = unsafe { EVP_MD_CTX_new() }
         this.types = types
         let ret: Int32 = unsafe { EVP_DigestInit(this.ctx, types.getEvpMd()) }
@@ -67,6 +68,7 @@ public class Digest {
      * @return Array<UInt8>
      */
     public static func digest(types: DigestType, data: Array<UInt8>): Array<UInt8> {
+        loadLowApi(types)
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         let outLen: Int32 = types.getDigestSize()
         let outside: Array<UInt8> = Array<UInt8>(Int64(outLen), item: 0)
@@ -90,5 +92,17 @@ public class Digest {
         }
         return res.toArray()
     }
-     
+    
+    // Whether to load low-level APIs
+    public static func loadLowApi(types: DigestType): Unit {
+        let ret: Bool = match(types.getName()) {
+            case "MD4" | "MDC2" | "whirlpool" => true
+            case _ => false
+        }
+        if(ret) {
+            loadProvider()
+        }   
+    }
 }
+
+

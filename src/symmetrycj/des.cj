@@ -69,13 +69,15 @@ public class DES {
         if(padding < EVP_PADDING_NO || padding > EVP_PADDING_ZERO) {
             throw CryptoException("Invalid padding setting")
         }
-        judgeKeyIvLenth(cipher, iv, key)      
+        loadLowApi(cipher)
+        judgeKeyIvLenth(cipher, iv, key)  
         var des_encrypt: EVP = EVP()
         des_encrypt.encryptInit(cipher, key, iv)      
         des_encrypt.setPadding(padding)
         des_encrypt.encryptUpdate(input)
         var encryptData: Array<UInt8> = des_encrypt.encryptFinal()
         des_encrypt.free() 
+        
         return encryptData              
     }
     /*
@@ -99,6 +101,7 @@ public class DES {
         if(padding < EVP_PADDING_NO || padding > EVP_PADDING_ZERO) {
             throw CryptoException("Invalid padding setting")
         }
+        loadLowApi(cipher)
         judgeKeyIvLenth(cipher, iv, key)
         var des_decrypt: EVP = EVP()
         des_decrypt.decryptInit(cipher, key, iv)      
@@ -129,4 +132,16 @@ public class DES {
             throw CryptoException("Please enter an 8-byte iv")
         } 
     }
+
+    // Whether to load low-level APIs
+    public static func loadLowApi(cipher: CIPHER): Unit {
+        let ret: Bool = match(cipher.getName()) {
+            case "desEcb" | "desCbc" | "desCfb64" | "desCfb1" | "desCfb8" | "desOfb" | "desxCbc" => true
+            case _ => false
+        }
+        if(ret) {
+            loadProvider()
+        }   
+    }
 }
+

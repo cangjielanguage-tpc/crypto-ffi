@@ -14,3 +14,7 @@ log/
 report/
 tmp/
 cj_test/
+.cjpm-history
+configure.log
+openssl_c/src/*.o
+module-lock.json

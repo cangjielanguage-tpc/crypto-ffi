@@ -42,7 +42,7 @@ public class DigestType {
      * @return Int32
      */
     public func getDigestSize(): Int32 {
-        return unsafe { EVP_MD_size(this.evpmd) }
+        return unsafe { EVP_MD_get_size(this.evpmd) }
     }
 
     /*
@@ -51,7 +51,12 @@ public class DigestType {
      * @return Int32
      */
     public func getDigestTypeId(): Int32 {
-        return unsafe { EVP_MD_type(this.evpmd) }
+        return unsafe { EVP_MD_get_type(this.evpmd) }
     }
+
+    public func getName(): String {
+       return unsafe { EVP_MD_get0_name(this.evpmd).toString() }
+    }
+    
 }
 

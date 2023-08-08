@@ -3569,6 +3569,8 @@ public class RSA {
      * 私钥签名
      *
      * 参数 types - 签名类型
+     *   - mdc2、md4、md5、ripemd160、sha1、sha224、sha256、sha384、sha512、
+     *   - sha512_224、sha512_256、sha3_224、sha3_256、sha3_384、sha3_512
      * 参数 data - 待签名的摘要数据
      * 参数 rsa - 私钥
      * 返回值 Array<UInt8> - 签名后数据

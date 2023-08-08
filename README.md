@@ -13,7 +13,7 @@
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
 
 crypto4cj 是一个安全的密码库，包括密码算法、密钥生成和签名验证。 
-该库是对 openSSL 封装的仓颉加密算法 
+该库是对 openSSL 封装的仓颉加密算法,当前 openssl `3.0.7`
 地址：https://github.com/openssl/openssl  
 
 **特性**：
@@ -91,7 +91,9 @@ crypto4cj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 ### 编译
 
-前提：参考 https://github.com/openssl/openssl 官网安装 `openssl`,版本为 `OpenSSL 1.1.1n 15 Mar 2022`。
+前提：参考 https://github.com/openssl/openssl 官网安装 `openssl`,版本为 `OpenSSL 3.0.7`。
+
+本项目提供 `libcrypto.so` 和 `libmycrypto.so` 直接获取地址 https://gitee.com/HW-PLLab/ci_lib/tree/lib_crypto4cj ，若想自行编译，方式参考如下：
 
 #### **openssl编译**
 
@@ -107,7 +109,7 @@ var=`awk '/"linux-generic32".*=>/{print NR}' Configurations/10-main.conf` && sed
    进入openssl根目录，执行下面语句
 
    ```shell
-   ./config -no-asm
+   ../config no-asm no-dso
    make
    ```
    
@@ -116,7 +118,7 @@ var=`awk '/"linux-generic32".*=>/{print NR}' Configurations/10-main.conf` && sed
    进入openssl根目录，执行下面语句
 
    ```
-   ./config -no-asm
+   ./config -no-asm no-dso
    make
    ```
 
@@ -126,12 +128,13 @@ var=`awk '/"linux-generic32".*=>/{print NR}' Configurations/10-main.conf` && sed
    进入openssl根目录，执行下面语句（其中`/usr1/ohos/llvm/bin/`是ohos编译器路径，`/usr1/ohos/llvm/include/aarch64-linux-ohos`是ohos的头文件，请自行设置）
 
    ```shell
-   ./Configure -fPIC no-asm shared no-async linux-aarch64 --cross-compile-prefix="/usr1/ohos/llvm/bin/llvm-"
-   make CFLAGS="-I/usr1/ohos/llvm/include/aarch64-linux-ohos --target=aarch64-linux-ohos" LDFLAGS="--target=aarch64-linux-ohos" CC="/usr1/ohos/llvm/bin/clang"
+   ./Configure -fPIC no-asm no-dso shared no-async linux-aarch64 --cross-compile-prefix="/usr1/ohos/llvm/bin/llvm-" 
+   make CFLAGS="-I/usr1/ohos/llvm/include/aarch64-linux-ohos --target=aarch64-linux-ohos" LDFLAGS="--target=aarch64-linux-ohos" CC="/usr1/ohos/llvm/bin/clang" 
    ```
    
 
 #### **cryptocj编译**
+
 
 1. linux x86_64 编译
 

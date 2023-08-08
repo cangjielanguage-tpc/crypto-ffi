@@ -375,13 +375,13 @@ public class RSA {
      * @return Array<UInt8> - Signed data
      */
     public static func sign(types: DigestType, data: Array<UInt8>, rsa: RSAPrivateKey): Array<UInt8> {
+        Digest.loadLowApi(types)
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         var sigret: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigret) }
         var siglen: UInt32 = 0
         let p3 = CPointer<UInt32>(unsafe { malloc(4) })
         unsafe { p3.write(siglen)}
-
         let ret = unsafe { RSA_sign(types.getDigestTypeId(), p1.pointer, UInt32(data.size), p2.pointer, p3, rsa.getNum()) }
         if(ret != 1) {
             unsafe { 
@@ -413,6 +413,7 @@ public class RSA {
      *              error: rsa verify error
      */
     public static func verify(types: DigestType, data: Array<UInt8>, sigRet: Array<UInt8>, rsa: RSAPublicKey): Unit {
+        Digest.loadLowApi(types)
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigRet) }
 
@@ -610,6 +611,7 @@ public class RSAPrivateKey {
                 throw CryptoException("Password length must be at least 4")
             }
             let psd: CString = unsafe {LibC.mallocCString(password)} 
+            DES.loadLowApi(enc)
             ret = unsafe { PEM_write_bio_RSAPrivateKey(bio.getBio(), this.prikey.getRsa(), enc.getCipher(), psd, Int32(password.size), CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }    
             unsafe {
                 LibC.free(psd)
