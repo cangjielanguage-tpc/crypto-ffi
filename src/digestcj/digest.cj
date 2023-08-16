@@ -31,6 +31,9 @@ public class Digest {
         if(ret != 1) {
             throw CryptoException("digest update error")
         }
+        unsafe {
+            releaseArrayRawData(p1)
+        }
     }
     /*
      * Summary Results

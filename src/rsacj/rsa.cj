@@ -213,6 +213,9 @@ public class RSA {
             }
         }
         bio.free() 
+        if(t == 0) {
+            throw CryptoException("Illegal RSA Private key.")
+        }
         return RSAPrivateKey(t)
     }
     /*
@@ -228,6 +231,9 @@ public class RSA {
         var bio: BIO = BIO.newFile(f, "rb")
         let t: UInt64 = unsafe { PEM_read_bio_RSAPublicKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
         bio.free()
+        if(t == 0) {
+            throw CryptoException("Illegal RSA Public key.")
+        }
         return RSAPublicKey(t)
     }  
 

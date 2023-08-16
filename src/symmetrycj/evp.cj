@@ -43,6 +43,10 @@ public class EVP {
         if(ret != 1) {
             throw CryptoException("encrypt init error")
         }
+        unsafe {
+            releaseArrayRawData(k)
+            releaseArrayRawData(i)
+        }
     }
 
     func setPadding(pad: Int32): Unit {
@@ -112,6 +116,10 @@ public class EVP {
         let ret: Int32 = unsafe { EVP_DecryptInit(this.evp, cipher.getCipher(), k.pointer, i.pointer) }
         if(ret != 1) {
             throw CryptoException("decrypt init error")
+        }
+        unsafe {
+            releaseArrayRawData(k)
+            releaseArrayRawData(i)
         }
     }
 
