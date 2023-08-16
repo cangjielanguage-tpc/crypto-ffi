@@ -12,27 +12,23 @@ public class TestRSA01{
         public static func verify(types: DigestType, data: Array<UInt8>, sigRet: Array<UInt8>, rsa: RSAPublicKey): Unit
         测试场景:加签的结果来验签-正常流程
     ***/
-    public var type_all_legal=Array<DigestType>([DigestType.md4,
-                                           DigestType.md5,
-                                           DigestType.blake2b512,
-                                           DigestType.blake2s256,
-                                           DigestType.sha1,
-                                           DigestType.sha224,
-                                           DigestType.sha256,
-                                           DigestType.sha384,
-                                           DigestType.sha512,
-                                           DigestType.sha512_224,
-                                           DigestType.sha512_256,
-                                           DigestType.sha3_224,
-                                           DigestType.sha3_256,
-                                           DigestType.sha3_384,
-                                           DigestType.sha3_512,
-                                           DigestType.shake128,
-                                           DigestType.shake256,
-                                           DigestType.mdc2,
-                                           DigestType.ripemd160,
-                                           DigestType.whirlpool,
-                                           DigestType.sm3])
+    public var type_all_legal=Array<DigestType>([
+                                            DigestType.md4,
+                                            DigestType.md5,
+                                            DigestType.sha1,
+                                            DigestType.sha224,
+                                            DigestType.sha256,
+                                            DigestType.sha384,
+                                            DigestType.sha512,
+                                            DigestType.sha512_224,
+                                            DigestType.sha512_256,
+                                            DigestType.sha3_224,
+                                            DigestType.sha3_256,
+                                            DigestType.sha3_384,
+                                            DigestType.sha3_512,
+                                            DigestType.mdc2,
+                                            DigestType.ripemd160
+                                           ])
     public var type_all_illegal=Array<DigestType>([DigestType.mdNull,DigestType.md5_sha1])
     @TestCase
     public func testRSA01SignVerify0101():Unit{

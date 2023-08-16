@@ -27,6 +27,6 @@ make
 # crypto4cj
 cd  ${crypto4cj_path}/
 echo start build crypto4cj
-cpm build -V
+cjpm build -V
 cp ${crypto4cj_path}/lib/*.dll ${crypto4cj_path}/build/crypto4cj/
 echo end build crypto4cj
