@@ -19,12 +19,11 @@ public class TestRSA01{
         var rsaPriKey=RSA.generateKey(1024)
         var fileName_Pri=DateTime.now().nanosecond.toString()+"Prikey.txt"
         rsaPriKey.writePriKeyToFile(fileName_Pri)
-        var rsaPubKey=RSA.readPubKeyfromFile(fileName_Pri)
         var flag=1
         try{
-            rsaPubKey.getPublicKey()
+            RSA.readPubKeyfromFile(fileName_Pri)
         }catch(e:Exception){
-            if(e.toString().contains("RSA public key acquisition failed")){
+            if(e.toString().contains("Illegal RSA Public key.")){
                 flag=0
             }
         }
@@ -49,12 +48,11 @@ public class TestRSA01{
     public func testRSA01ReadPubKeyfromFile03():Unit{
         var fileName_null=DateTime.now().nanosecond.toString()+"null.txt"
         File(fileName_null,OpenOption.Create(true))
-        var rsaPubKey=RSA.readPubKeyfromFile(fileName_null)
         var flag=1
         try{
-            rsaPubKey.getPublicKey()
+            RSA.readPubKeyfromFile(fileName_null)
         }catch(e:Exception){
-            if(e.toString().contains("RSA public key acquisition failed")){
+            if(e.toString().contains("Illegal RSA Public key.")){
                 flag=0
             }
         }

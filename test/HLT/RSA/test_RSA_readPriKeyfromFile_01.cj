@@ -35,12 +35,11 @@ public class TestRSA01{
 
     @TestCase
     public func testRSA01ReadPriKeyfromFile02():Unit{
-        var rsaPriKey=RSA.readPriKeyfromFile(fileName_Pub)
         var flag=1
         try{
-            rsaPriKey.getPrivateKey()
+            RSA.readPriKeyfromFile(fileName_Pub)
         }catch(e:Exception){
-            if(e.toString().contains("RSA private key acquisition failed")){
+            if(e.toString().contains("Illegal RSA Private key.")){
                 flag=0
             }
         }
@@ -60,12 +59,11 @@ public class TestRSA01{
     }
     @TestCase
     public func testRSA01ReadPriKeyfromFile05():Unit{
-        var rsaPriKey=RSA.readPriKeyfromFile(fileName_Pri_passwd,password:"mypasswd01")
         var flag=1
         try{
-            rsaPriKey.getPrivateKey()
+            RSA.readPriKeyfromFile(fileName_Pri_passwd,password:"mypasswd01")
         }catch(e:Exception){
-            if(e.toString().contains("RSA private key acquisition failed")){
+            if(e.toString().contains("Illegal RSA Private key.")){
                 flag=0
             }
         }
@@ -73,12 +71,11 @@ public class TestRSA01{
     }
     @TestCase
     public func testRSA01ReadPriKeyfromFile06():Unit{
-        var rsaPriKey=RSA.readPriKeyfromFile(fileName_null)
         var flag=1
         try{
-            rsaPriKey.getPrivateKey()
+            RSA.readPriKeyfromFile(fileName_null)
         }catch(e:Exception){
-            if(e.toString().contains("RSA private key acquisition failed")){
+            if(e.toString().contains("Illegal RSA Private key.")){
                 flag=0
             }
         }
