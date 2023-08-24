@@ -1,822 +1,589 @@
-/**
- * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
- */
-
-/**
- * @file
- * This file is ecc.
- */
 package eccj
-
 from crypto4cj import utils.*
 from crypto4cj import bignumcj.*
+from crypto4cj import symmetrycj.*
+from crypto4cj import rsacj.*
+from crypto4cj import digestcj.*
+from std import collection.*
+from std import fs.*
 
-/**
- * elliptic curve
- *
- * @since 0.34.3
- */
-public enum CurvesId {
-    | NID_secp112r1
-    | NID_secp112r2
-    | NID_secp128r1
-    | NID_secp128r2
-    | NID_secp160k1
-    | NID_secp160r1
-    | NID_secp160r2
-    | NID_secp192k1
-    | NID_secp224k1
-    | NID_secp224r1
-    | NID_secp256k1
-    | NID_secp384r1
-    | NID_secp521r1
-    /* X9.62 curves */
-    | NID_X9_62_prime192v1
-    | NID_X9_62_prime192v2
-    | NID_X9_62_prime192v3
-    | NID_X9_62_prime239v1
-    | NID_X9_62_prime239v2
-    | NID_X9_62_prime239v3
-    | NID_X9_62_prime256v1
-    /* characteristic two field curves */
-    /* NIST/SECG curves */
-    | NID_sect113r1
-    | NID_sect113r2
-    | NID_sect131r1
-    | NID_sect131r2
-    | NID_sect163k1
-    | NID_sect163r1
-    | NID_sect163r2
-    | NID_sect193r1
-    | NID_sect193r2
-    | NID_sect233k1
-    | NID_sect233r1
-    | NID_sect239k1
-    | NID_sect283k1
-    | NID_sect283r1
-    | NID_sect409k1
-    | NID_sect409r1
-    | NID_sect571k1
-    | NID_sect571r1
-    /* X9.62 curves */
-    | NID_X9_62_c2pnb163v1
-    | NID_X9_62_c2pnb163v2
-    | NID_X9_62_c2pnb163v3
-    | NID_X9_62_c2pnb176v1
-    | NID_X9_62_c2tnb191v1
-    | NID_X9_62_c2tnb191v2
-    | NID_X9_62_c2tnb191v3
-    | NID_X9_62_c2pnb208w1
-    | NID_X9_62_c2tnb239v1
-    | NID_X9_62_c2tnb239v2
-    | NID_X9_62_c2tnb239v3
-    | NID_X9_62_c2pnb272w1
-    | NID_X9_62_c2pnb304w1
-    | NID_X9_62_c2tnb359v1
-    | NID_X9_62_c2pnb368w1
-    | NID_X9_62_c2tnb431r1
-    /*
-     * the WAP/WTLS curves [unlike SECG, spec has its own OIDs for curves
-     * from X9.62]
-     */
-    | NID_wap_wsg_idm_ecid_wtls1
-    | NID_wap_wsg_idm_ecid_wtls3
-    | NID_wap_wsg_idm_ecid_wtls4
-    | NID_wap_wsg_idm_ecid_wtls5
-    | NID_wap_wsg_idm_ecid_wtls6
-    | NID_wap_wsg_idm_ecid_wtls7
-    | NID_wap_wsg_idm_ecid_wtls8
-    | NID_wap_wsg_idm_ecid_wtls9
-    | NID_wap_wsg_idm_ecid_wtls10
-    | NID_wap_wsg_idm_ecid_wtls11
-    | NID_wap_wsg_idm_ecid_wtls12
-    /* IPSec curves */
-    | NID_ipsec3
-    | NID_ipsec4
-    /* brainpool curves */
-    | NID_brainpoolP160r1
-    | NID_brainpoolP160t1
-    | NID_brainpoolP192r1
-    | NID_brainpoolP192t1
-    | NID_brainpoolP224r1
-    | NID_brainpoolP224t1
-    | NID_brainpoolP256r1
-    | NID_brainpoolP256t1
-    | NID_brainpoolP320r1
-    | NID_brainpoolP320t1
-    | NID_brainpoolP384r1
-    | NID_brainpoolP384t1
-    | NID_brainpoolP512r1
-    | NID_brainpoolP512t1
-    /* SM2 curve */
-    | NID_sm2
+let EVP_PKEY_EC: Int32 = 408
+let OPENSSL_EC_NAMED_CURVE: Int32 = 1
 
-    /*
-     * Get elliptic curve id
-     *
-     * @return Int32
-     */
-    public func getNum(): Int32 {
-        match (this) {
-            case NID_secp112r1 => 704
-            case NID_secp112r2 => 705
-            case NID_secp128r1 => 706
-            case NID_secp128r2 => 707
-            case NID_secp160k1 => 708
-            case NID_secp160r1 => 709
-            case NID_secp160r2 => 710
-            case NID_secp192k1 => 711
-            case NID_secp224k1 => 712
-            case NID_secp224r1 => 713
-            case NID_secp256k1 => 714
-            case NID_secp384r1 => 715
-            case NID_secp521r1 => 716
-            case NID_X9_62_prime192v1 => 409
-            case NID_X9_62_prime192v2 => 410
-            case NID_X9_62_prime192v3 => 411
-            case NID_X9_62_prime239v1 => 412
-            case NID_X9_62_prime239v2 => 413
-            case NID_X9_62_prime239v3 => 414
-            case NID_X9_62_prime256v1 => 415
-            case NID_sect113r1 => 717
-            case NID_sect113r2 => 718
-            case NID_sect131r1 => 719
-            case NID_sect131r2 => 720
-            case NID_sect163k1 => 721
-            case NID_sect163r1 => 722
-            case NID_sect163r2 => 723
-            case NID_sect193r1 => 724
-            case NID_sect193r2 => 725
-            case NID_sect233k1 => 726
-            case NID_sect233r1 => 727
-            case NID_sect239k1 => 728
-            case NID_sect283k1 => 729
-            case NID_sect283r1 => 730
-            case NID_sect409k1 => 731
-            case NID_sect409r1 => 732
-            case NID_sect571k1 => 733
-            case NID_sect571r1 => 734
-            case NID_X9_62_c2pnb163v1 => 684
-            case NID_X9_62_c2pnb163v2 => 685
-            case NID_X9_62_c2pnb163v3 => 686
-            case NID_X9_62_c2pnb176v1 => 687
-            case NID_X9_62_c2tnb191v1 => 688
-            case NID_X9_62_c2tnb191v2 => 689
-            case NID_X9_62_c2tnb191v3 => 690
-            case NID_X9_62_c2pnb208w1 => 693
-            case NID_X9_62_c2tnb239v1 => 694
-            case NID_X9_62_c2tnb239v2 => 695
-            case NID_X9_62_c2tnb239v3 => 696
-            case NID_X9_62_c2pnb272w1 => 699
-            case NID_X9_62_c2pnb304w1 => 700
-            case NID_X9_62_c2tnb359v1 => 701
-            case NID_X9_62_c2pnb368w1 => 702
-            case NID_X9_62_c2tnb431r1 => 703
-            case NID_wap_wsg_idm_ecid_wtls1 => 735
-            case NID_wap_wsg_idm_ecid_wtls3 => 736
-            case NID_wap_wsg_idm_ecid_wtls4 => 737
-            case NID_wap_wsg_idm_ecid_wtls5 => 738
-            case NID_wap_wsg_idm_ecid_wtls6 => 739
-            case NID_wap_wsg_idm_ecid_wtls7 => 740
-            case NID_wap_wsg_idm_ecid_wtls8 => 741
-            case NID_wap_wsg_idm_ecid_wtls9 => 742
-            case NID_wap_wsg_idm_ecid_wtls10 => 743
-            case NID_wap_wsg_idm_ecid_wtls11 => 744
-            case NID_wap_wsg_idm_ecid_wtls12 => 745
-            case NID_ipsec3 => 749
-            case NID_ipsec4 => 750
-            case NID_brainpoolP160r1 => 921
-            case NID_brainpoolP160t1 => 922
-            case NID_brainpoolP192r1 => 923
-            case NID_brainpoolP192t1 => 924
-            case NID_brainpoolP224r1 => 925
-            case NID_brainpoolP224t1 => 926
-            case NID_brainpoolP256r1 => 927
-            case NID_brainpoolP256t1 => 928
-            case NID_brainpoolP320r1 => 929
-            case NID_brainpoolP320t1 => 930
-            case NID_brainpoolP384r1 => 931
-            case NID_brainpoolP384t1 => 932
-            case NID_brainpoolP512r1 => 933
-            case NID_brainpoolP512t1 => 934
-            case NID_sm2 => 1172
+public class EC {
+
+    public static func generateKey(curveId: CurvesId): ECPrivateKey {
+        var ret: Int32 = 0
+        let eckey: UInt64 = unsafe { EC_KEY_new_by_curve_name(curveId.getCurveId()) }
+
+        ret = unsafe { EC_KEY_generate_key(eckey) }
+        if(ret == 0) {
+            throw CryptoException("EC generate key error")
+        }
+
+        ret = unsafe { EC_KEY_check_key(eckey) }
+        if(ret == 0) {
+            throw CryptoException("EC check key error")
+        }
+
+        return ECPrivateKey(eckey)
+    }
+
+    public static func setPrivateKeyDER(key: Array<UInt8>): ECPrivateKey {
+        let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        unsafe { pp.write(p.pointer) }
+        let ret: UInt64 = unsafe { d2i_ECPrivateKey(CPointer<CPointer<UInt64>>(), pp, key.size) }
+        if(ret == 0) {
+            throw CryptoException("Invalid private key DER")
+        }
+        unsafe {
+            LibC.free(pp)
+            releaseArrayRawData(p) 
+        }
+        return ECPrivateKey(ret)
+    }
+
+    public static func setPublicKeyDER(curveId: CurvesId, key: Array<UInt8>): ECPublicKey {
+        let eckey_pub: UInt64 = unsafe { EC_KEY_new_by_curve_name(curveId.getCurveId())}    
+        let cp_pub1 = CPointer<UInt64>(LibC.malloc(count: 8))
+        unsafe { 
+            cp_pub1.write(eckey_pub) 
+            EC_KEY_set_asn1_flag(eckey_pub, OPENSSL_EC_NAMED_CURVE)
+        }
+
+        let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        unsafe { pp.write(p.pointer) }
+        let pubkey: UInt64 = unsafe { o2i_ECPublicKey(cp_pub1, pp, key.size) }
+
+        if(pubkey == 0) {
+            throw CryptoException("Invalid public key DER")
+        }
+
+        unsafe {
+            LibC.free(cp_pub1)
+            LibC.free(pp)
+            releaseArrayRawData(p) 
+        }
+        return ECPublicKey(pubkey)
+    }
+
+    public static func readPriKeyfromFile(f: String, password!: String = ""): ECPrivateKey {
+        if(!File.exists(f)) {
+            throw CryptoException("The file does not exist")
+        }
+        var bio: BIO = BIO.newFile(f, "rb")
+        var t: UInt64 = 0
+        if(password.size == 0) {
+            t = unsafe { PEM_read_bio_ECPrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CString(CPointer<UInt8>())) }      
+        } else {
+            let pass: CString = unsafe {LibC.mallocCString(password)} 
+            t = unsafe { PEM_read_bio_ECPrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), pass) }
+             unsafe {
+                LibC.free(pass)
+            }
+        } 
+        if(t == 0) {
+            bio.free()
+            throw CryptoException("Illegal EC Private key DER.")
+        }
+        bio.free() 
+        return ECPrivateKey(t)
+    }
+
+    public static func readPubKeyfromFile(f: String): ECPublicKey {
+        if(!File.exists(f)) {
+            throw CryptoException("The file does not exist")
+        }
+        var bio: BIO = BIO.newFile(f, "rb")
+        let t: UInt64 = unsafe { PEM_read_bio_EC_PUBKEY(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
+        if(t == 0) {
+            bio.free()
+            throw CryptoException("Illegal EC public key DER.")
+        }
+        bio.free() 
+        return ECPublicKey(t)
+    } 
+
+    public static func sign(types: DigestType, data: Array<UInt8>, key: ECPrivateKey): Array<UInt8> {
+        let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+        var sigret: Array<UInt8> = Array<UInt8>(Int64(key.getSize()), item: 0)
+        let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigret) }
+        var siglen: Int32 = 0
+        let p3 = CPointer<Int32>(unsafe { LibC.malloc(count: 4) })
+        unsafe { p3.write(siglen)}
+
+        let ret = unsafe { ECDSA_sign(types.getDigestTypeId(), p1.pointer, Int32(data.size), p2.pointer, p3, key.getNum()) }
+        if(ret != 1) {
+            unsafe { 
+                releaseArrayRawData(p1)
+                releaseArrayRawData(p2)
+                LibC.free(p3)
+                key.free()
+            }
+            throw CryptoException("rsa sign error")
+        }
+        var sigretlen = unsafe {p3.read()}
+        var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(sigretlen))
+        for(i in 0..Int64(sigretlen)) {
+            let item = unsafe { p2.pointer.read(i) }
+            res.append(item)
+        }
+        unsafe { 
+            releaseArrayRawData(p1)
+            releaseArrayRawData(p2)
+            LibC.free(p3)
+        }
+        return res.toArray()
+    }
+
+    public static func verify(types: DigestType, data: Array<UInt8>, sigRet: Array<UInt8>, key: ECPublicKey): Unit {
+        let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+        let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigRet) }
+
+        let ret = unsafe { ECDSA_verify(types.getDigestTypeId(), p1.pointer, UInt32(data.size), p2.pointer, UInt32(sigRet.size), key.getNum()) }
+        if(ret != 1) {
+            unsafe {
+                releaseArrayRawData(p1)
+                releaseArrayRawData(p2) 
+            }
+            key.free()
+            throw CryptoException("rsa verify error")
+        }
+
+        unsafe {
+            releaseArrayRawData(p1)
+            releaseArrayRawData(p2) 
         }
     }
+
+    public static func encrypt(data: Array<UInt8>, key: ECPublicKey): Array<UInt8> {
+        if(key.getCurveName().toString() != "NID_sm2") {
+            throw CryptoException("The elliptical curve should be NID_sm2")
+        }
+        let evppkey: UInt64 = unsafe { EVP_PKEY_new() }
+        var ret: Int32 = unsafe { EVP_PKEY_set1_EC_KEY(evppkey, key.getNum()) }
+        if(ret != 1) {
+            key.free()
+            unsafe { EVP_PKEY_free(evppkey) }
+            throw CryptoException("EVP_PKEY_set1_EC_KEY error")
+        }
+        let ctx: UInt64 = unsafe { EVP_PKEY_CTX_new(evppkey, 0)}
+        ret = unsafe {EVP_PKEY_encrypt_init(ctx) }
+        if(ret != 1) {
+            unsafe { 
+                EVP_PKEY_free(evppkey)
+                EVP_PKEY_CTX_free(ctx)
+            }
+            key.free()
+            throw CryptoException("EVP_PKEY_encrypt_init error")
+        }
+        var outbufNull: Array<UInt8> = Array<UInt8>()
+        let outp: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbufNull) }
+        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 1))
+        unsafe { outlen.write(0) }
+        let inbuf: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+        ret = unsafe { EVP_PKEY_encrypt(ctx, outp.pointer, outlen, inbuf.pointer, Int32(data.size))}
+        if(ret != 1) {
+            unsafe { 
+                EVP_PKEY_free(evppkey)
+                EVP_PKEY_CTX_free(ctx)
+                LibC.free(outlen)
+                releaseArrayRawData(outp)
+            }
+            key.free()
+            throw CryptoException("EVP_PKEY_encrypt error")
+        }
+        let outbufLen: Int32 = unsafe { outlen.read() }
+        var outbuf: Array<UInt8> = Array<UInt8>(Int64(outbufLen), item: 0)
+        let outbufP: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbuf) }
+        ret = unsafe { EVP_PKEY_encrypt(ctx, outbufP.pointer, outlen, inbuf.pointer, Int32(data.size))}
+        if(ret != 1) {
+            unsafe { 
+                EVP_PKEY_free(evppkey)
+                EVP_PKEY_CTX_free(ctx)
+                releaseArrayRawData(outbufP)
+            }
+            key.free()
+            throw CryptoException("EVP_PKEY_encrypt error")
+        }
+        unsafe { 
+            EVP_PKEY_free(evppkey)
+            EVP_PKEY_CTX_free(ctx)
+            releaseArrayRawData(outbufP)
+            LibC.free(outlen)
+            releaseArrayRawData(outp)
+        }
+        return outbuf.slice(0, Int64(outbufLen))
+    }
+    
+    public static func decrypt(data: Array<UInt8>, key: ECPrivateKey): Array<UInt8> {
+        if(key.getCurveName().toString() != "NID_sm2") {
+            throw CryptoException("The elliptical curve should be NID_sm2")
+        }
+        let evppkey: UInt64 = unsafe { EVP_PKEY_new() }
+        var ret: Int32 = unsafe { EVP_PKEY_set1_EC_KEY(evppkey, key.getNum()) }
+        if(ret != 1) {
+            unsafe { EVP_PKEY_free(evppkey) }
+            key.free()
+            throw CryptoException("EVP_PKEY_set1_EC_KEY error")
+        }
+
+        let ctx: UInt64 = unsafe { EVP_PKEY_CTX_new(evppkey, 0)}
+        ret = unsafe {EVP_PKEY_decrypt_init(ctx) }
+        if(ret != 1) {
+            unsafe { 
+                EVP_PKEY_free(evppkey)
+                EVP_PKEY_CTX_free(ctx)
+            }
+            key.free()
+            throw CryptoException("EVP_PKEY_decrypt_init error")
+        }
+        var outbufNull: Array<UInt8> = Array<UInt8>()
+        let outp: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbufNull) }
+        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 1))
+        unsafe { outlen.write(0) }
+        let inbuf: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
+        ret = unsafe { EVP_PKEY_decrypt(ctx, outp.pointer, outlen, inbuf.pointer, Int32(data.size))}
+        if(ret != 1) {
+            unsafe { 
+                EVP_PKEY_free(evppkey)
+                EVP_PKEY_CTX_free(ctx)
+                LibC.free(outlen)
+                releaseArrayRawData(outp)
+                releaseArrayRawData(inbuf)
+            }
+            key.free()
+            throw CryptoException("EVP_PKEY_decrypt error")
+        }
+        let outbufLen: Int32 = unsafe { outlen.read() }
+        var outbuf: Array<UInt8> = Array<UInt8>(Int64(outbufLen), item: 0)
+        let outbufP: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbuf) }
+        ret = unsafe { EVP_PKEY_decrypt(ctx, outbufP.pointer, outlen, inbuf.pointer, Int32(data.size))}
+        if(ret != 1) {
+            unsafe { 
+                EVP_PKEY_free(evppkey)
+                EVP_PKEY_CTX_free(ctx)
+                LibC.free(outlen)
+                releaseArrayRawData(outp)
+                releaseArrayRawData(inbuf)
+                releaseArrayRawData(outbufP)
+            }
+            key.free()
+            throw CryptoException("EVP_PKEY_decrypt error")
+        }
+        unsafe { 
+            EVP_PKEY_free(evppkey)
+            EVP_PKEY_CTX_free(ctx)
+            LibC.free(outlen)
+            releaseArrayRawData(outp)
+            releaseArrayRawData(inbuf)
+            releaseArrayRawData(outbufP)
+        }
+        return outbuf.slice(0, Int64(outbufLen))
+    }
+
+    public static func dhComputeKey(privateKey: ECPrivateKey, publicKey: ECPublicKey): Array<UInt8> {
+        let len: Int32 = privateKey.getSize()
+        let buf: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
+        let bufp: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(buf)}
+        let ret: Int32 = unsafe { ECDH_compute_key(bufp.pointer, len, publicKey.getPublicKeyPoint(), privateKey.getNum(), CFunc<(CPointer<Unit>, Int32, CPointer<Unit>, CPointer<Int32>) -> (CPointer<Unit>)>(CPointer<Unit>())) }
+        unsafe { releaseArrayRawData(bufp) }
+        return buf.slice(0, Int64(ret))
+    }
 }
 
-/**
- * ECC Key
- *
- * @since 0.34.3
- */
-public class EC_KEY {
-    var ecKey: UInt64 = 0
-
-    /**
-     * initialization EC_KEY
-     *
-     * @params key - EC_KEY value
-     */
-    public init(key: UInt64) {
-        this.ecKey = key
+public class ECPrivateKey {
+    var eckey: UInt64 = 0
+    
+    init() {
+        this.eckey = 0
+    }
+    init(k: UInt64) {
+        this.eckey = k
     }
 
-    /**
-     * Get EC key value
-     *
-     * @return UInt64
-     */
-    public func getEcKey(): UInt64 {
-        return this.ecKey
-    }
-
-    /*
-     * free EC key value
-     *
-     * @return Unit
-     */
     func free(): Unit {
-        unsafe { EC_KEY_free_c(this.getEcKey()) }
-        this.ecKey = 0
+        unsafe { EC_KEY_free(this.eckey) }
     }
 
-    ~init() {
-        unsafe { EC_KEY_free_c(ecKey) }
+    func getNum(): UInt64 {
+        return this.eckey
     }
+    public func getSize(): Int32 {
+        return unsafe {ECDSA_size(this.eckey) }
+    }
+
+    public func getPrivateKeyDER(): Array<UInt8> {
+        var ret: Int32 = unsafe { i2d_ECPrivateKey(this.eckey, CPointer<CPointer<UInt8>>())}
+        let out: Array<UInt8> = Array<UInt8>(Int64(ret), item: 0)
+        let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        unsafe { pp.write(p.pointer) }
+        ret = unsafe { i2d_ECPrivateKey(this.eckey, pp)}
+        if(ret == 0) {
+            free()
+            throw CryptoException("EC private key acquisition failed.") 
+        }
+        unsafe {
+            releaseArrayRawData(p)
+            LibC.free(pp)
+        }
+        return out
+    }
+    
+    public func getPublicKeyDER(): Array<UInt8> {
+        var ret: Int32 = unsafe { i2o_ECPublicKey(this.eckey, CPointer<CPointer<UInt8>>())}
+        let out: Array<UInt8> = Array<UInt8>(Int64(ret), item: 0)
+        let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        unsafe { pp.write(p.pointer) }
+        ret = unsafe { i2o_ECPublicKey(this.eckey, pp)}
+        if(ret == 0) {
+            free()
+            throw CryptoException("EC public key acquisition failed.") 
+        }
+        unsafe {
+            releaseArrayRawData(p)
+            LibC.free(pp)
+        }
+        return out
+    }
+
+    public func getPrivateKey(): Array<UInt8> {
+        let keyPair: UInt64 = unsafe { EC_KEY_dup(this.eckey)}
+        if(keyPair == 0) {
+            free()
+            throw CryptoException("EVP_PKEY_get0_EC_KEY error")
+        }
+        var n: CPointer<BIGNUM> = bnNew()
+        n = unsafe { EC_KEY_get0_private_key(keyPair) }
+        let ret: Array<UInt8> = bnToArray(n)
+        bnFree(n)
+        return ret
+    }
+
+    public func getPublicKey(): Array<UInt8> {
+        let keyPair: UInt64 = unsafe { EC_KEY_dup(this.eckey)}
+        if(keyPair == 0) {
+            free()
+            throw CryptoException("EVP_PKEY_get0_EC_KEY error")
+        }
+        let ecpoint: UInt64 = unsafe { EC_KEY_get0_public_key(this.eckey) }
+        if(ecpoint == 0 ) {
+            free()
+            throw CryptoException("EC_KEY_get0_public_key error") 
+        }
+
+        let pointConversion: Int32 = unsafe { EC_KEY_get_conv_form(this.eckey) }
+        let ecgroup: UInt64 = unsafe { EC_KEY_get0_group(this.eckey) }
+        let buf: Array<UInt8> = Array<UInt8>(1024, item: 0)
+        let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(buf) }
+        let ret: Int32 = unsafe { EC_POINT_point2oct(ecgroup, ecpoint, pointConversion, p.pointer, Int32(buf.size), 0)}
+        unsafe { releaseArrayRawData(p) }
+        return buf.slice(0, Int64(ret))
+    }
+     
+    public func getCurveXYZ(): (Array<UInt8>, Array<UInt8>, Array<UInt8>) {
+        let ecpoint: UInt64 = unsafe { EC_KEY_get0_public_key(this.eckey) }
+        if(ecpoint == 0 ) {
+            free()
+           throw CryptoException("EC_KEY_get0_public_key error") 
+        }
+
+        let ecgroup: UInt64 = unsafe { EC_KEY_get0_group(this.eckey) }
+        if(ecgroup == 0 ) {
+            free()
+            throw CryptoException("EC_KEY_get0_group error") 
+        }
+
+        let ctx: CPointer<BN_CTX> = bnCtxNew()
+        let x: CPointer<BIGNUM> = bnNew()
+        let y: CPointer<BIGNUM> = bnNew()
+        let z: CPointer<BIGNUM> = bnNew()
+        let ret: Int32 = unsafe { EC_POINT_get_Jprojective_coordinates_GFp(ecgroup, ecpoint, x, y, z, ctx) }
+        if(ret != 1) {
+            bnFree(x)
+            bnFree(y)
+            bnFree(z)
+            bnCtxFree(ctx)
+            throw CryptoException("EC_POINT_get_affine_coordinates error") 
+        }
+        return (bnToArray(x), bnToArray(y), bnToArray(z))
+    }
+
+    public func getCurvePAB(): (Array<UInt8>, Array<UInt8>, Array<UInt8>) {
+        let ecgroup: UInt64 = unsafe { EC_KEY_get0_group(this.eckey) }
+        if(ecgroup == 0 ) {
+            free()
+            throw CryptoException("EC_KEY_get0_group error") 
+        }
+
+        let ctx: CPointer<BN_CTX> = bnCtxNew()
+        let p: CPointer<BIGNUM> = bnNew()
+        let a: CPointer<BIGNUM> = bnNew()
+        let b: CPointer<BIGNUM> = bnNew()
+        let ret: Int32 = unsafe { EC_GROUP_get_curve_GFp(ecgroup, p, a, b, ctx) }
+        if(ret != 1) {
+            bnFree(p)
+            bnFree(a)
+            bnFree(b)
+            bnCtxFree(ctx)
+            throw CryptoException("EC_GROUP_get_curve_GFp error") 
+        }
+        return (bnToArray(p), bnToArray(a), bnToArray(b))
+    }
+
+    public func writePriKeyToFile(f: String, enc!: CIPHER = CIPHER(0), password!: String = ""): Unit {
+        var bio: BIO = BIO.newFile(f, "w")
+        var ret: Int32 = 0
+        if(password.size == 0) {
+            ret = unsafe { PEM_write_bio_ECPrivateKey(bio.getBio(), this.eckey, 0, CString(CPointer<UInt8>()), 0, CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
+        } else {
+            if(password.size < 4 ) {
+                throw CryptoException("Password length must be at least 4")
+            }
+            let psd: CString = unsafe {LibC.mallocCString(password)} 
+            ret = unsafe { PEM_write_bio_ECPrivateKey(bio.getBio(), this.eckey, enc.getCipher(), psd, Int32(password.size), CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }    
+            unsafe {LibC.free(psd)}
+        }
+        if(ret != 1) {
+            bio.free()
+            unsafe { EC_KEY_free(this.eckey)}
+            free()
+            throw CryptoException("PEM_write_bio_PrivateKey error")
+        }  
+        bio.free()
+    }
+
+    public func writePubKeyToFile(f: String): Unit {
+        var bio: BIO = BIO.newFile(f, "w")
+        let ret: Int32 = unsafe { PEM_write_bio_EC_PUBKEY(bio.getBio(), this.eckey) }
+        if(ret != 1) {
+            bio.free()
+            unsafe {EC_KEY_free(this.eckey)}
+            free()
+            throw CryptoException("PEM_write_bio_PUBKEY error")
+        }
+        
+        bio.free()
+    }
+
+    public func getCurveName(): CurvesId {
+        let group: UInt64 = unsafe { EC_KEY_get0_group(this.eckey) }
+        let nid: Int32 = unsafe { EC_GROUP_get_curve_name(group) }
+        return getCurveName(nid)
+    }
+
 }
 
-/**
- * ECC public key
- *
- * @since 0.34.3
- */
-public class EC_POINT {
-    var ecPoint: UInt64
 
-    /**
-     * initialization EC_POINT
-     *
-     * @params point - EC_POINT value
-     */
-    public init(point: UInt64) {
-        this.ecPoint = point
+public class ECPublicKey {
+    var pubkey: UInt64 = 0
+
+    init(publicKey: UInt64) {
+        this.pubkey = publicKey
     }
 
-    /**
-     * Get ECC public key value
-     *
-     * @params key - EC_POINT value
-     */
-    public func getEcPoint(): UInt64 {
-        return this.ecPoint
+    func getNum(): UInt64 {
+        return this.pubkey
     }
 
-    ~init() {
-        unsafe { EC_POINT_free_c(ecPoint) }
-    }
-}
-
-/**
- * ECC Key Parameters
- *
- * @since 0.34.3
- */
-public class EC_GROUP {
-    var ecGroup: UInt64
-
-    /**
-     * initialization EC_GROUP
-     *
-     * @params group - EC_GROUP value
-     */
-    public init(group: UInt64) {
-        this.ecGroup = group
-    }
-
-    /**
-     * Get ECC key parameters value
-     *
-     * @return UInt64
-     */
-    public func getEcGroup(): UInt64 {
-        return this.ecGroup
-    }
-
-    /*
-     * free group value
-     *
-     * @return Unit
-     */
     func free(): Unit {
-        unsafe { EC_GROUP_free_c(this.getEcGroup()) }
-        this.ecGroup = 0
+        unsafe { EC_KEY_free(this.pubkey) }
     }
 
-    ~init() {
-        unsafe { EC_GROUP_free_c(ecGroup) }
-    }
-}
-
-/**
- * Allocate memory for signature values
- *
- * @since 0.34.3
- */
-public class SIN_MALLOC {
-    let str: Array<UInt8>
-
-    /**
-     * initialization SIN_MALLOC
-     *
-     * @params size - SIN_MALLOC value
-     */
-    public init(size: Int32) {
-        this.str = Array<UInt8>(Int64(size), item: 0)
+    public func getSize(): Int32 {
+        return unsafe {ECDSA_size(this.pubkey) }
     }
 
-    /**
-     * Get signature value memory value
-     *
-     * @return Array<UInt8>
-     */
-    public func getSinMalloc(): Array<UInt8> {
-        this.str
+    public func writePubKeyToFile(f: String): Unit {
+        var bio: BIO = BIO.newFile(f, "w")
+        let ret: Int32 = unsafe { PEM_write_bio_EC_PUBKEY(bio.getBio(), this.pubkey) }
+        if(ret != 1) {
+            bio.free()
+            unsafe {EC_KEY_free(this.pubkey)}
+            free()
+            throw CryptoException("PEM_write_bio_PUBKEY error")
+        }
+        
+        bio.free()
     }
 
-}
-
-/**
- * Signature value
- *
- * @since 0.34.3
- */
-public class SINSTR {
-    let str: Array<UInt8>
-    let len: Int32
-
-    /**
-     * initialization SINSTR
-     *
-     * @params s - Signature value
-     * @params l - Signature value length
-     */
-    public init(s: Array<UInt8>, l: Int32) {
-        this.str = s
-        this.len = l
+    public func getPublicKeyDER(): Array<UInt8> {
+        var ret: Int32 = unsafe { i2o_ECPublicKey(this.pubkey, CPointer<CPointer<UInt8>>())}
+        let out: Array<UInt8> = Array<UInt8>(Int64(ret), item: 0)
+        let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        unsafe { pp.write(p.pointer) }
+        ret = unsafe { i2o_ECPublicKey(this.pubkey, pp)}
+        if(ret == 0) {
+            free()
+            throw CryptoException("EC public key acquisition failed.") 
+        }
+        unsafe {
+            releaseArrayRawData(p)
+            LibC.free(pp)
+        }
+        return out
     }
 
-    /**
-     * Get signature value
-     *
-     * @return Array<UInt8> - Signature value
-     */
-    public func getSinStr(): Array<UInt8> {
-        this.str
+    public func getCurveXYZ(): (Array<UInt8>, Array<UInt8>, Array<UInt8>) {
+        let ecpoint: UInt64 = unsafe { EC_KEY_get0_public_key(this.pubkey) }
+        if(ecpoint == 0 ) {
+            free()
+            throw CryptoException("EC_KEY_get0_public_key error") 
+        }
+
+        let ecgroup: UInt64 = unsafe { EC_KEY_get0_group(this.pubkey) }
+        if(ecgroup == 0 ) {
+            free()
+            throw CryptoException("EC_KEY_get0_group error") 
+        }
+
+        let ctx: CPointer<BN_CTX> = bnCtxNew()
+        let x: CPointer<BIGNUM> = bnNew()
+        let y: CPointer<BIGNUM> = bnNew()
+        let z: CPointer<BIGNUM> = bnNew()
+        let ret: Int32 = unsafe { EC_POINT_get_Jprojective_coordinates_GFp(ecgroup, ecpoint, x, y, z, ctx) }
+        if(ret != 1) {
+            bnFree(x)
+            bnFree(y)
+            bnFree(z)
+            bnCtxFree(ctx)
+            throw CryptoException("EC_POINT_get_affine_coordinates error") 
+        }
+        return (bnToArray(x), bnToArray(y), bnToArray(z))
     }
 
-    /**
-     * Get signature value length
-     *
-     * @return Int32 - Signature value length
-     */
-    public func getSinLen(): Int32 {
-        this.len
-    }
-}
-
-/**
- * Create an EC KEY structure
- *
- * @return EC_KEY
- */
-public func ecKeyNew(): EC_KEY {
-    let key = unsafe { EC_KEY_new_c() }
-
-    // key = 0, malloc failed
-    if (key == 0) {
-        throw CryptoException("Error: ec_key new malloc failed")
+    public func getPublicKey(): Array<UInt8> {
+        let keyPair: UInt64 = unsafe { EC_KEY_dup(this.pubkey)}
+        if(keyPair == 0) {
+            free()
+            throw CryptoException("EVP_PKEY_get0_EC_KEY error")
+        }
+        let ecpoint: UInt64 = unsafe { EC_KEY_get0_public_key(this.pubkey) }
+        if(ecpoint == 0 ) {
+            free()
+            throw CryptoException("EC_KEY_get0_public_key error") 
+        }
+        let pointConversion: Int32 = unsafe { EC_KEY_get_conv_form(this.pubkey) }
+        let ecgroup: UInt64 = unsafe { EC_KEY_get0_group(this.pubkey) }
+        let buf: Array<UInt8> = Array<UInt8>(1024, item: 0)
+        let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(buf) }
+        let ret: Int32 = unsafe { EC_POINT_point2oct(ecgroup, ecpoint, pointConversion, p.pointer, Int32(buf.size), 0)}
+        unsafe { releaseArrayRawData(p) }
+        return buf.slice(0, Int64(ret))
     }
 
-    return EC_KEY(key)
-}
-
-/**
- * Create an EC public structure
- *
- * @return EC_POINT
- */
-public func ecPoint(group: EC_GROUP): EC_POINT {
-    let point = unsafe { EC_POINT_new_c(group.getEcGroup()) }
-
-    // point = 0, malloc failed
-    if (point == 0) {
-        group.free()
-        throw CryptoException("Error: ec_point new malloc failed")
+    func getPublicKeyPoint(): UInt64 {
+        return unsafe { EC_KEY_get0_public_key(this.pubkey) }
     }
 
-    return EC_POINT(point)
-}
-
-/**
- * Create an EC parameter structure
- *
- * @return EC_GROUP
- */
-public func ecGroup(): EC_GROUP {
-    let group = unsafe { EC_GROUP_new_c() }
-
-    // group = 0, malloc failed
-    if (group == 0) {
-        throw CryptoException("Error: ec_group new malloc failed")
+    public func getCurveName(): CurvesId {
+        let group: UInt64 = unsafe { EC_KEY_get0_group(this.pubkey) }
+        let nid: Int32 = unsafe { EC_GROUP_get_curve_name(group) }
+        return getCurveName(nid)
     }
-
-    return EC_GROUP(group)
-}
-
-/**
- * Creates a EC_GROUP object with a curve specified by a NID.
- *
- * @params nid - elliptic curve
- *
- * @return EC_GROUP - Key parameters
- */
-public func ecGroupNewByCurveName(nid: CurvesId): EC_GROUP {
-    let ret = unsafe { EC_GROUP_new_by_curve_name_c(nid.getNum()) }
-    return EC_GROUP(ret)
-}
-
-/**
- * Sets the EC_GROUP of a EC_KEY object.
- *
- * @params key - EC_KEY
- * @params group - EC_GROUP
- *
- * @return Unit
- */
-public func ecKeySetGroup(key: EC_KEY, group: EC_GROUP): Unit {
-    let ret = unsafe { EC_KEY_set_group_c(key.getEcKey(), group.getEcGroup())}
-    if(ret != 1) {
-        throw CryptoException("Failed to set the EC_GROUP.")
-    }
-}
-
-/**
- * Get the EC_GROUP of a EC_KEY object.
- *
- * @params key - EC_KEY
- *
- * @return EC_GROUP
- */
-public func ecKeyGetGroup(key: EC_KEY): EC_GROUP {
-    let ret = unsafe { EC_KEY_get0_group_c(key.getEcKey()) }
-    return EC_GROUP(ret)
-}
-
-/**
- * Generate ECC public and private keys according to key parameters.
- *
- * @params key - EC_KEY
- *
- * @return Unit
- */
-public func ecKeyGenerateKey(key: EC_KEY): Unit {
-    let ret = unsafe { EC_KEY_generate_key_c(key.getEcKey()) }
-    if(ret != 1) {
-        throw CryptoException("Failed to generate ECC public and private keys according to key parameters.")
-    }
-}
-
-/**
- * Verifies that a private and/or public key is valid.
- *
- * @params key - EC_KEY
- *
- * @return Unit
- */
-public func ecKeyCheckKey(key: EC_KEY): Unit {
-    let ret = unsafe { EC_KEY_check_key_c(key.getEcKey()) }
-    if(ret != 1) {
-        throw CryptoException("Invalid public and private key.")
-    }
-}
-
-/**
- * Returns the maximum length of the signature.
- *
- * @params key - EC_KEY
- *
- * @return Int32
- */
-public func ecdsaSize(eckey: EC_KEY): Int32 {
-    let ret = unsafe { ECDSA_size_c(eckey.getEcKey()) }
-    if (ret <= 0) {
-        eckey.free()
-        throw CryptoException("Invalid key size.")
-    }
-    return ret
-}
-
-/**
- * Computes ECDSA signature of a given hash value using the suppliedprivate key.
- *
- * @params dgst - Value to sign
- * @params sig - Allocating memory for signatures
- * @params eckey - EC_KEY
- *
- * @return SINSTR - Signature value and signature length
- */
-public func ecdsaSign(dgst: Array<UInt8>, sig: SIN_MALLOC, eckey: EC_KEY): SINSTR {
-    if(dgst.size <= 0) {
-        throw CryptoException("The dgst cannot be empty!")
-    }
-    let (ret, sinStr, siglen) = ecdsaSignC(0, dgst, sig.getSinMalloc(), 0, eckey.getEcKey())
-    if(ret != 1) {
-        throw CryptoException("Sign error!")
-    }
-    return SINSTR(sinStr, Int32(siglen))
-}
-
-/**
- * Verifies that the given signature is valid ECDSA signature of the supplied hash value using the specified public key.
- *
- * @params dgst - Value to sign
- * @params sig - Allocating memory for signatures
- * @params eckey - EC_KEY
- *
- * @return Int32 - 1: success
- */
-public func ecdsaVerify(dgst: Array<UInt8>, sig: SINSTR, eckey: EC_KEY): Int32 {
-    if(dgst.size <= 0) {
-        throw CryptoException(" The dgst cannot be empty!")
-    }
-    let ret = ecdsaVerifyC(0, dgst, sig.getSinStr(), sig.getSinLen(), eckey.getEcKey())
-    if(ret != 1) {
-        throw CryptoException("Verify error!")
-    }
-    println("Verify success!")
-    return ret
-}
-
-/**
- * Get Public Key.
- *
- * @params key - EC_KEY
- *
- * @return EC_POINT
- */
-public func ecKeyGet0PublicKey(key: EC_KEY): EC_POINT {
-    let ret = unsafe { EC_KEY_get0_public_key_c(key.getEcKey()) }
-    return EC_POINT(ret)
-}
-
-/**
- * Get private key.
- *
- * @params key - EC_KEY
- *
- * @return CPointer<BIGNUM>
- */
-public func ecKeyGet0PrivateKey(key: EC_KEY): CPointer<BIGNUM> {
-    return unsafe { EC_KEY_get0_private_key_c(key.getEcKey()) }
-}
-
-/**
- * Generate shared key.
- *
- * @params outlen - Shared key length
- * @params pub_key - EC_POINT
- * @params ecdh - EC_POINT
- *
- * @return Int32 - Shared key length
- *         Array<UInt8> - Shared key
- */
-public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, eckey: EC_KEY): (Int32, Array<UInt8>) {
-    let out: Array<UInt8> = Array<UInt8>(Int64(outlen), item: 0)
-    let (len, arr) = unsafe { ecdhComputeKeyC(out, outlen, pub_key.getEcPoint(), eckey.getEcKey()) }
-    if(len == 0) {
-       throw CryptoException("Failed to generate shared key")
-    }
-    return (len, arr)
-}
-
-/**
- * Frees a EC_KEY object.
- *
- * @params key - EC_KEY
- *
- * @return Unit
- */
-public func ecKeyFree(key: EC_KEY): Unit {
-        key.free()
-}
-
-/**
- * Prints out the ec parameters on human readable form.
- *
- * @params key - EC_KEY
- *
- * @return Unit
- */
-public func ecParamstersPrint(key: EC_KEY): Unit {
-    let ret = unsafe { ECParameters_print_c(key.getEcKey()) }
-    if(ret != 1) {
-        throw CryptoException("Failed to print ec parameters.")
-    }
-}
-
-/**
- * Prints out the ec key on human readable form.
- *
- * @params key - EC_KEY
- *
- * @return Unit
- */
-public func ecKeyPrint(key: EC_KEY): Unit {
-    let ret = unsafe { EC_KEY_print_c(key.getEcKey()) }
-    if(ret != 1) {
-        throw CryptoException("Failed to print ec key.")
-    }
-}
-
-/**
- * Output EC public key to pem file.
- *
- * @params pub_key_fn - file path
- * @params ecKey - EC_KEY
- *
- * @return Unit
- */
-public func pemWriteEcPub(pub_key_fn: String, ecKey: EC_KEY): Unit {
-    if(pub_key_fn.size <= 0) {
-        throw CryptoException("Please provide the path of EC public key file!")
-    }
-    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
-    if(endStr != ".pem") {
-        throw CryptoException("The end of the file name is .pem")
-    }
-    let ret = unsafe { PEM_write_bio_EC_PUBKEY_c(unsafe { LibC.mallocCString(pub_key_fn) }, ecKey.getEcKey())}
-    if(ret != 1) {
-        throw CryptoException("EC public key file generation failed!")
-    }
-}
-
-/**
- * Output EC private key to pem file.
- *
- * @params pub_key_fn - file path
- * @params ecKey - EC_KEY
- *
- * @return Unit
- */
-public func pemWriteEcPri(pri_key_fn: String, ecKey: EC_KEY): Unit {
-    if(pri_key_fn.size <= 0) {
-        throw CryptoException("Please provide the path of EC private key file!")
-    }
-    let endStr: String = pri_key_fn.substring(pri_key_fn.size - 4, 4)
-    if(endStr != ".pem") {
-        throw CryptoException("The end of the file name is .pem")
-    }
-    let ret = unsafe { PEM_write_bio_ECPrivateKey_c(unsafe { LibC.mallocCString(pri_key_fn) }, ecKey.getEcKey())}
-    if(ret != 1) {
-        throw CryptoException("EC private key file generation failed!")
-    }
-}
-
-/**
- * Output EC parameter key to pem file.
- *
- * @params pub_key_fn - file path
- * @params ecKey - EC_GROUP
- *
- * @return Unit
- */
-public func pemWriteEcPara(para_key_fn: String, ecGroup: EC_GROUP): Unit {
-    if(para_key_fn.size <= 0) {
-        throw CryptoException("Please provide the path of EC parameter key file!")
-    }
-    let endStr: String = para_key_fn.substring(para_key_fn.size - 4, 4)
-    if(endStr != ".pem") {
-        throw CryptoException("The end of the file name is .pem")
-    }
-    let ret = unsafe { PEM_write_bio_ECParams_c(unsafe { LibC.mallocCString(para_key_fn) }, ecGroup.getEcGroup())}
-    if(ret != 1) {
-        throw CryptoException("EC parameter key file generation failed!")
-    }
-}
-
-/**
- * Read private key from pem file.
- *
- * @params pri_key_fn - file path
- *
- * @return EC_KEY
- */
-public func pemReadEcPri(pri_key_fn: String): EC_KEY {
-    if(pri_key_fn.size <= 0) {
-        throw CryptoException("Please provide the path of EC private key file!")
-    }
-    let endStr: String = pri_key_fn.substring(pri_key_fn.size - 4, 4)
-    if(endStr != ".pem") {
-        throw CryptoException("The end of the file name is .pem")
-    }
-    let ret = unsafe { PEM_read_bio_ECPrivateKey_c(unsafe { LibC.mallocCString(pri_key_fn) })}
-    if(ret == 0) {
-        throw CryptoException("Read private failed!")
-    }
-    return EC_KEY(ret)
-}
-
-/**
- * Read public key from pem file.
- *
- * @params pri_key_fn - file path
- *
- * @return EC_KEY
- */
-public func pemReadEcPub(pub_key_fn: String): EC_KEY {
-    if(pub_key_fn.size <= 0) {
-        throw CryptoException("Please provide the path of EC public key file!")
-    }
-    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
-    if(endStr != ".pem") {
-        throw CryptoException("The end of the file name is .pem")
-    }
-    let ret = unsafe { PEM_read_bio_EC_PUBKEY_c(unsafe { LibC.mallocCString(pub_key_fn) })}
-    if(ret == 0) {
-        throw CryptoException("Read public failed!")
-    }
-    return EC_KEY(ret)
-}
-
-/**
- * Read parameter key from pem file.
- *
- * @params pri_key_fn - file path
- *
- * @return EC_KEY
- */
-public func pemReadEcPara(para_key_fn: String): EC_GROUP {
-    if(para_key_fn.size <= 0) {
-        throw CryptoException("Please provide the path of EC parameter key file!")
-    }
-    let endStr: String = para_key_fn.substring(para_key_fn.size - 4, 4)
-    if(endStr != ".pem") {
-        throw CryptoException("The end of the file name is .pem")
-    }
-    let ret = unsafe { PEM_read_bio_ECPKParameters_c(unsafe { LibC.mallocCString(para_key_fn) })}
-    return EC_GROUP(ret)
-}
-
-/**
- * Creates a new EC_KEY object using a named curve as underlying EC_GROUP object.
- *
- * @params nid - curve id
- *
- * @return EC_KEY
- */
-public func ecKeyNewByCurveName(nid: CurvesId): EC_KEY {
-    let ret = unsafe { EC_KEY_new_by_curve_name_c(nid.getNum()) }
-    return EC_KEY(ret)
-}
-
-func ecdsaSignC(types: Int32, dgst: Array<UInt8>, sig: Array<UInt8>, siglen: UInt32, eckey: UInt64):  (Int32, Array<UInt8>, UInt32) {
-    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
-    let p3: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sig) }
-    let ptr = unsafe { malloc(4) }
-    let p2 = unsafe {CPointer<UInt32>(ptr)}
-    unsafe { p2.write(UInt32(siglen))}
-    var ret = unsafe { ECDSA_sign_c(types, p1.pointer, p3.pointer, p2, eckey) }
-    var len = unsafe {p2.read()}
-    var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
-    for(i in 0..Int64(len)) {
-        let item = unsafe { p3.pointer.read(i) }
-        res.append(item)
-    }
-    unsafe {
-        releaseArrayRawData(p1)
-        releaseArrayRawData(p3)
-    }
-    return (ret, res.toArray(), len)
-}
-
-func ecdsaVerifyC(types: Int32, dgst: Array<UInt8>, sig: Array<UInt8>, siglen: Int32, eckey: UInt64): Int32 {
-    let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
-    let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sig) }
-    var ret = unsafe { ECDSA_verify_c(types, p1.pointer, p2.pointer, siglen, eckey) }
-    unsafe {
-        releaseArrayRawData(p1)
-        releaseArrayRawData(p2)
-    }
-    return ret
-}
-
-func ecdhComputeKeyC(out: Array<UInt8>, outlen: Int32, pub_key: UInt64, ecdh: UInt64): (Int32, Array<UInt8>) {
-    let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-    var ret = unsafe { ECDH_compute_key_c(p.pointer, outlen, pub_key, ecdh) }
-    let len: Int64 = Int64(ret)
-    var shareKey: Array<UInt8> = p.array.slice(0, len)
-    unsafe {
-        releaseArrayRawData(p)
-    }
-    return (ret, shareKey)
 }
