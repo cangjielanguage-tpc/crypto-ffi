@@ -885,6 +885,7 @@ public class RC4KEY {
      * 初始化 RC4KEY
      */
     public init()
+}
 ```
 
 #### 2.2.2 全局函数
@@ -2532,498 +2533,6 @@ main() {
 0
 ```
 
-### 4.3 ECC
-
-ECC 算法，包括三部分： ECC 算法(crypto/ec)、椭圆曲线数字签名算法 ECDSA (crypto/ecdsa)以及椭圆曲线密钥交换算法 ECDH(crypto/dh)。
-
-支持 ecdsa 签名验证和 ecdh共享密钥生成
-
-#### 4.4.1 主要接口
-
-##### enum CurvesId
-
-椭圆曲线
-
-```cangjie
-public enum CurvesId {
-    | NID_secp112r1
-    | NID_secp112r2 
-    | NID_secp128r1 
-    | NID_secp128r2 
-    | NID_secp160k1 
-    | NID_secp160r1 
-    | NID_secp160r2 
-    | NID_secp192k1 
-    | NID_secp224k1 
-    | NID_secp224r1 
-    | NID_secp256k1 
-    | NID_secp384r1 
-    | NID_secp521r1 
-    | NID_X9_62_prime192v1 
-    | NID_X9_62_prime192v2 
-    | NID_X9_62_prime192v3 
-    | NID_X9_62_prime239v1 
-    | NID_X9_62_prime239v2 
-    | NID_X9_62_prime239v3 
-    | NID_X9_62_prime256v1 
-    | NID_sect113r1 
-    | NID_sect113r2 
-    | NID_sect131r1 
-    | NID_sect131r2 
-    | NID_sect163k1 
-    | NID_sect163r1 
-    | NID_sect163r2 
-    | NID_sect193r1 
-    | NID_sect193r2 
-    | NID_sect233k1 
-    | NID_sect233r1 
-    | NID_sect239k1 
-    | NID_sect283k1 
-    | NID_sect283r1 
-    | NID_sect409k1 
-    | NID_sect409r1 
-    | NID_sect571k1 
-    | NID_sect571r1 
-    | NID_X9_62_c2pnb163v1 
-    | NID_X9_62_c2pnb163v2 
-    | NID_X9_62_c2pnb163v3 
-    | NID_X9_62_c2pnb176v1 
-    | NID_X9_62_c2tnb191v1 
-    | NID_X9_62_c2tnb191v2 
-    | NID_X9_62_c2tnb191v3 
-    | NID_X9_62_c2pnb208w1 
-    | NID_X9_62_c2tnb239v1 
-    | NID_X9_62_c2tnb239v2 
-    | NID_X9_62_c2tnb239v3 
-    | NID_X9_62_c2pnb272w1 
-    | NID_X9_62_c2pnb304w1 
-    | NID_X9_62_c2tnb359v1 
-    | NID_X9_62_c2pnb368w1 
-    | NID_X9_62_c2tnb431r1 
-    | NID_wap_wsg_idm_ecid_wtls1 
-    | NID_wap_wsg_idm_ecid_wtls3 
-    | NID_wap_wsg_idm_ecid_wtls4 
-    | NID_wap_wsg_idm_ecid_wtls5 
-    | NID_wap_wsg_idm_ecid_wtls6 
-    | NID_wap_wsg_idm_ecid_wtls7 
-    | NID_wap_wsg_idm_ecid_wtls8 
-    | NID_wap_wsg_idm_ecid_wtls9 
-    | NID_wap_wsg_idm_ecid_wtls10 
-    | NID_wap_wsg_idm_ecid_wtls11 
-    | NID_wap_wsg_idm_ecid_wtls12 
-    | NID_ipsec3 
-    | NID_ipsec4 
-    | NID_brainpoolP160r1 
-    | NID_brainpoolP160t1 
-    | NID_brainpoolP192r1 
-    | NID_brainpoolP192t1 
-    | NID_brainpoolP224r1 
-    | NID_brainpoolP224t1 
-    | NID_brainpoolP256r1 
-    | NID_brainpoolP256t1 
-    | NID_brainpoolP320r1 
-    | NID_brainpoolP320t1 
-    | NID_brainpoolP384r1 
-    | NID_brainpoolP384t1 
-    | NID_brainpoolP512r1 
-    | NID_brainpoolP512t1 
-    | NID_sm2 
-
-    /*
-     * 获得椭圆曲线对应 id
-     *
-     * 返回值 Int32
-     */
-    public func getNum(): Int32
-}
-```
-
-##### enum EC_KEY
-
-密钥数据结构
-
-```cangjie
-public class EC_KEY {
-    /*
-     * 初始化 EC_KEY
-     *
-     * 参数 key - EC_KEY 值
-     */
-    public init(key: UInt64)
-
-    /*
-     * Get ECC key 值
-     *
-     * 返回值 UInt64
-     */
-    public func getEcKey(): UInt64
-}
-```
-
-##### class EC_POINT
-
-ECC 公钥
-
-```
-public class EC_POINT {
-
-    /*
-     * 初始化 EC_POINT
-     *
-     * 参数 point - EC_POINT 值
-     */
-    public init(point: UInt64)
-
-    /*
-     * 获取 ECC 公钥值
-     *
-     * 参数 key - EC_POINT 值
-     */
-    public func getEcPoint(): UInt64
-}
-```
-
-##### class EC_GROUP
-
-ECC 密钥参数
-
-```
-public class EC_GROUP {
-    /*
-     * 初始化 EC_GROUP
-     *
-     * 参数 group - EC_GROUP 值
-     */
-    public init(group: UInt64)
-
-    /*
-     * 获取 ECC 密钥参数值
-     *
-     * 返回值 UInt64
-     */
-    public func getEcGroup(): UInt64
-}
-```
-
-##### class SIN_MALLOC
-
-为签名值分配内存
-
-```
-public class SIN_MALLOC {
-
-    /*
-     * 初始化 SIN_MALLOC
-     *
-     * 参数 size - SIN_MALLOC 值
-     */
-    public init(size: Int32)
-    
-    /*
-     * 获取签名值内存
-     *
-     * 返回值 Array<UInt8>
-     */
-    public func getSinMalloc(): Array<UInt8>
-
-}
-```
-
-##### class SINSTR
-
-签名结果
-
-```
-public class SINSTR {
-
-    /*
-     * 初始化 SINSTR
-     *
-     * 参数 s - Signature 值
-     * 参数 l - Signature 值 length
-     */
-    public init(s: Array<UInt8>, l: Int32)
-
-    /*
-     * 获取签名值
-     *
-     * 返回值 Array<UInt8>
-     */
-    public func getSinStr(): Array<UInt8>
-
-    /*
-     * 获取签名值长度
-     *
-     * 返回值 Int32 - Signature 值 length
-     */
-    public func getSinLen(): Int32
-}
-```
-
-#### 4.4.2 全局函数
-
-```cangjie
-/*
- * 创建 ECC 密钥结构
- *
- * 返回值 EC_KEY
- */
-public func ecKeyNew(): EC_KEY
-
-/*
- * 创建 ECC 公钥结构
- *
- * 参数 group - 密钥参数结构
- * 返回值 EC_POINT
- */
-public func ecPoint(group: EC_GROUP): EC_POINT
-
-/*
- * 创建 ECC 密钥参数结构
- *
- * 返回值 EC_GROUP
- */
-public func ecGroup(): EC_GROUP
-
-/*
- * 根据椭圆曲线 id 值创建 EC 密钥参数结构
- *
- * 参数 nid - 椭圆曲线 id
- * 返回值 EC_GROUP - 密钥参数结构
- */
-public func ecGroupNewByCurveName(nid: CurvesId): EC_GROUP
-
-/*
- * 设置密钥参数。
- *
- * 参数 key - EC_KEY
- * 参数 group - EC_GROUP
- * 返回值 Unit
- */
-public func ecKeySetGroup(key: EC_KEY, group: EC_GROUP): Unit
-
-/*
- * 获取密钥参数。
- *
- * 参数 key - EC_KEY
- * 返回值 EC_GROUP
- */
-public func ecKeyGetGroup(key: EC_KEY): EC_GROUP
-
-/*
- * 根据密钥参数生成公私钥。
- *
- * 参数 key - EC_KEY
- * 返回值 Unit
- */
-public func ecKeyGenerateKey(key: EC_KEY): Unit
-
-/*
- * 检查密钥。
- *
- * 参数 key - EC_KEY
- * 返回值 Unit
- */
-public func ecKeyCheckKey(key: EC_KEY): Unit
-
-/*
- * 返回签名的最大长度。
- *
- * 参数 key - EC_KEY
- * 返回值 Int32
- */
-public func ecdsaSize(eckey: EC_KEY): Int32
-
-/*
- * 使用提供的私钥进行签名
- *
- * 参数 dgst - 待签名值
- * 参数 sig - 已分配内存的签名值
- * 参数 eckey - EC_KEY
- * 返回值 SINSTR - 签名值和签名值长度
- */
-public func ecdsaSign(dgst: Array<UInt8>, sig: SIN_MALLOC, eckey: EC_KEY): SINSTR
-
-/*
- * 使用指定的公钥验证签名。
- *
- * 参数 dgst - 待签名值
- * 参数 sig - Allocating memory for signatures
- * 参数 eckey - EC_KEY
- * 返回值 Int32 - 1: 成功，其他失败
- */
-public func ecdsaVerify(dgst: Array<UInt8>, sig: SINSTR, eckey: EC_KEY): Int32
-
-/*
- * 获取 EC 公钥。
- *
- * 参数 key - EC_KEY
- * 返回值 EC_POINT
- */
-public func ecKeyGet0PublicKey(key: EC_KEY): EC_POINT
-
-/*
- * 获取 EC 私钥。
- *
- * 参数 key - EC_KEY
- * 返回值 CPointer<BIGNUM>
- */
-public func ecKeyGet0PrivateKey(key: EC_KEY): CPointer<BIGNUM>
-
-/*
- * 获取共享密钥。
- *
- * 参数 outlen - 共享密钥长度
- * 参数 pub_key - EC_POINT
- * 参数 ecdh - EC_POINT
- * 返回值 Int32 - 共享密钥长度
- *         Array<UInt8> - 共享密钥
- */
-public func ecdhComputeKey(outlen: Int32, pub_key: EC_POINT, ecdh: EC_KEY): (Int32, Array<UInt8>)
-
-/*
- * 释放 EC_KEY 结构。
- *
- * 参数 key - EC_KEY
- * 返回值 Unit
- */
-public func ecKeyFree(key: EC_KEY): Unit
-
-/*
- * 打印 EC 密钥参数。
- *
- * 参数 key - EC_KEY
- * 返回值 Unit
- */
-public func ecParamstersPrint(key: EC_KEY): Unit
-
-/*
- * 打印 EC 密钥。
- *
- * 参数 key - EC_KEY
- * 返回值 Unit
- */
-public func ecKeyPrint(key: EC_KEY): Unit
-
-/*
- * 将 EC 公钥写入 pem 文件。
- *
- * 参数 pub_key_fn - file path
- * 参数 ecKey - EC_KEY
- * 返回值 Unit
- */
-public func pemWriteEcPub(pub_key_fn: String, ecKey: EC_KEY): Unit
-
-/*
- * 将 EC 私钥写入 pem 文件。
- *
- * 参数 pub_key_fn - file path
- * 参数 ecKey - EC_KEY
- * 返回值 Unit
- */
-public func pemWriteEcPri(pri_key_fn: String, ecKey: EC_KEY): Unit
-
-/*
- * 将 EC 公密钥参数写入 pem 文件。
- *
- * 参数 pub_key_fn - file path
- * 参数 ecKey - EC_GROUP
- * 返回值 Unit
- */
-public func pemWriteEcPara(para_key_fn: String, ecGroup: EC_GROUP): Unit
-
-/*
- * 从文件读取私钥。
- *
- * 参数 pri_key_fn - file path
- * 返回值 EC_KEY
- */
-public func pemReadEcPri(pri_key_fn: String): EC_KEY
-
-/*
- * 从文件读取公钥。
- *
- * 参数 pri_key_fn - file path
- * 返回值 EC_KEY
- */
-public func pemReadEcPub(pub_key_fn: String): EC_KEY
-
-/*
- * 从文件读取密钥参数。
- *
- * 参数 pri_key_fn - file path
- * 返回值 EC_KEY
- */
-public func pemReadEcPara(para_key_fn: String): EC_GROUP
-
-/*
- * 使用椭圆曲线直接创建 EC_KEY
- *
- * 参数 nid - curve id
- * 返回值 EC_KEY
- */
-public func ecKeyNewByCurveName(nid: CurvesId): EC_KEY
-```
-
-#### 4.4.3 示例
-
-代码如下：
-
-ec_pri.pem 私钥内容
-
-```
------BEGIN EC PRIVATE KEY-----
-MHcCAQEEIABuIWCDVlRlwTMWil2jjxAOgr3n0f7trsUQ5GDQ1EtwoAoGCCqBHM9V
-AYItoUQDQgAEjQY/9Vs0KoRoRWzFELo+W4ovlSh9xNGDkgM+5FvKmSGg5EsW/DxK
-KnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
------END EC PRIVATE KEY-----
-```
-ec_pub.pem 公钥内容
-
-```
------BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEjQY/9Vs0KoRoRWzFELo+W4ovlSh9
-xNGDkgM+5FvKmSGg5EsW/DxKKnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
------END PUBLIC KEY-----
-```
-
-```
-from crypto4cj import eccj.*
-from encoding import hex.*
-from std import os.posix.*
-
-main() {  
-    var path: String = getcwd() 
-    var s: String = "e665c280cf27dacd1f1b6b053cb307f32ee32fd0"
-    var dgst: Array<UInt8> = fromHexString(s).getOrThrow()
-    var keyPri: EC_KEY = ecKeyNew()
-    var ret: Int32 = 0
-    // 从文件读取私钥
-    keyPri = pemReadEcPri("${path}/ec_pri.pem")
-    // 获取ECC 密钥大小字节数
-    let buf_len = ecdsaSize(keyPri)
-    //分配内存，buffer用来保存签名后的数据
-    let sigbuf: SIN_MALLOC = SIN_MALLOC(buf_len)
-    //签名
-    let sin: SINSTR = ecdsaSign(dgst, sigbuf, keyPri)
-    // 从文件读取公钥
-    var keyPub: EC_KEY = ecKeyNew()
-    keyPub = pemReadEcPub("${path}/ec_pub.pem")
-    // 验签
-    ret = ecdsaVerify(dgst, sin, keyPub)
-    ecKeyFree(keyPri)
-    ecKeyFree(keyPub)
-    if(ret != 1) {
-       return -1
-    }
-    return 0 
-}
-```
-运行结果如下：
-
-```
-0
-```
 
 ## 5 提供 DES、SM4 对称加密算法
 
@@ -4128,8 +3637,467 @@ main() {
 ```
 
 
+## 8 ECC 
 
-## 8 其他接口
+- 支持 SM2 国密算法
+- 支持 ECDSA 椭圆曲线签名算法
+- 支持 ECDH 椭圆曲线密钥交换算法
+
+### 8.1 enum CurvesId
+
+提供 82 种椭圆曲线
+
+```
+public enum CurvesId <: ToString {
+    | NID_secp112r1
+    | NID_secp112r2
+    | NID_secp128r1
+    | NID_secp128r2
+    | NID_secp160k1
+    | NID_secp160r1
+    | NID_secp160r2
+    | NID_secp192k1
+    | NID_secp224k1
+    | NID_secp224r1
+    | NID_secp256k1
+    | NID_secp384r1
+    | NID_secp521r1
+    /* X9.62 curves */
+    | NID_X9_62_prime192v1
+    | NID_X9_62_prime192v2
+    | NID_X9_62_prime192v3
+    | NID_X9_62_prime239v1
+    | NID_X9_62_prime239v2
+    | NID_X9_62_prime239v3
+    | NID_X9_62_prime256v1
+    /* characteristic two field curves */
+    /* NIST/SECG curves */
+    | NID_sect113r1
+    | NID_sect113r2
+    | NID_sect131r1
+    | NID_sect131r2
+    | NID_sect163k1
+    | NID_sect163r1
+    | NID_sect163r2
+    | NID_sect193r1
+    | NID_sect193r2
+    | NID_sect233k1
+    | NID_sect233r1
+    | NID_sect239k1
+    | NID_sect283k1
+    | NID_sect283r1
+    | NID_sect409k1
+    | NID_sect409r1
+    | NID_sect571k1
+    | NID_sect571r1
+    /* X9.62 curves */
+    | NID_X9_62_c2pnb163v1
+    | NID_X9_62_c2pnb163v2
+    | NID_X9_62_c2pnb163v3
+    | NID_X9_62_c2pnb176v1
+    | NID_X9_62_c2tnb191v1
+    | NID_X9_62_c2tnb191v2
+    | NID_X9_62_c2tnb191v3
+    | NID_X9_62_c2pnb208w1
+    | NID_X9_62_c2tnb239v1
+    | NID_X9_62_c2tnb239v2
+    | NID_X9_62_c2tnb239v3
+    | NID_X9_62_c2pnb272w1
+    | NID_X9_62_c2pnb304w1
+    | NID_X9_62_c2tnb359v1
+    | NID_X9_62_c2pnb368w1
+    | NID_X9_62_c2tnb431r1
+    /*
+     * the WAP/WTLS curves [unlike SECG, spec has its own OIDs for curves
+     * from X9.62]
+     */
+    | NID_wap_wsg_idm_ecid_wtls1
+    | NID_wap_wsg_idm_ecid_wtls3
+    | NID_wap_wsg_idm_ecid_wtls4
+    | NID_wap_wsg_idm_ecid_wtls5
+    | NID_wap_wsg_idm_ecid_wtls6
+    | NID_wap_wsg_idm_ecid_wtls7
+    | NID_wap_wsg_idm_ecid_wtls8
+    | NID_wap_wsg_idm_ecid_wtls9
+    | NID_wap_wsg_idm_ecid_wtls10
+    | NID_wap_wsg_idm_ecid_wtls11
+    | NID_wap_wsg_idm_ecid_wtls12
+    /* IPSec curves */
+    | NID_ipsec3
+    | NID_ipsec4
+    /* brainpool curves */
+    | NID_brainpoolP160r1
+    | NID_brainpoolP160t1
+    | NID_brainpoolP192r1
+    | NID_brainpoolP192t1
+    | NID_brainpoolP224r1
+    | NID_brainpoolP224t1
+    | NID_brainpoolP256r1
+    | NID_brainpoolP256t1
+    | NID_brainpoolP320r1
+    | NID_brainpoolP320t1
+    | NID_brainpoolP384r1
+    | NID_brainpoolP384t1
+    | NID_brainpoolP512r1
+    | NID_brainpoolP512t1
+    /* SM2 curve */
+    | NID_sm2
+    | NID_undef
+
+    /*
+     * 获取椭圆曲线 ID 值
+     *
+     * 返回值 Int32
+     */
+    public func getCurveId(): Int32 
+    
+    /*
+     * 椭圆曲线字符串形式
+     *
+     * 返回值 String
+     */
+    public func toString(): String 
+}
+```
+
+### 8.2 EC 
+
+- 根据椭圆曲线生成密钥
+- 根据公私钥 der 生成密钥
+- 读取公私钥文件生成密钥
+- 签名验证
+- 加解密
+- 交换密钥
+
+```
+public class EC {
+
+    /*
+     * 根据椭圆曲线 ID 生成私钥
+     *
+     * 参数 curveId - 椭圆曲线 id 值
+     * 返回值 ECPrivateKey - 私钥
+     */
+    public static func generateKey(curveId: CurvesId): ECPrivateKey
+
+    /*
+     * 根据私钥 der 设置私钥
+     *  - 此私钥包含公私钥以及内置参数
+     *
+     * 参数 key - 数组形式的私钥
+     * 返回值 ECPrivateKey - 私钥
+     */
+    public static func setPrivateKeyDER(key: Array<UInt8>): ECPrivateKey
+
+    /*
+     * 根据公钥 der 设置公钥
+     *  - 此公钥仅包含公钥
+     *
+     * 参数 curveId - 椭圆曲线 id 值
+     * 参数 key - 数组形式的公钥
+     * 返回值 ECPublicKey - 公钥
+     */
+    public static func setPublicKeyDER(curveId: CurvesId, key: Array<UInt8>): ECPublicKey
+
+    /*
+     * 读取私钥文件
+     *  - 此私钥包含公私钥以及内置参数
+     *
+     * 参数 f - 私钥文件路径
+     * 参数 password - 可选参数：私钥文件密码
+     * 返回值 ECPrivateKey - 私钥
+     */
+    public static func readPriKeyfromFile(f: String, password!: String = ""): ECPrivateKey
+
+    /*
+     * 读取公钥文件
+     *  - 此公钥仅包含公钥
+     *
+     * 参数 f - 公钥文件路径
+     * 返回值 ECPublicKey - 公钥
+     */
+    public static func readPubKeyfromFile(f: String): ECPublicKey
+
+    /*
+     * ECDSA 私钥签名
+     *
+     * 参数 types - 摘要算法
+     * 参数 data - 待签名数据
+     * 参数 key - 私钥
+     * 返回值 Array<UInt8> - 签名后值
+     */
+    public static func sign(types: DigestType, data: Array<UInt8>, key: ECPrivateKey): Array<UInt8>
+
+    /*
+     * ECDSA 公钥验签
+     *
+     * 参数 types - 签名类型
+     * 参数 data - 待签名的数据
+     * 参数 sigRet - 签名后的数据
+     * 参数 key - 公钥
+     * 返回值 Unit - 签名成功返回 Unit 
+     *              失败报错: ECDSA verify error
+     */
+    public static func verify(types: DigestType, data: Array<UInt8>, sigRet: Array<UInt8>, key: ECPublicKey): Unit
+
+    /*
+     * SM2 加密（此加密仅支持 NID_sm2）
+     *
+     * 参数 data - 待加密数据
+     * 参数 key - 公钥
+     * 返回值 Array<UInt8> - 加密后值
+     */
+    public static func encrypt(data: Array<UInt8>, key: ECPublicKey): Array<UInt8>
+    
+    /*
+     * SM2 解密（此解密仅支持 NID_sm2）
+     *
+     * 参数 data - 待解密数据
+     * 参数 key - 私钥
+     * 返回值 Array<UInt8> - 解密后值
+     */
+    public static func decrypt(data: Array<UInt8>, key: ECPrivateKey): Array<UInt8>
+
+    /*
+     * ECDH 密钥交换
+     *
+     * 参数 privateKey - A方私钥（B方私钥）
+     * 参数 publicKey - B方公钥（A方公钥）
+     * 返回值 Array<UInt8> - 交换后密钥
+     */
+    public static func dhComputeKey(privateKey: ECPrivateKey, publicKey: ECPublicKey): Array<UInt8>
+}
+```
+
+### 8.3 ECPrivateKey
+
+ECC 私钥包含公私钥及内置参数
+
+```
+public class ECPrivateKey {
+
+    /*
+     * 获取私钥密钥长度
+     *
+     * 返回值 Int32 - 密钥长度
+     */
+    public func getSize(): Int32
+
+    /*
+     * 获取私钥 der（包含公私钥及参数）
+     *
+     * 返回值 Array<UInt8> - 私钥
+     */
+    public func getPrivateKeyDER(): Array<UInt8>
+    
+    /*
+     * 获取公钥 der
+     *
+     * 返回值 Array<UInt8> - 公钥
+     */
+    public func getPublicKeyDER(): Array<UInt8>
+
+    /*
+     * 获取私钥（仅包含私钥）
+     *
+     * 返回值 Array<UInt8> - 私钥
+     */
+    public func getPrivateKey(): Array<UInt8>
+
+    /*
+     * 获取公钥
+     *
+     * 返回值 Array<UInt8> - 公钥
+     */
+    public func getPublicKey(): Array<UInt8>
+    
+    /*
+     * 获取椭圆曲线公钥坐标值
+     *
+     * 返回值 (Array<UInt8>, Array<UInt8>, Array<UInt8>) - 公钥 X Y Z 值
+     */
+    public func getCurveXYZ(): (Array<UInt8>, Array<UInt8>, Array<UInt8>)
+
+    /*
+     * 获取椭圆曲线参数范围，曲线参数值
+     *
+     * 返回值 (Array<UInt8>, Array<UInt8>, Array<UInt8>) - 公钥 P A B 值
+     */
+    public func getCurvePAB(): (Array<UInt8>, Array<UInt8>, Array<UInt8>)
+
+    /*
+     * 将私钥写入文件
+     *
+     * 参数 f - 文件路径
+     * 参数 enc - 文件加密方式 
+     * - desEde3Cfb64 desEde3Cfb1  desEde3Cfb8 desEde3Ofb desEde3Cbc desEdeCbc desEdeOfb desEdeCfb64
+     * 参数 password - 文件加密密码
+     * 返回值 Unit
+     */
+    public func writePriKeyToFile(f: String, enc!: CIPHER = CIPHER(0), password!: String = ""): Unit
+
+    /*
+     * 将公钥写入文件
+     *
+     * 参数 f - 文件路径
+     * 返回值 Unit
+     */
+    public func writePubKeyToFile(f: String): Unit
+
+    /*
+     * 获取椭圆曲线名
+     *
+     * 返回值 CurvesId
+     */
+    public func getCurveName(): CurvesId
+
+}
+```
+
+### 8.4 ECPublicKey
+
+```
+public class ECPublicKey {
+
+    /*
+     * 获取公钥长度
+     *
+     * 返回值 Int32
+     */
+    public func getSize(): Int32
+
+    /*
+     * 将公钥写入文件
+     *
+     * 返回值 f - 文件路径
+     * 返回值 Unit
+     */
+    public func writePubKeyToFile(f: String): Unit
+
+    /*
+     * 获取公钥 der 
+     *
+     * 返回值 Array<UInt8>
+     */
+    public func getPublicKeyDER(): Array<UInt8>
+
+    /*
+     * 获取椭圆曲线公钥坐标值
+     *
+     * 返回值 (Array<UInt8>, Array<UInt8>, Array<UInt8>) - 公钥 X Y Z 值
+     */
+    public func getCurveXYZ(): (Array<UInt8>, Array<UInt8>, Array<UInt8>)
+
+    /*
+     * 获取公钥
+     *
+     * 返回值 Array<UInt8> - 公钥
+     */
+    public func getPublicKey(): Array<UInt8>
+
+    /*
+     * 获取椭圆曲线名
+     *
+     * 返回值 CurvesId
+     */
+    public func getCurveName(): CurvesId
+}
+```
+
+### 8.5 示例
+
+#### SM2 加解密
+
+```
+from crypto4cj import eccj.*
+
+main() {   
+    var ecpri: ECPrivateKey = EC.generateKey(CurvesId.NID_sm2)
+    let ecpubder: Array<UInt8> = ecpri.getPublicKeyDER()
+    let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, ecpubder)
+
+    let data: Array<UInt8> = "hello world nihao cangjie".toUtf8Array()
+    println("data: ${data}")
+
+    let encrypt: Array<UInt8> = EC.encrypt(data, ecpub)
+    println(": ${encrypt}")
+
+    let decrypt: Array<UInt8> = EC.decrypt(encrypt, ecpri)
+    println("decrypt: ${decrypt}")
+
+    if(data == decrypt) {
+        println("解密成功！")
+    }
+
+    return 0
+}
+```
+运行结果如下：
+
+```cangjie
+data: [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 32, 110, 105, 104, 97, 111, 32, 99, 97, 110, 103, 106, 105, 101]
+加密后数据: [48, 129, 129, 2, 32, 118, 218, 55, 121, 35, 31, 206, 12, 147, 57, 53, 48, 162, 46, 24, 243, 98, 166, 35, 240, 240, 58, 138, 172, 156, 201, 18, 222, 245, 153, 7, 174, 2, 32, 48, 162, 238, 195, 90, 166, 127, 76, 108, 232, 166, 254, 89, 110, 244, 38, 158, 143, 18, 101, 225, 61, 191, 253, 177, 10, 23, 123, 129, 232, 106, 242, 4, 32, 109, 109, 173, 116, 173, 76, 48, 207, 161, 218, 53, 198, 205, 225, 31, 177, 243, 136, 54, 88, 195, 97, 239, 182, 48, 57, 103, 135, 78, 102, 44, 102, 4, 25, 33, 104, 199, 147, 161, 247, 120, 2, 75, 42, 205, 125, 115, 35, 222, 82, 119, 99, 203, 163, 247, 188, 198, 52, 139, 0, 0]
+解密后数据: [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 32, 110, 105, 104, 97, 111, 32, 99, 97, 110, 103, 106, 105, 101]
+解密成功！
+```
+
+#### ECDSA
+
+```cangjie
+from crypto4cj import eccj.*
+from crypto4cj import digestcj.*
+
+main() {    
+    let rs: Array<UInt8> = [48, 119, 2, 1, 1, 4, 32, 47, 34, 136, 184, 2, 4, 84, 145, 114, 176, 159, 220, 130, 227, 228, 119, 250, 214, 149, 60, 177, 111, 74, 183, 149, 73, 30, 55, 147, 144, 169, 29, 160, 10, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 161, 68, 3, 66, 0, 4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
+    let us: Array<UInt8> = [4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
+
+    let ecprib: ECPrivateKey = EC.setPrivateKeyDER(rs)
+    let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us)
+    
+    let datas: Array<UInt8> = "1.2.0:08:00:27:2c:88:08".toUtf8Array()
+    let sigRet: Array<UInt8> = EC.sign(DigestType.sha1, datas, ecprib)
+    println("签名后数据：${sigRet}")
+    EC.verify(DigestType.sha1, datas, sigRet, ecpub)
+    return 0
+}
+```
+运行结果如下：
+
+```cangjie
+签名后数据：[48, 68, 2, 32, 106, 23, 23, 31, 119, 7, 63, 190, 88, 212, 62, 52, 110, 2, 249, 52, 177, 62, 150, 23, 17, 10, 163, 217, 24, 3, 31, 13, 96, 99, 141, 81, 2, 32, 69, 183, 192, 105, 51, 104, 204, 229, 34, 29, 250, 148, 130, 25, 60, 120, 196, 27, 225, 164, 233, 55, 129, 205, 94, 249, 208, 152, 197, 181, 217, 241]
+```
+
+#### ECDH
+
+```cangjie
+from crypto4cj import eccj.*
+main() {    
+    let rs1: Array<UInt8> = [48, 119, 2, 1, 1, 4, 32, 47, 34, 136, 184, 2, 4, 84, 145, 114, 176, 159, 220, 130, 227, 228, 119, 250, 214, 149, 60, 177, 111, 74, 183, 149, 73, 30, 55, 147, 144, 169, 29, 160, 10, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 161, 68, 3, 66, 0, 4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
+    let us1: Array<UInt8> = [4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
+    let ecpri1: ECPrivateKey = EC.setPrivateKeyDER(rs1)
+    let ecpub1: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us1)
+    
+    let rs2: Array<UInt8> =  [48, 119, 2, 1, 1, 4, 32, 222, 16, 175, 14, 133, 224, 218, 80, 47, 165, 180, 179, 203, 30, 58, 47, 40, 116, 156, 240, 111, 119, 125, 127, 80, 221, 127, 173, 2, 105, 232, 14, 160, 10, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 161, 68, 3, 66, 0, 4, 207, 103, 44, 129, 216, 79, 3, 166, 96, 237, 253, 62, 134, 117, 83, 88, 164, 179, 14, 204, 63, 88, 250, 250, 43, 185, 144, 107, 21, 81, 9, 6, 250, 3, 255, 38, 130, 166, 126, 186, 92, 90, 176, 203, 31, 192, 231, 221, 153, 208, 3, 66, 173, 76, 200, 191, 55, 86, 185, 184, 191, 162, 98, 25]
+    let us2: Array<UInt8> = [4, 207, 103, 44, 129, 216, 79, 3, 166, 96, 237, 253, 62, 134, 117, 83, 88, 164, 179, 14, 204, 63, 88, 250, 250, 43, 185, 144, 107, 21, 81, 9, 6, 250, 3, 255, 38, 130, 166, 126, 186, 92, 90, 176, 203, 31, 192, 231, 221, 153, 208, 3, 66, 173, 76, 200, 191, 55, 86, 185, 184, 191, 162, 98, 25]
+    let ecpri2: ECPrivateKey = EC.setPrivateKeyDER(rs2)
+    let ecpub2: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us2)
+    
+    let dhkey1: Array<UInt8> = EC.dhComputeKey(ecpri1, ecpub2)
+    let dhkey2: Array<UInt8> = EC.dhComputeKey(ecpri2, ecpub1)
+    println("dhkey1：${dhkey1}")
+    println("dhkey2：${dhkey2}")
+
+    return 0
+}
+```
+运行结果如下：
+
+```cangjie
+dhkey1：[176, 206, 118, 73, 21, 118, 19, 97, 211, 87, 42, 145, 119, 90, 47, 194, 23, 248, 140, 133, 139, 163, 69, 78, 49, 61, 190, 49, 188, 218, 145, 78]
+dhkey2：[176, 206, 118, 73, 21, 118, 19, 97, 211, 87, 42, 145, 119, 90, 47, 194, 23, 248, 140, 133, 139, 163, 69, 78, 49, 61, 190, 49, 188, 218, 145, 78]
+```
+
+## 9 其他接口
 
 ```
 /*
