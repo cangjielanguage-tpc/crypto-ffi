@@ -13,7 +13,7 @@ foreign func BIO_read(b: UInt64, data: CPointer<UInt8>, dlen: Int32): Int32
 
 foreign func BIO_free_all(a: UInt64): Unit
 
-class BIO {
+public class BIO {
     var bio: UInt64
 
     init() {
@@ -29,11 +29,11 @@ class BIO {
         this.bio = b
     }
 
-    func getBio(): UInt64 {
+    public func getBio(): UInt64 {
         this.bio
     }
 
-    func free(): Unit {
+    public func free(): Unit {
         unsafe { BIO_free_all(bio) }
         this.bio = 0
     }
@@ -60,7 +60,7 @@ class BIO {
      * @param mode 
      * @return BIO
      */
-    static func newFile(filename: String, mode: String): BIO {
+    public static func newFile(filename: String, mode: String): BIO {
         let file: CString = unsafe {LibC.mallocCString(filename) }
         let m: CString = unsafe { LibC.mallocCString(mode) }
         let ret: UInt64 = unsafe { BIO_new_file(file, m) }
