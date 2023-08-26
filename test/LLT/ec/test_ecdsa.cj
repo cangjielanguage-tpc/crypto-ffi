@@ -8,11 +8,11 @@ main() {
 
     var ecpr: ECPrivateKey = EC.generateKey(CurvesId.NID_sm2)
     var ecpub: ECPublicKey = EC.setPublicKeyDER(ecpr.getCurveName(), ecpr.getPublicKeyDER())
-    let datas: Array<UInt8> = "1.2.0:08:00:27:2c:88:08".toUtf8Array()
-    let sigRet: Array<UInt8> = EC.sign(DigestType.sha1, datas, ecpr)
+    let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toUtf8Array())
+    let sigRet: Array<UInt8> = EC.sign(datas, ecpr)
     println(sigRet)
     println(sigRet.size)
-    EC.verify(DigestType.sha1, datas, sigRet, ecpub)
+    EC.verify(datas, sigRet, ecpub)
     return 0
 }
 

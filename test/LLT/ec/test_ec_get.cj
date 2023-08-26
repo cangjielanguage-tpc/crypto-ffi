@@ -2,12 +2,14 @@
 // EXEC: ./main
 
 from crypto4cj import eccj.*
-from encoding import base64.*
+from std import os.posix.*
+from std import fs.*
 
 main() {    
+    var path: String = getcwd()   
     var ec: ECPrivateKey = EC.generateKey(CurvesId.NID_sm2)
-    //ec.writePriKeyToFile("${path}/ecpri.pem")
-    //ec.writePubKeyToFile("${path}/ecpub.pem")
+    ec.writePriKeyToFile("${path}/ecpri.pem")
+    ec.writePubKeyToFile("${path}/ecpub.pem")
     let prider = ec.getPrivateKeyDER()
     let pubder = ec.getPublicKeyDER()
     let pri = ec.getPrivateKey()

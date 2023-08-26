@@ -106,7 +106,7 @@ public class EC {
         return ECPublicKey(t)
     } 
 
-    public static func sign(types: DigestType, data: Array<UInt8>, key: ECPrivateKey): Array<UInt8> {
+    public static func sign(data: Array<UInt8>, key: ECPrivateKey): Array<UInt8> {
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         var sigret: Array<UInt8> = Array<UInt8>(Int64(key.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigret) }
@@ -114,7 +114,7 @@ public class EC {
         let p3 = CPointer<Int32>(unsafe { LibC.malloc(count: 4) })
         unsafe { p3.write(siglen)}
 
-        let ret = unsafe { ECDSA_sign(types.getDigestTypeId(), p1.pointer, Int32(data.size), p2.pointer, p3, key.getNum()) }
+        let ret = unsafe { ECDSA_sign(0, p1.pointer, Int32(data.size), p2.pointer, p3, key.getNum()) }
         if(ret != 1) {
             unsafe { 
                 releaseArrayRawData(p1)
@@ -138,11 +138,11 @@ public class EC {
         return res.toArray()
     }
 
-    public static func verify(types: DigestType, data: Array<UInt8>, sigRet: Array<UInt8>, key: ECPublicKey): Unit {
+    public static func verify(data: Array<UInt8>, sigRet: Array<UInt8>, key: ECPublicKey): Unit {
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigRet) }
 
-        let ret = unsafe { ECDSA_verify(types.getDigestTypeId(), p1.pointer, UInt32(data.size), p2.pointer, UInt32(sigRet.size), key.getNum()) }
+        let ret = unsafe { ECDSA_verify(0, p1.pointer, UInt32(data.size), p2.pointer, UInt32(sigRet.size), key.getNum()) }
         if(ret != 1) {
             unsafe {
                 releaseArrayRawData(p1)
@@ -451,7 +451,6 @@ public class ECPrivateKey {
         if(ret != 1) {
             bio.free()
             unsafe { EC_KEY_free(this.eckey)}
-            free()
             throw CryptoException("PEM_write_bio_PrivateKey error")
         }  
         bio.free()
@@ -463,7 +462,6 @@ public class ECPrivateKey {
         if(ret != 1) {
             bio.free()
             unsafe {EC_KEY_free(this.eckey)}
-            free()
             throw CryptoException("PEM_write_bio_PUBKEY error")
         }
         
@@ -504,7 +502,6 @@ public class ECPublicKey {
         if(ret != 1) {
             bio.free()
             unsafe {EC_KEY_free(this.pubkey)}
-            free()
             throw CryptoException("PEM_write_bio_PUBKEY error")
         }
         
