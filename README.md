@@ -30,7 +30,7 @@ crypto4cj 是一个安全的密码库，包括密码算法、密钥生成和签�
 
 - 🚀 RSA 加解密和签名验证
 
-- 🚀 ECDSA 签名验证
+- 🚀 ECDSA 签名验证、ECDH 密钥交换、SM2 国密算法
 
 - 🚀 DES、SM4 对称加密算法
 
@@ -243,6 +243,7 @@ main() {
 ```
 0
 ```
+
 ####  RC4 使用样例
 
 ```
@@ -292,6 +293,7 @@ func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ```
 0
 ```
+
 ####  SHA(SHA1、SHA224、SHA256、SHA384、SHA512) 使用样例
 
 ```
@@ -374,6 +376,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ```
 0
 ```
+
 ####  HMAC 使用样例
 
 ```
@@ -398,6 +401,7 @@ main() {
 ```
 0
 ```
+
 #### DSA 使用样例
 
 ```
@@ -430,6 +434,7 @@ main() {
 ```
 0
 ```
+
 #### DH 使用样例
 
 ```
@@ -485,6 +490,7 @@ main() {
 ```
 0
 ```
+
 #### RSA 使用样例
 
 1. RSA 生成公私钥并将公私钥写入文件
@@ -840,60 +846,95 @@ main() {
 
 #### ECC 使用样例
 
-ec_pri.pem 私钥内容
-
-```
------BEGIN EC PRIVATE KEY-----
-MHcCAQEEIABuIWCDVlRlwTMWil2jjxAOgr3n0f7trsUQ5GDQ1EtwoAoGCCqBHM9V
-AYItoUQDQgAEjQY/9Vs0KoRoRWzFELo+W4ovlSh9xNGDkgM+5FvKmSGg5EsW/DxK
-KnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
------END EC PRIVATE KEY-----
-```
-ec_pub.pem 公钥内容
-
-```
------BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEjQY/9Vs0KoRoRWzFELo+W4ovlSh9
-xNGDkgM+5FvKmSGg5EsW/DxKKnkHGORtg3uQzAAjDkRt2/sxLsLy7YrUhQ==
------END PUBLIC KEY-----
-```
+##### SM2 加解密
 
 ```
 from crypto4cj import eccj.*
-from encoding import hex.*
-from std import os.posix.*
 
-main() {  
-    var path: String = getcwd() 
-    var s: String = "e665c280cf27dacd1f1b6b053cb307f32ee32fd0"
-    var dgst: Array<UInt8> = fromHexString(s).getOrThrow()
-    var keyPri: EC_KEY = ecKeyNew()
-    var ret: Int32 = 0
-    // 从文件读取私钥
-    keyPri = pemReadEcPri("${path}/ec_pri.pem")
-    // 获取ECC 密钥大小字节数
-    let buf_len = ecdsaSize(keyPri)
-    //分配内存，buffer用来保存签名后的数据
-    let sigbuf: SIN_MALLOC = SIN_MALLOC(buf_len)
-    //签名
-    let sin: SINSTR = ecdsaSign(dgst, sigbuf, keyPri)
-    // 从文件读取公钥
-    var keyPub: EC_KEY = ecKeyNew()
-    keyPub = pemReadEcPub("${path}/ec_pub.pem")
-    // 验签
-    ret = ecdsaVerify(dgst, sin, keyPub)
-    ecKeyFree(keyPri)
-    ecKeyFree(keyPub)
-    if(ret != 1) {
-       return -1
+main() {   
+    var ecpri: ECPrivateKey = EC.generateKey(CurvesId.NID_sm2)
+    let ecpubder: Array<UInt8> = ecpri.getPublicKeyDER()
+    let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, ecpubder)
+
+    let data: Array<UInt8> = "hello world nihao cangjie".toUtf8Array()
+    println("data: ${data}")
+
+    let encrypt: Array<UInt8> = EC.encrypt(data, ecpub)
+    println(": ${encrypt}")
+
+    let decrypt: Array<UInt8> = EC.decrypt(encrypt, ecpri)
+    println("decrypt: ${decrypt}")
+
+    if(data == decrypt) {
+        println("解密成功！")
     }
-    return 0 
+
+    return 0
 }
 ```
-执行结果:
+运行结果如下：
 
+```cangjie
+data: [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 32, 110, 105, 104, 97, 111, 32, 99, 97, 110, 103, 106, 105, 101]
+加密后数据: [48, 129, 129, 2, 32, 118, 218, 55, 121, 35, 31, 206, 12, 147, 57, 53, 48, 162, 46, 24, 243, 98, 166, 35, 240, 240, 58, 138, 172, 156, 201, 18, 222, 245, 153, 7, 174, 2, 32, 48, 162, 238, 195, 90, 166, 127, 76, 108, 232, 166, 254, 89, 110, 244, 38, 158, 143, 18, 101, 225, 61, 191, 253, 177, 10, 23, 123, 129, 232, 106, 242, 4, 32, 109, 109, 173, 116, 173, 76, 48, 207, 161, 218, 53, 198, 205, 225, 31, 177, 243, 136, 54, 88, 195, 97, 239, 182, 48, 57, 103, 135, 78, 102, 44, 102, 4, 25, 33, 104, 199, 147, 161, 247, 120, 2, 75, 42, 205, 125, 115, 35, 222, 82, 119, 99, 203, 163, 247, 188, 198, 52, 139, 0, 0]
+解密后数据: [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 32, 110, 105, 104, 97, 111, 32, 99, 97, 110, 103, 106, 105, 101]
+解密成功！
 ```
-0
+
+##### ECDSA
+
+```cangjie
+from crypto4cj import eccj.*
+from crypto4cj import digestcj.*
+
+main() {    
+    let rs: Array<UInt8> = [48, 119, 2, 1, 1, 4, 32, 47, 34, 136, 184, 2, 4, 84, 145, 114, 176, 159, 220, 130, 227, 228, 119, 250, 214, 149, 60, 177, 111, 74, 183, 149, 73, 30, 55, 147, 144, 169, 29, 160, 10, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 161, 68, 3, 66, 0, 4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
+    let us: Array<UInt8> = [4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
+
+    let ecprib: ECPrivateKey = EC.setPrivateKeyDER(rs)
+    let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us)
+    
+    let datas: Array<UInt8> = "1.2.0:08:00:27:2c:88:08".toUtf8Array()
+    let sigRet: Array<UInt8> = EC.sign(DigestType.sha1, datas, ecprib)
+    println("签名后数据：${sigRet}")
+    EC.verify(DigestType.sha1, datas, sigRet, ecpub)
+    return 0
+}
+```
+运行结果如下：
+
+```cangjie
+签名后数据：[48, 68, 2, 32, 106, 23, 23, 31, 119, 7, 63, 190, 88, 212, 62, 52, 110, 2, 249, 52, 177, 62, 150, 23, 17, 10, 163, 217, 24, 3, 31, 13, 96, 99, 141, 81, 2, 32, 69, 183, 192, 105, 51, 104, 204, 229, 34, 29, 250, 148, 130, 25, 60, 120, 196, 27, 225, 164, 233, 55, 129, 205, 94, 249, 208, 152, 197, 181, 217, 241]
+```
+
+##### ECDH
+
+```cangjie
+from crypto4cj import eccj.*
+main() {    
+    let rs1: Array<UInt8> = [48, 119, 2, 1, 1, 4, 32, 47, 34, 136, 184, 2, 4, 84, 145, 114, 176, 159, 220, 130, 227, 228, 119, 250, 214, 149, 60, 177, 111, 74, 183, 149, 73, 30, 55, 147, 144, 169, 29, 160, 10, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 161, 68, 3, 66, 0, 4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
+    let us1: Array<UInt8> = [4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
+    let ecpri1: ECPrivateKey = EC.setPrivateKeyDER(rs1)
+    let ecpub1: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us1)
+    
+    let rs2: Array<UInt8> =  [48, 119, 2, 1, 1, 4, 32, 222, 16, 175, 14, 133, 224, 218, 80, 47, 165, 180, 179, 203, 30, 58, 47, 40, 116, 156, 240, 111, 119, 125, 127, 80, 221, 127, 173, 2, 105, 232, 14, 160, 10, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 161, 68, 3, 66, 0, 4, 207, 103, 44, 129, 216, 79, 3, 166, 96, 237, 253, 62, 134, 117, 83, 88, 164, 179, 14, 204, 63, 88, 250, 250, 43, 185, 144, 107, 21, 81, 9, 6, 250, 3, 255, 38, 130, 166, 126, 186, 92, 90, 176, 203, 31, 192, 231, 221, 153, 208, 3, 66, 173, 76, 200, 191, 55, 86, 185, 184, 191, 162, 98, 25]
+    let us2: Array<UInt8> = [4, 207, 103, 44, 129, 216, 79, 3, 166, 96, 237, 253, 62, 134, 117, 83, 88, 164, 179, 14, 204, 63, 88, 250, 250, 43, 185, 144, 107, 21, 81, 9, 6, 250, 3, 255, 38, 130, 166, 126, 186, 92, 90, 176, 203, 31, 192, 231, 221, 153, 208, 3, 66, 173, 76, 200, 191, 55, 86, 185, 184, 191, 162, 98, 25]
+    let ecpri2: ECPrivateKey = EC.setPrivateKeyDER(rs2)
+    let ecpub2: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us2)
+    
+    let dhkey1: Array<UInt8> = EC.dhComputeKey(ecpri1, ecpub2)
+    let dhkey2: Array<UInt8> = EC.dhComputeKey(ecpri2, ecpub1)
+    println("dhkey1：${dhkey1}")
+    println("dhkey2：${dhkey2}")
+
+    return 0
+}
+```
+运行结果如下：
+
+```cangjie
+dhkey1：[176, 206, 118, 73, 21, 118, 19, 97, 211, 87, 42, 145, 119, 90, 47, 194, 23, 248, 140, 133, 139, 163, 69, 78, 49, 61, 190, 49, 188, 218, 145, 78]
+dhkey2：[176, 206, 118, 73, 21, 118, 19, 97, 211, 87, 42, 145, 119, 90, 47, 194, 23, 248, 140, 133, 139, 163, 69, 78, 49, 61, 190, 49, 188, 218, 145, 78]
 ```
 
 #### 3DES 使用样例

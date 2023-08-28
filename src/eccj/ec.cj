@@ -122,7 +122,7 @@ public class EC {
                 LibC.free(p3)
                 key.free()
             }
-            throw CryptoException("rsa sign error")
+            throw CryptoException("ECDSA sign error")
         }
         var sigretlen = unsafe {p3.read()}
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(sigretlen))
