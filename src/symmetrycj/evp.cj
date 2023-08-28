@@ -32,9 +32,6 @@ public class EVP {
     func free() {
         unsafe { EVP_CIPHER_CTX_free(this.evp) }
     }
-    ~init() {
-        unsafe { EVP_CIPHER_CTX_free(evp) }
-    }
 
     func encryptInit(cipher: CIPHER, key: Array<UInt8>, iv: Array<UInt8>): Unit {
         let k: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
