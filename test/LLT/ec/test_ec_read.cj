@@ -4,7 +4,6 @@
 // EXEC: ./main
 
 from crypto4cj import eccj.*
-from encoding import base64.*
 from std import os.posix.*
 from std import fs.*
 

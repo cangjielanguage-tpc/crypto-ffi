@@ -6,7 +6,7 @@
 <img alt="" src="https://img.shields.io/badge/release-v0.0.7-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.39.5-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-91.5%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-90.4%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -894,17 +894,17 @@ main() {
     let ecprib: ECPrivateKey = EC.setPrivateKeyDER(rs)
     let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us)
     
-    let datas: Array<UInt8> = "1.2.0:08:00:27:2c:88:08".toUtf8Array()
-    let sigRet: Array<UInt8> = EC.sign(DigestType.sha1, datas, ecprib)
+    let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toUtf8Array())
+    let sigRet: Array<UInt8> = EC.sign(datas, ecprib)
     println("签名后数据：${sigRet}")
-    EC.verify(DigestType.sha1, datas, sigRet, ecpub)
+    EC.verify(datas, sigRet, ecpub)
     return 0
 }
 ```
 运行结果如下：
 
 ```cangjie
-签名后数据：[48, 68, 2, 32, 106, 23, 23, 31, 119, 7, 63, 190, 88, 212, 62, 52, 110, 2, 249, 52, 177, 62, 150, 23, 17, 10, 163, 217, 24, 3, 31, 13, 96, 99, 141, 81, 2, 32, 69, 183, 192, 105, 51, 104, 204, 229, 34, 29, 250, 148, 130, 25, 60, 120, 196, 27, 225, 164, 233, 55, 129, 205, 94, 249, 208, 152, 197, 181, 217, 241]
+签名后数据：[48, 68, 2, 32, 94, 36, 183, 150, 205, 162, 158, 33, 199, 105, 188, 251, 61, 215, 112, 97, 188, 92, 241, 194, 57, 0, 191, 93, 231, 64, 159, 6, 243, 37, 77, 75, 2, 32, 90, 111, 65, 96, 150, 102, 1, 143, 183, 193, 95, 26, 82, 242, 128, 95, 78, 142, 207, 0, 35, 124, 185, 69, 80, 155, 26, 212, 15, 27, 166, 54]
 ```
 
 ##### ECDH
