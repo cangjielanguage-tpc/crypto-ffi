@@ -12,27 +12,32 @@
 
 ## <img alt="" src="./doc/assets/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
 
-crypto4cj 是一个安全的密码库，包括密码算法、密钥生成和签名验证。 
+crypto4cj 是一个安全的密码库，包括摘要算法、对称加密算法、非对称加密算法、密钥生成和签名验证。 
 该库是对 openSSL 封装的仓颉加密算法,当前 openssl `3.0.7`
 地址：https://github.com/openssl/openssl  
 
 **特性**：
 
-- 🚀 MD5、RC2、RC4、SHA(SHA1、SHA224、SHA256、SHA384、SHA512)、AES 算法
+- 🚀 支持摘要算法
+   - MD4、MD5、md5_sha1、SHA1、SHA224、SHA256、SHA384、SHA512、mdc2
+   - sha512_224、sha512_256、sha3_224、sha3_256、sha3_384、sha3_512
+   - shake128、shake256、ripemd160、ripemd160、blake2b512、blake2s256
+   - SM3
+   - HMAC
+
+- 🚀 支持对称加密算法
+    - DES、2DES、3DES 
+    - AES、RC2、RC4
+    - SM4
+
+- 🚀 支持非对称加密算法
+    - RSA 加解密和签名验证
+    - ECC 椭圆曲线算法（ECDSA、ECDH）
+    - SM2 国密算法
+    - DSA 签名验证
+    - DH 通信双方进行密钥协商算法   
 
 - 🚀 BIGNUM 计算类、随机数类、位运算、上下文函数
-
-- 🚀 HMAC 摘要算法
-
-- 🚀 DSA 签名验证
-
-- 🚀 DH 通信双方进行密钥协商算法
-
-- 🚀 RSA 加解密和签名验证
-
-- 🚀 ECDSA 签名验证、ECDH 密钥交换、SM2 国密算法
-
-- 🚀 DES、SM4 对称加密算法
 
 ## <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
 
