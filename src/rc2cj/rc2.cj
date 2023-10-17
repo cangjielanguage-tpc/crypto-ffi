@@ -175,6 +175,11 @@ func cjRc2Cfb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, s
     let cfb64Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
     let ptr = unsafe { malloc(4) }
     if (ptr.isNull()) {
+        unsafe {
+            releaseArrayRawData(cfb64Inside)
+            releaseArrayRawData(cfb64Out)
+            releaseArrayRawData(cfb64Ivec)
+        }
         throw CryptoException("Malloc failed.")
     }
     let cfb64Num = unsafe {CPointer<Int32>(ptr)}
@@ -194,6 +199,11 @@ func cjRc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, length: Int64, s
     let ofb64Ivec: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(ivec) }
     let ptr = unsafe { malloc(4) }
     if (ptr.isNull()) {
+        unsafe {
+            releaseArrayRawData(ofb64Inside)
+            releaseArrayRawData(ofb64Out)
+            releaseArrayRawData(ofb64Ivec)
+        }
         throw CryptoException("Malloc failed.")
     }
     let ofb64Num = unsafe {CPointer<Int32>(ptr)}

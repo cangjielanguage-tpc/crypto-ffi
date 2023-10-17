@@ -31,13 +31,13 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
     enFlag = 1
     let userSetEncryptKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(userKey) }
     let ret = unsafe { AES_set_encrypt_key(userSetEncryptKey.pointer, bits, key.ptr) }
+    unsafe { releaseArrayRawData(userSetEncryptKey) }
     if(ret == -1) {
         throw CryptoException("The userKey cannot be empty.")
     }
     if(ret == -2) {
         throw CryptoException("The value of bits should be 128、192、256.")
     }
-    unsafe { releaseArrayRawData(userSetEncryptKey) }
 }
 
 /**
@@ -54,13 +54,13 @@ public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
     deFlag = 1
     let userSetDecryptKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(userKey) }
     let ret = unsafe { AES_set_decrypt_key(userSetDecryptKey.pointer, bits, key.ptr) }
+    unsafe { releaseArrayRawData(userSetDecryptKey) }
     if(ret == -1) {
         throw CryptoException("The userKey cannot be empty.")
     }
     if(ret == -2) {
         throw CryptoException("The value of bits should be 128、192、256.")
     }
-    unsafe { releaseArrayRawData(userSetDecryptKey) }
 }
 
 /**

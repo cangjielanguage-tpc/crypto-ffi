@@ -34,13 +34,13 @@ public class EC {
         let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
         unsafe { pp.write(p.pointer) }
         let ret: UInt64 = unsafe { d2i_ECPrivateKey(CPointer<CPointer<UInt64>>(), pp, key.size) }
-        if(ret == 0) {
-            throw CryptoException("Invalid private key DER")
-        }
         unsafe {
             LibC.free(pp)
             releaseArrayRawData(p) 
         }
+        if(ret == 0) {
+            throw CryptoException("Invalid private key DER")
+        } 
         return ECPrivateKey(ret)
     }
 
@@ -56,15 +56,13 @@ public class EC {
         let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
         unsafe { pp.write(p.pointer) }
         let pubkey: UInt64 = unsafe { o2i_ECPublicKey(cp_pub1, pp, key.size) }
-
-        if(pubkey == 0) {
-            throw CryptoException("Invalid public key DER")
-        }
-
         unsafe {
             LibC.free(cp_pub1)
             LibC.free(pp)
             releaseArrayRawData(p) 
+        }
+        if(pubkey == 0) {
+            throw CryptoException("Invalid public key DER")
         }
         return ECPublicKey(pubkey)
     }
@@ -199,21 +197,16 @@ public class EC {
         var outbuf: Array<UInt8> = Array<UInt8>(Int64(outbufLen), item: 0)
         let outbufP: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbuf) }
         ret = unsafe { EVP_PKEY_encrypt(ctx, outbufP.pointer, outlen, inbuf.pointer, Int32(data.size))}
-        if(ret != 1) {
-            unsafe { 
-                EVP_PKEY_free(evppkey)
-                EVP_PKEY_CTX_free(ctx)
-                releaseArrayRawData(outbufP)
-            }
-            key.free()
-            throw CryptoException("EVP_PKEY_encrypt error")
-        }
         unsafe { 
             EVP_PKEY_free(evppkey)
             EVP_PKEY_CTX_free(ctx)
             releaseArrayRawData(outbufP)
             LibC.free(outlen)
-            releaseArrayRawData(outp)
+            releaseArrayRawData(outp) 
+        }
+        if(ret != 1) {
+            key.free()
+            throw CryptoException("EVP_PKEY_encrypt error")
         }
         return outbuf.slice(0, Int64(outbufLen))
     }
@@ -261,18 +254,6 @@ public class EC {
         var outbuf: Array<UInt8> = Array<UInt8>(Int64(outbufLen), item: 0)
         let outbufP: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbuf) }
         ret = unsafe { EVP_PKEY_decrypt(ctx, outbufP.pointer, outlen, inbuf.pointer, Int32(data.size))}
-        if(ret != 1) {
-            unsafe { 
-                EVP_PKEY_free(evppkey)
-                EVP_PKEY_CTX_free(ctx)
-                LibC.free(outlen)
-                releaseArrayRawData(outp)
-                releaseArrayRawData(inbuf)
-                releaseArrayRawData(outbufP)
-            }
-            key.free()
-            throw CryptoException("EVP_PKEY_decrypt error")
-        }
         unsafe { 
             EVP_PKEY_free(evppkey)
             EVP_PKEY_CTX_free(ctx)
@@ -280,6 +261,10 @@ public class EC {
             releaseArrayRawData(outp)
             releaseArrayRawData(inbuf)
             releaseArrayRawData(outbufP)
+        } 
+        if(ret != 1) {
+            key.free()
+            throw CryptoException("EVP_PKEY_decrypt error")
         }
         return outbuf.slice(0, Int64(outbufLen))
     }
@@ -322,14 +307,15 @@ public class ECPrivateKey {
         let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2d_ECPrivateKey(this.eckey, pp)}
-        if(ret == 0) {
-            free()
-            throw CryptoException("EC private key acquisition failed.") 
-        }
         unsafe {
             releaseArrayRawData(p)
             LibC.free(pp)
         }
+        if(ret == 0) {
+            free()
+            throw CryptoException("EC private key acquisition failed.") 
+        }
+
         return out
     }
     
@@ -340,14 +326,14 @@ public class ECPrivateKey {
         let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2o_ECPublicKey(this.eckey, pp)}
-        if(ret == 0) {
-            free()
-            throw CryptoException("EC public key acquisition failed.") 
-        }
         unsafe {
             releaseArrayRawData(p)
             LibC.free(pp)
         }
+        if(ret == 0) {
+            free()
+            throw CryptoException("EC public key acquisition failed.") 
+        } 
         return out
     }
 
@@ -448,24 +434,22 @@ public class ECPrivateKey {
             ret = unsafe { PEM_write_bio_ECPrivateKey(bio.getBio(), this.eckey, enc.getCipher(), psd, Int32(password.size), CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }    
             unsafe {LibC.free(psd)}
         }
+        bio.free()
         if(ret != 1) {
-            bio.free()
             unsafe { EC_KEY_free(this.eckey)}
             throw CryptoException("PEM_write_bio_PrivateKey error")
         }  
-        bio.free()
+        
     }
 
     public func writePubKeyToFile(f: String): Unit {
         var bio: BIO = BIO.newFile(f, "w")
         let ret: Int32 = unsafe { PEM_write_bio_EC_PUBKEY(bio.getBio(), this.eckey) }
+        bio.free()
         if(ret != 1) {
-            bio.free()
             unsafe {EC_KEY_free(this.eckey)}
             throw CryptoException("PEM_write_bio_PUBKEY error")
-        }
-        
-        bio.free()
+        }    
     }
 
     public func getCurveName(): CurvesId {
@@ -499,13 +483,11 @@ public class ECPublicKey {
     public func writePubKeyToFile(f: String): Unit {
         var bio: BIO = BIO.newFile(f, "w")
         let ret: Int32 = unsafe { PEM_write_bio_EC_PUBKEY(bio.getBio(), this.pubkey) }
+        bio.free()
         if(ret != 1) {
-            bio.free()
             unsafe {EC_KEY_free(this.pubkey)}
             throw CryptoException("PEM_write_bio_PUBKEY error")
-        }
-        
-        bio.free()
+        }     
     }
 
     public func getPublicKeyDER(): Array<UInt8> {
@@ -515,14 +497,14 @@ public class ECPublicKey {
         let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2o_ECPublicKey(this.pubkey, pp)}
-        if(ret == 0) {
-            free()
-            throw CryptoException("EC public key acquisition failed.") 
-        }
         unsafe {
             releaseArrayRawData(p)
             LibC.free(pp)
         }
+        if(ret == 0) {
+            free()
+            throw CryptoException("EC public key acquisition failed.") 
+        }  
         return out
     }
 

@@ -28,12 +28,12 @@ public class Digest {
     public func update(data: Array<UInt8>): Unit {
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         let ret: Int32 = unsafe { EVP_DigestUpdate(this.ctx, p1.pointer, Int32(data.size)) }
-        if(ret != 1) {
-            throw CryptoException("digest update error")
-        }
         unsafe {
             releaseArrayRawData(p1)
         }
+        if(ret != 1) {
+            throw CryptoException("digest update error")
+        } 
     }
     /*
      * Summary Results
@@ -49,6 +49,11 @@ public class Digest {
         unsafe { p2.write(len)}
         let ret: Int32 = unsafe { EVP_DigestFinal(this.ctx, p1.pointer, p2) }
         if(ret != 1) {
+            unsafe {
+                releaseArrayRawData(p1)
+                free(p2)
+                EVP_MD_CTX_free(this.ctx)
+            }
             throw CryptoException("digest final error")
         }
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(outLen))
@@ -81,6 +86,11 @@ public class Digest {
         unsafe { p3.write(len)}
         let ret: Int32 = unsafe { EVP_Digest(p1.pointer, Int32(data.size), p2.pointer, p3, types.getEvpMd(), 0) }
         if(ret != 1) {
+            unsafe {
+                releaseArrayRawData(p1)
+                releaseArrayRawData(p2)
+                free(p3)
+            }
             throw CryptoException("digest error")
         }
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(outLen))

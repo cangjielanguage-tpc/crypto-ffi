@@ -90,6 +90,7 @@ func cjMd5Update(c: MD5CTX, data: Array<UInt8>, len: Int32): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let ret = unsafe { MD5_Update(c.md5ptr, p.pointer, len) }
     if(ret != 1) {
+        unsafe { releaseArrayRawData(p) }
         throw CryptoException("md5Update error")
     }
     unsafe { releaseArrayRawData(p) }
@@ -99,6 +100,7 @@ func cjMd5Final(md: Array<UInt8>, c: MD5CTX): Unit {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     var ret = unsafe { MD5_Final(p1.pointer, c.md5ptr) }
     if(ret != 1) {
+        unsafe { releaseArrayRawData(p1) }
         throw CryptoException("md5Final error")
     }
     unsafe { releaseArrayRawData(p1) }
