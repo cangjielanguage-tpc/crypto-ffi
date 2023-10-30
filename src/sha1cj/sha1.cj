@@ -79,6 +79,7 @@ func cjSha1Update(c: SHACTX, data: Array<UInt8>, len: Int32): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let ret = unsafe { SHA1_Update(c.ptr, p.pointer, len) }
     if(ret != 1) {
+        unsafe { releaseArrayRawData(p) }
         throw CryptoException("Update error")
     }
     unsafe { releaseArrayRawData(p) }
@@ -88,6 +89,7 @@ func cjSha1Final(md: Array<UInt8>, c: SHACTX): Unit {
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     var ret = unsafe { SHA1_Final(p.pointer, c.ptr) }
     if(ret != 1) {
+        unsafe { releaseArrayRawData(p) }
         throw CryptoException("Final error")
     }
     unsafe { releaseArrayRawData(p) }

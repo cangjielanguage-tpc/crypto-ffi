@@ -2987,23 +2987,31 @@ public class RSA {
                             iqmp: Array<UInt8>): RSAPrivateKey
 
     /*
-     * 通过密钥数组设置私钥
+     * 通过DER私钥数组设置私钥
      *
-     * 参数 key - 私钥数组
+     * 参数 key - DER私钥数组
      * 返回值 RSAPrivateKey - 私钥
      */
     public static func setPrivateKey(key: Array<UInt8>): RSAPrivateKey
 
     /*
-     * 通过密钥数组设置公钥
+     * 通过 PKCS1 格式的密钥数组设置公钥钥
      *
-     * 参数 key - 公钥数组
-     * 返回值 RSAPublicKey - 公钥
+     * 参数 key - PKCS1 DER公钥数组
+     * 返回值 RSAPublicKey - 私钥
      */
     public static func setPublicKey(key: Array<UInt8>): RSAPublicKey
 
     /*
-     * 通过读取密钥文件设置私钥
+     * 通过 PKCS8 格式的密钥数组设置公钥钥
+     *
+     * 参数 key - PKCS8 DER公钥数组
+     * 返回值 RSAPublicKey - 私钥
+     */
+    public static func setPkcs8PublicKey(key: Array<UInt8>): RSAPublicKey
+
+    /*
+     * 通过读取 密钥文件设置私钥
      *
      * 参数 f - 私钥文件路径
      * 参数 password - 私钥文件密码(可选择)
@@ -3012,12 +3020,20 @@ public class RSA {
     public static func readPriKeyfromFile(f: String, password!: String = ""): RSAPrivateKey
 
     /*
-     * 通过读取公钥文件设置公钥
+     * 通过读取 PKCS1 公钥文件设置公钥
      *
      * 参数 f - 公钥文件路径
      * 返回值 RSAPublicKey - 私钥
      */
     public static func readPubKeyfromFile(f: String): RSAPublicKey 
+
+    /*
+     * 通过读取 PKCS8 公钥文件设置公钥
+     *
+     * 参数 f - 公钥文件路径
+     * 返回值 RSAPublicKey - 私钥
+     */
+    public static func readPkcs8PubKeyfromFile(f: String): RSAPublicKey 
 
     /*
      * 公钥加密
@@ -3106,18 +3122,32 @@ public class RSA {
 public class RSAPrivateKey {
 
     /*
-     * 获取私钥数组
+     * 获取 PKCS1 格式的私钥数组
      *
      * 返回值 Array<UInt8>
      */
     public func getPrivateKey(): Array<UInt8>
 
     /*
-     * 获取公钥数组
+     * 获取 PKCS8 格式的私钥数组
+     *
+     * 返回值 Array<UInt8>
+     */
+    public func getPkcs8PrivateKey(): Array<UInt8>
+
+    /*
+     * 获取 PKCS1 格式的公钥数组
      *
      * 返回值 Array<UInt8>
      */
     public func getPublicKey(): Array<UInt8>
+
+    /*
+     * 获取 PKCS8 格式的公钥数组
+     *
+     * 返回值 Array<UInt8>
+     */
+    public func getPkcs8PublicKey(): Array<UInt8>
 
     /*
      * 获取参数 n
@@ -3183,7 +3213,7 @@ public class RSAPrivateKey {
     public func getSize(): Int32
 
     /*
-     * 将私钥写入文件
+     * 将 PKCS1 格式的私钥写入文件
      *
      * 参数 f - 文件路径
      * 参数 enc - 加密方式
@@ -3193,12 +3223,30 @@ public class RSAPrivateKey {
     public func writePriKeyToFile(f: String, enc!: CIPHER = CIPHER(0), password!: String = ""): Unit
 
     /*
-     * 将公钥写入文件
+     * 将 PKCS1 格式的私钥写入文件
+     *
+     * 参数 f - 文件路径
+     * 参数 enc - 加密方式
+     * 参数 password - 文件密码
+     * 返回值 Unit
+     */
+    public func writePkcs8PriKeyToFile(f: String, enc!: CIPHER = CIPHER(0), password!: String = ""): Unit
+
+    /*
+     * 将 PKCS1 格式的公钥写入文件
      *
      * 参数 f - 文件路径
      * 返回值 Unit
      */
     public func writePubKeyToFile(f: String): Unit
+
+    /*
+     * 将 PKCS8 格式的公钥写入文件
+     *
+     * 参数 f - 文件路径
+     * 返回值 Unit
+     */
+    public func writePkcs8PubKeyToFile(f: String): Unit
 
     /*
      * 释放私钥
@@ -3215,11 +3263,18 @@ public class RSAPrivateKey {
 ```
 public class RSAPublicKey {
     /*
-     * 获取公钥数组
+     * 获取 PKCS1 格式的公钥数组
      *
      * 返回值 Array<UInt8>
      */
     public func getPublicKey(): Array<UInt8>
+
+    /*
+     * 获取 PKCS8 格式的公钥数组
+     *
+     * 返回值 Array<UInt8>
+     */
+    public func getPkcs8PublicKey(): Array<UInt8>
 
     /*
      * 获取参数 n
@@ -3243,12 +3298,20 @@ public class RSAPublicKey {
     public func getSize(): Int32
 
     /*
-     * 将公钥写入文件
+     * 将 PKCS1 格式的公钥写入文件
      *
      * 参数 f - 文件路径
      * 返回值 Unit
      */
     public func writePubKeyToFile(f: String): Unit
+
+    /*
+     * 将 PKCS8 格式的公钥写入文件
+     *
+     * 参数 f - 文件路径
+     * 返回值 Unit
+     */
+    public func writePkcs8PubKeyToFile(f: String): Unit
 
     /*
      * 释放公钥

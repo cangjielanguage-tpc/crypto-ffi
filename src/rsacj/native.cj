@@ -96,3 +96,27 @@ foreign func RSA_verify(`type`: Int32,
                         sigbuf: CPointer<UInt8>, 
                         siglen: UInt32, 
                         rsa: UInt64): Int32
+
+foreign func i2d_PKCS8PrivateKeyInfo_bio(bp: UInt64, pkey: UInt64): Int32
+foreign func EVP_PKEY_set1_RSA(pkey: UInt64, key: UInt64): Int32
+foreign func EVP_PKEY_new(): UInt64
+foreign func i2d_RSA_PUBKEY_bio(bp: UInt64, rsa: UInt64): Int32
+foreign func PEM_write_bio_RSA_PUBKEY(bp: UInt64, x: UInt64): Int32
+foreign func PEM_write_bio_PKCS8PrivateKey(bp: UInt64, 
+                                        x: UInt64, 
+                                        enc: UInt64,
+                                        kstr: CString, 
+                                        klen: Int32,
+                                        cb: CFunc<(CString, Int32, Int32, CString) -> Int32>,
+                                        u: CPointer<Unit>): Int32
+foreign func PEM_read_bio_PrivateKey(bp: UInt64,
+                                        x: CPointer<UInt64>,
+                                        cb: CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>,
+                                        u: CString): UInt64
+foreign func PEM_read_bio_RSA_PUBKEY(bp: UInt64,
+                                        x: CPointer<UInt64>,
+                                        cb: CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>,
+                                        u: CPointer<Unit>): UInt64
+foreign func d2i_PrivateKey_bio(bp: UInt64, a: CPointer<UInt64>): UInt64
+foreign func EVP_PKEY_get0_RSA(pkey: UInt64): UInt64
+foreign func d2i_RSA_PUBKEY_bio(bp: UInt64, rsa: CPointer<UInt64>): UInt64

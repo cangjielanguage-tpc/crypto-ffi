@@ -81,10 +81,6 @@ public class RSA {
         this.rsa = 0
     }
 
-    ~init() {
-        unsafe { RSA_free(rsa) }
-    }
-
     /*
      * Generate private key
      *
@@ -153,21 +149,22 @@ public class RSA {
      */
     public static func setPrivateKey(key: Array<UInt8>): RSAPrivateKey {
         var bio: BIO = BIO.newMemBuf(key)
-        var priKey: RSA = RSA()
-
         let ptr = CPointer<UInt64>(unsafe { malloc(8) })
-        unsafe { ptr.write(priKey.getRsa()) }
-        let t: UInt64 = unsafe { d2i_RSAPrivateKey_bio(bio.getBio(), ptr) }
-        if(t <= 0) {
+        unsafe { ptr.write(0) }
+        let t: UInt64 = unsafe { d2i_PrivateKey_bio(bio.getBio(), ptr) }
+        if(t == 0) {
+            bio.free()
+            unsafe { free(ptr) }
             throw CryptoException("Illegal RSA private key.")
         }
+        let rsa: UInt64 = unsafe { EVP_PKEY_get0_RSA(t)}
         bio.free()
         unsafe { free(ptr) }
-        let ret = unsafe { RSA_check_key(t) }
+        let ret = unsafe { RSA_check_key(rsa) }
         if(ret != 1) {
             throw CryptoException("Illegal RSA private key.")
         }
-        RSAPrivateKey(t)
+        RSAPrivateKey(rsa)
     }
 
     /*
@@ -183,7 +180,25 @@ public class RSA {
         unsafe { ptr.write(pubKey.getRsa()) }
         let t: UInt64 = unsafe { d2i_RSAPublicKey_bio(bio.getBio(), ptr) }
         if(t <= 0) {
+            bio.free()
+            unsafe { free(ptr) } 
             throw CryptoException("Illegal RSA public key.")
+        }
+        bio.free()
+        unsafe { free(ptr) }   
+        RSAPublicKey(t)
+    }
+
+    public static func setPkcs8PublicKey(key: Array<UInt8>): RSAPublicKey {
+        var bio: BIO = BIO.newMemBuf(key)
+        var pubKey: RSA = RSA()
+        let ptr = CPointer<UInt64>(unsafe { malloc(8) })
+        unsafe { ptr.write(pubKey.getRsa()) }
+        let t: UInt64 = unsafe { d2i_RSA_PUBKEY_bio(bio.getBio(), ptr) }
+        if(t <= 0) {
+            bio.free()
+            unsafe { free(ptr) } 
+            throw CryptoException("Illegal RSA PKCS8 public key.")
         }
         bio.free()
         unsafe { free(ptr) }   
@@ -204,20 +219,25 @@ public class RSA {
         var bio: BIO = BIO.newFile(f, "rb")
         var t: UInt64 = 0
         if(password.size == 0) {
-            t = unsafe { PEM_read_bio_RSAPrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CString(CPointer<UInt8>())) }      
+            t = unsafe { PEM_read_bio_PrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CString(CPointer<UInt8>())) }      
         } else {
             let pass: CString = unsafe {LibC.mallocCString(password)} 
-            t = unsafe { PEM_read_bio_RSAPrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), pass) }
+            t = unsafe { PEM_read_bio_PrivateKey(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), pass) }
              unsafe {
                 LibC.free(pass)
             }
         }
-        bio.free() 
-        if(t == 0) {
+        bio.free()
+        if(t == 0) {       
             throw CryptoException("Illegal RSA Private key.")
         }
-        return RSAPrivateKey(t)
+        let rsa: UInt64 = unsafe { EVP_PKEY_get0_RSA(t)}
+        if(rsa == 0) {
+            throw CryptoException("Illegal RSA Private key.")
+        }
+        return RSAPrivateKey(rsa)
     }
+
     /*
      * Set public key by reading public key file
      *
@@ -237,6 +257,18 @@ public class RSA {
         return RSAPublicKey(t)
     }  
 
+    public static func readPkcs8PubKeyfromFile(f: String): RSAPublicKey {
+        if(!File.exists(f)) {
+            throw CryptoException("The file does not exist")
+        }
+        var bio: BIO = BIO.newFile(f, "rb")
+        let t: UInt64 = unsafe { PEM_read_bio_RSA_PUBKEY(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
+        bio.free()
+        if(t == 0) {
+            throw CryptoException("Illegal RSA PKCS8 Public key.")
+        }
+        return RSAPublicKey(t)
+    } 
     /*
      * Public key encryption
      *
@@ -257,17 +289,21 @@ public class RSA {
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         let len = unsafe { RSA_public_encrypt(flen, p1, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
+            unsafe {
+                LibC.free(p1)
+                releaseArrayRawData(p2)
+            }
             throw CryptoException("RSA_public_encrypt error")
-        }
+        } 
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
         for(i in 0..Int64(len)) {
             let item = unsafe { p2.pointer.read(i) }
             res.append(item)
-        }
+        }  
         unsafe {
             LibC.free(p1)
             releaseArrayRawData(p2)
-        }
+        } 
         return res.toArray()
     }
     /*
@@ -291,6 +327,10 @@ public class RSA {
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         let len = unsafe { RSA_private_decrypt(rsa.getSize(), p1.pointer, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
+            unsafe {
+                releaseArrayRawData(p1)
+                releaseArrayRawData(p2)
+            }
             throw CryptoException("RSA_private_decrypt error")
         }
         let decryptLen: Int64 = unsafe { CString(p2.pointer).size() }
@@ -324,6 +364,10 @@ public class RSA {
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         let len = unsafe { RSA_private_encrypt(flen, p1, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
+            unsafe {
+                LibC.free(p1)
+                releaseArrayRawData(p2)
+            }
             throw CryptoException("RSA_private_encrypt error")
         }
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
@@ -357,6 +401,10 @@ public class RSA {
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         let len = unsafe { RSA_public_decrypt(rsa.getSize(), p1.pointer, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
+            unsafe {
+                releaseArrayRawData(p1)
+                releaseArrayRawData(p2)
+            }
             throw CryptoException("RSA_public_decrypt error")
         }
         let decryptLen: Int64 = unsafe { CString(p2.pointer).size() }
@@ -425,9 +473,12 @@ public class RSA {
 
         let ret = unsafe { RSA_verify(types.getDigestTypeId(), p1.pointer, UInt32(data.size), p2.pointer, UInt32(sigRet.size), rsa.getNum()) }
         if(ret != 1) {
+            unsafe { 
+                releaseArrayRawData(p1)
+                releaseArrayRawData(p2) 
+            }
             throw CryptoException("rsa verify error")
         }
-
         unsafe { 
             releaseArrayRawData(p1)
             releaseArrayRawData(p2) 
@@ -465,6 +516,25 @@ public class RSAPrivateKey {
         bio.free()
         return arr
     }
+
+    public func getPkcs8PrivateKey(): Array<UInt8> {
+        let pri: UInt64 = unsafe { RSAPrivateKey_dup(this.prikey.getRsa()) }
+        var bio: BIO = BIO()
+        let pkey: UInt64 = unsafe { EVP_PKEY_new() }
+        let ret1: Int32 = unsafe { EVP_PKEY_set1_RSA(pkey, pri) }
+        if(ret1 != 1) {
+            bio.free()
+            throw CryptoException("RSA PKCS8 private key acquisition failed.") 
+        }
+        let ret: Int32 = unsafe { i2d_PKCS8PrivateKeyInfo_bio(bio.getBio(), pkey)}
+        if(ret != 1) {
+            bio.free()
+            throw CryptoException("RSA PKCS8 private key acquisition failed.") 
+        }
+        let arr: Array<UInt8> = bio.read()
+        bio.free()
+        return arr
+    }
     /*
      * Get public key array
      *
@@ -477,6 +547,19 @@ public class RSAPrivateKey {
         if(ret != 1) {
             bio.free()
             throw CryptoException("RSA public key acquisition failed.") 
+        }
+        let arr: Array<UInt8> = bio.read()
+        bio.free()
+        return arr
+    }
+
+    public func getPkcs8PublicKey(): Array<UInt8> {
+        let pub: UInt64 = unsafe { RSAPublicKey_dup(this.prikey.getRsa()) }
+        var bio: BIO = BIO()
+        let ret: Int32 = unsafe { i2d_RSA_PUBKEY_bio(bio.getBio(), pub)}
+        if(ret != 1) {
+            bio.free()
+            throw CryptoException("RSA PKCS8 public key acquisition failed.") 
         }
         let arr: Array<UInt8> = bio.read()
         bio.free()
@@ -624,10 +707,40 @@ public class RSAPrivateKey {
             }
         }
         if(ret != 1) {
+            bio.free()
             throw CryptoException("PEM_write_bio_RSAPrivateKey error")
         }  
         bio.free()
     }
+
+    public func writePkcs8PriKeyToFile(f: String, enc!: CIPHER = CIPHER(0), password!: String = ""): Unit {
+        var bio: BIO = BIO.newFile(f, "w")
+        var ret: Int32 = 0
+        let pkey: UInt64 = unsafe { EVP_PKEY_new() }
+        ret = unsafe { EVP_PKEY_set1_RSA(pkey, this.prikey.getRsa()) }
+        if(ret == 0) {
+            throw CryptoException("Illegal RSA private key.")
+        }
+        if(password.size == 0) {
+            ret = unsafe { PEM_write_bio_PKCS8PrivateKey(bio.getBio(), pkey, 0, CString(CPointer<UInt8>()), 0, CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }
+        } else {
+            if(password.size < 4 ) {
+                throw CryptoException("Password length must be at least 4")
+            }
+            let psd: CString = unsafe {LibC.mallocCString(password)} 
+            DES.loadLowApi(enc)
+            ret = unsafe { PEM_write_bio_PKCS8PrivateKey(bio.getBio(), pkey, enc.getCipher(), psd, Int32(password.size), CFunc<(CString, Int32, Int32, CString) -> Int32>(CPointer<Int32>()), CPointer<Unit>()) }    
+            unsafe {
+                LibC.free(psd)
+            }
+        }
+        if(ret != 1) {
+            bio.free()
+            throw CryptoException("PEM write PKCS8 RSA PrivateKey error")
+        }  
+        bio.free()
+    }
+    
     /*
      * Write public key to file
      *
@@ -638,7 +751,18 @@ public class RSAPrivateKey {
         var bio: BIO = BIO.newFile(f, "w")
         let ret: Int32 = unsafe { PEM_write_bio_RSAPublicKey(bio.getBio(), this.prikey.getRsa()) }
         if(ret != 1) {
+            bio.free()
             throw CryptoException("PEM_write_bio_RSAPublicKey error")
+        }
+        bio.free()
+    }
+
+    public func writePkcs8PubKeyToFile(f: String): Unit {
+        var bio: BIO = BIO.newFile(f, "w")
+        let ret: Int32 = unsafe { PEM_write_bio_RSA_PUBKEY(bio.getBio(), this.prikey.getRsa()) }
+        if(ret != 1) {
+            bio.free()
+            throw CryptoException("PEM write PKCS8 RSA PUBKEY error")
         }
         bio.free()
     }
@@ -676,6 +800,19 @@ public class RSAPublicKey {
         if(ret != 1) {
             bio.free()
             throw CryptoException("RSA public key acquisition failed.") 
+        }
+        let arr: Array<UInt8> = bio.read()
+        bio.free()
+        return arr
+    }
+
+    public func getPkcs8PublicKey(): Array<UInt8> {
+        let pub: UInt64 = unsafe { RSAPublicKey_dup(this.pubkey.getRsa()) }
+        var bio: BIO = BIO()
+        let ret: Int32 = unsafe { i2d_RSA_PUBKEY_bio(bio.getBio(), pub)}
+        if(ret != 1) {
+            bio.free()
+            throw CryptoException("RSA PKCS8 public key acquisition failed.") 
         }
         let arr: Array<UInt8> = bio.read()
         bio.free()
@@ -730,7 +867,18 @@ public class RSAPublicKey {
         var bio: BIO = BIO.newFile(f, "w")
         let ret: Int32 = unsafe { PEM_write_bio_RSAPublicKey(bio.getBio(), this.pubkey.getRsa()) }
         if(ret != 1) {
+            bio.free()
             throw CryptoException("PEM_write_bio_RSAPublicKey error")
+        }
+        bio.free()
+    }
+
+    public func writePkcs8PubKeyToFile(f: String): Unit {
+        var bio: BIO = BIO.newFile(f, "w")
+        let ret: Int32 = unsafe { PEM_write_bio_RSA_PUBKEY(bio.getBio(), this.pubkey.getRsa()) }
+        if(ret != 1) {
+            bio.free()
+            throw CryptoException("PEM write PKCS8 RSA PublicKey error")
         }
         bio.free()
     }
