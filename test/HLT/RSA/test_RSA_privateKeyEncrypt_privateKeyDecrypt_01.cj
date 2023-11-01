@@ -16,7 +16,7 @@ public class TestRSA01{
     public func testRSA01PrivateKeyEncryptPrivateKeyDecrypt01():Unit{
         let rsaPriKey=RSA.generateKey(1024)
         let padding=PADDING.RSA_PKCS1_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var act_Encrypt=RSA.privateKeyEncrypt(inside,padding,rsaPriKey)
         var flag=1
         try{

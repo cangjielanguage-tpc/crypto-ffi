@@ -6,7 +6,7 @@ from encoding import hex.*
 from crypto4cj import utils.*
 
 main() { 
-    var data: Array<UInt8> = "".toUtf8Array()
+    var data: Array<UInt8> = "".toArray()
     let hmac = HMACCJ()
 
     try {

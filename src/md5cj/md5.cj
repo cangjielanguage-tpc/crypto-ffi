@@ -24,11 +24,11 @@ public let MD5_DIGEST_LENGTH: Int64 = 16
  * @return Int32 - success: 1, failure: 0
  * @since 0.32.5
  */
-public func md5Update(c: MD5CTX, data: String): Unit {
+public func md5Update(c: MD5CTX, data: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data cannot be empty.")
     }
-    cjMd5Update(c, data.toUtf8Array(), Int32(data.size))
+    cjMd5Update(c, data, Int32(data.size))
 }
 
 /**
@@ -82,7 +82,7 @@ public func md5(data: Array<UInt8>, md: Array<UInt8>): Unit {
  * @since 0.32.5
  */
 public func md5HexToString(md: Array<UInt8>): String {
-    return toHexString(md).substring(0, MD5_DIGEST_LENGTH * 2)
+    return toHexString(md)[..(MD5_DIGEST_LENGTH * 2)]
 }
 
 

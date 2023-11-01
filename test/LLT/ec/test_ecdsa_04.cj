@@ -11,7 +11,7 @@ main() {
     let ecprib: ECPrivateKey = EC.setPrivateKeyDER(rs)
     let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us)
     
-    let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toUtf8Array())
+    let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toArray())
     let sigRet: Array<UInt8> = EC.sign(datas, ecprib)
     println(sigRet)
     println(sigRet.size)

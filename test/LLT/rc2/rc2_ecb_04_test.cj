@@ -15,10 +15,10 @@ main() {
     var datas: String = "34fsdfsdfdsadasdasda3434"
     var res: Array<UInt8> = Array<UInt8>(9, item: 0)
 
-    rc2SetKey(rc2key, keys.toUtf8Array(), 0)
+    rc2SetKey(rc2key, keys.toArray(), 0)
 
     // 编码
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    var inside: Array<UInt8> = datas.toArray()
 
     try {
         rc2EcbEncrypt(inside, res, rc2key, RC2_ENCRYPT)

@@ -14,7 +14,7 @@ main(){
     var keys="1234567812345678"
     var inside ="skfhafahglkahglahglkahgalgfssffe"
     try{
-        ecbEnNokey(inside.toUtf8Array(),keys.toUtf8Array())
+        ecbEnNokey(inside.toArray(),keys.toArray())
     }catch(e:CryptoException){
         if(e.toString().contains("Please set the encrypto key first.")){
             return 0

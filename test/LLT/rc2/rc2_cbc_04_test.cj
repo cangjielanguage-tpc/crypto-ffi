@@ -12,13 +12,13 @@ main() {
     var rc2key = RC2KEY()
     var keys: String = "1234567896465451"
     var datas: String = "helloword"
-    var iv: Array<UInt8> = "53456637".toUtf8Array()
+    var iv: Array<UInt8> = "53456637".toArray()
     var res: Array<UInt8> = Array<UInt8>(9, item: 0)
 
-    rc2SetKey(rc2key, keys.toUtf8Array(), 0)
+    rc2SetKey(rc2key, keys.toArray(), 0)
 
     // 编码
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    var inside: Array<UInt8> = datas.toArray()
     try {
         rc2CbcEncrypt(inside, res, rc2key, iv, RC2_ENCRYPT)
     }catch(e: Exception) {

@@ -17,8 +17,8 @@ public class HMACTestA {
     // 验证: 比较hmac加密和直接加密的结果
     @TestCase
     public func hmac_test_001():Unit{
-        var key_01: Array<UInt8> = "test1234".toUtf8Array()
-        var data_01: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
+        var key_01: Array<UInt8> = "test1234".toArray()
+        var data_01: Array<UInt8> = "0123456789ABCDEF".toArray()
         var hmac_data: Array<UInt8> = Array<UInt8>()
 
         var hmac_md5_01 = hmacFunc(AlgorithmType.Md5, key_01, data_01, AlgorithmType.Md5.getBits())
@@ -70,10 +70,10 @@ public class HMACTestA {
     // 验证: 异常验证
     @TestCase
     public func hmac_test_002():Unit{
-        var key_01: Array<UInt8> = "test1234".toUtf8Array()
-        var key_02: Array<UInt8> = "".toUtf8Array()
-        var data_01: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
-        var data_02: Array<UInt8> = "".toUtf8Array()
+        var key_01: Array<UInt8> = "test1234".toArray()
+        var key_02: Array<UInt8> = "".toArray()
+        var data_01: Array<UInt8> = "0123456789ABCDEF".toArray()
+        var data_02: Array<UInt8> = "".toArray()
         var hmac_data_01: Array<UInt8> = Array<UInt8>(Int64(AlgorithmType.Md5.getBits()),item:0) 
         var hmac_data_02: Array<UInt8> = Array<UInt8>(Int64(0),item:0)
         var flag = false

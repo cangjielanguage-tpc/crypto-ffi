@@ -8,12 +8,12 @@ public class TestDigest03{
         public static func digest(types: DigestType, data: Array<UInt8>): Array<UInt8>
         测试场景:数组非空,types为各枚举值
     ***/
-    public var data="hello cangjie".toUtf8Array()
+    public var data="hello cangjie".toArray()
     @TestCase
     public func testDigest03FuncDigest01():Unit{
         var act_re=Digest.digest(DigestType.mdNull,data)
         let exp_str=""
-        var exp_re=exp_str.toUtf8Array()
+        var exp_re=exp_str.toArray()
         @Assert(exp_re,act_re)
     }
     @TestCase

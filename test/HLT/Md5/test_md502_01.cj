@@ -12,7 +12,7 @@ public class TestMD502{
     @TestCase
     public func test_md502_01():Unit{
         var md501=MD5CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         md5Update(md501,data)        
         var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
@@ -23,7 +23,7 @@ public class TestMD502{
     @TestCase
     public func test_md502_02():Unit{
         var md501=MD5CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         md5Update(md501,data)
         var md=Array<UInt8>(32,item:15)
         md5Final(md,md501)
@@ -34,7 +34,7 @@ public class TestMD502{
     @TestCase
     public func test_md502_03():Unit{
         var md501=MD5CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         md5Update(md501,data)
         var md=Array<UInt8>(15,item:15)
         var flag=1
@@ -52,7 +52,7 @@ public class TestMD502{
     @TestCase
     public func test_md502_04():Unit{
         var md501=MD5CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         md5Update(md501,data)
         var md=Array<UInt8>(0,item:15)
         var flag=1
@@ -70,7 +70,7 @@ public class TestMD502{
     @TestCase
     public func test_md502_05():Unit{
         var md501=MD5CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         md5Update(md501,data)
         md5Update(md501,data)
         var md=Array<UInt8>(32,item:15)
@@ -82,7 +82,7 @@ public class TestMD502{
     @TestCase
     public func test_md502_06():Unit{
         var md501=MD5CTX()
-        var data=""
+        var data="".toArray()
         var flag=1
         try{
              md5Update(md501,data)
@@ -99,7 +99,7 @@ public class TestMD502{
     @TestCase
     public func test_md502_07():Unit{
         var md501=MD5CTX()
-        var data="gfsg %&*sdgsf  g"
+        var data="gfsg %&*sdgsf  g".toArray()
         md5Update(md501,data)
         var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
@@ -113,9 +113,9 @@ public class TestMD502{
         var md501=MD5CTX()
         var data=""
         for(i in 0..1000){
-           data=data+i.toString()
+           data = data + i.toString()
         }
-        md5Update(md501,data)
+        md5Update(md501,data.toArray())
         var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)

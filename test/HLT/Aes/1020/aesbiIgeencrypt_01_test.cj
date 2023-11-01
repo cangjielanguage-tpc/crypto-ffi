@@ -178,7 +178,7 @@ public class AesBilgeEncryptTestA {
 
         /***** 加密时的输出16 输入16 输出数组不为空 ******/
         var outAndInE: Array<UInt8> = Array<UInt8>(password_charC_16.size, item:0) 
-        var outResultE: Array<UInt8> = "qwertyuiopasdfgh".toUtf8Array()
+        var outResultE: Array<UInt8> = "qwertyuiopasdfgh".toArray()
         aesBiIgeEncrypt(password_charC_16, outAndInE, keyA, offset_64, 1)
         aesBiIgeEncrypt(outAndInE, outResultE, keyB, offset_64, 0)
         @Assert(outResultE, password_charC_16)

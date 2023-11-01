@@ -12,7 +12,7 @@ public class TestSHA51202{
     @TestCase
     public func test_sha51202_01():Unit{
         var sha512=SHA512CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         sha512Update(sha512,data)
         var md=Array<UInt8>(SHA512_DIGEST_LENGTH,item:15) 
         sha512Final(md,sha512)
@@ -23,7 +23,7 @@ public class TestSHA51202{
     @TestCase
     public func test_sha51202_02():Unit{
         var sha512=SHA512CTX()
-        var data=""
+        var data="".toArray()
         var flag=1
         try{
             sha512Update(sha512,data)
@@ -40,9 +40,9 @@ public class TestSHA51202{
         var sha512=SHA512CTX()
         var data=""
         for (i in 0..1000){
-            data+=i.toString()
+            data = data + i.toString()
         }
-        sha512Update(sha512,data)
+        sha512Update(sha512,data.toArray())
         var md=Array<UInt8>(SHA512_DIGEST_LENGTH,item:15)
         sha512Final(md,sha512)
         var res=toHexString(md)
@@ -52,7 +52,7 @@ public class TestSHA51202{
     @TestCase
     public func test_sha51202_04():Unit{
         var sha512=SHA512CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha512Update(sha512,data)
         var md=Array<UInt8>(SHA512_DIGEST_LENGTH,item:15)
         sha512Final(md,sha512)
@@ -63,7 +63,7 @@ public class TestSHA51202{
     @TestCase
     public func test_sha51202_05():Unit{
         var sha512=SHA512CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha512Update(sha512,data)
         var md=Array<UInt8>(0,item:15)
         var flag=1
@@ -80,7 +80,7 @@ public class TestSHA51202{
     @TestCase
     public func test_sha51202_06():Unit{
         var sha512=SHA512CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha512Update(sha512,data)
         var md=Array<UInt8>(65,item:15)
         var flag=1
@@ -97,7 +97,7 @@ public class TestSHA51202{
     @TestCase
     public func test_sha51202_07():Unit{
         var sha512=SHA512CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha512Update(sha512,data)
         sha512Update(sha512,data)
         var md=Array<UInt8>(SHA512_DIGEST_LENGTH,item:15)

@@ -12,7 +12,7 @@ public class TestSHA22402{
     @TestCase
     public func test_sha22402_01():Unit{
         var sha224=SHA224CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         sha224Update(sha224,data)
         var md=Array<UInt8>(SHA224_DIGEST_LENGTH,item:15) 
         sha224Final(md,sha224)
@@ -23,7 +23,7 @@ public class TestSHA22402{
     @TestCase
     public func test_sha22402_02():Unit{
         var sha224=SHA224CTX()
-        var data=""
+        var data="".toArray()
         var flag=1
         try{
             sha224Update(sha224,data)
@@ -40,9 +40,9 @@ public class TestSHA22402{
         var sha224=SHA224CTX()
         var data=""
         for (i in 0..1000){
-            data+=i.toString()
+            data = data + i.toString()
         }
-        sha224Update(sha224,data)
+        sha224Update(sha224,data.toArray())
         var md=Array<UInt8>(SHA224_DIGEST_LENGTH,item:15)
         sha224Final(md,sha224)
         var res=toHexString(md)
@@ -52,7 +52,7 @@ public class TestSHA22402{
     @TestCase
     public func test_sha22402_04():Unit{
         var sha224=SHA224CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha224Update(sha224,data)
         var md=Array<UInt8>(SHA224_DIGEST_LENGTH,item:15)
         sha224Final(md,sha224)
@@ -63,7 +63,7 @@ public class TestSHA22402{
     @TestCase
     public func test_sha22402_05():Unit{
         var sha224=SHA224CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha224Update(sha224,data)
         var md=Array<UInt8>(0,item:15)
         var flag=1
@@ -80,7 +80,7 @@ public class TestSHA22402{
     @TestCase
     public func test_sha22402_06():Unit{
         var sha224=SHA224CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha224Update(sha224,data)
         var md=Array<UInt8>(29,item:15)
         var flag=1
@@ -97,7 +97,7 @@ public class TestSHA22402{
     @TestCase
     public func test_sha22402_07():Unit{
         var sha224=SHA224CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha224Update(sha224,data)
         sha224Update(sha224,data)
         var md=Array<UInt8>(SHA224_DIGEST_LENGTH,item:15)

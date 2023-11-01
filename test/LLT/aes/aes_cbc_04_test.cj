@@ -11,7 +11,7 @@ main(){
     //未设置加密密钥
     var inside ="skfhafahglkahglahglkahgalgfssffe"
     var ivec="0000000000000000"  
-    var res_en = cbcEnNokey(inside.toUtf8Array(),ivec.toUtf8Array() )  
+    var res_en = cbcEnNokey(inside.toArray(),ivec.toArray() )  
     if(res_en != 0){
         return 1
     }

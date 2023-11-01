@@ -12,7 +12,7 @@ main() {
     var path: String = getcwd()  
     let pri = EC.readPriKeyfromFile("${path}/ecpri.pem")
     let pub = EC.readPubKeyfromFile("${path}/ecpub.pem")
-    let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toUtf8Array())
+    let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toArray())
     let sigRet: Array<UInt8> = EC.sign(datas, pri)
     println(sigRet)
     println(sigRet.size)

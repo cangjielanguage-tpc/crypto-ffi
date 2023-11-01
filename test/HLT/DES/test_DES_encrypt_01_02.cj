@@ -11,9 +11,9 @@ public class TestDES0102{
                input非空,key.size==8,iv.size==8 ,cipher各类加密方式均正常
     ***/
 
-    let input="hello world".toUtf8Array()
-    let key="00000000".toUtf8Array()
-    let iv="00000000".toUtf8Array()
+    let input="hello world".toArray()
+    let key="00000000".toArray()
+    let iv="00000000".toArray()
 
     @TestCase
     public func testDes01Encrypt0201():Unit{

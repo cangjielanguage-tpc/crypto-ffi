@@ -377,7 +377,7 @@ public func pemWriteDHparams(params_fn: String, x: DH): Unit {
     if(params_fn.size == 0) {
         throw CryptoException("Please set the file path.")
     }
-    let endStr: String = params_fn.substring(params_fn.size - 4, 4)
+    let endStr: String = params_fn[(params_fn.size - 4)..]
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
@@ -399,7 +399,7 @@ public func pemReadDHparams(params_fn: String): DH {
     if(params_fn.size == 0) {
         throw CryptoException("Please set the file path.")
     }
-    let endStr: String = params_fn.substring(params_fn.size - 4, 4)
+    let endStr: String = params_fn[(params_fn.size - 4)..]
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }

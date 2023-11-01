@@ -12,13 +12,13 @@ public class TestDigest02{
         public func final(): Array<UInt8>
         测试场景:数组非空,types为各枚举值
     ***/
-    public var data="hello cangjie".toUtf8Array()
+    public var data="hello cangjie".toArray()
     @TestCase
     public func testDigest02UpdateFinal01():Unit{
         var digestType=Digest(DigestType.mdNull)
         digestType.update(data)
         let exp_str=""
-        var exp_re=exp_str.toUtf8Array()
+        var exp_re=exp_str.toArray()
         var act_re=digestType.final()
         @Assert(exp_re,act_re)
     }

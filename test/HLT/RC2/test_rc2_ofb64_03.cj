@@ -38,12 +38,11 @@ public class TestRC2Ofb6401{
     public func test_rc2ofb6403_01():Unit{
         var testResult=ofb64Encrypt(rc2en,originStr,expStr)
         @Assert(testResult,0)
-
         var exceptionFlag=1
         try{
             ofb64Decrypt(rc2de,expStr,originStr)
         }catch(e:IllegalArgumentException){
-            if(e.toString().contains("Invalid utf8 byte sequence")){
+            if(e.toString().contains("Invalid Unicode Scalar Value.")){
                 exceptionFlag=0
             }else{
                 exceptionFlag=2

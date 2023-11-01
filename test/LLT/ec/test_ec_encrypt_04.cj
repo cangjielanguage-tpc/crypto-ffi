@@ -11,7 +11,7 @@ main() {
     var path: String = getcwd()  
     let pri = EC.readPriKeyfromFile("${path}/ecpri.pem")
     let pub = EC.readPubKeyfromFile("${path}/ecpub.pem")
-    let data: Array<UInt8> = "hello world nihao cangjie".toUtf8Array()
+    let data: Array<UInt8> = "hello world nihao cangjie".toArray()
     println("data: ${data}")
 
     let encrypt: Array<UInt8> = EC.encrypt(data, pub)

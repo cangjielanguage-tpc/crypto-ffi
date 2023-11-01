@@ -6,8 +6,8 @@ from encoding import hex.*
 
 main() { 
     var algorithm: AlgorithmType = AlgorithmType.Sha512
-    var key: Array<UInt8> = "test1280".toUtf8Array()
-    var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
+    var key: Array<UInt8> = "test1280".toArray()
+    var data: Array<UInt8> = "0123456789ABCDEF".toArray()
     var md: Array<UInt8> = Array<UInt8>(64, item: 0)
    
     hmac(algorithm, key, data, md)

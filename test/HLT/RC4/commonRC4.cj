@@ -4,7 +4,7 @@ function:设置RC4秘钥
    key：未设置秘钥的RC4KEY
 */
 public func setRC4Key(key:RC4KEY,keyStr:String):Unit{
-    var data_key=keyStr.toUtf8Array()
+    var data_key=keyStr.toArray()
     rc4SetKey(key,data_key)
 }
 
@@ -16,7 +16,7 @@ function:RC4加密
    expStr：预期加密后的字符串
 */
 public func rc4Encrypt(key:RC4KEY,originStr:String,outLen:Int64,expStr:String):Int64{
-    var indata: Array<UInt8> = originStr.toUtf8Array()
+    var indata: Array<UInt8> = originStr.toArray()
     var outdata: Array<UInt8> = Array<UInt8>(outLen , item: 0)
     rc4(key, indata, outdata)
     var res_en=toBase64String(outdata)

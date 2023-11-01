@@ -44,7 +44,7 @@ public class TestRC2Ecb01{
     //加密，enc=1
     @TestCase
     public func test_rc2ecb01_03():Unit{
-        var inside=arrayTo2Array(originStr.toUtf8Array(), 8)
+        var inside=arrayTo2Array(originStr.toArray(), 8)
         var out=Array<UInt8>(8,item:13)
         var all=ArrayList<UInt8>()
         for (i in inside){
@@ -124,7 +124,7 @@ public class TestRC2Ecb01{
         try{
             ecbDecrypt(rc2de,expStr,originStr)
         }catch(e:IllegalArgumentException){
-            if(e.toString().contains("Invalid utf8 byte sequence")){
+            if(e.toString().contains("Invalid Unicode Scalar Value.")){
                 exceptionFlag=0
             }else{
                 exceptionFlag=2

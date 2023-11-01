@@ -12,8 +12,8 @@ public class TestSM401{
     ***/
 
     let input=Array<UInt8>()
-    let key="0000000000000000".toUtf8Array()
-    let iv="00000000".toUtf8Array()
+    let key="0000000000000000".toArray()
+    let iv="00000000".toArray()
 
     @TestCase
     public func testSM401Encrypt0101():Unit{

@@ -29,9 +29,15 @@ var deFlag: Int32 = 0
  */
 public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
     enFlag = 1
-    let userSetEncryptKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(userKey) }
-    let ret = unsafe { AES_set_encrypt_key(userSetEncryptKey.pointer, bits, key.ptr) }
-    unsafe { releaseArrayRawData(userSetEncryptKey) }
+    var userSetDecryptKey: CPointerHandle<UInt8> = CPointerHandle<UInt8>()
+    var ret: Int32 = 0
+    if(userKey.size == 0) {
+        ret = unsafe { AES_set_encrypt_key(CPointer<UInt8>(), bits, key.ptr) }
+    } else {
+        userSetDecryptKey = unsafe { acquireArrayRawData(userKey) }
+        ret = unsafe { AES_set_encrypt_key(userSetDecryptKey.pointer, bits, key.ptr) }
+    }
+    unsafe { releaseArrayRawData(userSetDecryptKey) }
     if(ret == -1) {
         throw CryptoException("The userKey cannot be empty.")
     }
@@ -52,8 +58,14 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
  */
 public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
     deFlag = 1
-    let userSetDecryptKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(userKey) }
-    let ret = unsafe { AES_set_decrypt_key(userSetDecryptKey.pointer, bits, key.ptr) }
+    var userSetDecryptKey: CPointerHandle<UInt8> = CPointerHandle<UInt8>()
+    var ret: Int32 = 0
+    if(userKey.size == 0) {
+        ret = unsafe { AES_set_decrypt_key(CPointer<UInt8>(), bits, key.ptr) }
+    } else {
+        userSetDecryptKey = unsafe { acquireArrayRawData(userKey) }
+        ret = unsafe { AES_set_decrypt_key(userSetDecryptKey.pointer, bits, key.ptr) }
+    } 
     unsafe { releaseArrayRawData(userSetDecryptKey) }
     if(ret == -1) {
         throw CryptoException("The userKey cannot be empty.")
@@ -420,6 +432,7 @@ public func aesWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UInt8
     }
     if(ivec.size == 0) {
         cjAesWrapEncrypt(key, default_iv, outside, inside, UInt32(inside.size))
+        return
     }
     cjAesWrapEncrypt(key, ivec, outside, inside, UInt32(inside.size))
 }
@@ -450,6 +463,7 @@ public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UIn
     }
     if(ivec.size == 0) {
         cjAesUnWrapEncrypt(key, default_iv, outside, inside, UInt32(inside.size))
+        return
     }
     cjAesUnWrapEncrypt(key, ivec, outside, inside, UInt32(inside.size))
 }

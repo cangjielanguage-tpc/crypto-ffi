@@ -12,7 +12,7 @@ public class TestSHA25602{
     @TestCase
     public func test_sha25602_01():Unit{
         var sha256=SHA256CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         sha256Update(sha256,data)
         var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15) 
         sha256Final(md,sha256)
@@ -41,9 +41,9 @@ public class TestSHA25602{
         var sha256=SHA256CTX()
         var data=""
         for (i in 0..1000){
-            data+=i.toString()
+            data = data + i.toString()
         }
-        sha256Update(sha256,data)
+        sha256Update(sha256,data.toArray())
         var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)        
         sha256Final(md,sha256)
         var res=toHexString(md)
@@ -53,7 +53,7 @@ public class TestSHA25602{
     @TestCase
     public func test_sha25602_04():Unit{
         var sha256=SHA256CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha256Update(sha256,data)        
         var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)        
         sha256Final(md,sha256)
@@ -64,7 +64,7 @@ public class TestSHA25602{
     @TestCase
     public func test_sha25602_05():Unit{
         var sha256=SHA256CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha256Update(sha256,data)
         var md=Array<UInt8>(0,item:15)
         var flag=1
@@ -81,7 +81,7 @@ public class TestSHA25602{
     @TestCase
     public func test_sha25602_06():Unit{
         var sha256=SHA256CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha256Update(sha256,data)
         var md=Array<UInt8>(33,item:15)
         var flag=1
@@ -98,7 +98,7 @@ public class TestSHA25602{
     @TestCase
     public func test_sha25602_07():Unit{
         var sha256=SHA256CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha256Update(sha256,data)
         sha256Update(sha256,data)
         var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)

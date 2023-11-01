@@ -11,9 +11,9 @@ public class TestSM402{
             input非空,key.size==16,iv.size==16 ,cipher各类加密方式均正常
     ***/
 
-    let input="hello world".toUtf8Array()
-    let key="0000000000000000".toUtf8Array()
-    let iv="0000000000000000".toUtf8Array()
+    let input="hello world".toArray()
+    let key="0000000000000000".toArray()
+    let iv="0000000000000000".toArray()
 
     @TestCase
     public func testSM402Encrypt0201():Unit{

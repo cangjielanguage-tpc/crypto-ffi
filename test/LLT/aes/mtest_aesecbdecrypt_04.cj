@@ -13,9 +13,9 @@ main(){
     //未设置解密密钥
     var keys="1234567812345678"
     var inside ="skfhafahglkahglahglkahgalgfssffe"
-    var res_en= ecbEn(inside.toUtf8Array(),keys.toUtf8Array())
+    var res_en= ecbEn(inside.toArray(),keys.toArray())
     try{
-        ecbDeNoKey(res_en,keys.toUtf8Array())
+        ecbDeNoKey(res_en,keys.toArray())
     }catch(e:CryptoException){
         if(e.toString().contains("Please set the decrypto key first.")){
             return 0

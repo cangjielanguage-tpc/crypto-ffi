@@ -17,7 +17,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_PKCS1_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var act_Encrypt=RSA.privateKeyEncrypt(inside,padding,rsaPriKey)
         var act_Decrypt=RSA.publicKeyDecrypt(act_Encrypt,padding,rsaPubKey)
         @Assert(act_Decrypt,inside)
@@ -29,7 +29,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_PKCS1_PADDING
-        let inside="".toUtf8Array()
+        let inside="".toArray()
         var act_Encrypt=RSA.privateKeyEncrypt(inside,padding,rsaPriKey)
         var act_Decrypt=RSA.publicKeyDecrypt(act_Encrypt,padding,rsaPubKey)
         @Assert(act_Decrypt,inside)
@@ -41,7 +41,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_NO_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var act_Encrypt=RSA.privateKeyEncrypt(inside,padding,rsaPriKey)
         var act_Decrypt=RSA.publicKeyDecrypt(act_Encrypt,padding,rsaPubKey)
         @Assert(act_Decrypt,inside)
@@ -52,7 +52,7 @@ public class TestRSA01{
     public func testRSA01PrivateKeyEncryptPublicKeyDecrypt04():Unit{
         let rsaPriKey=RSA.generateKey(1024)
         let padding=PADDING.RSA_PKCS1_OAEP_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var flag=1
         try{
             RSA.privateKeyEncrypt(inside,padding,rsaPriKey)
@@ -69,7 +69,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_X931_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var act_Encrypt=RSA.privateKeyEncrypt(inside,padding,rsaPriKey)
         var act_Decrypt=RSA.publicKeyDecrypt(act_Encrypt,padding,rsaPubKey)
         @Assert(act_Decrypt,inside)

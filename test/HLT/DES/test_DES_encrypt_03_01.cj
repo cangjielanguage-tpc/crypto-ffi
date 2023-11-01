@@ -12,7 +12,7 @@ public class TestDES03{
     ***/
 
     let input=Array<UInt8>()
-    let key="000000000000000000000000".toUtf8Array()
+    let key="000000000000000000000000".toArray()
     let iv=Array<UInt8>()
 
     @TestCase

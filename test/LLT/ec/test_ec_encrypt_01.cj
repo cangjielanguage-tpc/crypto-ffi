@@ -10,7 +10,7 @@ main(){
     let ecpubder: Array<UInt8> = ecprib.getPublicKeyDER()
     let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_X9_62_prime192v1, ecpubder)
 
-    let data: Array<UInt8> = "hello world nihao cangjie".toUtf8Array()
+    let data: Array<UInt8> = "hello world nihao cangjie".toArray()
 
     try {
         EC.encrypt(data, ecpub)

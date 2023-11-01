@@ -11,9 +11,9 @@ public class TestDES04{
                input非空,key.size!=24,iv.size==8 ,异常，密钥长度必须是24
     ***/
 
-    let input="hello world".toUtf8Array()
+    let input="hello world".toArray()
     let key=Array<UInt8>(12,item:0)
-    let iv="00000000".toUtf8Array()
+    let iv="00000000".toArray()
 
     @TestCase
      public func testDes04Encrypt0301():Unit{

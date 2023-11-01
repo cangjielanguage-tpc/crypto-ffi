@@ -13,7 +13,7 @@ public class TestDigest04{
     public func testDigest04FuncDigest01():Unit{
         var act_re=Digest.digest(DigestType.mdNull,data)
         let exp_str=""
-        var exp_re=exp_str.toUtf8Array()
+        var exp_re=exp_str.toArray()
         @Assert(exp_re,act_re)
     }
     @TestCase

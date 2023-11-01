@@ -34,7 +34,7 @@ public class TestRSA01{
     public func testRSA01SignVerify0101():Unit{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
-        let datas="test".toUtf8Array()
+        let datas="test".toArray()
         var flag=1
         for(index in 0..type_all_legal.size){
             let act_sign=RSA.sign(type_all_legal[index],datas,rsaPriKey)
@@ -53,7 +53,7 @@ public class TestRSA01{
     public func testRSA01SignVerify0102():Unit{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
-        let datas="test".toUtf8Array()
+        let datas="test".toArray()
         var flag=1
         for(index in 0..type_all_illegal.size){
             flag=1

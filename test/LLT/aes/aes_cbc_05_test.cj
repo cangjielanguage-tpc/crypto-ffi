@@ -13,8 +13,8 @@ main(){
     var keys01=""
     var inside ="skfhafahglkahglahglkahgalgfssffe"
     var ivec="0000000000000000" 
-    cbcEn(inside.toUtf8Array(),keys.toUtf8Array(),ivec.toUtf8Array() )  
-    var res_de=cbcDe(keys01.toUtf8Array())
+    cbcEn(inside.toArray(),keys.toArray(),ivec.toArray() )  
+    var res_de=cbcDe(keys01.toArray())
     if(res_de != 0) {
         return -1
     }

@@ -17,7 +17,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_PKCS1_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var act_Encrypt=RSA.publicKeyEncrypt(inside,padding,rsaPubKey)
         var flag=1
         try{
