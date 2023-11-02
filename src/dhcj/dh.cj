@@ -10,6 +10,7 @@ package dhcj
 
 from crypto4cj import utils.*
 from crypto4cj import bignumcj.*
+from crypto4cj import rsacj.*
 
 let OPENSSL_DH_MAX_MODULUS_BITS: Int32 = 10000
 let DH_MIN_MODULUS_BITS: Int32 = 512
@@ -26,7 +27,7 @@ public class DH {
      * Structure Initialization
      */
     public init() {
-        let dh =  unsafe { DH_new_c() }
+        let dh =  unsafe { DH_new() }
 
         // dh = 0, malloc failed
         if (dh == 0) {
@@ -55,7 +56,7 @@ public class DH {
     }
 
     ~init() {
-        unsafe { DH_free_c(dh) }
+        unsafe { DH_free(dh) }
     }
 }
 
@@ -128,7 +129,7 @@ public func dhNew(): DH {
  * @return Int32 - Number of bytes
  */
 public func dhSize(dh: DH): Int32 {
-    let size = unsafe { DH_size_c(dh.getDh()) }
+    let size = unsafe { DH_size(dh.getDh()) }
     if (size <= 0) {
         throw CryptoException("error: dh size is invalid.")
     }
@@ -150,7 +151,7 @@ public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATO
     if(prime_len < DH_MIN_MODULUS_BITS || prime_len > OPENSSL_DH_MAX_MODULUS_BITS) {
         throw CryptoException("The prime_len Len is between 512 and 10000.")
     }
-    let ret = unsafe { DH_generate_parameters_ex_c(dh.getDh(), prime_len, generator.getNum()) }
+    let ret = unsafe { DH_generate_parameters_ex(dh.getDh(), prime_len, generator.getNum(), 0) }
     if(ret != 1) {
         throw CryptoException("Key parameter generation failed.")
     }
@@ -164,7 +165,9 @@ public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATO
  * @return Unit
  */
 public func dhCheck(dh: DH): Unit {
-    let ret = unsafe { DH_check_c(dh.getDh(), 0)}
+    let codes: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 4))
+    unsafe { codes.write(0) } 
+    let ret = unsafe { DH_check(dh.getDh(), codes)}
     if(ret != 1) {
         throw CryptoException("Key check failed.")
     }
@@ -178,7 +181,7 @@ public func dhCheck(dh: DH): Unit {
  * @return Unit
  */
 public func dhGenerateKey(dh: DH): Unit {
-    let ret =  unsafe { DH_generate_key_c(dh.getDh()) }
+    let ret = unsafe { DH_generate_key(dh.getDh()) }
     if(ret != 1) {
         throw CryptoException("The p is too short or too long.")
     }
@@ -196,7 +199,9 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
     if(pub_key.isNull()) {
         throw CryptoException("Pub key too small.")
     }
-    let ret = unsafe { DH_check_pub_key_c(dh.getDh(), pub_key, 0) }
+    let codes: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 4))
+    unsafe { codes.write(0) } 
+    let ret = unsafe { DH_check_pub_key(dh.getDh(), pub_key, codes) }
     if(ret != 1) {
         throw CryptoException("Pub key too small or large.")
     }
@@ -215,7 +220,7 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
  */
 public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
     let computeKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key.getShareMalloc()) }
-    var ret = unsafe { DH_compute_key_c(computeKey.pointer, pub_key, dh.getDh()) }
+    var ret = unsafe { DH_compute_key(computeKey.pointer, pub_key, dh.getDh()) }
     let len: Int64 = Int64(ret)
     if(len == -1) {
         unsafe {
@@ -243,7 +248,7 @@ public func dhComputeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (
  */
 public func dhComputePaddeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: DH): (Int32, Array<UInt8>) {
     let computePaddeKey: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key.getShareMalloc()) }
-    var ret = unsafe { DH_compute_key_padded_c(computePaddeKey.pointer, pub_key, dh.getDh()) }
+    var ret = unsafe { DH_compute_key_padded(computePaddeKey.pointer, pub_key, dh.getDh()) }
     let len: Int64 = Int64(ret)
     if(len == -1) {
         unsafe {
@@ -265,8 +270,13 @@ public func dhComputePaddeKey(key: SHAREMALLOC, pub_key: CPointer<BIGNUM>, dh: D
  *
  * @return Unit
  */
-public func dhParamsPrint(x: DH): Unit {
-    unsafe { DHparams_print_c(x.getDh()) }
+public func dhParamsPrint(x: DH): Array<UInt8> {
+    let bio: BIO = BIO()
+    let ret = unsafe { DHparams_print(bio.getBio(), x.getDh()) }
+    if(ret != 1) {
+        throw CryptoException("DH Params print error")
+    }
+    return bio.read()
 }
 
 /**
@@ -277,7 +287,7 @@ public func dhParamsPrint(x: DH): Unit {
  * @return CPointer<BIGNUM>
  */
 public func dhGetP(dh: DH): CPointer<BIGNUM> {
-    let p = unsafe { DH_get0_p_c(dh.getDh())}
+    let p = unsafe { DH_get0_p(dh.getDh())}
     return p
 }
 
@@ -289,7 +299,7 @@ public func dhGetP(dh: DH): CPointer<BIGNUM> {
  * @return CPointer<BIGNUM>
  */
 public func dhGetQ(dh: DH): CPointer<BIGNUM> {
-    let q = unsafe { DH_get0_q_c(dh.getDh())}
+    let q = unsafe { DH_get0_q(dh.getDh())}
     return q
 }
 
@@ -301,7 +311,7 @@ public func dhGetQ(dh: DH): CPointer<BIGNUM> {
  * @return CPointer<BIGNUM>
  */
 public func dhGetG(dh: DH): CPointer<BIGNUM> {
-    let g = unsafe { DH_get0_g_c(dh.getDh())}
+    let g = unsafe { DH_get0_g(dh.getDh())}
     return g
 }
 
@@ -313,7 +323,7 @@ public func dhGetG(dh: DH): CPointer<BIGNUM> {
  * @return CPointer<BIGNUM>
  */
 public func dhGetPrivKey(dh: DH): CPointer<BIGNUM> {
-    let key = unsafe { DH_get0_priv_key_c(dh.getDh())}
+    let key = unsafe { DH_get0_priv_key(dh.getDh())}
     return key
 }
 
@@ -325,7 +335,7 @@ public func dhGetPrivKey(dh: DH): CPointer<BIGNUM> {
  * @return CPointer<BIGNUM>
  */
 public func dhGetPubKey(dh: DH): CPointer<BIGNUM> {
-    let key = unsafe { DH_get0_pub_key_c(dh.getDh())}
+    let key = unsafe { DH_get0_pub_key(dh.getDh())}
     return key
 }
 
@@ -340,7 +350,7 @@ public func dhGetPubKey(dh: DH): CPointer<BIGNUM> {
  * @return CPointer<BIGNUM>
  */
 public func dnSetPQG(dh: DH, p: CPointer<BIGNUM>, q: CPointer<BIGNUM>, g: CPointer<BIGNUM>): Unit {
-    let ret = unsafe { DH_set0_pqg_c(dh.getDh(), p, q, g) }
+    let ret = unsafe { DH_set0_pqg(dh.getDh(), p, q, g) }
     if(ret != 1) {
         throw CryptoException("Key parameter setting failed.")
     }
@@ -356,7 +366,7 @@ public func dnSetPQG(dh: DH, p: CPointer<BIGNUM>, q: CPointer<BIGNUM>, g: CPoint
  * @return CPointer<BIGNUM>
  */
 public func dhSetKey(dh: DH, pubKey: CPointer<BIGNUM>, privKey: CPointer<BIGNUM>): Unit {
-    let ret = unsafe { DH_set0_key_c(dh.getDh(), pubKey, privKey) }
+    let ret = unsafe { DH_set0_key(dh.getDh(), pubKey, privKey) }
     if(ret != 1) {
         throw CryptoException("Failed to set public and private key parameters.")
     }
@@ -381,7 +391,9 @@ public func pemWriteDHparams(params_fn: String, x: DH): Unit {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret = unsafe { PEM_write_bio_DHparams_c(unsafe { LibC.mallocCString(params_fn) }, unsafe { LibC.mallocCString("w") }, x.getDh()) }
+    var bio: BIO = BIO.newFile(params_fn, "w")
+    let ret = unsafe { PEM_write_bio_DHparams(bio.getBio(), x.getDh()) }
+    bio.free()
     if(ret != 1) {
         throw CryptoException("Failed to generate file.")
     }
@@ -403,6 +415,11 @@ public func pemReadDHparams(params_fn: String): DH {
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
-    let ret =  unsafe { PEM_read_bio_DHparams_c(unsafe { LibC.mallocCString(params_fn) }, unsafe { LibC.mallocCString("rb") }) }
+    var bio: BIO = BIO.newFile(params_fn, "rb")
+    let ret =  unsafe { PEM_read_bio_DHparams(bio.getBio(), CPointer<UInt64>(), CFunc<(CPointer<UInt8>, Int32, Int32, CPointer<Unit>) -> Int32>(CPointer<Int32>()), CString(CPointer<UInt8>()))}
+    if(ret == 0) {
+        throw CryptoException("Invalid dh file")
+    }
+    bio.free()
     return DH(ret)
 }

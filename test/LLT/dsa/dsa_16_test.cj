@@ -6,7 +6,7 @@ from crypto4cj import utils.*
 
 main() {  
     try {
-        pemReadDsaPri("", false)
+        pemReadDsaPri("")
     }catch(e: CryptoException) {
         if(!e.toString().contains("Please provide the path of DSA private key file!")) {
             return -1

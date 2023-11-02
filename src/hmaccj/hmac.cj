@@ -59,7 +59,7 @@ public class HMACCJ {
      * Initialize HMACCJ
      */
     public init() {
-        var ctxPtr = unsafe { HMAC_CTX_new_c() }
+        var ctxPtr = unsafe { HMAC_CTX_new() }
         // ctxPtr = 0, malloc failed
         if (ctxPtr == 0) {
             throw CryptoException("error: hmac malloc failed")
@@ -133,38 +133,40 @@ public func hmac(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>
     if(md.size != Int64(algorithm.getBits())) {
         throw CryptoException("The md size should be ${algorithm.getBits()}.")
     }
-    hmacC(algorithm, key, Int32(key.size), data, UInt64(data.size), md, 0)
+    hmacC(algorithm, key, Int32(key.size), data, UIntNative(data.size), md)
 }
 
 func hmacInitC(ctx: UInt64, key: Array<UInt8>, len: Int32, algorithm: String): Int32 {
     let keyptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
-    let res = unsafe { HMAC_Init_c(ctx, keyptr.pointer, len, unsafe { LibC.mallocCString(algorithm) }) }
+    let md: UInt64 = unsafe { EVP_get_digestbyname(LibC.mallocCString(algorithm.toString())) }
+    let res = unsafe { HMAC_Init(ctx, keyptr.pointer, len, md, 0) }
     unsafe { releaseArrayRawData(keyptr) }
     return res
 }
 
 func hmacUpdateC(ctx: UInt64, data: Array<UInt8>, len: Int32): Int32 {
     let dataptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-    let res = unsafe { HMAC_Update_c(ctx, dataptr.pointer, len) }
+    let res = unsafe { HMAC_Update(ctx, dataptr.pointer, len) }
     unsafe { releaseArrayRawData(dataptr) }
     return res
 }
 
 func hmacFinalC(ctx: UInt64, md: Array<UInt8>, len: UInt32): Int32 {
     let mdptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
-    var res = unsafe { HMAC_Final_c(ctx, mdptr.pointer, len) }
+    var res = unsafe { HMAC_Final(ctx, mdptr.pointer, len) }
     unsafe { releaseArrayRawData(mdptr) }
     return res
 }
 
 func hmacC(algorithm: AlgorithmType, key: Array<UInt8>, key_len: Int32,
-                    data: Array<UInt8>, data_len: UInt64,
-                    md: Array<UInt8>, md_len: UInt32): Unit {
+                    data: Array<UInt8>, data_len: UIntNative,
+                    md: Array<UInt8>): Unit {
     let keyptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
     let dataptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let mdptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     unsafe {
-        HMAC_c(unsafe { LibC.mallocCString(algorithm.toString()) }, keyptr.pointer, key_len, dataptr.pointer, data_len, mdptr.pointer, md_len)
+        let md: UInt64 = unsafe { EVP_get_digestbyname(LibC.mallocCString(algorithm.toString())) }
+        HMAC(md, keyptr.pointer, key_len, dataptr.pointer, data_len, mdptr.pointer, CPointer<UInt32>())
         releaseArrayRawData(keyptr)
         releaseArrayRawData(dataptr)
         releaseArrayRawData(mdptr)

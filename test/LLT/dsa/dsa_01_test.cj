@@ -11,9 +11,9 @@ main() {
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)
-    pemWriteDsaPara("${path}/dsaParams.pem", dsa, false)
-    pemWriteDsaPri("${path}/dsaPri.pem", dsa, true)
-    pemWriteDsaPub("${path}/dsaPub.pem", dsa, false)
+    pemWriteDsaPara("${path}/dsaParams.pem", dsa)
+    pemWriteDsaPri("${path}/dsaPri.pem", dsa)
+    pemWriteDsaPub("${path}/dsaPub.pem", dsa)
 
     var sign_string: SINCALLOC = SINCALLOC(dsa)
     var res: SINSTR = dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)

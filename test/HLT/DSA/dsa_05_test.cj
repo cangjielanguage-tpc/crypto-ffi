@@ -15,8 +15,8 @@ from std import os.posix.*
 
 /**
  * 验证 使用密钥文件签名
- * public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String, isPrint: Bool): DSASIG DSA 数字签名
- * public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isPrint: Bool): Int32 DSA 数字签名验证
+ * public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String): DSASIG DSA 数字签名
+ * public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String): Int32 DSA 数字签名验证
  **/
 @Test
 public class BigNumTestE {
@@ -38,17 +38,17 @@ public class BigNumTestE {
     public func dsa_test_011():Unit{
         createKey() // 生成秘钥文件
         createInput() // 读取需要签名的文件
-        var dsaSin_01: DSASIG = dsaDoSign(input_file, path_01_pri, false)
-        var result_01 = dsaDoVerify(input_file, dsaSin_01, path_01_pub, false)
+        var dsaSin_01: DSASIG = dsaDoSign(input_file, path_01_pri)
+        var result_01 = dsaDoVerify(input_file, dsaSin_01, path_01_pub)
         @Expect(result_01,1)
 
-        var dsaSin_02: DSASIG = dsaDoSign(input_file, path_01_pri, true)
-        var result_02 = dsaDoVerify(input_file, dsaSin_02, path_01_pub, true)
+        var dsaSin_02: DSASIG = dsaDoSign(input_file, path_01_pri)
+        var result_02 = dsaDoVerify(input_file, dsaSin_02, path_01_pub)
         @Expect(result_02, 1)
 
         createInputNull() // 读取需要签名的文件-空文件
         try {
-            dsaDoSign(input_file, path_01_pri, false)
+            dsaDoSign(input_file, path_01_pri)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -57,7 +57,7 @@ public class BigNumTestE {
         flag = false
 
         try {
-            dsaDoSign(input_file, path_01_pri, true)
+            dsaDoSign(input_file, path_01_pri)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -73,17 +73,17 @@ public class BigNumTestE {
     public func dsa_test_012():Unit{
         createKey() // 生成秘钥文件
         input_array = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,23,54,55,56,57,48,78,89,90] 
-        var dsaSin_01: DSASIG = dsaDoSign(input_array, path_01_pri, false)
-        var result_01 = dsaDoVerify(input_array, dsaSin_01, path_01_pub, false)
+        var dsaSin_01: DSASIG = dsaDoSign(input_array, path_01_pri)
+        var result_01 = dsaDoVerify(input_array, dsaSin_01, path_01_pub)
         @Expect(result_01,1)
 
-        var dsaSin_02: DSASIG = dsaDoSign(input_array, path_01_pri, true)
-        var result_02 = dsaDoVerify(input_array, dsaSin_02, path_01_pub, true)
+        var dsaSin_02: DSASIG = dsaDoSign(input_array, path_01_pri)
+        var result_02 = dsaDoVerify(input_array, dsaSin_02, path_01_pub)
         @Expect(result_02, 1)
 
         input_array = Array<UInt8>()
         try {
-            dsaDoSign(input_array, path_01_pri, false)
+            dsaDoSign(input_array, path_01_pri)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -92,7 +92,7 @@ public class BigNumTestE {
         flag = false
 
         try {
-            dsaDoSign(input_array, path_01_pri, true)
+            dsaDoSign(input_array, path_01_pri)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -109,7 +109,7 @@ public class BigNumTestE {
         createKey() // 生成秘钥文件
         input_array = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,23,54,55,56,57,48,78,89,90] 
         try {
-            dsaDoSign(input_array, path_03, false)
+            dsaDoSign(input_array, path_03)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -118,7 +118,7 @@ public class BigNumTestE {
         flag = false
 
         try {
-            dsaDoSign(input_array, path_03, true)
+            dsaDoSign(input_array, path_03)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -127,8 +127,8 @@ public class BigNumTestE {
         flag = false
 
         // 编译报错
-        //var dsaSin_03: DSASIG = dsaDoSign(input_array, path_02, false)
-        //var dsaSin_04: DSASIG = dsaDoSign(input_array, path_02, true)
+        //var dsaSin_03: DSASIG = dsaDoSign(input_array, path_02)
+        //var dsaSin_04: DSASIG = dsaDoSign(input_array, path_02)
     }
 
     // 验证: 签名和验证数据不一致验证
@@ -142,9 +142,9 @@ public class BigNumTestE {
         var other1: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,23,54,55,56,33,48,11,50,22]
         var other2: Array<UInt8> = [49,50,51,52]
         
-        var dsaSin_01: DSASIG = dsaDoSign(input_array, path_01_pri, false)
+        var dsaSin_01: DSASIG = dsaDoSign(input_array, path_01_pri)
         try {
-            var result_01 = dsaDoVerify(other1, dsaSin_01, path_01_pub, false)
+            var result_01 = dsaDoVerify(other1, dsaSin_01, path_01_pub)
             @Expect(result_01, 0)
         } catch (ex: Exception) {
             println(ex)
@@ -153,9 +153,9 @@ public class BigNumTestE {
         @Expect(flag)
         flag = false
          
-        var dsaSin_02: DSASIG = dsaDoSign(input_array, path_01_pri, true)
+        var dsaSin_02: DSASIG = dsaDoSign(input_array, path_01_pri)
         try {
-            var result_02 = dsaDoVerify(other2, dsaSin_02, path_01_pub, true)
+            var result_02 = dsaDoVerify(other2, dsaSin_02, path_01_pub)
             @Expect(result_02, 0)
         } catch (ex: Exception) {
             println(ex)
@@ -165,9 +165,9 @@ public class BigNumTestE {
         flag = false
         
         createOtherKey() // 生成另一个秘钥文件
-        var dsaSin_03: DSASIG = dsaDoSign(input_array, path_01_pri, false)
+        var dsaSin_03: DSASIG = dsaDoSign(input_array, path_01_pri)
         try {
-            dsaDoVerify(input_array, dsaSin_03, path_other_pub, false)
+            dsaDoVerify(input_array, dsaSin_03, path_other_pub)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -175,9 +175,9 @@ public class BigNumTestE {
         @Expect(flag)
         flag = false
 
-        var dsaSin_04: DSASIG = dsaDoSign(input_array, path_other_pri, true)
+        var dsaSin_04: DSASIG = dsaDoSign(input_array, path_other_pri)
         try {
-            dsaDoVerify(input_array, dsaSin_04, path_01_pub, true)
+            dsaDoVerify(input_array, dsaSin_04, path_01_pub)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -185,9 +185,9 @@ public class BigNumTestE {
         @Expect(flag)
         flag = false
 
-        var dsaSin_05_other: DSASIG = dsaDoSign(other1, path_other_pri, true)
+        var dsaSin_05_other: DSASIG = dsaDoSign(other1, path_other_pri)
         try {
-            dsaDoVerify(input_array, dsaSin_05_other, path_01_pub, true)
+            dsaDoVerify(input_array, dsaSin_05_other, path_01_pub)
         } catch (ex: Exception) {
             println(ex)
             flag = true
@@ -201,8 +201,8 @@ public class BigNumTestE {
         dsaGenerateParameters(dsa_01, 512)
         dsaGenerateKey(dsa_01)
         // 生成秘钥文件
-        pemWriteDsaPri(path_01_pri, dsa_01, false)
-        pemWriteDsaPub(path_01_pub, dsa_01, false)
+        pemWriteDsaPri(path_01_pri, dsa_01)
+        pemWriteDsaPub(path_01_pub, dsa_01)
     }
 
     func createOtherKey() {
@@ -210,8 +210,8 @@ public class BigNumTestE {
         dsaGenerateParameters(dsa_01, 640)
         dsaGenerateKey(dsa_01)
         // 生成秘钥文件
-        pemWriteDsaPri(path_other_pri, dsa_01, false)
-        pemWriteDsaPub(path_other_pub, dsa_01, false)
+        pemWriteDsaPri(path_other_pri, dsa_01)
+        pemWriteDsaPub(path_other_pub, dsa_01)
     }
 
     func createInput() {

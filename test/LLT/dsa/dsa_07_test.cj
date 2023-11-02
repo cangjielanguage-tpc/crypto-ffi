@@ -13,8 +13,8 @@ main() {
     let path: String = getcwd()
     let input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     
-    let pri: DSA = pemReadDsaPri("${path}/dsa_07_test_pri.pem", false)
-    let pub: DSA = pemReadDsaPub("${path}/dsa_07_test_pub.pem", false)
+    let pri: DSA = pemReadDsaPri("${path}/dsa_07_test_pri.pem")
+    let pub: DSA = pemReadDsaPub("${path}/dsa_07_test_pub.pem")
     var sign_string: SINCALLOC = SINCALLOC(pri)
     var res: SINSTR = dsaSign(DsaTypeId.NULL, input_string, sign_string, pri)
     try {

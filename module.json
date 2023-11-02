@@ -10,10 +10,6 @@
   	"crypto": {
 	    "path": "./lib/",
 	    "export": []
-	  },
-  	"mycrypto": {
-	    "path": "./lib/",
-	    "export": []
 	  }
   },
   "output_type": "dynamic",
