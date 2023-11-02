@@ -16,7 +16,7 @@ foreign func BIO_free_all(a: UInt64): Unit
 public class BIO {
     var bio: UInt64
 
-    init() {
+    public init() {
         let m: UInt64 = unsafe { BIO_s_mem() }
         let b: UInt64 = unsafe { BIO_new(m) }
         if (b == 0) {
@@ -76,7 +76,7 @@ public class BIO {
      *
      * @return Array<UInt8>
      */
-    func read(): Array<UInt8> {
+    public func read(): Array<UInt8> {
         let output: Array<UInt8> = Array<UInt8>(1024*1024, item: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(output) }
         let ret: Int32 = unsafe { BIO_read(this.bio, p.pointer, Int32(output.size)) }

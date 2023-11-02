@@ -83,8 +83,7 @@ crypto4cj 是一个安全的密码库，包括摘要算法、对称加密算法�
 
 - `doc` 存放库的设计文档、使用文档、LLT 用例覆盖报告
 - `include` 是编译 C 的时候需要头文件依赖
-- `lib` 存放 `copenssl` 的 `crypto` 源码动态库，和 `openssl_c` 编译出来的动态库(编译方式见 [编译](#编译))
-- `openssl_c` 是存放封装 `openssl` 部分算法的 `c` 代码
+- `lib` 存放 `copenssl` 的 `crypto` 源码动态库
 - `src` 是库源码目录
 - `test` 存放 HLT 测试用例、LLT 自测用例和 UT 单元测试用例
 
@@ -98,7 +97,7 @@ crypto4cj 是一个安全的密码库，包括摘要算法、对称加密算法�
 
 前提：参考 https://github.com/openssl/openssl 官网安装 `openssl`,版本为 `OpenSSL 3.0.7`。
 
-本项目提供 `libcrypto.so` 和 `libmycrypto.so` 直接获取地址 https://gitee.com/HW-PLLab/ci_lib/tree/lib_crypto4cj ，若想自行编译，方式参考如下：
+本项目提供 `libcrypto.so` 直接获取地址 https://gitee.com/HW-PLLab/ci_lib/tree/lib_crypto4cj ，若想自行编译，方式参考如下：
 
 #### **openssl编译**
 
@@ -420,9 +419,9 @@ main() {
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)
-    pemWriteDsaPara("${path}/dsaParams.pem", dsa, false)
-    pemWriteDsaPri("${path}/dsaPri.pem", dsa, true)
-    pemWriteDsaPub("${path}/dsaPub.pem", dsa, false)
+    pemWriteDsaPara("${path}/dsaParams.pem", dsa)
+    pemWriteDsaPri("${path}/dsaPri.pem", dsa)
+    pemWriteDsaPub("${path}/dsaPub.pem", dsa)
     var sign_string: SINCALLOC = SINCALLOC(dsa)
     var res: SINSTR = dsaSign(DsaTypeId.NID_sha1, input_string, sign_string, dsa)
     var sinArray: Array<UInt8> = res.getArrayUtf8()

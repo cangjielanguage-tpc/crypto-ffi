@@ -7,7 +7,7 @@ from crypto4cj import utils.*
 main() {  
     var data: Array<UInt8> = [1,2,3]
     try {
-        dsaDoSign(data, "", false)
+        dsaDoSign(data, "")
     }catch(e: CryptoException) {
         if(!e.toString().contains("Please provide the path of DSA private key file!")) {
             return -1

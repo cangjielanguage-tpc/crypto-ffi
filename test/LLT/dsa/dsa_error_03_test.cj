@@ -11,7 +11,7 @@ main() {
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)
     try {
-        pemWriteDsaPri("${path}/dsaParams.txt", dsa, false)
+        pemWriteDsaPri("${path}/dsaParams.txt", dsa)
     }catch(e: CryptoException) {
         if(!e.toString().contains("The end of the file name is .pem")) {
             return -1

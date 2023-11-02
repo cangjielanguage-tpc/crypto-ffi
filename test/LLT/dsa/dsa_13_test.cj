@@ -9,7 +9,7 @@ main() {
     var dsa: DSA = dsaNew()
 
     try {
-        pemWriteDsaPub("", dsa, false)
+        pemWriteDsaPub("", dsa)
     }catch(e: CryptoException) {
         if(!e.toString().contains("Please set the dsa key parameters first!")) {
             return -1

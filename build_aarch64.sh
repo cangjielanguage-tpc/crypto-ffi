@@ -15,19 +15,6 @@ if [ ! -f "${crypto4cj_path}/lib/libcrypto.so" ];then
     exit 1
 fi
 
-# libmycrypto.so
-cd ${crypto4cj_path}/openssl_c/src
-if [ -f "Makefile" ];then
-    make clean
-fi
-
-if [[ -n $(uname -a|grep "aarch64") ]];then
-    ./configure
-else
-    ./configure --cc="aarch64-linux-gnu-gcc" --cross-prefix="aarch64-linux-gnu-"
-fi
-make
-
 # crypto4cj
 cd  ${crypto4cj_path}/
 echo start build crypto4cj

@@ -7,7 +7,7 @@ from crypto4cj import utils.*
 main() {  
     var data: Array<UInt8> = []
     try {
-        dsaDoSign(data, "", false)
+        dsaDoSign(data, "")
     }catch(e: CryptoException) {
         if(!e.toString().contains("The dgst cannot be empty!")) {
             return -1

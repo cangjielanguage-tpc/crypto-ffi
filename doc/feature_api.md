@@ -2150,58 +2150,52 @@ public func dsaPrint(dsa: DSA): Int32
  * 
  * 参数 pub_key_fn - 文件路径
  * 参数 dsa - DSA
- * 参数 isPrint - 是否打印密钥信息
  * 返回值 Unit
  */
-public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
+public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA): Unit
 
 /*
  * 生成 DSA 私钥 pem 文件
  * 
  * 参数 pub_key_fn - 文件路径
  * 参数 dsa - DSA
- * 参数 isPrint - 是否打印密钥信息
  * 返回值 Unit
  */
-public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
+public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA): Unit
 
 /*
  * 生成 DSA 密钥参数 pem 文件
  * 
  * 参数 pub_key_fn - 文件路径
  * 参数 dsa - DSA
- * 参数 isPrint - 是否打印密钥信息
  * 返回值 Unit
  */
-public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit
+public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA): Unit
 
 /*
  * 从私钥文件读取 DSA 私钥
  * 
  * 参数 pri_key_fn - 文件路径
- * 参数 isPrint - 是否打印密钥信息
  * 返回值 DSA
  */
-public func pemReadDsaPri(pri_key_fn: String, isPrint: Bool): DSA
+public func pemReadDsaPri(pri_key_fn: String): DSA
 
 /*
  * 从公钥文件读取 DSA 公钥
  * 
  * 参数 pub_key_fn - 文件路径
- * 参数 isPrint - 是否打印密钥信息
  * 返回值 DSA
  */
-public func pemReadDsaPub(pub_key_fn: String, isPrint: Bool): DSA
+public func pemReadDsaPub(pub_key_fn: String): DSA
 
 /*
  * DSA 数字签名
  * 
  * 参数 dgst - 签名数据
  * 参数 pri_key_fn - 文件路径
- * 参数 isPrint - 是否打印密钥信息
  * 返回值 DSA
  */
-public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String, isPrint: Bool): DSASIG
+public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String): DSASIG
 
 /*
  * DSA 数字签名验证
@@ -2209,10 +2203,9 @@ public func dsaDoSign(dgst: Array<UInt8>, pri_key_fn: String, isPrint: Bool): DS
  * 参数 dgst - 签名数据
  * 参数 sig - 签名结构（取自 dsaDoSign 返回值）
  * 参数 pub_key_fn - 文件路径
- * 参数 isPrint - 是否打印密钥信息
  * 返回值 DSA - 1 验证成功，其他失败
  */
-public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String, isPrint: Bool): Int32
+public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String): Int32
 ```
 
 #### 4.1.3 示例

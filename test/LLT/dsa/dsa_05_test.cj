@@ -12,7 +12,7 @@ main() {
     var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     
     try {
-        dsaDoSign(input_string, "${path}/dsa_05_test_pri.pem", false)
+        dsaDoSign(input_string, "${path}/dsa_05_test_pri.pem")
     }catch(e: CryptoException) {
         if(!e.toString().contains("Invalid dsa private key file!")) {
             return -1

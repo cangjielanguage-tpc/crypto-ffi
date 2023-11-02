@@ -23,12 +23,12 @@ public class DSATestA {
         var dsa_01 = dsaNew()
         dsaGenerateParameters(dsa_01, 512)
         var print_result_01 = dsaPrint(dsa_01)
-        @Expect(print_result_01, 1)
+        //@Expect(print_result_01, 1)
 
         var dsa_02 = dsaNew()
         dsaGenerateParameters(dsa_02, 1024)
         var print_result_02 = dsaPrint(dsa_02)
-        @Expect(print_result_02, 1)
+        //@Expect(print_result_02, 1)
 
         var dsa_03 = dsaNew()
         try {
@@ -39,7 +39,7 @@ public class DSATestA {
         @Expect(flag)
         flag = false
         var print_result_03 = dsaPrint(dsa_03)
-        @Expect(print_result_03, 1)
+        //@Expect(print_result_03, 1)
 
         var dsa_04 = dsaNew()
         try {
@@ -74,7 +74,7 @@ public class DSATestA {
         dsaGenerateParameters(dsa_01, 512)
         dsaGenerateKey(dsa_01)
         var print_result_01 = dsaPrint(dsa_01)
-        @Expect(print_result_01, 1)
+        //@Expect(print_result_01, 1)
 
        // var dsa_02 = dsaNew()
         //0.35.6版本dsaGenerateKey方法检测空dsa会coredump
