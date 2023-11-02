@@ -54,8 +54,8 @@ public class SHA256CTX {
  * @return Unit
  * @since 0.32.5
  */
-public func sha256Update(c: SHA256CTX, data: String): Unit {
-    cjSha256Update(c, data.toUtf8Array(), Int32(data.size))
+public func sha256Update(c: SHA256CTX, data: Array<UInt8>): Unit {
+    cjSha256Update(c, data, Int32(data.size))
 }
 
 /**

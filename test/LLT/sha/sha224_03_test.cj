@@ -6,7 +6,7 @@ from std import convert.*
 from encoding import hex.*
 
 main() {   
-    var data1: String = ""  
+    var data1: Array<UInt8> = "".toArray()
     var c = SHA224CTX()   
     try {
         sha224Update(c, data1)

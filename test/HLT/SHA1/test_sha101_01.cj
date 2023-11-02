@@ -13,7 +13,7 @@ public class TestSHA101{
     public func test_sha01_01():Unit{
         var data="34fsdfsdf"
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
-        sha1(data.toUtf8Array(),md)
+        sha1(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"b42f2f36b8bc7bcdc56879e504fc60984f04c1d2")
     }
@@ -24,7 +24,7 @@ public class TestSHA101{
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
         var flag=1
         try{
-            sha1(data.toUtf8Array(),md)
+            sha1(data.toArray(),md)
         }catch(e:Exception){
             if(e.toString().contains("The data cannot be empty")){
                 flag=0
@@ -37,10 +37,10 @@ public class TestSHA101{
     public func test_sha01_03():Unit{
         var data=""
         for (i in 0..1000){
-            data+=i.toString()
+            data = data + i.toString()
         }
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
-        sha1(data.toUtf8Array(),md)
+        sha1(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"fcf671e89fb905364a64b6f42704b86ec1a5a3b8")
     }
@@ -49,7 +49,7 @@ public class TestSHA101{
     public func test_sha01_04():Unit{
         var data="fs 43 f^&%dsf"
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
-        sha1(data.toUtf8Array(),md)
+        sha1(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"7147d3ed24069346853cca526649af49b0508420")
     }
@@ -60,7 +60,7 @@ public class TestSHA101{
         var md=Array<UInt8>(0,item:15)    
         var flag=1
         try{
-            sha1(data.toUtf8Array(),md)
+            sha1(data.toArray(),md)
         }catch(e:Exception){
             if(e.toString().contains("The length of md should be 20")){
                 flag=0
@@ -75,7 +75,7 @@ public class TestSHA101{
         var md=Array<UInt8>(21,item:15)
         var flag=1
         try{
-            sha1(data.toUtf8Array(),md)
+            sha1(data.toArray(),md)
         }catch(e:Exception){
             if(e.toString().contains("The length of md should be 20")){
                 flag=0

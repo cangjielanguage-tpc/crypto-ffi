@@ -56,11 +56,11 @@ public class SHA384CTX {
  * @return Unit
  * @since 0.32.5
  */
-public func sha384Update(c: SHA384CTX, data: String): Unit {
+public func sha384Update(c: SHA384CTX, data: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data can not be empty.")
     }
-    cjSha384Update(c, data.toUtf8Array(), Int32(data.size))
+    cjSha384Update(c, data, Int32(data.size))
 }
 
 /**

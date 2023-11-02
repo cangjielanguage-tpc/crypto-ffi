@@ -7,8 +7,8 @@ from std import collection.*
 from std import math.*
 
 main() {    
-    var keys: Array<UInt8> = "1234567891111111".toUtf8Array()
-    var indata: Array<UInt8> = "helloword".toUtf8Array()
+    var keys: Array<UInt8> = "1234567891111111".toArray()
+    var indata: Array<UInt8> = "helloword".toArray()
     var encodeRes = rc4Encode(indata, keys)
     println(toBase64String(encodeRes))
     var decodeRes = rc4Decode(encodeRes, keys)

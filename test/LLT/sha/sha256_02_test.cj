@@ -8,7 +8,7 @@ from encoding import hex.*
 main() {   
     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
     var buf: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, item: '0'))
-    var data1: String = "helloworld"
+    var data1: Array<UInt8> = "helloworld".toArray()
    
     // 初始化 
     var c = SHA256CTX()

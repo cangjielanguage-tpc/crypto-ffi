@@ -11,11 +11,11 @@ from std import math.*
 main() {    
     var rc2key = RC2KEY()
     var datas: String = "helloword"
-    var iv: Array<UInt8> = "53456637".toUtf8Array()
+    var iv: Array<UInt8> = "53456637".toArray()
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
 
     // 编码
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    var inside: Array<UInt8> = datas.toArray()
     try {
         rc2CbcEncrypt(inside, res, rc2key, iv, RC2_ENCRYPT)
     }catch(e: Exception) {

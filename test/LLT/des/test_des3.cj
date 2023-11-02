@@ -25,7 +25,7 @@ main() {
 public class TestDes3 {
     @TestCase
     public func desEde3(): Unit {
-        let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+        let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desEde3, input)
         let decryptData: Array<UInt8> = decrypt(DES.desEde3,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
@@ -34,7 +34,7 @@ public class TestDes3 {
 
     @TestCase
     public func desEde3Ecb(): Unit {
-        let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+        let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desEde3Ecb, input)
         let decryptData: Array<UInt8> = decrypt(DES.desEde3Ecb,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
@@ -43,7 +43,7 @@ public class TestDes3 {
 
     @TestCase
     public func desEde3Cfb64(): Unit {
-        let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+        let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desEde3Cfb64, input)
         let decryptData: Array<UInt8> = decrypt(DES.desEde3Cfb64,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
@@ -52,7 +52,7 @@ public class TestDes3 {
 
     @TestCase
     public func desEde3Cfb1(): Unit {
-        let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+        let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desEde3Cfb1, input)
         let decryptData: Array<UInt8> = decrypt(DES.desEde3Cfb1,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
@@ -61,7 +61,7 @@ public class TestDes3 {
 
     @TestCase
     public func desEde3Cfb8(): Unit {
-        let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+        let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desEde3Cfb8, input)
         let decryptData: Array<UInt8> = decrypt(DES.desEde3Cfb8,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
@@ -70,7 +70,7 @@ public class TestDes3 {
 
     @TestCase
     public func desEde3Ofb(): Unit {
-        let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+        let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desEde3Ofb, input)
         let decryptData: Array<UInt8> = decrypt(DES.desEde3Ofb,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
@@ -79,7 +79,7 @@ public class TestDes3 {
 
     @TestCase
     public func desEde3Cbc(): Unit {
-        let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+        let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desEde3Cbc, input)
         let decryptData: Array<UInt8> = decrypt(DES.desEde3Cbc,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
@@ -88,7 +88,7 @@ public class TestDes3 {
 
     @TestCase
     public func desxCbc(): Unit {
-        let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+        let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desxCbc, input)
         let decryptData: Array<UInt8> = decrypt(DES.desxCbc,encryptData)  
         println("加密后数据 hex：${toHexString(encryptData)}")
@@ -98,13 +98,13 @@ public class TestDes3 {
 }
 
 public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "012345670123456701234567".toUtf8Array()
-    let iv: Array<UInt8> = "12345678".toUtf8Array()
+    let key: Array<UInt8> = "012345670123456701234567".toArray()
+    let iv: Array<UInt8> = "12345678".toArray()
     return  DES.encrypt(c, input, key, iv)    
 }
 
 public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "012345670123456701234567".toUtf8Array()
-    let iv: Array<UInt8> = "12345678".toUtf8Array()
+    let key: Array<UInt8> = "012345670123456701234567".toArray()
+    let iv: Array<UInt8> = "12345678".toArray()
     return  DES.decrypt(c, input, key, iv)   
 }

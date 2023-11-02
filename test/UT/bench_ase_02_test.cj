@@ -13,9 +13,9 @@ from std import unicode.*
 
 @Test
 public class AESBenchTest {
-    var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
-    var inside: Array<UInt8> = "qwerasdfqwerasdf".toUtf8Array()
-    var ivec: Array<UInt8> = "1234567812345678".toUtf8Array()
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "qwerasdfqwerasdf".toArray()
+    var ivec: Array<UInt8> = "1234567812345678".toArray()
     
     var encodeResult: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
     var keyEncrypt = AESKEY()
@@ -35,7 +35,7 @@ public class AESBenchTest {
         var keyDeCrypt = AESKEY()
         var decodeResult: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
         aesSetDecryptKey(keys, 128, keyDeCrypt)
-        ivec = "1234567812345678".toUtf8Array()
+        ivec = "1234567812345678".toArray()
         aesCbcEncrypt(encodeResult, decodeResult, keyDeCrypt, ivec, AES_DECRYPT)
     }
 }

@@ -177,18 +177,16 @@ public class EC {
             key.free()
             throw CryptoException("EVP_PKEY_encrypt_init error")
         }
-        var outbufNull: Array<UInt8> = Array<UInt8>()
-        let outp: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbufNull) }
-        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 1))
+        let outp: CPointer<UInt8> = CPointer<UInt8>()
+        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 4))
         unsafe { outlen.write(0) }
         let inbuf: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-        ret = unsafe { EVP_PKEY_encrypt(ctx, outp.pointer, outlen, inbuf.pointer, Int32(data.size))}
+        ret = unsafe { EVP_PKEY_encrypt(ctx, outp, outlen, inbuf.pointer, Int32(data.size))}
         if(ret != 1) {
             unsafe { 
                 EVP_PKEY_free(evppkey)
                 EVP_PKEY_CTX_free(ctx)
                 LibC.free(outlen)
-                releaseArrayRawData(outp)
             }
             key.free()
             throw CryptoException("EVP_PKEY_encrypt error")
@@ -202,7 +200,6 @@ public class EC {
             EVP_PKEY_CTX_free(ctx)
             releaseArrayRawData(outbufP)
             LibC.free(outlen)
-            releaseArrayRawData(outp) 
         }
         if(ret != 1) {
             key.free()
@@ -233,18 +230,16 @@ public class EC {
             key.free()
             throw CryptoException("EVP_PKEY_decrypt_init error")
         }
-        var outbufNull: Array<UInt8> = Array<UInt8>()
-        let outp: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbufNull) }
+        let outp: CPointer<UInt8> = CPointer<UInt8>()
         var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 1))
         unsafe { outlen.write(0) }
         let inbuf: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-        ret = unsafe { EVP_PKEY_decrypt(ctx, outp.pointer, outlen, inbuf.pointer, Int32(data.size))}
+        ret = unsafe { EVP_PKEY_decrypt(ctx, outp, outlen, inbuf.pointer, Int32(data.size))}
         if(ret != 1) {
             unsafe { 
                 EVP_PKEY_free(evppkey)
                 EVP_PKEY_CTX_free(ctx)
                 LibC.free(outlen)
-                releaseArrayRawData(outp)
                 releaseArrayRawData(inbuf)
             }
             key.free()
@@ -258,7 +253,6 @@ public class EC {
             EVP_PKEY_free(evppkey)
             EVP_PKEY_CTX_free(ctx)
             LibC.free(outlen)
-            releaseArrayRawData(outp)
             releaseArrayRawData(inbuf)
             releaseArrayRawData(outbufP)
         } 

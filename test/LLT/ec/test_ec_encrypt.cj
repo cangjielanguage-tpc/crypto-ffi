@@ -10,7 +10,7 @@ main() {
     let ecprib: ECPrivateKey = EC.setPrivateKeyDER(rs)
     let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us)
 
-    let data: Array<UInt8> = "hello world nihao cangjie".toUtf8Array()
+    let data: Array<UInt8> = "hello world nihao cangjie".toArray()
     println("data: ${data}")
 
     let encrypt: Array<UInt8> = EC.encrypt(data, ecpub)

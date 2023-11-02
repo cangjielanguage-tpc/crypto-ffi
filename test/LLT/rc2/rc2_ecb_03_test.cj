@@ -14,7 +14,7 @@ main() {
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
 
     // 编码
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    var inside: Array<UInt8> = datas.toArray()
     try {
         rc2EcbEncrypt(inside, res, rc2key, RC2_ENCRYPT)
     }catch(e: Exception) {

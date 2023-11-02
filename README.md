@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.7-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.39.8-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.45.2-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-90.4%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -180,7 +180,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
     var result: String = String(Array<Char>(33, item: '0'))
     var str: String = "helloworld"
-    var ret = md5(str.toUtf8Array(), md)
+    var ret = md5(str.toArray(), md)
     result = md5HexToString(md)
     if(result != "fc5e038d38a57032085441e7fe7010b0") {
         return -1
@@ -208,11 +208,11 @@ main() {
     var rc2key = RC2KEY()
     var keys: String = "1234567896465451"
     var datas: String = "helloword"
-    var iv: Array<UInt8> = "53456637".toUtf8Array()
+    var iv: Array<UInt8> = "53456637".toArray()
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
-    rc2SetKey(rc2key, keys.toUtf8Array(), 0)
+    rc2SetKey(rc2key, keys.toArray(), 0)
     // 编码
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    var inside: Array<UInt8> = datas.toArray()
     var insides2: ArrayList<Array<UInt8>> = arrayTo2Array(inside, 8)
     var a: ArrayList<UInt8> = ArrayList<UInt8>()
     for(i in 0..insides2.size) { 
@@ -229,7 +229,7 @@ main() {
     var deData = fromHexString(resultE).getOrThrow()
     var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 
-    iv = "53456637".toUtf8Array()
+    iv = "53456637".toArray()
     for(i in 0..insides3.size) { 
         rc2CbcEncrypt(insides3[i], deRes, rc2key, iv, RC2_DECRYPT)
         var b = deRes
@@ -257,8 +257,8 @@ from encoding import base64.*
 from std import collection.*
 
 main() {    
-    var keys: Array<UInt8> = "1234567891111111".toUtf8Array()
-    var indata: Array<UInt8> = "helloword".toUtf8Array()
+    var keys: Array<UInt8> = "1234567891111111".toArray()
+    var indata: Array<UInt8> = "helloword".toArray()
     var encodeRes = rc4Encode(indata, keys)
     var decodeRes = rc4Decode(encodeRes, keys)
     if(toBase64String(encodeRes) != "Dqd7cGrLT0a7" || String.fromUtf8(decodeRes) != "helloword") {
@@ -309,7 +309,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
     var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0'))
     var str: String = "helloworld"
-    sha1(str.toUtf8Array(), md)
+    sha1(str.toArray(), md)
     result = toHexString(md)
     if(result != "6adfb183a4a2c94a2f92dab5ade762a47889a5a1") {
         return -1
@@ -335,8 +335,8 @@ from std import collection.*
 from std import unicode.*
 
 main() {    
-    var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
-    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalg".toUtf8Array()
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalg".toArray()
     var encodeRes = aesEncode(inside, keys)
     if(toHexString(encodeRes) != "7da4e06948c190ecf633625517c1e7cbd40afb1fbe2dd55438c8f806c1c549d5") {
         return -1
@@ -390,8 +390,8 @@ from encoding import hex.*
 
 main() { 
     var algorithm: AlgorithmType = AlgorithmType.Md5
-    var key: Array<UInt8> = "test1280".toUtf8Array()
-    var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
+    var key: Array<UInt8> = "test1280".toArray()
+    var data: Array<UInt8> = "0123456789ABCDEF".toArray()
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
     hmac(algorithm, key, data, md)
 
@@ -611,7 +611,7 @@ main() {
     ]
     var prik: RSAPrivateKey = RSA.setPrivateKey(pri)
     var pubk: RSAPublicKey = RSA.setPublicKey(pub)
-    let datas: Array<UInt8> = "sffsaffsafscxaffsaffsaffsaffsaffsaffsafaffsaffsffsaffsffsaff".toUtf8Array()
+    let datas: Array<UInt8> = "sffsaffsafscxaffsaffsaffsaffsaffsaffsafaffsaffsffsaffsffsaff".toArray()
     
     rsaPubEnc(datas, prik, pubk, RSA_PKCS1_PADDING)
     //rsaPubEnc(datas, prik, pubk, RSA_PKCS1_OAEP_PADDING)
@@ -709,7 +709,7 @@ main() {
     Such Authenticated-Encryption with Associated-Data (AEAD) schemes provide confidentiality by encrypting the data, 
     and also provide authenticity assurances by creating a MAC tag over the encrypted data. 
     The MAC tag will ensure the data is not accidentally altered or maliciously tampered during transmission and storage.
-    """.toUtf8Array()
+    """.toArray()
 
     diffPadding(datas, prik, pubk, RSA_PKCS1_PADDING)
     //diffPadding(datas, prik, pubk, RSA_PKCS1_OAEP_PADDING)
@@ -835,7 +835,7 @@ main() {
     ]
     var prik: RSAPrivateKey = RSA.setPrivateKey(pri)
     var pubk: RSAPublicKey = RSA.setPublicKey(pub)
-    let datas: Array<UInt8> = "1.2.0:08:00:27:2c:88:08".toUtf8Array()
+    let datas: Array<UInt8> = "1.2.0:08:00:27:2c:88:08".toArray()
     let ret: Array<UInt8> = Digest.digest(DigestType.sha224, datas)
     let sigRet: Array<UInt8> = RSA.sign(DigestType.sha224, ret, prik)
     RSA.verify(DigestType.sha224, ret, sigRet, pubk)
@@ -861,7 +861,7 @@ main() {
     let ecpubder: Array<UInt8> = ecpri.getPublicKeyDER()
     let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, ecpubder)
 
-    let data: Array<UInt8> = "hello world nihao cangjie".toUtf8Array()
+    let data: Array<UInt8> = "hello world nihao cangjie".toArray()
     println("data: ${data}")
 
     let encrypt: Array<UInt8> = EC.encrypt(data, ecpub)
@@ -899,7 +899,7 @@ main() {
     let ecprib: ECPrivateKey = EC.setPrivateKeyDER(rs)
     let ecpub: ECPublicKey = EC.setPublicKeyDER(CurvesId.NID_sm2, us)
     
-    let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toUtf8Array())
+    let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toArray())
     let sigRet: Array<UInt8> = EC.sign(datas, ecprib)
     println("签名后数据：${sigRet}")
     EC.verify(datas, sigRet, ecpub)
@@ -949,7 +949,7 @@ from crypto4cj import symmetrycj.*
 from encoding import hex.*
 
 main() {   
-    let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+    let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
     let encryptData: Array<UInt8> = encrypt(DES.desEde3Cbc, input)
     let decryptData: Array<UInt8> = decrypt(DES.desEde3Cbc,encryptData) 
     println("---DES.desEde3Cbc---")
@@ -961,14 +961,14 @@ main() {
 }
 
 public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "012345670123456701234567".toUtf8Array()
-    let iv: Array<UInt8> = "12345678".toUtf8Array()
+    let key: Array<UInt8> = "012345670123456701234567".toArray()
+    let iv: Array<UInt8> = "12345678".toArray()
     return  DES.encrypt(c, input, key, iv)    
 }
 
 public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "012345670123456701234567".toUtf8Array()
-    let iv: Array<UInt8> = "12345678".toUtf8Array()
+    let key: Array<UInt8> = "012345670123456701234567".toArray()
+    let iv: Array<UInt8> = "12345678".toArray()
     return  DES.decrypt(c, input, key, iv)   
 }
 ```
@@ -990,7 +990,7 @@ from crypto4cj import symmetrycj.*
 from encoding import hex.*
 
 main() {   
-    let input: Array<UInt8> = "hellowolrtyhjhyu".toUtf8Array()    
+    let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
     let encryptData: Array<UInt8> = encrypt(SM4.sm4Cbc, input)
     let decryptData: Array<UInt8> = decrypt(SM4.sm4Cbc,encryptData) 
     println("---SM4.sm4Cbc---")
@@ -1002,14 +1002,14 @@ main() {
 }
 
 public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "0123456701234567".toUtf8Array()
-    let iv: Array<UInt8> = "1234567812345678".toUtf8Array()
+    let key: Array<UInt8> = "0123456701234567".toArray()
+    let iv: Array<UInt8> = "1234567812345678".toArray()
     return  SM4.encrypt(c, input, key, iv)    
 }
 
 public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "0123456701234567".toUtf8Array()
-    let iv: Array<UInt8> = "1234567812345678".toUtf8Array()
+    let key: Array<UInt8> = "0123456701234567".toArray()
+    let iv: Array<UInt8> = "1234567812345678".toArray()
     return  SM4.decrypt(c, input, key, iv)   
 }
 ```
@@ -1031,7 +1031,7 @@ from cryptocj import digestcj.*
 from encoding import hex.*
 
 main() {
-    var str: Array<UInt8> = "helloworld".toUtf8Array()
+    var str: Array<UInt8> = "helloworld".toArray()
     let res: Array<UInt8> = Digest.digest(DigestType.sm3, str)
     println(toHexString(res))
     return 0

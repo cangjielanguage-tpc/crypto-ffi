@@ -29,8 +29,8 @@ public class TestRC2Cfb6402{
     //enc!=0 && enc!=1
     @TestCase
     public func test_rc2cfb6402_01():Unit{
-        var ievc="88888888".toUtf8Array()
-        var inside=arrayTo2Array(originStr.toUtf8Array(), 8)
+        var ievc="88888888".toArray()
+        var inside=arrayTo2Array(originStr.toArray(), 8)
         var out=Array<UInt8>(8,item:13)
         var all=ArrayList<UInt8>()
         for (i in inside){

@@ -18,7 +18,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let types=DigestType.md4
-        let datas="".toUtf8Array()
+        let datas="".toArray()
         var act_sign=RSA.sign(types,datas,rsaPriKey)
         var flag=1
         try{

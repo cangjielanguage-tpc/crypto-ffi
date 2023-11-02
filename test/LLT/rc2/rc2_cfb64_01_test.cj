@@ -12,14 +12,14 @@ main() {
     var rc2key = RC2KEY()
     var keys: String = "1234567896465451"
     var datas: String = "helloword"
-    println(datas.toUtf8Array())
-    var iv: Array<UInt8> = "12134567".toUtf8Array()
+    println(datas.toArray())
+    var iv: Array<UInt8> = "12134567".toArray()
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
 
-    rc2SetKey(rc2key, keys.toUtf8Array(), 0)
+    rc2SetKey(rc2key, keys.toArray(), 0)
 
     // 编码
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    var inside: Array<UInt8> = datas.toArray()
     var insides2: ArrayList<Array<UInt8>> = arrayTo2Array(inside, 8)
     var a: ArrayList<UInt8> = ArrayList<UInt8>()
 
@@ -40,7 +40,7 @@ main() {
     var deData = fromHexString(resultE).getOrThrow()
     var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 
-    iv = "12134567".toUtf8Array()
+    iv = "12134567".toArray()
     for(i in 0..insides3.size) { 
         rc2Cfb64Encrypt(insides3[i], deRes, rc2key, iv, 0, RC2_DECRYPT)
         var b = deRes

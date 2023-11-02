@@ -6,8 +6,8 @@ from encoding import hex.*
 from std import collection.*
 
 main() { 
-    var key: Array<UInt8> = "test1280".toUtf8Array()
-    var data: Array<UInt8> = "0123456789ABCDEF".toUtf8Array()
+    var key: Array<UInt8> = "test1280".toArray()
+    var data: Array<UInt8> = "0123456789ABCDEF".toArray()
     var resArr: ArrayList<String> = ArrayList<String>()
     let arr: Array<AlgorithmType> = [AlgorithmType.Sha1, AlgorithmType.Sha224, AlgorithmType.Sha256, AlgorithmType.Sha384, AlgorithmType.Sha512, AlgorithmType.Md5]
     for(i in 0..arr.size) {

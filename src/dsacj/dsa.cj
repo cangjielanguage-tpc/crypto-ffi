@@ -325,7 +325,7 @@ public func pemWriteDsaPub(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of DSA public key file!")
     }
-    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
+    let endStr: String = pub_key_fn[(pub_key_fn.size - 4)..]
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
@@ -351,7 +351,7 @@ public func pemWriteDsaPri(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of DSA private key file!")
     }
-    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
+    let endStr: String = pub_key_fn[(pub_key_fn.size - 4)..]
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }
@@ -377,7 +377,7 @@ public func pemWriteDsaPara(pub_key_fn: String, dsa: DSA, isPrint: Bool): Unit {
     if(pub_key_fn.size <= 0) {
         throw CryptoException("Please provide the path of DSA key parameter file!")
     }
-    let endStr: String = pub_key_fn.substring(pub_key_fn.size - 4, 4)
+    let endStr: String = pub_key_fn[(pub_key_fn.size - 4)..]
     if(endStr != ".pem") {
         throw CryptoException("The end of the file name is .pem")
     }

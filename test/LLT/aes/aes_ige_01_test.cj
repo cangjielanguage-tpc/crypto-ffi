@@ -8,15 +8,15 @@ from std import collection.*
 from std import unicode.*
 
 main() { 
-    var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
-    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssffeskfhafahglkahglahglkahgalgfssffe".toUtf8Array()
-    var ivec: Array<UInt8> = "00000000000000000000000000000000".toUtf8Array()
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssffeskfhafahglkahglahglkahgalgfssffe".toArray()
+    var ivec: Array<UInt8> = "00000000000000000000000000000000".toArray()
     var encodeRes = aesEncode(inside, keys,ivec)
     println(toBase64String(encodeRes))
     if(toBase64String(encodeRes) != "DkO0dVws5ALkqjYl9JoLCaUouSq2uqzPhi+TJEbhIrWR6sBvqDkPSVJPz0ZMC3qBMpdBj7Sjk5iAeJ9Ta6JynA==") {
         return -1
     }
-    ivec = "00000000000000000000000000000000".toUtf8Array()
+    ivec = "00000000000000000000000000000000".toArray()
     var decodeRes = aesDecode(encodeRes, keys, ivec)
     println(String.fromUtf8(decodeRes))
 

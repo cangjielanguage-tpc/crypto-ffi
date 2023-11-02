@@ -18,7 +18,7 @@ main() {
 public class TestSm4 {
     @TestCase
     public func sm4Ecb(): Unit {
-        let input: Array<UInt8> = "hello world".toUtf8Array()    
+        let input: Array<UInt8> = "hello world".toArray()    
         let encryptData: Array<UInt8> = encrypt(SM4.sm4Ecb, input)
         let decryptData: Array<UInt8> = decrypt(SM4.sm4Ecb,encryptData)  
         println("原数据：${input}")
@@ -31,13 +31,13 @@ public class TestSm4 {
 }
 
 public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "0000000000000000".toUtf8Array()
-    let iv: Array<UInt8> = "0000000000000000".toUtf8Array()
+    let key: Array<UInt8> = "0000000000000000".toArray()
+    let iv: Array<UInt8> = "0000000000000000".toArray()
     return  SM4.encrypt(c, input, key, iv, padding: EVP_PADDING_ISO7816_4)    
 }
 
 public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "0000000000000000".toUtf8Array()
-    let iv: Array<UInt8> = "0000000000000000".toUtf8Array()
+    let key: Array<UInt8> = "0000000000000000".toArray()
+    let iv: Array<UInt8> = "0000000000000000".toArray()
     return  SM4.decrypt(c, input, key, iv, padding: EVP_PADDING_ISO7816_4)   
 }

@@ -8,7 +8,7 @@ from crypto4cj import rc2cj.*
 
 func call_fuzz(input:Int32){
     let rc201=RC2KEY()
-    let keys="hello".toUtf8Array()
+    let keys="hello".toArray()
     try{
         rc2SetKey(rc201,keys,input)
     }catch(e:Exception){}

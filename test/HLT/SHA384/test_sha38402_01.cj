@@ -12,7 +12,7 @@ public class TestSHA38402{
     @TestCase
     public func test_sha38402_01():Unit{
         var sha384=SHA384CTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         sha384Update(sha384,data)
         var md=Array<UInt8>(SHA384_DIGEST_LENGTH,item:15)
         sha384Final(md,sha384)
@@ -23,7 +23,7 @@ public class TestSHA38402{
     @TestCase
     public func test_sha38402_02():Unit{
         var sha384=SHA384CTX()
-        var data=""
+        var data="".toArray()
         var flag=1
         try{
             sha384Update(sha384,data)
@@ -40,9 +40,9 @@ public class TestSHA38402{
         var sha384=SHA384CTX()
         var data=""
         for (i in 0..1000){
-            data+=i.toString()
+            data = data + i.toString()
         }
-        sha384Update(sha384,data)
+        sha384Update(sha384,data.toArray())
         var md=Array<UInt8>(SHA384_DIGEST_LENGTH,item:15)
         sha384Final(md,sha384)
         var res=toHexString(md)
@@ -52,7 +52,7 @@ public class TestSHA38402{
     @TestCase
     public func test_sha38402_04():Unit{
         var sha384=SHA384CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha384Update(sha384,data)
         var md=Array<UInt8>(SHA384_DIGEST_LENGTH,item:15)
         sha384Final(md,sha384)
@@ -63,7 +63,7 @@ public class TestSHA38402{
     @TestCase
     public func test_sha38402_05():Unit{
         var sha384=SHA384CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha384Update(sha384,data)
         var md=Array<UInt8>(0,item:15)
         var flag=1
@@ -80,7 +80,7 @@ public class TestSHA38402{
     @TestCase
     public func test_sha38402_06():Unit{
         var sha384=SHA384CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha384Update(sha384,data)
         var md=Array<UInt8>(49,item:15)
         var flag=1
@@ -97,7 +97,7 @@ public class TestSHA38402{
     @TestCase
     public func test_sha38402_07():Unit{
         var sha384=SHA384CTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha384Update(sha384,data)
         sha384Update(sha384,data)          
         var md=Array<UInt8>(SHA384_DIGEST_LENGTH,item:15)        

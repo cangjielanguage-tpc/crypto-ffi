@@ -18,7 +18,7 @@ main() {
 public class TestDes {
     @TestCase
     public func destest(): Unit {
-        let input: Array<UInt8> = "hellod world".toUtf8Array()    
+        let input: Array<UInt8> = "hellod world".toArray()    
         let encryptData: Array<UInt8> = encrypt(DES.desCbc, input)
         let decryptData: Array<UInt8> = decrypt(DES.desCbc,encryptData)  
         println("原数据：${input}")
@@ -31,13 +31,13 @@ public class TestDes {
 }
 
 public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "00000000".toUtf8Array()
-    let iv: Array<UInt8> = "00000000".toUtf8Array()
+    let key: Array<UInt8> = "00000000".toArray()
+    let iv: Array<UInt8> = "00000000".toArray()
     return  DES.encrypt(c, input, key, iv, padding: EVP_PADDING_ISO7816_4)    
 }
 
 public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
-    let key: Array<UInt8> = "00000000".toUtf8Array()
-    let iv: Array<UInt8> = "00000000".toUtf8Array()
+    let key: Array<UInt8> = "00000000".toArray()
+    let iv: Array<UInt8> = "00000000".toArray()
     return  DES.decrypt(c, input, key, iv, padding: EVP_PADDING_ISO7816_4)   
 }

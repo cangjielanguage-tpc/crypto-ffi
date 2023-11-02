@@ -17,7 +17,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_PKCS1_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var act_Encrypt=RSA.publicKeyEncrypt(inside,padding,rsaPubKey)
         var act_Decrypt=RSA.privateKeyDecrypt(act_Encrypt,padding,rsaPriKey)
         @Assert(act_Decrypt,inside)
@@ -29,7 +29,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_PKCS1_PADDING
-        let inside="".toUtf8Array()
+        let inside="".toArray()
         var act_Encrypt=RSA.publicKeyEncrypt(inside,padding,rsaPubKey)
         var act_Decrypt=RSA.privateKeyDecrypt(act_Encrypt,padding,rsaPriKey)
         @Assert(act_Decrypt,inside)
@@ -41,7 +41,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_NO_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var act_Encrypt=RSA.publicKeyEncrypt(inside,padding,rsaPubKey)
         var act_Decrypt=RSA.privateKeyDecrypt(act_Encrypt,padding,rsaPriKey)
         @Assert(act_Decrypt,inside)
@@ -53,7 +53,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_PKCS1_OAEP_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var act_Encrypt=RSA.publicKeyEncrypt(inside,padding,rsaPubKey)
         var act_Decrypt=RSA.privateKeyDecrypt(act_Encrypt,padding,rsaPriKey)
         @Assert(act_Decrypt,inside)
@@ -65,7 +65,7 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let padding=PADDING.RSA_X931_PADDING
-        let inside="hello Canejie".toUtf8Array()
+        let inside="hello Canejie".toArray()
         var flag=1
         try{
             RSA.publicKeyEncrypt(inside,padding,rsaPubKey)

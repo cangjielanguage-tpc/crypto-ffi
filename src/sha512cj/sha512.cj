@@ -49,11 +49,11 @@ public class SHA512CTX {
  * @return Unit
  * @since 0.32.5
  */
-public func sha512Update(c: SHA512CTX, data: String): Unit {
+public func sha512Update(c: SHA512CTX, data: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data can not be empty.")
     }
-    cjSha512Update(c, data.toUtf8Array(), Int32(data.size))
+    cjSha512Update(c, data, Int32(data.size))
 }
 
 /**

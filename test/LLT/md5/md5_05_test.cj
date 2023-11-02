@@ -10,7 +10,7 @@ main() {
     var str: String = ""
     
     try {
-        md5(str.toUtf8Array(), md)
+        md5(str.toArray(), md)
     }catch(e: Exception) {
         println(e.toString())
         return 0

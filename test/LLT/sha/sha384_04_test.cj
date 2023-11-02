@@ -7,7 +7,7 @@ from encoding import hex.*
 
 main() {   
     var md: Array<UInt8> = Array<UInt8>(19, item: 0)
-    var data1: String = "helloworld"
+    var data1: Array<UInt8> = "helloworld".toArray()
     var c = SHA384CTX()
     sha384Update(c, data1)   
     try {

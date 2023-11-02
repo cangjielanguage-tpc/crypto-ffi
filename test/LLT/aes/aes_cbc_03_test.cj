@@ -12,8 +12,8 @@ main(){
     var keys="1234567812345678"
     var inside ="skfhafahglkahglahglkahgalgfssffe"
     var ivec="0000000000000000" 
-    var res_en= cbcEn(inside.toUtf8Array(),keys.toUtf8Array(),ivec.toUtf8Array() )  
-    var res_de=cbcDeNoKey(res_en,ivec.toUtf8Array())
+    var res_en= cbcEn(inside.toArray(),keys.toArray(),ivec.toArray() )  
+    var res_de=cbcDeNoKey(res_en,ivec.toArray())
     if(res_de != 0){
         return 1
     }

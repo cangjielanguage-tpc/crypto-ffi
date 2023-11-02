@@ -65,8 +65,8 @@ public class TestRC2Cbc01{
     //inside.size=0
     @TestCase
     public func test_rc2cbc01_03():Unit{
-        var ievc="88888888".toUtf8Array()
-        var inside="".toUtf8Array()
+        var ievc="88888888".toArray()
+        var inside="".toArray()
         var out=Array<UInt8>(8,item:13)
         var exceptionFlag=1
         try{

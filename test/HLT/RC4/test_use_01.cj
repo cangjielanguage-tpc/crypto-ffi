@@ -65,7 +65,7 @@ public class TestRC401{
         try{
             rc4Decrypt(rc4De,secureStr,originStr.size,originStr)
         }catch(e:IllegalArgumentException){
-            if(e.toString().contains("Invalid utf8 byte sequence")){
+            if(e.toString().contains("Invalid Unicode Scalar Value.")){
                 exceptionFlag=0
             }else{
                 exceptionFlag=2

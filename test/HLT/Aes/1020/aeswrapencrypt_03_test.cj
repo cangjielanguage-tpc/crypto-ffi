@@ -63,7 +63,7 @@ public class AesWrapEncryptTestC {
         @Expect(flag)
 
         /***** 加密时的输出24 输入16 输出数组不为空 ******/
-        var outAndInE: Array<UInt8> = "中文字符中文字符".toUtf8Array() 
+        var outAndInE: Array<UInt8> = "中文字符中文字符".toArray() 
         aesWrapEncrypt(keyA, offset_8, outAndInE, password_16)
         var outResultE: Array<UInt8> = Array<UInt8>(outAndInE.size - 8, item:0)
         aesUnWrapEncrypt(keyB, offset_8, outResultE, outAndInE)
@@ -110,7 +110,7 @@ public class AesWrapEncryptTestC {
         /***** 解密时的输出16 输入24 输出数组不为空 ******/
         var outAndInE: Array<UInt8> = Array<UInt8>(password_16.size + 8, item:0) 
         aesWrapEncrypt(keyA, offset_8, outAndInE, password_16)
-        var outResultE: Array<UInt8> = "中文字符中文字符".toUtf8Array() 
+        var outResultE: Array<UInt8> = "中文字符中文字符".toArray() 
         aesUnWrapEncrypt(keyB, offset_8, outResultE, outAndInE)
         //left: [49, 50, 51, 52, 53, 54, 55, 56, 97, 98, 99, 100, 101, 102, 103, 104, 150, 135, 229, 173, 151, 231, 172, 166]
         //right: [49, 50, 51, 52, 53, 54, 55, 56, 97, 98, 99, 100, 101, 102, 103, 104]

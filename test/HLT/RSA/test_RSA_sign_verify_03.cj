@@ -18,8 +18,8 @@ public class TestRSA01{
         let rsaPriKey=RSA.generateKey(1024)
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let types=DigestType.md4
-        let datas="".toUtf8Array()
-        var act_sign="have did't sign".toUtf8Array()
+        let datas="".toArray()
+        var act_sign="have did't sign".toArray()
         var flag=1
         try{
             RSA.verify(types,datas,act_sign,rsaPubKey)

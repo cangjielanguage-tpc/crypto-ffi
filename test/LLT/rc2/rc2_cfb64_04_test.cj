@@ -12,10 +12,10 @@ main() {
     var rc2key = RC2KEY()
     var keys: String = "1234567896465451"
     var datas: String = "helloword"
-    var iv: Array<UInt8> = "12134567".toUtf8Array()
+    var iv: Array<UInt8> = "12134567".toArray()
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
-    rc2SetKey(rc2key, keys.toUtf8Array(), 0)
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    rc2SetKey(rc2key, keys.toArray(), 0)
+    var inside: Array<UInt8> = datas.toArray()
 
     try {
         rc2Cfb64Encrypt(inside, res, rc2key, iv, 8, RC2_ENCRYPT)

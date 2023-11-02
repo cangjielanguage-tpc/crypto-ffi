@@ -14,7 +14,7 @@ from std import math.*
 public class RC2BenchTest {
     var keys: String = "123456789"
     var datas: String = "zaqxswcde"
-    var insideData: Array<UInt8> = datas.toUtf8Array() 
+    var insideData: Array<UInt8> = datas.toArray() 
 
     public override func beforeEach(): Unit {
        
@@ -29,7 +29,7 @@ public class RC2BenchTest {
 	func testRC2EncryptT500000(): Unit { 
         var rc2key = RC2KEY()
         var encryptResult: Array<UInt8> = Array<UInt8>(8, item: 0)
-        rc2SetKey(rc2key, keys.toUtf8Array(), 0)
+        rc2SetKey(rc2key, keys.toArray(), 0)
         rc2EcbEncrypt(insideData, encryptResult, rc2key, RC2_ENCRYPT)
     }
 }

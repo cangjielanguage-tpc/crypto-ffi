@@ -61,7 +61,7 @@ main() {
     Such Authenticated-Encryption with Associated-Data (AEAD) schemes provide confidentiality by encrypting the data, 
     and also provide authenticity assurances by creating a MAC tag over the encrypted data. 
     The MAC tag will ensure the data is not accidentally altered or maliciously tampered during transmission and storage.
-    """.toUtf8Array()
+    """.toArray()
 
     diffPadding(datas, prik, pubk, RSA_PKCS1_PADDING)
     diffPadding(datas, prik, pubk, RSA_PKCS1_OAEP_PADDING)

@@ -29,9 +29,9 @@ public class AesCfb128EncryptTestB {
         /***** 一次加密一次解密  *******/
         var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, item:0) // 加密时的输出/解密时的输入
         var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出 
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(password_16, outAndInA, key, offset_16, 1) // 加密   
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInA, outResultA, key, offset_16, 0) // 解密   
         @Expect(outResultA, password_16) // 验证解密后的密码是否正确
 
@@ -42,17 +42,17 @@ public class AesCfb128EncryptTestB {
         var outResultB_2: Array<UInt8> = Array<UInt8>(outAndInB_2.size, item:0)
         var outAndInB_3: Array<UInt8> = Array<UInt8>(outAndInB_2.size, item:0) 
         var outResultB_3: Array<UInt8> = Array<UInt8>(outAndInB_3.size, item:0)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(password_16, outAndInB_1, key, offset_16, 1)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInB_1, outAndInB_2, key, offset_16, 1)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInB_2, outAndInB_3, key, offset_16, 1)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInB_3, outResultB_3, key, offset_16, 0)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outResultB_3, outResultB_2, key, offset_16, 0)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outResultB_2, outResultB_1, key, offset_16, 0)
         @Expect(outResultB_1, password_16)
         
@@ -63,22 +63,22 @@ public class AesCfb128EncryptTestB {
         var outAndInC_3: Array<UInt8> = Array<UInt8>(outAndInC_2.size, item:0) 
         var outResultC_3: Array<UInt8> = Array<UInt8>(outAndInC_3.size, item:0)
         aesSetEncryptKey(userKeyA, 128 ,keyA) 
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(password_16, outAndInC_1, keyA, offset_16, 1)
         aesSetEncryptKey(userKeyB, 128 ,keyB) 
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInC_1, outAndInC_2, keyB, offset_16, 1)
         aesSetEncryptKey(userKeyC, 128 ,keyC) 
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInC_2, outAndInC_3, keyC, offset_16, 1)
         aesSetEncryptKey(userKeyC, 128, keyC)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInC_3, outResultC_3, keyC, offset_16, 0)
         aesSetEncryptKey(userKeyB, 128, keyB)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outResultC_3, outAndInC_2, keyB, offset_16, 0)
         aesSetEncryptKey(userKeyA, 128, keyA)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInC_2, outResultC_1, keyA, offset_16, 0)
         @Expect(outResultC_1, password_16)
         
@@ -100,9 +100,9 @@ public class AesCfb128EncryptTestB {
         /***** 偏移量长度为16, 输入长度为16 *****/
         var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, item:0) // 加密时的输出/解密时的输入  
         var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出   
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(password_16, outAndInA, key, offset_16, 1) // 加密   
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInA, outResultA, key, offset_16, 0) // 解密  
         @Expect(outResultA, password_16) // 验证解密后的密码是否正确
 
@@ -111,9 +111,9 @@ public class AesCfb128EncryptTestB {
         var outAndInB: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
         var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, item:0)
         try {
-            offset_16 = "abcdefghijklmn12".toUtf8Array()
+            offset_16 = "abcdefghijklmn12".toArray()
             aesCfb128Encrypt(password_16, outAndInB, key, offset_32, 1)
-            offset_16 = "abcdefghijklmn12".toUtf8Array()
+            offset_16 = "abcdefghijklmn12".toArray()
             aesCfb128Encrypt(outAndInB, outResultB, key, offset_32, 0)
             @Expect(outResultB, password_16)
         } catch (ex: Exception) {
@@ -127,9 +127,9 @@ public class AesCfb128EncryptTestB {
         var outAndInC: Array<UInt8> = Array<UInt8>(password_32.size, item:0)  
         var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, item:0)
         try {
-            offset_16 = "abcdefghijklmn12".toUtf8Array()
+            offset_16 = "abcdefghijklmn12".toArray()
             aesCfb128Encrypt(password_16, outAndInC, key, offset_128, 1)
-            offset_16 = "abcdefghijklmn12".toUtf8Array()
+            offset_16 = "abcdefghijklmn12".toArray()
             aesCfb128Encrypt(outAndInC, outResultC, key, offset_128, 0)
             @Expect(outResultC, password_16)
         } catch (ex: Exception) {
@@ -143,9 +143,9 @@ public class AesCfb128EncryptTestB {
         var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
         var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, item:0)
         try {
-            offset_16 = "abcdefghijklmn12".toUtf8Array()
+            offset_16 = "abcdefghijklmn12".toArray()
             aesCfb128Encrypt(password_16, outAndInD, key, offset_0, 1)
-            offset_16 = "abcdefghijklmn12".toUtf8Array()
+            offset_16 = "abcdefghijklmn12".toArray()
             aesCfb128Encrypt(outAndInD, outResultD, key, offset_0, 0)
             @Expect(outResultD, password_16)
         } catch (ex: Exception) {
@@ -157,10 +157,10 @@ public class AesCfb128EncryptTestB {
         /*????直接解密居然通过了????**** 不加密直接解密 *******/
         var outAndInE: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
         var outResultE: Array<UInt8> = Array<UInt8>(outAndInE.size, item:0)
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(password_16, outAndInE, key, offset_16, 0)
         println(toBase64String(outAndInE))
-        offset_16 = "abcdefghijklmn12".toUtf8Array()
+        offset_16 = "abcdefghijklmn12".toArray()
         aesCfb128Encrypt(outAndInE, outResultE, key, offset_16, 0)
         @Assert(outResultE ,password_16)
     }

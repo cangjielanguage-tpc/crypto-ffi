@@ -35,8 +35,8 @@ main() {
 
 @Test
 public class TestDigest {
-    let str1: Array<UInt8> = "helloworld".toUtf8Array()
-    let str2: Array<UInt8> = "helloworld".toUtf8Array()
+    let str1: Array<UInt8> = "helloworld".toArray()
+    let str2: Array<UInt8> = "helloworld".toArray()
 
     @TestCase
     public func test1(): Unit {

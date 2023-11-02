@@ -8,7 +8,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(SHA512_DIGEST_LENGTH, item: 0)
     var str: String = ""   
     try {
-        sha512(str.toUtf8Array(), md)
+        sha512(str.toArray(), md)
     }catch(e: Exception) {
         println(e.toString())
         return 0

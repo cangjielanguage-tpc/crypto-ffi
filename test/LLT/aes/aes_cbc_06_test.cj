@@ -12,7 +12,7 @@ main(){
     var keys01=""
     var key = AESKEY()
     try {
-        aesSetEncryptKey(keys01.toUtf8Array(), 128, key)
+        aesSetEncryptKey(keys01.toArray(), 128, key)
     }catch (e: Exception) {
         println(e.toString())
     }

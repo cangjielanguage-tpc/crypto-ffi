@@ -12,7 +12,7 @@ public class TestSHA102{
     @TestCase
     public func test_sha02_01():Unit{
         var sha=SHACTX()
-        var data="34fsdfsdf"
+        var data="34fsdfsdf".toArray()
         sha1Update(sha,data)
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
         sha1Final(md,sha)
@@ -23,7 +23,7 @@ public class TestSHA102{
     @TestCase
     public func test_sha02_02():Unit{
         var sha=SHACTX()
-        var data=""
+        var data="".toArray()
         var flag=1
         try{
             sha1Update(sha,data)
@@ -40,9 +40,9 @@ public class TestSHA102{
         var sha=SHACTX()
         var data=""
         for (i in 0..1000){
-            data+=i.toString()
+            data = data + i.toString()
         }
-        sha1Update(sha,data)
+        sha1Update(sha,data.toArray())
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
         sha1Final(md,sha)
         var res=toHexString(md)
@@ -52,7 +52,7 @@ public class TestSHA102{
     @TestCase
     public func test_sha02_04():Unit{
         var sha=SHACTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha1Update(sha,data)
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
         sha1Final(md,sha)
@@ -63,7 +63,7 @@ public class TestSHA102{
     @TestCase
     public func test_sha02_05():Unit{
         var sha=SHACTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha1Update(sha,data)
         var md=Array<UInt8>(0,item:15)
         var flag=1
@@ -81,7 +81,7 @@ public class TestSHA102{
     @TestCase
     public func test_sha02_06():Unit{
         var sha=SHACTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha1Update(sha,data)
         sha1Update(sha,data)
         var md=Array<UInt8>(21,item:15)
@@ -100,7 +100,7 @@ public class TestSHA102{
     @TestCase
     public func test_sha02_07():Unit{
         var sha=SHACTX()
-        var data="fs 43 f^&%dsf"
+        var data="fs 43 f^&%dsf".toArray()
         sha1Update(sha,data)
         sha1Update(sha,data)
         var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)

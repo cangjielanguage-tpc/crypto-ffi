@@ -13,7 +13,7 @@ main(){
     var rc401_en=RC4KEY()
     //设置秘钥
     var data_key_origin=""
-    var data_key=data_key_origin.toUtf8Array()
+    var data_key=data_key_origin.toArray()
     try {
         rc4SetKey(rc401_en,data_key)
     }catch(e: Exception) {

@@ -15,10 +15,10 @@ main() {
     var datas: String = "helloword"
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
 
-    rc2SetKey(rc2key, keys.toUtf8Array(), 0)
+    rc2SetKey(rc2key, keys.toArray(), 0)
 
     // 编码
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    var inside: Array<UInt8> = datas.toArray()
     var insides2: ArrayList<Array<UInt8>> = arrayTo2Array(inside, 8)
     var a: ArrayList<UInt8> = ArrayList<UInt8>()
     for(i in 0..insides2.size) { 

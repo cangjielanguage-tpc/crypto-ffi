@@ -7,8 +7,8 @@ from encoding import hex.*
 
 @Test
 public class SHABenchTest {
-    var key: Array<UInt8> = "123456789".toUtf8Array()
-    var data: Array<UInt8> = "zaqxswcde".toUtf8Array()
+    var key: Array<UInt8> = "123456789".toArray()
+    var data: Array<UInt8> = "zaqxswcde".toArray()
 
     var md5: Array<UInt8> = Array<UInt8>(16, item: 0)
     var sha1: Array<UInt8> = Array<UInt8>(20, item: 0)

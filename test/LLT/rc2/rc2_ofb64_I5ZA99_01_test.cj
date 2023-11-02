@@ -18,10 +18,10 @@ main() {
     var res: Array<UInt8> = Array<UInt8>(8, item: 0)
     let num: Int32 = 0
 
-    rc2SetKey(rc2key, keys.toUtf8Array(), 1024)
+    rc2SetKey(rc2key, keys.toArray(), 1024)
 
     // 编码
-    var inside: Array<UInt8> = datas.toUtf8Array()
+    var inside: Array<UInt8> = datas.toArray()
     var insides2: ArrayList<Array<UInt8>> = arrayTo2Array(inside, 8)
     var a: ArrayList<UInt8> = ArrayList<UInt8>()
 
@@ -40,7 +40,7 @@ main() {
     // 解码
     var rc2de = RC2KEY()
     var keys2: String = "34fsdf34343sdf"
-    rc2SetKey(rc2de, keys2.toUtf8Array(), 1024)
+    rc2SetKey(rc2de, keys2.toArray(), 1024)
     var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
     var deData = fromHexString(resultE).getOrThrow()
     var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)

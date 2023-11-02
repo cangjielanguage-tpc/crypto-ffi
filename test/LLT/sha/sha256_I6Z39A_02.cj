@@ -5,7 +5,7 @@ from crypto4cj import sha256cj.*
 
 main() {   
     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
-    var str: String = ""
+    var str: Array<UInt8> = "".toArray()
     var c = SHA256CTX()
     sha256Update(c, str)
     sha256Final(md, c)

@@ -23,7 +23,7 @@ main() {
     println(ecprib.getPublicKey())
     
 
-    let data: Array<UInt8> = "hello world".toUtf8Array()
+    let data: Array<UInt8> = "hello world".toArray()
     //println("data: ${data}")
 
     let encrypt: Array<UInt8> = EC.encrypt(data, ecpub)

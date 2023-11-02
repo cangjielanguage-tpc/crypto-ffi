@@ -18,7 +18,7 @@ public class TestDigest01{
         var digestType=Digest(DigestType.mdNull)
         digestType.update(data)
         let exp_str=""
-        var exp_re=exp_str.toUtf8Array()
+        var exp_re=exp_str.toArray()
         var act_re=digestType.final()
         @Assert(exp_re,act_re)
     }

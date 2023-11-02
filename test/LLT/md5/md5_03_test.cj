@@ -7,7 +7,7 @@ from encoding import hex.*
 
 main() {   
     var md: Array<UInt8> = Array<UInt8>(15, item: 0)
-    var data1: String = "微信运动"
+    var data1: Array<UInt8> = "微信运动".toArray()
    
     var c = MD5CTX()
     

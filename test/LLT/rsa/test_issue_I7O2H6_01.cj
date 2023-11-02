@@ -54,7 +54,7 @@ main() {
     ]
     var prik: RSAPrivateKey = RSA.setPrivateKey(pri)
     var pubk: RSAPublicKey = RSA.setPublicKey(pub)
-    let datas: Array<UInt8> = "".toUtf8Array()
+    let datas: Array<UInt8> = "".toArray()
     
     rsaPriEnc(datas, prik, pubk, RSA_PKCS1_PADDING)
    rsaPriEnc(datas, prik, pubk, RSA_X931_PADDING)

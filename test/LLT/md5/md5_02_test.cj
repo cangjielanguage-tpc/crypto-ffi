@@ -8,8 +8,8 @@ from encoding import hex.*
 main() {   
     var md: Array<UInt8> = Array<UInt8>(MD5_DIGEST_LENGTH, item: 0)
     var buf: String = String(Array<Char>((MD5_DIGEST_LENGTH * 2 + 1), item: '0'))
-    var data1: String = "微信运动"
-    var data2: String = "helloworld2"
+    var data1: Array<UInt8> = "微信运动".toArray()
+    var data2: Array<UInt8> = "helloworld2".toArray()
    
     // 初始化 
     var c = MD5CTX()
@@ -24,7 +24,7 @@ main() {
     buf = md5HexToString(md)
     println(buf)
     
-    if(buf != "39064f955169198ebe6d1aec5949d45f") {
+    if(buf != "a41778e31fbf2c25f66c527e18cca675") {
         return -1
     }
     return 0

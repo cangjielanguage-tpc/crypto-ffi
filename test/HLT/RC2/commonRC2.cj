@@ -5,7 +5,7 @@ function:设置RC2秘钥
    key：未设置秘钥的RC4KEY
 */
 public func setRC2Key(key:RC2KEY,keyStr:String,bits:Int32):Unit{
-    var data_key=keyStr.toUtf8Array()
+    var data_key=keyStr.toArray()
     rc2SetKey(key,data_key,bits)
 }
 /*
@@ -19,8 +19,8 @@ function:验证加解密结果是否与预期字符串相等
     expStr：预期加密/解密得到的字符串
 */
 public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=RC2_BLOCK-1):Int64{
-    var inside=arrayTo2Array(originStr.toUtf8Array(), bit)
-    var ievc=iv.toUtf8Array()
+    var inside=arrayTo2Array(originStr.toArray(), bit)
+    var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Ofb64Encrypt(i,out,key,ievc,num)
@@ -35,7 +35,7 @@ public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
 }
 public func ofb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=RC2_BLOCK-1):Int64{
     var inside=arrayTo2Array(fromHexString(originStr).getOrThrow(), bit)
-    var ievc=iv.toUtf8Array()
+    var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Ofb64Encrypt(i,out,key,ievc,num)
@@ -60,7 +60,7 @@ function:验证加解密结果是否与预期字符串相等
     expStr：预期加密/解密得到的字符串
 */
 public func ecbEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8):Int64{
-    var inside=arrayTo2Array(originStr.toUtf8Array(), 8)
+    var inside=arrayTo2Array(originStr.toArray(), 8)
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2EcbEncrypt(i,out,key,RC2_ENCRYPT)
@@ -96,8 +96,8 @@ function:验证加解密结果是否与预期字符串相等
     expStr：预期加密/解密得到的字符串
 */
 public func cbcEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888"):Int64{
-    var inside=arrayTo2Array(originStr.toUtf8Array(), bit)
-    var ievc=iv.toUtf8Array()
+    var inside=arrayTo2Array(originStr.toArray(), bit)
+    var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2CbcEncrypt(i,out,key,ievc,RC2_ENCRYPT)
@@ -112,7 +112,7 @@ public func cbcEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UIn
 }
 public func cbcDecrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888"):Int64{
     var inside=arrayTo2Array(fromHexString(originStr).getOrThrow(), bit)
-    var ievc=iv.toUtf8Array()
+    var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2CbcEncrypt(i,out,key,ievc,RC2_DECRYPT)
@@ -138,8 +138,8 @@ function:验证加解密结果是否与预期字符串相等
     expStr：预期加密/解密得到的字符串
 */
 public func cfb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=Int32(iv.size)-1):Int64{
-    var inside=arrayTo2Array(originStr.toUtf8Array(), bit)
-    var ievc=iv.toUtf8Array()
+    var inside=arrayTo2Array(originStr.toArray(), bit)
+    var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Cfb64Encrypt(i,out,key,ievc,num,RC2_ENCRYPT)
@@ -154,7 +154,7 @@ public func cfb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
 }
 public func cfb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=Int32(iv.size)-1):Int64{
     var inside=arrayTo2Array(fromHexString(originStr).getOrThrow(), bit)
-    var ievc=iv.toUtf8Array()
+    var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Cfb64Encrypt(i,out,key,ievc,num,RC2_DECRYPT)

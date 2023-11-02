@@ -9,9 +9,9 @@ from std import unicode.*
 
 main() { 
     // aesCbcEncrypt 加密数据为空    
-    var keys: Array<UInt8> = "1234567812345678".toUtf8Array()
-    var inside: Array<UInt8> = "".toUtf8Array()
-    var ivec: Array<UInt8> = "0000000000000000".toUtf8Array()
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "".toArray()
+    var ivec: Array<UInt8> = "0000000000000000".toArray()
     var key = AESKEY()
     var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
     aesSetEncryptKey(keys, 128, key)

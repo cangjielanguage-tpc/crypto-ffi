@@ -111,7 +111,7 @@ public class TestAesEcb01{
     @TestCase
     public func test_aesEcb01_06():Unit{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
-        var inside ="skfhafahglkahglahglkahgalgfssffe".toUtf8Array()
+        var inside ="skfhafahglkahglahglkahgalgfssffe".toArray()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
         var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
@@ -126,7 +126,7 @@ public class TestAesEcb01{
     @TestCase
     public func test_aesEcb01_07():Unit{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
-        var inside ="skfhafahglkahglahglkahgalgfssffe".toUtf8Array()
+        var inside ="skfhafahglkahglahglkahgalgfssffe".toArray()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
         var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
@@ -141,7 +141,7 @@ public class TestAesEcb01{
     @TestCase
     public func test_aesEcb01_08():Unit{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
-        var inside ="skfhafahglkahglahglkahgalgfssffe".toUtf8Array()
+        var inside ="skfhafahglkahglahglkahgalgfssffe".toArray()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
         var outside: Array<UInt8> = Array<UInt8>(0, item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()

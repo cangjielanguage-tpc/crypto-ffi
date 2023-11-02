@@ -8,7 +8,7 @@ main() {
     var md: Array<UInt8> = Array<UInt8>(19, item: 0) 
     var str: String = "helloworld"
     try {
-        sha1(str.toUtf8Array(), md)
+        sha1(str.toArray(), md)
     }catch(e: Exception) {
         println(e.toString())
         return 0

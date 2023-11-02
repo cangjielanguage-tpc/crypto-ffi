@@ -7,8 +7,8 @@ from std import collection.*
 from std import math.*
 
 main() {    
-    var keys: Array<UInt8> = "1234567891111111".toUtf8Array()
-    var indata: Array<UInt8> = "".toUtf8Array()
+    var keys: Array<UInt8> = "1234567891111111".toArray()
+    var indata: Array<UInt8> = "".toArray()
     var indataLen: Int32 = Int32(indata.size)
     var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
     var key = RC4KEY()

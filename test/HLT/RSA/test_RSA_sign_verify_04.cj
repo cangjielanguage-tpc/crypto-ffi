@@ -19,7 +19,7 @@ public class TestRSA01{
         let rsaPubKey=RSA.setPublicKey(rsaPriKey.getPublicKey())
         let sign_type=DigestType.md5
         let verify_type=DigestType.md4
-        let datas="".toUtf8Array()
+        let datas="".toArray()
         var act_sign=RSA.sign(sign_type,datas,rsaPriKey)
         var flag=1
         try{

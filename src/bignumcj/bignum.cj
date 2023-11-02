@@ -438,7 +438,7 @@ public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32) {
  * @return Unit
  */
 public func bnBin2bin(data: String, len: Int32, ret: CPointer<BIGNUM>): CPointer<BIGNUM> {
-    let datas: Array<UInt8> = data.toUtf8Array()
+    let datas: Array<UInt8> = data.toArray()
     let cStr = unsafe { LibC.mallocCString(" " * (datas.size)) }
     unsafe{
         let chars = cStr.getChars()

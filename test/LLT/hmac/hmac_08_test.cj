@@ -7,8 +7,8 @@ from crypto4cj import utils.*
 
 main() { 
     var algorithm: AlgorithmType = AlgorithmType.Md5
-    var key: Array<UInt8> = "2erqwe".toUtf8Array()
-    var data: Array<UInt8> = "".toUtf8Array()
+    var key: Array<UInt8> = "2erqwe".toArray()
+    var data: Array<UInt8> = "".toArray()
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
 
     try {

@@ -24,11 +24,11 @@ public let SHA_DIGEST_LENGTH: Int64 = 20
  * @return Unit
  * @since 0.32.5
  */
-public func sha1Update(c: SHACTX, data: String): Unit {
+public func sha1Update(c: SHACTX, data: Array<UInt8>): Unit {
     if(data.size <= 0) {
         throw CryptoException("The data can not be empty.")
     }
-    cjSha1Update(c, data.toUtf8Array(), Int32(data.size))
+    cjSha1Update(c, data, Int32(data.size))
 }
 
 /**

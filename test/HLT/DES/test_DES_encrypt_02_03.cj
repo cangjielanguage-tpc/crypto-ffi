@@ -11,9 +11,9 @@ public class TestDES0203{
             input非空,key.size!=16,iv.size==8 ,加密异常
     ***/
 
-    let input="hello world".toUtf8Array()
+    let input="hello world".toArray()
     let key=Array<UInt8>(12,item:0)
-    let iv="00000000".toUtf8Array()
+    let iv="00000000".toArray()
 
     @TestCase
     public func testDes02Encrypt0301():Unit{
