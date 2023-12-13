@@ -422,10 +422,17 @@ public func bnPseudoRandRange(rnd: CPointer<BIGNUM>, range: CPointer<BIGNUM>): U
 public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32) {
     var too = unsafe { LibC.mallocCString("") }
     var str: String = ""
-    let res =  unsafe { BN_bn2bin(a, too) }
-    str = too.toString()
-    unsafe { LibC.free(too) }
-    return (str, res)
+    let res =  Int64(unsafe { BN_bn2bin(a, too) })
+    let result = Array<UInt8>(res, item:0)
+    var chars = too.getChars()
+    unsafe {
+        for(i in 0..res){
+            result[i] = chars.read(i)
+        }
+        LibC.free(too)
+    }
+    str = unsafe { String.fromUtf8Unchecked(result)}
+    return (str, Int32(res))
 }
 
 /**
