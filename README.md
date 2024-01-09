@@ -97,7 +97,7 @@ crypto4cj 是一个安全的密码库，包括摘要算法、对称加密算法�
 
 前提：参考 https://github.com/openssl/openssl 官网安装 `openssl`,版本为 `OpenSSL 3.0.7`。
 
-本项目提供 `libcrypto.so` 直接获取地址 https://gitee.com/HW-PLLab/ci_lib/tree/lib_crypto4cj 或 [package](./doc/package)，若想自行编译，方式参考如下：
+本项目提供 `libcrypto.so` 直接获取地址 https://gitee.com/HW-PLLab/ci_lib/tree/lib_crypto4cj，若没有权限获取需自行编译，方式参考如下：
 
 #### **openssl编译**
 
