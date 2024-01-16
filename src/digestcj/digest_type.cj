@@ -32,8 +32,12 @@ public class DigestType {
     init(m: UInt64){
         this.evpmd = m
     }
-   
-    func getEvpMd(): UInt64 {
+    /*
+     * Get summary type pointer value
+     * 
+     * @return UInt64
+     */
+    public func getEvpMd(): UInt64 {
         this.evpmd
     }
     /*

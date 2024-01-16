@@ -2839,6 +2839,12 @@ public class DigestType {
     public static let sm3: DigestType
 
     /*
+     * 获取摘要类型指针值
+     * 
+     * 返回值 UInt64
+     */
+    public func getEvpMd(): UInt64
+    /*
      * 获得摘要结果长度
      * 
      * 返回值 Int32
@@ -4151,7 +4157,44 @@ dhkey1：[176, 206, 118, 73, 21, 118, 19, 97, 211, 87, 42, 145, 119, 90, 47, 194
 dhkey2：[176, 206, 118, 73, 21, 118, 19, 97, 211, 87, 42, 145, 119, 90, 47, 194, 23, 248, 140, 133, 139, 163, 69, 78, 49, 61, 190, 49, 188, 218, 145, 78]
 ```
 
-## 9 其他接口
+## 9 pbkdf2 
+
+使用 PBKDF2 算法利用口令生成指定长度的密钥
+
+### 9.1 public func pbkdf2HmacSha1
+
+```
+/*
+ * 使用 pbkdf2 Sha1 算法生成指定长度的密钥
+ *
+ * 参数 pass - 用于生成密钥的口令 
+ * 参数 salt - 用于生成密钥的盐值，建议 8 字节以上
+ * 参数 iter - 迭代次数，建议 1000 以上
+ * 参数 keyLen - 输出的密钥长度
+ *
+ * 返回值 Array<UInt8> - 密钥
+ */
+public func pbkdf2HmacSha1(pass: Array<UInt8>, salt: Array<UInt8>, iter: Int32, keyLen: Int32): Array<UInt8>
+```
+
+### 9.2 public func pbkdf2Hmac
+
+```
+/*
+ * 使用 pbkdf2 指定摘要算法生成指定长度的密钥
+ *
+ * 参数 pass - 用于生成密钥的口令 
+ * 参数 salt - 用于生成密钥的盐值，建议 8 字节以上
+ * 参数 iter - 迭代次数，建议 1000 以上
+ * 参数 digest - 摘要算法（除 shake128、shake256、whirlpool、md4、mdNull）
+ * 参数 keyLen - 输出的密钥长度
+ *
+ * 返回值 Array<UInt8> - 密钥
+ */
+public func pbkdf2Hmac(pass: Array<UInt8>, salt: Array<UInt8>, iter: Int32, digest: DigestType, keyLen: Int32): Array<UInt8>
+```
+
+## 10 其他接口
 
 ```
 /*
