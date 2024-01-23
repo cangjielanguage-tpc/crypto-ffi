@@ -11,6 +11,8 @@ package hmaccj
 
 foreign func HMAC_CTX_new(): UInt64
 
+foreign func HMAC_CTX_free(ctx: UInt64): Unit
+
 foreign func HMAC_Init(ctx: UInt64, key: CPointer<UInt8>, len: Int32, md: UInt64, impl: UInt64): Int32
 
 foreign func HMAC_Update(ctx: UInt64, data: CPointer<UInt8>, len: Int32): Int32

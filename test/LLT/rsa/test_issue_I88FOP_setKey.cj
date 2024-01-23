@@ -6,7 +6,7 @@
 from crypto4cj import rsacj.*
 from std import os.posix.*
 from std import fs.*
-from crypto import x509.*
+//from crypto import x509.PrivateKey
 
 main() {    
     // var path: String = getcwd()

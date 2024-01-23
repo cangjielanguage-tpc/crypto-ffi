@@ -67,6 +67,10 @@ public class HMACCJ {
         this.ctxPtr = ctxPtr
     }
 
+    ~init() {
+        unsafe { HMAC_CTX_free(this.ctxPtr) }
+    }
+
     /*
      * Hmac digest calculation initialization
      *
