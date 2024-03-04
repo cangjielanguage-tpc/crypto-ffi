@@ -1,6 +1,6 @@
 *.cjo
 .vscode
-build/
+target/
 module-resolve.json
 *.gcda
 *.gcno
@@ -18,3 +18,4 @@ cj_test/
 configure.log
 openssl_c/src/*.o
 module-lock.json
+cjpm.*
