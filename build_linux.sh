@@ -19,5 +19,5 @@ fi
 cd  ${crypto4cj_path}/
 echo start build crypto4cj
 cjpm build -V
-cp ${crypto4cj_path}/lib/*.so ${crypto4cj_path}/build/release/crypto4cj/
+cp ${crypto4cj_path}/lib/*.so ${crypto4cj_path}/target/release/crypto4cj/
 echo end build crypto4cj
