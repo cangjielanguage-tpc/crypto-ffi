@@ -18,4 +18,6 @@ cj_test/
 configure.log
 openssl_c/src/*.o
 module-lock.json
-cjpm.*
+cjpm.lock
+*.macrocall
+test_temp/

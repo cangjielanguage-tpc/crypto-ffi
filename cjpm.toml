@@ -1,0 +1,19 @@
+[dependencies]
+
+[ffi]
+  [ffi.c]
+    [ffi.c.crypto]
+      path = "./lib/"
+
+[package]
+  cjc-version = "0.49.2"
+  compile-option = ""
+  description = "nothing here"
+  link-option = ""
+  name = "crypto4cj"
+  output-type = "dynamic"
+  src-dir = "src"
+  target-dir = ""
+  version = "0.0.7"
+  package-configuration = {}
+  scripts = {}
