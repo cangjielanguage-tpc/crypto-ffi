@@ -7,7 +7,6 @@ from crypto4cj import digestcj.*
 from std import collection.*
 from std import fs.*
 
-let EVP_PKEY_EC: Int32 = 408
 let OPENSSL_EC_NAMED_CURVE: Int32 = 1
 
 public class EC {
