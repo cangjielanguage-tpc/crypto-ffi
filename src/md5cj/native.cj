@@ -11,8 +11,6 @@ package md5cj
 
 @C
 struct MD5_CTX {
-    private init() {}
-
     var A: UInt32 = 0
     var B: UInt32 = 0
     var C: UInt32 = 0
