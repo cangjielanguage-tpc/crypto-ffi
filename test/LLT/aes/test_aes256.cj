@@ -12,7 +12,7 @@ main() {
     testAes.aes256Cfb1Test() 
     testAes.aes256Cfb8Test() 
     testAes.aes256Cfb128Test() 
-    return 0
+    return 0 
 }
 
 @Test

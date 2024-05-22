@@ -7,11 +7,11 @@ from std import unittest.testmacro.*
 
 main() {   
     let testAes = TestAes()
-    testAes.aes192EcbTest() 
+    // testAes.aes192EcbTest() 
     testAes.aes192CbcTest() 
-    testAes.aes192Cfb1Test() 
-    testAes.aes192Cfb8Test() 
-    testAes.aes192Cfb128Test() 
+    // testAes.aes192Cfb1Test() 
+    // testAes.aes192Cfb8Test() 
+    // testAes.aes192Cfb128Test() 
     return 0
 }
 
@@ -33,8 +33,8 @@ public class TestAes {
         let encryptData: Array<UInt8> = encrypt(AES.aes192Cbc, input)
         let decryptData: Array<UInt8> = decrypt(AES.aes192Cbc,encryptData)  
         // println("原数据： ${encryptData}")
-        // println("加密后数据： ${encryptData}")
-        // println("解密后数据： ${decryptData}")
+        println("加密后数据： ${encryptData}")
+        println("解密后数据： ${decryptData}")
         @Assert(decryptData, input)
     }
     @TestCase

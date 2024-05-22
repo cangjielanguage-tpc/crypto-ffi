@@ -1642,6 +1642,15 @@ public class AES {
     public static let aes128Cfb1: CIPHER
     public static let aes128Cfb8: CIPHER
     public static let aes128Cfb128: CIPHER
+    public static let aes128ofb: CIPHER
+    public static let aes128ctr: CIPHER
+    public static let aes128ccm: CIPHER
+    public static let aes128gcm: CIPHER
+    public static let aes128xts: CIPHER
+    public static let aes128wrap: CIPHER
+    public static let aes128wrapPad: CIPHER
+    public static let aes128CbcHmacSha1: CIPHER
+    public static let aes128CbcHmacSha256: CIPHER
 
     // 密钥长度24字节
     public static let aes192Ecb: CIPHER
@@ -1649,12 +1658,29 @@ public class AES {
     public static let aes192Cfb1: CIPHER
     public static let aes192Cfb8: CIPHER
     public static let aes192Cfb128: CIPHER
+    public static let aes192ofb: CIPHER
+    public static let aes192ctr: CIPHER
+    public static let aes192ccm: CIPHER
+    public static let aes192gcm: CIPHER
+    public static let aes192wrap: CIPHER
+    public static let aes192wrapPad: CIPHER
+
     // 密钥长度32字节
     public static let aes256Ecb: CIPHER
     public static let aes256Cbc: CIPHER
     public static let aes256Cfb1: CIPHER
     public static let aes256Cfb8: CIPHER
     public static let aes256Cfb128: CIPHER
+    public static let aes256ofb: CIPHER
+    public static let aes256ctr: CIPHER
+    public static let aes256ccm: CIPHER
+    public static let aes256gcm: CIPHER
+    public static let aes256xts: CIPHER
+    public static let aes256wrap: CIPHER
+    public static let aes256wrapPad: CIPHER
+    public static let aes256CbcHmacSha1: CIPHER
+    public static let aes256CbcHmacSha256: CIPHER
+
 
     /*
      * 加密

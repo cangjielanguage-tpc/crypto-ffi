@@ -72,15 +72,43 @@ foreign func EVP_aes_128_cbc(): UInt64
 foreign func EVP_aes_128_cfb1(): UInt64
 foreign func EVP_aes_128_cfb8(): UInt64
 foreign func EVP_aes_128_cfb128(): UInt64
+foreign func EVP_aes_128_ofb(): UInt64
+foreign func EVP_aes_128_ctr(): UInt64
+foreign func EVP_aes_128_ccm(): UInt64
+foreign func EVP_aes_128_gcm(): UInt64
+foreign func EVP_aes_128_xts(): UInt64
+foreign func EVP_aes_128_wrap(): UInt64
+foreign func EVP_aes_128_wrap_pad(): UInt64
 
 foreign func EVP_aes_192_ecb(): UInt64
 foreign func EVP_aes_192_cbc(): UInt64
 foreign func EVP_aes_192_cfb1(): UInt64
 foreign func EVP_aes_192_cfb8(): UInt64
 foreign func EVP_aes_192_cfb128(): UInt64
+foreign func EVP_aes_192_ofb(): UInt64
+foreign func EVP_aes_192_ctr(): UInt64
+foreign func EVP_aes_192_ccm(): UInt64
+foreign func EVP_aes_192_gcm(): UInt64
+foreign func EVP_aes_192_wrap(): UInt64
+foreign func EVP_aes_192_wrap_pad(): UInt64
 
 foreign func EVP_aes_256_ecb(): UInt64
 foreign func EVP_aes_256_cbc(): UInt64
 foreign func EVP_aes_256_cfb1(): UInt64
 foreign func EVP_aes_256_cfb8(): UInt64
 foreign func EVP_aes_256_cfb128(): UInt64
+foreign func EVP_aes_256_ofb(): UInt64
+foreign func EVP_aes_256_ctr(): UInt64
+foreign func EVP_aes_256_ccm(): UInt64
+foreign func EVP_aes_256_gcm(): UInt64
+foreign func EVP_aes_256_xts(): UInt64
+foreign func EVP_aes_256_wrap(): UInt64
+foreign func EVP_aes_256_wrap_pad(): UInt64
+
+
+foreign func EVP_aes_128_cbc_hmac_sha1(): UInt64
+foreign func EVP_aes_256_cbc_hmac_sha1(): UInt64
+foreign func EVP_aes_128_cbc_hmac_sha256(): UInt64
+foreign func EVP_aes_256_cbc_hmac_sha256(): UInt64
+
+

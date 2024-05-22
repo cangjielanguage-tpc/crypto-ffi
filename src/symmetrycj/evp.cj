@@ -78,7 +78,6 @@ public class EVP {
             free(outl)
         }
         this.enoutput.appendAll(res.toArray())
-       
     }
 
     
@@ -154,6 +153,9 @@ public class EVP {
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
         unsafe { outl.write(this.deoutLen)}
+        if(this.deoutput.size == this.debuf.size) {
+            return this.deoutput.toArray()
+        }
         let ret: Int32 = unsafe { EVP_DecryptFinal(this.evp, o.pointer, outl) }
         if(ret != 1) {
             throw CryptoException("decrypt final error")
