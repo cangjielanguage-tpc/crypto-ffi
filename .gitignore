@@ -21,3 +21,4 @@ module-lock.json
 cjpm.lock
 *.macrocall
 test_temp/
+*.ast

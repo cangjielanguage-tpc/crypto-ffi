@@ -1090,7 +1090,7 @@ public func aesEcbEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
 
 **<font color='red'> 注意： </font>**
 - AES 计算的数据块一般为 16 字节(或16字节的倍数)，不足位补`\0`,输出缓存区为一个数据块长 16 字节
-- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+- 对于加密解密，ivec 会更新，故每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
 
 ```
 /*
@@ -1110,7 +1110,7 @@ public func aesCbcEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
 **<font color='red'> 注意： </font>**
 - CFB128 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
 - CFB128 模式可一次性加解密。
-- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+- 对于加密解密，ivec 会更新，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
 - CFB128 单词中的 128 属于 cfb 模式中加解密时分组继续分段的段的大小，与密钥 128 无关
 
 ```
@@ -1132,7 +1132,7 @@ public func aesCfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
 **<font color='red'> 注意： </font>**
 - CFB1 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
 - CFB1 模式可一次性加解密。
-- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+- 对于加密解密，ivec 会更新，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
 - CFB1 单词中的 1 属于 cfb 模式中加解密时分组继续分段的段的大小，与密钥 128 无关
 
 ```
@@ -1154,7 +1154,7 @@ public func aesCfb1Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
 **<font color='red'> 注意： </font>**
 - CFB8 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
 - CFB8 模式可一次性加解密。
-- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
+- 对于加密解密，ivec 会更新，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节
 - CFB8 单词中的 8 属于 cfb 模式中加解密时分组继续分段的段的大小，与密钥 128 无关
 
 ```
@@ -1176,7 +1176,7 @@ public func aesCfb8Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AES
 **<font color='red'> 注意： </font>**
 - OFB128 模式加密和解密均使用 <b>aesSetEncryptKey</b>，这一点比较反常，务必记住。
 - OFB128 模式可一次性加解密。
-- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节。
+- 对于加密解密，ivec 会更新，每次调用前必须先初始化 ivec 向量, ivec 必须是 16 字节。
 - aesOfb128Encrypt函数既是加密，又是解密。当 inside 为明文时，执行的是加密操作；当 inside 为密文时，执行的是解密操作。
 - OFB128 单词中的 128 属于 Ofb 模式中加解密时分组继续分段的段的大小，与密钥 128 无关
 
@@ -1197,7 +1197,7 @@ public func aesOfb128Encrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: A
 
 **<font color='red'> 注意： </font>**
 - 可一次性加解密。
-- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 32(加密数据块的 2 倍) 字节。
+- 对于加密解密，ivec 会更新，每次调用前必须先初始化 ivec 向量, ivec 必须是 32(加密数据块的 2 倍) 字节。
 - 输入数据长度必须是 16 的整数倍
 
 ```
@@ -1218,7 +1218,7 @@ public func aesIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESK
 
 **<font color='red'> 注意： </font>**
 - 可一次性加解密。
-- 对于加密解密，每次调用前必须先初始化 ivec 向量, ivec 必须是 64(加密数据块的 4 倍) 字节。
+- 对于加密解密，ivec 会更新，每次调用前必须先初始化 ivec 向量, ivec 必须是 64(加密数据块的 4 倍) 字节。
 - 输入数据长度必须是 16 的整数倍
 
 ```
@@ -1279,6 +1279,8 @@ public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UIn
 
 #### 2.3.3 示例
 
+#### 2.3.3.1 AES 加解密
+
 ```
 from crypto4cj import aescj.*
 from crypto4cj import utils.*
@@ -1336,6 +1338,507 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 
 ```cangjie
 0
+```
+#### 2.3.3.2 AES ECB 模式加解密
+
+```
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
+from encoding import hex.*
+from std import collection.*
+from std import unicode.*
+
+main() {    
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalg".toArray()
+    var encodeRes = aesEncode(inside, keys)
+    println(toHexString(encodeRes))
+    if(toHexString(encodeRes) != "7da4e06948c190ecf633625517c1e7cbd40afb1fbe2dd55438c8f806c1c549d5") {
+        return -1
+    }
+
+    var decodeRes = aesDecode(encodeRes, keys)
+    println(String.fromUtf8(decodeRes))
+
+    if(!String.fromUtf8(decodeRes).contains("skfhafahglkahglahglkahgalg")) {
+        return -1
+    }
+    return 0
+}
+
+func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+
+    aesSetEncryptKey(keys, 128, key)
+
+    var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
+    var res: ArrayList<UInt8> = ArrayList<UInt8>()
+    for( i in 0..data.size ) {
+        aesEcbEncrypt(data[i], outside, key, AES_ENCRYPT)
+        res.appendAll(outside)
+    }   
+    return res.toArray()
+}
+
+func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+
+    aesSetDecryptKey(keys, 128, key)
+
+    var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
+    var res: ArrayList<UInt8> = ArrayList<UInt8>()
+    for( i in 0..data.size ) {
+        aesEcbEncrypt(data[i], outside, key, AES_DECRYPT)
+        res.appendAll(outside)
+    }   
+    return res.toArray()
+}
+```
+运行结果如下：
+
+```cangjie
+0
+```
+#### 2.3.3.3 AES CBC 模式加解密
+
+```
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
+from encoding import base64.*
+from std import collection.*
+from std import unicode.*
+
+main() { 
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssffe".toArray()
+    var ivec: Array<UInt8> = "0000000000000000".toArray()
+    var encodeRes = aesEncode(inside, keys,ivec)
+    println(toBase64String(encodeRes))
+    if(toBase64String(encodeRes) != "PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw=") {
+        return -1
+    }
+    ivec = "0000000000000000".toArray()
+    var decodeRes = aesDecode(encodeRes, keys, ivec)
+    println(String.fromUtf8(decodeRes))
+
+    if(!String.fromUtf8(decodeRes).contains("skfhafahglkahglahglkahgalgfssffe")) {
+        return -1
+    }
+    return 0
+}
+
+func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+
+    aesSetEncryptKey(keys, 128, key)
+
+    var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
+    var res: ArrayList<UInt8> = ArrayList<UInt8>()
+    for( i in 0..data.size ) {
+        aesCbcEncrypt(data[i], outside, key, ivec, AES_ENCRYPT)
+        res.appendAll(outside)
+    }   
+    return res.toArray()
+}
+
+func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+
+    aesSetDecryptKey(keys, 128, key)
+
+    var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
+    var res: ArrayList<UInt8> = ArrayList<UInt8>()
+    for( i in 0..data.size ) {
+        aesCbcEncrypt(data[i], outside, key, ivec, AES_DECRYPT)
+        res.appendAll(outside)
+    }   
+    return res.toArray()
+}
+```
+运行结果如下：
+
+```cangjie
+0
+```
+#### 2.3.3.4 AES CFB1 模式加解密
+
+```
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
+from encoding import base64.*
+from std import collection.*
+from std import unicode.*
+
+main() { 
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssfferere".toArray()
+    var ivec: Array<UInt8> = "0000000000000000".toArray()
+    var encodeRes = aesEncode(inside, keys, ivec)
+    println(toBase64String(encodeRes))
+    if(toBase64String(encodeRes) != "1Y5gMokZ2hcubeO7YNXU2kAhnIpH3ahaqB+9j2IUJGyhQutQ") {
+        return -1
+    }
+    ivec = "0000000000000000".toArray()
+    var decodeRes = aesDecode(encodeRes, keys, ivec)
+    println(String.fromUtf8(decodeRes))
+
+    if(!String.fromUtf8(decodeRes).contains("skfhafahglkahglahglkahgalgfssffe")) {
+        return -1
+    }
+    return 0
+}
+
+func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    aesSetEncryptKey(keys, 128, key)
+    aesCfb1Encrypt(inside, outside, key, ivec, AES_ENCRYPT)
+    return outside
+}
+
+func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    aesSetEncryptKey(keys, 128, key)
+    aesCfb1Encrypt(inside, outside, key, ivec, AES_DECRYPT) 
+    return outside
+}
+```
+运行结果如下：
+
+```cangjie
+0
+```
+
+#### 2.3.3.4 AES CFB8 模式加解密
+
+```
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
+from encoding import base64.*
+from std import collection.*
+from std import unicode.*
+
+main() { 
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssfferere".toArray()
+    var ivec: Array<UInt8> = "0000000000000000".toArray()
+    var encodeRes = aesEncode(inside, keys, ivec)
+    println(toBase64String(encodeRes))
+    if(toBase64String(encodeRes) != "hYSPxRtNieJaVc6eXsnBMDXljS/Z3peT7jojbC1FczdwUSkI") {
+        return -1
+    }
+    ivec = "0000000000000000".toArray()
+    var decodeRes = aesDecode(encodeRes, keys, ivec)
+    println(String.fromUtf8(decodeRes))
+
+    if(!String.fromUtf8(decodeRes).contains("skfhafahglkahglahglkahgalgfssffe")) {
+        return -1
+    }
+    return 0
+}
+
+func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    aesSetEncryptKey(keys, 128, key)
+    aesCfb8Encrypt(inside, outside, key, ivec, AES_ENCRYPT)
+    return outside
+}
+
+func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    aesSetEncryptKey(keys, 128, key)
+    aesCfb8Encrypt(inside, outside, key, ivec, AES_DECRYPT) 
+    return outside
+}
+```
+运行结果如下：
+
+```cangjie
+0
+```
+
+#### 2.3.3.4 AES CFB128 模式加解密
+
+```
+from crypto4cj import aescj.*
+from crypto4cj import utils.*
+from encoding import base64.*
+from std import collection.*
+from std import unicode.*
+
+main() { 
+    var keys: Array<UInt8> = "1234567812345678".toArray()
+    var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssfferere".toArray()
+    var ivec: Array<UInt8> = "0000000000000000".toArray()
+    var encodeRes = aesEncode(inside, keys, ivec)
+    println(toBase64String(encodeRes))
+    if(toBase64String(encodeRes) != "hfVvS7lCH4cmEQEZ/C0nWAfR7inTafY4AZmJImhQJU7VczaF") {
+        return -1
+    }
+    ivec = "0000000000000000".toArray()
+    var decodeRes = aesDecode(encodeRes, keys, ivec)
+    println(String.fromUtf8(decodeRes))
+
+    if(!String.fromUtf8(decodeRes).contains("skfhafahglkahglahglkahgalgfssffe")) {
+        return -1
+    }
+    return 0
+}
+
+func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    aesSetEncryptKey(keys, 128, key)
+    aesCfb128Encrypt(inside, outside, key, ivec, AES_ENCRYPT)
+    return outside
+}
+
+func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
+    var key = AESKEY()
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    aesSetEncryptKey(keys, 128, key)
+    aesCfb128Encrypt(inside, outside, key, ivec, AES_DECRYPT) 
+    return outside
+}
+```
+运行结果如下：
+
+```cangjie
+0
+```
+
+
+### 2.4 支持设置填充模式的 AES
+
+#### 2.4.1 主要接口
+
+##### class AES
+
+加密和解密密钥 key 和偏移量 iv不能使用同一个变量。
+
+填充方式 padding 可选值如下：
+
+```
+public let EVP_PADDING_NO: Int32 = 0        // 只能加解密长度为16倍数的数据
+public let EVP_PADDING_PKCS7: Int32 = 1     // 安全填充方式，最后一组缺几个字节就填充几
+public let EVP_PADDING_ISO7816_4: Int32 = 2 // 安全填充方式
+public let EVP_PADDING_ANSI923: Int32 = 3
+public let EVP_PADDING_ISO10126: Int32 = 4  //最后一个字节是填充的字节数，其他全部随机数
+public let EVP_PADDING_ZERO: Int32 = 5      // 补0，如果原数据长度恰好是16的倍数，也要补16个0
+```
+
+```
+public class AES {
+    // 密钥长度16字节
+    public static let aes128Ecb: CIPHER
+    public static let aes128Cbc: CIPHER
+    public static let aes128Cfb1: CIPHER
+    public static let aes128Cfb8: CIPHER
+    public static let aes128Cfb128: CIPHER
+
+    // 密钥长度24字节
+    public static let aes192Ecb: CIPHER
+    public static let aes192Cbc: CIPHER
+    public static let aes192Cfb1: CIPHER
+    public static let aes192Cfb8: CIPHER
+    public static let aes192Cfb128: CIPHER
+    // 密钥长度32字节
+    public static let aes256Ecb: CIPHER
+    public static let aes256Cbc: CIPHER
+    public static let aes256Cfb1: CIPHER
+    public static let aes256Cfb8: CIPHER
+    public static let aes256Cfb128: CIPHER
+
+    /*
+     * 加密
+     *
+     * 参数 cipher - AES算法类型（见 AES 的静态成员变量）
+     * 参数 input - 加密数据
+     * 参数 key - 密钥 密钥可选 16、24、32 字节
+     * 参数 iv - 偏移量
+     *          一般为 16 字节，使用 ecb 方式，设置 iv 无效 
+     *          默认 16 位 0
+     * 参数 padding - 填充方式
+     *          默认 EVP_PADDING_PKCS7，建议选择安全填充方式
+     * 返回值 Array<UInt8> - 加密后的数据
+     */    
+    public static func encrypt(cipher: CIPHER, 
+                        input: Array<UInt8>,
+                        key: Array<UInt8>, 
+                        iv!: Array<UInt8> = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8>
+
+    /*
+     * 加密
+     *
+    * 参数 cipher - AES算法类型（见 AES 的静态成员变量）
+     * 参数 input - 加密数据
+     * 参数 key - 密钥 密钥可选 16、24、32 字节
+     * 参数 iv - 偏移量
+     *          一般为 16 字节，使用 ecb 方式，设置 iv 无效 
+     *          默认 16 位 0
+     * 参数 padding - 填充方式
+     *          默认 EVP_PADDING_PKCS7，建议选择安全填充方式
+     * 返回值 Array<UInt8> - 解密后的数据
+     */
+    public static func decrypt(cipher: CIPHER, 
+                        input: Array<UInt8>, 
+                        key: Array<UInt8>, 
+                        iv!: Array<UInt8> = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                        padding!: Int32 = EVP_PADDING_PKCS7): Array<UInt8>
+   
+}
+```
+
+##### 2.4.2 示例
+
+######  2.4.2.1 AES.aes128Ecb 示例
+
+代码如下
+
+```
+from crypto4cj import symmetrycj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+
+main() {   
+    let testAes = TestAes()
+    testAes.aesEcb() 
+    return 0
+}
+
+@Test
+public class TestAes {
+    @TestCase
+    public func aesEcb(): Unit {
+        let input: Array<UInt8> = [115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97,1]   
+        let encryptData: Array<UInt8> = encrypt(AES.aes128Ecb, input)
+        let decryptData: Array<UInt8> = decrypt(AES.aes128Ecb,encryptData)  
+        println("原数据： ${encryptData}")
+        println("加密后数据： ${encryptData}")
+        println("解密后数据： ${decryptData}")
+        @Assert(decryptData, input)
+    }
+
+}
+
+public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "1234567812345678".toArray()
+    return  AES.encrypt(c, input, key)    
+}
+
+public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+   let key: Array<UInt8> = "1234567812345678".toArray()
+    return  AES.decrypt(c, input, key)   
+}
+```
+运行结果如下：
+
+```
+原数据： [125, 164, 224, 105, 72, 193, 144, 236, 246, 51, 98, 85, 23, 193, 231, 203, 125, 164, 224, 105, 72, 193, 144, 236, 246, 51, 98, 85, 23, 193, 231, 203, 192, 157, 156, 113, 52, 139, 9, 147, 95, 9, 237, 186, 249, 102, 149, 212]
+加密后数据： [125, 164, 224, 105, 72, 193, 144, 236, 246, 51, 98, 85, 23, 193, 231, 203, 125, 164, 224, 105, 72, 193, 144, 236, 246, 51, 98, 85, 23, 193, 231, 203, 192, 157, 156, 113, 52, 139, 9, 147, 95, 9, 237, 186, 249, 102, 149, 212]
+解密后数据： [115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 1]
+```
+
+######  2.4.2.2 AES.aes128Cbc 示例
+
+```
+from crypto4cj import symmetrycj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+
+main() {   
+    let testAes = TestAes()
+    testAes.aesTest() 
+    return 0
+}
+
+@Test
+public class TestAes {
+    @TestCase
+    public func aesTest(): Unit {
+        let input: Array<UInt8> = [115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97,1]   
+        let encryptData: Array<UInt8> = encrypt(AES.aes128Cbc, input)
+        let decryptData: Array<UInt8> = decrypt(AES.aes128Cbc,encryptData)  
+        println("原数据： ${encryptData}")
+        println("加密后数据： ${encryptData}")
+        println("解密后数据： ${decryptData}")
+        @Assert(decryptData, input)
+    }
+
+}
+
+public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "1234567812345678".toArray()
+    let iv: Array<UInt8> = "0000000000000000".toArray()
+    return  AES.encrypt(c, input, key,iv:iv)    
+}
+
+public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+   let key: Array<UInt8> = "1234567812345678".toArray()
+    let iv: Array<UInt8> = "0000000000000000".toArray()
+    return  AES.decrypt(c, input, key,iv:iv)   
+}
+```
+
+```
+原数据： [62, 115, 132, 69, 108, 28, 212, 50, 212, 154, 6, 21, 196, 170, 59, 57, 76, 99, 170, 63, 102, 173, 232, 183, 17, 83, 37, 119, 47, 85, 119, 77, 175, 0, 161, 242, 170, 228, 55, 22, 5, 153, 100, 63, 65, 4, 252, 88]
+加密后数据： [62, 115, 132, 69, 108, 28, 212, 50, 212, 154, 6, 21, 196, 170, 59, 57, 76, 99, 170, 63, 102, 173, 232, 183, 17, 83, 37, 119, 47, 85, 119, 77, 175, 0, 161, 242, 170, 228, 55, 22, 5, 153, 100, 63, 65, 4, 252, 88]
+解密后数据： [115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 1]
+```
+
+######  2.4.2.3 AES.aes128Cfb1 示例
+
+```
+from crypto4cj import symmetrycj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+
+main() {   
+    let testAes = TestAes()
+    testAes.aesTest() 
+    return 0
+}
+
+@Test
+public class TestAes {
+    @TestCase
+    public func aesTest(): Unit {
+        let input: Array<UInt8> = [115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97,1]   
+        let encryptData: Array<UInt8> = encrypt(AES.aes128Cfb1, input)
+        let decryptData: Array<UInt8> = decrypt(AES.aes128Cfb1,encryptData)  
+        println("原数据： ${encryptData}")
+        println("加密后数据： ${encryptData}")
+        println("解密后数据： ${decryptData}")
+        @Assert(decryptData, input)
+    }
+
+}
+
+public func encrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+    let key: Array<UInt8> = "1234567812345678".toArray()
+    let iv: Array<UInt8> = "0000000000000000".toArray()
+    return  AES.encrypt(c, input, key,iv:iv)    
+}
+
+public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
+   let key: Array<UInt8> = "1234567812345678".toArray()
+    let iv: Array<UInt8> = "0000000000000000".toArray()
+    return  AES.decrypt(c, input, key,iv:iv)   
+}
+```
+
+```
+原数据： [213, 142, 96, 50, 137, 25, 218, 23, 46, 109, 227, 187, 96, 213, 212, 218, 81, 179, 130, 162, 169, 57, 74, 252, 125, 20, 230, 106, 223, 144, 179, 169, 7]
+加密后数据： [213, 142, 96, 50, 137, 25, 218, 23, 46, 109, 227, 187, 96, 213, 212, 218, 81, 179, 130, 162, 169, 57, 74, 252, 125, 20, 230, 106, 223, 144, 179, 169, 7]
+解密后数据： [115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 115, 107, 102, 104, 97, 102, 97, 104, 103, 108, 107, 97, 104, 103, 108, 97, 1]
 ```
 
 ## 3 提供大数相关功能，用于非对称加密算法

@@ -65,3 +65,22 @@ foreign func EVP_sm4_cbc(): UInt64
 foreign func EVP_sm4_cfb128(): UInt64
 foreign func EVP_sm4_ofb(): UInt64
 foreign func EVP_sm4_ctr(): UInt64
+
+//aes
+foreign func EVP_aes_128_ecb(): UInt64
+foreign func EVP_aes_128_cbc(): UInt64
+foreign func EVP_aes_128_cfb1(): UInt64
+foreign func EVP_aes_128_cfb8(): UInt64
+foreign func EVP_aes_128_cfb128(): UInt64
+
+foreign func EVP_aes_192_ecb(): UInt64
+foreign func EVP_aes_192_cbc(): UInt64
+foreign func EVP_aes_192_cfb1(): UInt64
+foreign func EVP_aes_192_cfb8(): UInt64
+foreign func EVP_aes_192_cfb128(): UInt64
+
+foreign func EVP_aes_256_ecb(): UInt64
+foreign func EVP_aes_256_cbc(): UInt64
+foreign func EVP_aes_256_cfb1(): UInt64
+foreign func EVP_aes_256_cfb8(): UInt64
+foreign func EVP_aes_256_cfb128(): UInt64
