@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
+ */
+
 package symmetrycj
 
 foreign func malloc(size: UIntNative): CPointer<Unit>

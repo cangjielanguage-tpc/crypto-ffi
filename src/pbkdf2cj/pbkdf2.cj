@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
+ */
+
 package pbkdf2cj
 
 from crypto4cj import utils.*

@@ -500,8 +500,8 @@ main() {
 1. RSA 生成公私钥并将公私钥写入文件
 
 ```
-from cryptocj import rsacj.*
-from cryptocj import symmetrycj.*
+from crypto4cj import rsacj.*
+from crypto4cj import symmetrycj.*
 from std import os.posix.*
 from std import fs.*
 
@@ -557,7 +557,7 @@ pubKey: [48, 129, 137, 2, 129, 129, 0, 201, 170, 87, 27, 225, 48, 127, 67, 179, 
 私钥加密公钥解密与此类似
 
 ```
-from cryptocj import rsacj.*
+from crypto4cj import rsacj.*
 
 main() {    
     let pri: Array<UInt8> =[
@@ -648,7 +648,7 @@ func rsaPubEnc(datas: Array<UInt8>, prik: RSAPrivateKey, pubk: RSAPublicKey, pad
 私钥加密公钥解密与此类似
 
 ```
-from cryptocj import rsacj.*
+from crypto4cj import rsacj.*
 from std import collection.*
 
 main() {    
@@ -780,8 +780,8 @@ func priKeyDecrypt(datas: Array<UInt8>, prik: RSAPrivateKey, padding: PADDING): 
 4. RSA 签名验证
 
 ```
-from cryptocj import rsacj.*
-from cryptocj import digestcj.*
+from crypto4cj import rsacj.*
+from crypto4cj import digestcj.*
 
 main() {    
     let pri: Array<UInt8> =[
@@ -1026,7 +1026,7 @@ public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
 #### Digest(sm3) 摘要算法使用样例
 
 ```
-from cryptocj import digestcj.*
+from crypto4cj import digestcj.*
 from encoding import hex.*
 
 main() {
@@ -1041,6 +1041,16 @@ main() {
 c70c5f73da4e8b8b73478af54241469566f6497e16c053a03a0170fa00078283
 ```
 
-## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/>参与贡献
+## 约束与限制
 
-欢迎给我们提交 PR，欢迎给我们提交 issue，欢迎参与任何形式的贡献。
+在下述版本验证通过：
+
+    Cangjie Version: 0.51.4
+
+## 开源协议
+
+Apache License 2.0
+
+## 参与贡献
+
+欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。
