@@ -1,10 +1,10 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import dsacj.*
-from std import fs.*
-from std import os.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.dsacj.*
+import std.fs.*
+import std.os.posix.*
 
 /**
  * 验证 签名和签名验证2

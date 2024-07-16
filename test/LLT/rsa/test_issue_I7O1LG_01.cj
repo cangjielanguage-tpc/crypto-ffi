@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import rsacj.*
-from crypto4cj import utils.*
+import crypto4cj.rsacj.*
+import crypto4cj.utils.*
 
 main() {  
     let key = Array<UInt8>([1,2,3,4,5,6])

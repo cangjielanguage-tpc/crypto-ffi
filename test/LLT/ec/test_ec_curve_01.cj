@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import eccj.*
+import crypto4cj.eccj.*
 
 main(){
     let curveArr: Array<CurvesId> = [

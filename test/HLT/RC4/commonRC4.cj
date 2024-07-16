@@ -1,3 +1,7 @@
+import crypto4cj.rc4cj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import encoding.base64.*
 /*
 function:设置RC4秘钥
    keyStr:秘钥字符串

@@ -1,13 +1,13 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 //dependence:common.cj
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import aescj.*
-from crypto4cj import utils.*
-from encoding import base64.*
-from std import collection.*
-from std import unicode.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
+import encoding.base64.*
+import std.collection.*
+import std.unicode.*
 
 /*
  * 方法: func aesBiIgeEncrypt(inside: Array<UInt8>, outside: Array<UInt8>, key: AESKEY, ivec: Array<UInt8>, enc: Int32)

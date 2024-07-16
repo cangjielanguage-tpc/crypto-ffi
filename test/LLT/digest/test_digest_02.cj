@@ -1,10 +1,10 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import digestcj.*
-from encoding import hex.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import crypto4cj.digestcj.*
+import encoding.hex.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 main() {
     let testDigest = TestDigest()

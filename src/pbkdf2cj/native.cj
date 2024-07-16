@@ -2,7 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package pbkdf2cj
+package crypto4cj.pbkdf2cj
 
 foreign {
     //pbkdf2

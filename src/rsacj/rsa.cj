@@ -3,14 +3,14 @@
  */
 
 
-package rsacj
+package crypto4cj.rsacj
 
-from crypto4cj import utils.*
-from crypto4cj import digestcj.*
-from crypto4cj import bignumcj.*
-from crypto4cj import symmetrycj.*
-from std import collection.*
-from std import fs.*
+import crypto4cj.utils.*
+import crypto4cj.digestcj.*
+import crypto4cj.bignumcj.*
+import crypto4cj.symmetrycj.*
+import std.collection.*
+import std.fs.*
 
 let  RSA_MIN_MODULUS_BITS: Int32 = 512
 let  RSA_MAX_MODULUS_BITS: Int32 = 16384

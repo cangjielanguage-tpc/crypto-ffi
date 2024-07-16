@@ -2,14 +2,14 @@
 //data_file:dh_test_017_01.pem
 //data_file:dh_test_017_02.pem
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import dhcj.*
-from crypto4cj import bignumcj.*
-from encoding import base64.*
-from crypto4cj import utils.*
-from std import fs.*
-from std import os.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.dhcj.*
+import crypto4cj.bignumcj.*
+import encoding.base64.*
+import crypto4cj.utils.*
+import std.fs.*
+import std.os.posix.*
 
 /**
  * 验证 从文件中读取的密钥做计算,验证准确性

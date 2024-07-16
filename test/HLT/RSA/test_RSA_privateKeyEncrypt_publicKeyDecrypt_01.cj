@@ -1,8 +1,8 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 //3rd_party_lib_ohos:crypto4cj/build/aarch64-linux-ohos/crypto4cj
 
-from crypto4cj import rsacj.*
-from crypto4cj import symmetrycj.*
+import crypto4cj.rsacj.*
+import crypto4cj.symmetrycj.*
 
 @Test
 public class TestRSA01{

@@ -7,8 +7,9 @@
  * This file is about Interoperate with c language
  */
 
-package dhcj
-from std import collection.*
+package crypto4cj.dhcj
+import std.collection.*
+import crypto4cj.bignumcj.*
 
 foreign func DH_new(): UInt64
 foreign func DH_size(dh: UInt64): Int32

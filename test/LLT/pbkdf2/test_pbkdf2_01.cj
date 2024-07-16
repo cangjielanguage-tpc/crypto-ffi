@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import pbkdf2cj.*
-from encoding import hex.*
+import crypto4cj.pbkdf2cj.*
+import encoding.hex.*
 
 main() {    
     let pass: Array<UInt8> = "hdsafajfkhafhakbfkafvbahfkahf".toArray()

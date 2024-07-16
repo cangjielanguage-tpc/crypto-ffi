@@ -7,7 +7,7 @@
  * This file is about Interoperate with c language
  */
 
-package md5cj
+package crypto4cj.md5cj
 
 @C
 struct MD5_CTX {

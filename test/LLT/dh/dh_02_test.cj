@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import dhcj.*
-from crypto4cj import bignumcj.*
+import crypto4cj.dhcj.*
+import crypto4cj.bignumcj.*
 main() {  
     var d1: DH = dhNew()
     var p: CPointer<BIGNUM> = bnNew()

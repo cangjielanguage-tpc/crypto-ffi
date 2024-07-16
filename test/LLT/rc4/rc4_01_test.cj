@@ -1,10 +1,10 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import rc4cj.*
-from encoding import base64.*
-from std import collection.*
-from std import math.*
+import crypto4cj.rc4cj.*
+import encoding.base64.*
+import std.collection.*
+import std.math.*
 
 main() {    
     var keys: Array<UInt8> = "1234567891111111".toArray()

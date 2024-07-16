@@ -6,11 +6,11 @@
  * @file
  * This file is dsa.
  */
-package dsacj
+package crypto4cj.dsacj
 
-from crypto4cj import utils.*
-from crypto4cj import rsacj.*
-from std import collection.*
+import crypto4cj.utils.*
+import crypto4cj.rsacj.*
+import std.collection.*
 
 /**
  * DSA signature verification type

@@ -7,8 +7,8 @@
  * this file is rc2.
  */
 
-package rc2cj
-from crypto4cj import utils.*
+package crypto4cj.rc2cj
+import crypto4cj.utils.*
 
 public let RC2_ENCRYPT: Int32 = 1
 public let RC2_DECRYPT: Int32 = 0

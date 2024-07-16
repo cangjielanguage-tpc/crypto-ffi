@@ -1,3 +1,7 @@
+import std.collection.*
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
+
 public func ecbEn(inside: Array<UInt8>, keys: Array<UInt8>):Array<UInt8>{
     var key = AESKEY()
     var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)

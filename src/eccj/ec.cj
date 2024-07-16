@@ -2,14 +2,14 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package eccj
-from crypto4cj import utils.*
-from crypto4cj import bignumcj.*
-from crypto4cj import symmetrycj.*
-from crypto4cj import rsacj.*
-from crypto4cj import digestcj.*
-from std import collection.*
-from std import fs.*
+package crypto4cj.eccj
+import crypto4cj.utils.*
+import crypto4cj.bignumcj.*
+import crypto4cj.symmetrycj.*
+import crypto4cj.rsacj.*
+import crypto4cj.digestcj.*
+import std.collection.*
+import std.fs.*
 
 let OPENSSL_EC_NAMED_CURVE: Int32 = 1
 

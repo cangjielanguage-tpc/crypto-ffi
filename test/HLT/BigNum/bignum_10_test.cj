@@ -1,9 +1,9 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import bignumcj.*
-from std import collection.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.bignumcj.*
+import std.collection.*
 
 /**
  * 验证 字符转换相关操作

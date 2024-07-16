@@ -1,13 +1,13 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from std import unittest.*
-from std import collection.*
-from std import unittest.testmacro.*
-from crypto4cj import rc4cj.*
-from crypto4cj import utils.*
-from encoding import hex.*
-from encoding import base64.*
+import std.unittest.*
+import std.collection.*
+import std.unittest.testmacro.*
+import crypto4cj.rc4cj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import encoding.base64.*
 //data.size==0
 main(){
     var rc401_en=RC4KEY()

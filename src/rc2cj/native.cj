@@ -6,7 +6,7 @@
  * @file
  * This file is about Interoperate with c language
  */
-package rc2cj
+package crypto4cj.rc2cj
 
 @C
 struct RC2_KEY {

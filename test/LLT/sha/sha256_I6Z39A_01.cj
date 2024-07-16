@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import sha256cj.*
+import crypto4cj.sha256cj.*
 
 main() {    
 

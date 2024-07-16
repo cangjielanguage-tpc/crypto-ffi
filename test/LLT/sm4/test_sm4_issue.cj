@@ -1,10 +1,10 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import symmetrycj.*
-from encoding import hex.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import crypto4cj.symmetrycj.*
+import encoding.hex.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 main() {   
     

@@ -2,10 +2,10 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package pbkdf2cj
+package crypto4cj.pbkdf2cj
 
-from crypto4cj import utils.*
-from crypto4cj import digestcj.*
+import crypto4cj.utils.*
+import crypto4cj.digestcj.*
 
 /*
  * Generate a specified length key using the pbkdf2 Sha1 algorithm

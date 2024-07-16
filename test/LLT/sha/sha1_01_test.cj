@@ -1,14 +1,14 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import sha1cj.*
-from encoding import hex.*
+import crypto4cj.sha1cj.*
+import encoding.hex.*
 
 main() {    
 
     var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
 
-    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0'))
+    var result: String = String(Array<Rune>(SHA_DIGEST_LENGTH * 2 + 1, item: r'0'))
     
     var str: String = "helloworld"
     sha1(str.toArray(), md)

@@ -1,10 +1,10 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 
 import secodeFuzz.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.ArrayList
-from crypto4cj import eccj.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import std.collection.ArrayList
+import crypto4cj.eccj.*
 
 func call_fuzz(input:Int32){
     var cs = unsafe { LibC.mallocCString("hello") }

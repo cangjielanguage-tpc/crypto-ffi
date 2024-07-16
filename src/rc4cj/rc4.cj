@@ -8,8 +8,8 @@
  * This is a class that provides md5
  */
 
-package rc4cj
-from crypto4cj import utils.*
+package crypto4cj.rc4cj
+import crypto4cj.utils.*
 
 var setKeyFlag: Int32 = 0
 

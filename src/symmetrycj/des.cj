@@ -2,9 +2,10 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package symmetrycj
+package crypto4cj.symmetrycj
 
-from std import core.*
+import std.core.*
+import crypto4cj.utils.*
 
 /*
  * DES

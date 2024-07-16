@@ -1,7 +1,7 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 //3rd_party_lib_ohos:crypto4cj/build/aarch64-linux-ohos/crypto4cj
-from crypto4cj import digestcj.*
-from encoding import hex.*
+import crypto4cj.digestcj.*
+import encoding.hex.*
 @Test
 public class TestDigestType{
     /***

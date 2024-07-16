@@ -2,10 +2,11 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package symmetrycj
+package crypto4cj.symmetrycj
 
-from std import collection.*
-from encoding import hex.*
+import std.collection.*
+import encoding.hex.*
+import crypto4cj.utils.*
 
 public let EVP_PADDING_NO: Int32 = 0
 public let EVP_PADDING_PKCS7: Int32 = 1

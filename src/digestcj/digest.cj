@@ -2,9 +2,9 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package digestcj
-from std import collection.*
-from crypto4cj import utils.*
+package crypto4cj.digestcj
+import std.collection.*
+import crypto4cj.utils.*
 
 public class Digest {
     var ctx: UInt64 = 0

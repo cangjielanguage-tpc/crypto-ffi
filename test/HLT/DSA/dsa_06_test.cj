@@ -7,11 +7,11 @@
 //data_file:dsa_test_012_other_pub.pem
 //data_file:dsa_test_012.txt
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import dsacj.*
-from std import fs.*
-from std import os.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.dsacj.*
+import std.fs.*
+import std.os.posix.*
 
 /**
  * 验证 使用密钥文件签名

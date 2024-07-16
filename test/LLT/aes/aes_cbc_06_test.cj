@@ -1,11 +1,11 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from std import collection.*
-from crypto4cj import aescj.*
-from crypto4cj import utils.*
-from encoding import hex.*
-from encoding import base64.*
+import std.collection.*
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import encoding.base64.*
 
 main(){
     //加密密钥数组为空

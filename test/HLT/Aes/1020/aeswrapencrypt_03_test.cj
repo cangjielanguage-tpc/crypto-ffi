@@ -1,14 +1,14 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 //dependence:common.cj
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import aescj.*
-from crypto4cj import utils.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
 
-from encoding import base64.*
-from std import collection.*
-from std import unicode.*
+import encoding.base64.*
+import std.collection.*
+import std.unicode.*
 
 @Test
 public class AesWrapEncryptTestC {

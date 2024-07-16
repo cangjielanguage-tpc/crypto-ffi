@@ -4,11 +4,11 @@
 //data_file:dsa_test_009_para.pem
 //data_file:dsa_test_009.txt
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import dsacj.*
-from std import fs.*
-from std import os.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.dsacj.*
+import std.fs.*
+import std.os.posix.*
 
 /**
  * 验证 密钥文件生成和读取

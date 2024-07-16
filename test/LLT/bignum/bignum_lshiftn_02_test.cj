@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import bignumcj.*
-from crypto4cj import utils.*
-from std import format.*
+import crypto4cj.bignumcj.*
+import crypto4cj.utils.*
+import std.format.*
 
 main() {    
     var pBNa: CPointer<BIGNUM> = bnNew()
