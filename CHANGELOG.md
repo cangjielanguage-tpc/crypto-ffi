@@ -1,16 +1,13 @@
 #### V0.0.1
-- 提供 MD5、RC4、SHA512、AES(CBC) 加解密
-- 提供 RC2(ECB、CBC、CFB、OFB)、SHA（SHA1、SHA224、SHA256、SHA384)、AES(ECB) 加解密
-- 新增 AES 的 CFB128、CFB1、CFB8、OFB128、IGE、BIIGE、WRAP、UNWRAP 加解密
-- 新增 BIGNUM 计算类、随机数类、位运算、上下文函数
-- HMAC 摘要算法
-- DSA 签名验证
-- 新增 DH 算法
-- 新增 RSA 算法
-- 新增 ECC 算法
-- 新增 feature_api.md
-- 新增 DES、SM4 对称加密算法
-- RSA 重构
-- ECC 重构
-- 提供 SM2 国密算法
-- 适配仓颉 0.53.4
+- 支持摘要算法：
+
+	MD4、MD5、md5_sha1、SHA1、SHA224、SHA256、SHA384、SHA512、mdc2、sha512_224、
+    sha512_256、sha3_224、sha3_256、sha3_384、sha3_512、shake128、shake256、ripemd160、
+    ripemd160、blake2b512、blake2s256、SM3、HMAC、pbkdf2
+- 支持对称加密算法：
+	
+    DES、2DES、3DES、AES、RC2、RC4、SM4
+- 支持非对称加密算法：
+
+	RSA 、ECC、SM2、DSA、DH
+- 支持 BIGNUM 计算类、随机数类、位运算、上下文函数
