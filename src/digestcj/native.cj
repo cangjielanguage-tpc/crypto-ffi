@@ -2,7 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package digestcj
+package crypto4cj.digestcj
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(p: CPointer<UInt32>): Unit

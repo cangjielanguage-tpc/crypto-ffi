@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import sha1cj.*
-from encoding import hex.*
+import crypto4cj.sha1cj.*
+import encoding.hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(19, item: 0) 

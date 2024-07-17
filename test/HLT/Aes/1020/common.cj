@@ -1,4 +1,8 @@
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
 
+import encoding.base64.*
+import std.collection.*
 
     // 要加密的密码
     let password_0: Array<UInt8> = "".toArray() // 0位 字符串 密码

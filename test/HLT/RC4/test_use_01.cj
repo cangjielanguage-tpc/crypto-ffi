@@ -2,12 +2,12 @@
 //dependence:commonRC4.cj
 
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import rc4cj.*
-from crypto4cj import utils.*
-from encoding import hex.*
-from encoding import base64.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.rc4cj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import encoding.base64.*
 
 /********public func rc4setRC4Key(key: RC4KEY, data: Array<UInt8>): Unit********/
 /********public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit***/

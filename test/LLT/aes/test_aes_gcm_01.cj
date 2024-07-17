@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import symmetrycj.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import crypto4cj.symmetrycj.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 main() {
     let testAes = TestAes()

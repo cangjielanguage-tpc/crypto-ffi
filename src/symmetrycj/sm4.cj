@@ -2,7 +2,9 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package symmetrycj
+package crypto4cj.symmetrycj
+
+import crypto4cj.utils.*
 
 /*
  * SM4

@@ -1,3 +1,9 @@
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import encoding.base64.*
+import std.collection.*
+
 
 public func setEncryptKeyAes(key:AESKEY,keyStr:String,bit:Int32):Unit{
     var keys=keyStr.toArray()

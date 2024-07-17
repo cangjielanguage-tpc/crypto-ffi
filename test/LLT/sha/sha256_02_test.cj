@@ -1,13 +1,13 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import sha256cj.*
-from std import convert.*
-from encoding import hex.*
+import crypto4cj.sha256cj.*
+import std.convert.*
+import encoding.hex.*
 
 main() {   
     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
-    var buf: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, item: '0'))
+    var buf: String = String(Array<Rune>(SHA256_DIGEST_LENGTH * 2 + 1, item: r'0'))
     var data1: Array<UInt8> = "helloworld".toArray()
    
     // 初始化 

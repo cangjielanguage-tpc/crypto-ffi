@@ -1,10 +1,10 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 //3rd_party_lib_ohos:crypto4cj/build/aarch64-linux-ohos/crypto4cj
-from encoding import hex.*
-from crypto4cj import rsacj.*
-from std import math.*
-from std import time.*
-from std import fs.*
+import encoding.hex.*
+import crypto4cj.rsacj.*
+import std.math.*
+import std.time.*
+import std.fs.*
 @Test
 public class TestRSAPrivateKey01{
     /***

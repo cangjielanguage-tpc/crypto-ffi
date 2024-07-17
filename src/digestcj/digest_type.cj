@@ -2,7 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package digestcj
+package crypto4cj.digestcj
 
 /*
  * Digest Type

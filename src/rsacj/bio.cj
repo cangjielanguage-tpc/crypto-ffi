@@ -2,7 +2,10 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package rsacj
+package crypto4cj.rsacj
+
+import crypto4cj.utils.*
+import std.collection.ArrayList
 
 foreign func BIO_new(`type`: UInt64): UInt64
 

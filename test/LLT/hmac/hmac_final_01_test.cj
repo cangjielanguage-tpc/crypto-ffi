@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import hmaccj.*
-from encoding import hex.*
-from std import collection.*
+import crypto4cj.hmaccj.*
+import encoding.hex.*
+import std.collection.*
 
 main() { 
     var key: Array<UInt8> = "test1280".toArray()

@@ -6,11 +6,11 @@
  * @file
  * This file is md5.
  */
-package md5cj
+package crypto4cj.md5cj
 
-from crypto4cj import utils.*
-from encoding import hex.*
-from std import io.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import std.io.*
 
 public let MD5_DIGEST_LENGTH: Int64 = 16
 

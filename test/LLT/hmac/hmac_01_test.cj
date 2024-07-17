@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import hmaccj.*
-from encoding import hex.*
+import crypto4cj.hmaccj.*
+import encoding.hex.*
 
 main() { 
     var algorithm: AlgorithmType = AlgorithmType.Md5

@@ -6,10 +6,10 @@
  * @file
  * This file is bignum.
  */
-package bignumcj
+package crypto4cj.bignumcj
 
-from crypto4cj import utils.*
-from std import io.*
+import crypto4cj.utils.*
+import std.io.*
 
 /**
  * Create an empty large number object.

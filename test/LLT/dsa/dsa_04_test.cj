@@ -3,8 +3,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import dsacj.*
-from std import os.posix.*
+import crypto4cj.dsacj.*
+import std.os.posix.*
 
 main() {  
     var ret: Int32 = 0

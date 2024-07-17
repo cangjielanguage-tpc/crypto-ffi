@@ -6,7 +6,7 @@
  * @file
  * This file is about Interoperate with c language
  */
-package sha224cj
+package crypto4cj.sha224cj
 
 @C
 public struct SHA256_CTX {

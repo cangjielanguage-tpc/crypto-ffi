@@ -3,8 +3,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import rsacj.*
-from encoding import base64.*
+import crypto4cj.rsacj.*
+import encoding.base64.*
 
 main() {       
     let data1 = "MIGJAoGBAKzZIZO1pB/dug1n0VvJusVM4pAD7PZFYPcWT9E7Z9hhfWdCNhxRFjiSHJu/75WHiTuujbxDfdCH0ZqBJ016PiZP9VUtckJyZKa+yHCUnY8bugaJTSbiR/sfmcXhP3Tohl1hq7hXri4+ELobuZztZCs0OvThaOM48R2H/pIz4/CbAgMBAAE="

@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import bignumcj.*
-from crypto4cj import utils.*
+import crypto4cj.bignumcj.*
+import crypto4cj.utils.*
 
 main() {    
     var ctx: CPointer<BN_CTX> = bnCtxNew()

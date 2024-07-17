@@ -6,15 +6,15 @@
 //data_file:dh_test_008_02.txt
 //data_file:dh_test_008_03.txt
 
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-from crypto4cj import dhcj.*
-from crypto4cj import bignumcj.*
-from encoding import base64.*
-from crypto4cj import utils.*
-from std import fs.*
-from std import os.posix.*
+import crypto4cj.dhcj.*
+import crypto4cj.bignumcj.*
+import encoding.base64.*
+import crypto4cj.utils.*
+import std.fs.*
+import std.os.posix.*
 
 /**
  * 验证 密钥文件读写

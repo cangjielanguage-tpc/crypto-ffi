@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import dsacj.*
+import crypto4cj.dsacj.*
 
 main() {  
     var dsasin: DSASIG = DSASIG()

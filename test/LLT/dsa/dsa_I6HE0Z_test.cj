@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import dsacj.*
-from std import os.posix.*
-from crypto4cj import utils.*
+import crypto4cj.dsacj.*
+import std.os.posix.*
+import crypto4cj.utils.*
 
 main() {  
     var path: String = getcwd()

@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.7-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.51.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.53.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-90.4%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -173,7 +173,7 @@ crypto4cj 是一个安全的密码库，包括摘要算法、对称加密算法�
 ####  MD5使用样例
 
 ```
-from crypto4cj import md5cj.*
+import crypto4cj.md5cj.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(16, item: 0)
@@ -198,10 +198,10 @@ main() {
 ####  RC2 使用样例
 
 ```
-from crypto4cj import rc2cj.*
-from crypto4cj import utils.*
-from encoding import hex.*
-from std import collection.*
+import crypto4cj.rc2cj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import std.collection.*
 
 main() {    
     var rc2key = RC2KEY()
@@ -251,9 +251,9 @@ main() {
 ####  RC4 使用样例
 
 ```
-from crypto4cj import rc4cj.*
-from encoding import base64.*
-from std import collection.*
+import crypto4cj.rc4cj.*
+import encoding.base64.*
+import std.collection.*
 
 main() {    
     var keys: Array<UInt8> = "1234567891111111".toArray()
@@ -301,8 +301,8 @@ func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ####  SHA(SHA1、SHA224、SHA256、SHA384、SHA512) 使用样例
 
 ```
-from crypto4cj import sha1cj.*
-from encoding import hex.*
+import crypto4cj.sha1cj.*
+import encoding.hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
@@ -327,11 +327,11 @@ main() {
 ####  AES 使用样例
 
 ```
-from crypto4cj import aescj.*
-from crypto4cj import utils.*
-from encoding import hex.*
-from std import collection.*
-from std import unicode.*
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import std.collection.*
+import std.unicode.*
 
 main() {    
     var keys: Array<UInt8> = "1234567812345678".toArray()
@@ -384,8 +384,8 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ####  HMAC 使用样例
 
 ```
-from crypto4cj import hmaccj.*
-from encoding import hex.*
+import crypto4cj.hmaccj.*
+import encoding.hex.*
 
 main() { 
     var algorithm: AlgorithmType = AlgorithmType.Md5
@@ -409,8 +409,8 @@ main() {
 #### DSA 使用样例
 
 ```
-from crypto4cj import dsacj.*
-from std import os.posix.*
+import crypto4cj.dsacj.*
+import std.os.posix.*
 
 main() {  
     var path: String = getcwd()
@@ -442,9 +442,9 @@ main() {
 #### DH 使用样例
 
 ```
-from crypto4cj import dhcj.*
-from crypto4cj import bignumcj.*
-from encoding import base64.*
+import crypto4cj.dhcj.*
+import crypto4cj.bignumcj.*
+import encoding.base64.*
 main() {  
     let d1: DH = dhNew()
     let d2: DH = dhNew()
@@ -500,10 +500,10 @@ main() {
 1. RSA 生成公私钥并将公私钥写入文件
 
 ```
-from crypto4cj import rsacj.*
-from crypto4cj import symmetrycj.*
-from std import os.posix.*
-from std import fs.*
+import crypto4cj.rsacj.*
+import crypto4cj.symmetrycj.*
+import std.os.posix.*
+import std.fs.*
 
 main() {    
     var path: String = getcwd()   
@@ -557,7 +557,7 @@ pubKey: [48, 129, 137, 2, 129, 129, 0, 201, 170, 87, 27, 225, 48, 127, 67, 179, 
 私钥加密公钥解密与此类似
 
 ```
-from crypto4cj import rsacj.*
+import crypto4cj.rsacj.*
 
 main() {    
     let pri: Array<UInt8> =[
@@ -648,8 +648,8 @@ func rsaPubEnc(datas: Array<UInt8>, prik: RSAPrivateKey, pubk: RSAPublicKey, pad
 私钥加密公钥解密与此类似
 
 ```
-from crypto4cj import rsacj.*
-from std import collection.*
+import crypto4cj.rsacj.*
+import std.collection.*
 
 main() {    
     let pri: Array<UInt8> =[
@@ -780,8 +780,8 @@ func priKeyDecrypt(datas: Array<UInt8>, prik: RSAPrivateKey, padding: PADDING): 
 4. RSA 签名验证
 
 ```
-from crypto4cj import rsacj.*
-from crypto4cj import digestcj.*
+import crypto4cj.rsacj.*
+import crypto4cj.digestcj.*
 
 main() {    
     let pri: Array<UInt8> =[
@@ -853,7 +853,7 @@ main() {
 ##### SM2 加解密
 
 ```
-from crypto4cj import eccj.*
+import crypto4cj.eccj.*
 
 main() {   
     var ecpri: ECPrivateKey = EC.generateKey(CurvesId.NID_sm2)
@@ -888,8 +888,8 @@ data: [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 32, 110, 105, 104, 
 ##### ECDSA
 
 ```cangjie
-from crypto4cj import eccj.*
-from crypto4cj import digestcj.*
+import crypto4cj.eccj.*
+import crypto4cj.digestcj.*
 
 main() {    
     let rs: Array<UInt8> = [48, 119, 2, 1, 1, 4, 32, 47, 34, 136, 184, 2, 4, 84, 145, 114, 176, 159, 220, 130, 227, 228, 119, 250, 214, 149, 60, 177, 111, 74, 183, 149, 73, 30, 55, 147, 144, 169, 29, 160, 10, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 161, 68, 3, 66, 0, 4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
@@ -914,7 +914,7 @@ main() {
 ##### ECDH
 
 ```cangjie
-from crypto4cj import eccj.*
+import crypto4cj.eccj.*
 main() {    
     let rs1: Array<UInt8> = [48, 119, 2, 1, 1, 4, 32, 47, 34, 136, 184, 2, 4, 84, 145, 114, 176, 159, 220, 130, 227, 228, 119, 250, 214, 149, 60, 177, 111, 74, 183, 149, 73, 30, 55, 147, 144, 169, 29, 160, 10, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 161, 68, 3, 66, 0, 4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
     let us1: Array<UInt8> = [4, 151, 1, 176, 187, 1, 18, 218, 105, 56, 62, 24, 58, 51, 23, 162, 95, 93, 193, 14, 135, 1, 135, 214, 154, 226, 248, 253, 209, 13, 13, 154, 30, 151, 134, 40, 180, 69, 162, 125, 20, 1, 38, 232, 231, 235, 192, 36, 191, 182, 119, 121, 99, 128, 196, 162, 33, 51, 207, 142, 108, 69, 224, 148, 18]
@@ -944,8 +944,8 @@ dhkey2：[176, 206, 118, 73, 21, 118, 19, 97, 211, 87, 42, 145, 119, 90, 47, 194
 #### 3DES 使用样例
 
 ```
-from crypto4cj import symmetrycj.*
-from encoding import hex.*
+import crypto4cj.symmetrycj.*
+import encoding.hex.*
 
 main() {   
     let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
@@ -985,8 +985,8 @@ public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
 #### SM4 使用样例
 
 ```
-from crypto4cj import symmetrycj.*
-from encoding import hex.*
+import crypto4cj.symmetrycj.*
+import encoding.hex.*
 
 main() {   
     let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
@@ -1026,8 +1026,8 @@ public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
 #### Digest(sm3) 摘要算法使用样例
 
 ```
-from crypto4cj import digestcj.*
-from encoding import hex.*
+import crypto4cj.digestcj.*
+import encoding.hex.*
 
 main() {
     var str: Array<UInt8> = "helloworld".toArray()
@@ -1045,7 +1045,7 @@ c70c5f73da4e8b8b73478af54241469566f6497e16c053a03a0170fa00078283
 
 在下述版本验证通过：
 
-    Cangjie Version: 0.51.4
+    Cangjie Version: 0.53.4
 
 ## 开源协议
 

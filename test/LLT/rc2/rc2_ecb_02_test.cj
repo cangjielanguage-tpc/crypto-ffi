@@ -1,12 +1,12 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import rc2cj.*
-from crypto4cj import utils.*
-from encoding import base64.*
-from encoding import hex.*
-from std import collection.*
-from std import math.*
+import crypto4cj.rc2cj.*
+import crypto4cj.utils.*
+import encoding.base64.*
+import encoding.hex.*
+import std.collection.*
+import std.math.*
 
 main() {    
     var rc2key = RC2KEY()

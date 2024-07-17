@@ -6,11 +6,11 @@
  * @file
  * This file is dh.
  */
-package dhcj
+package crypto4cj.dhcj
 
-from crypto4cj import utils.*
-from crypto4cj import bignumcj.*
-from crypto4cj import rsacj.*
+import crypto4cj.utils.*
+import crypto4cj.bignumcj.*
+import crypto4cj.rsacj.*
 
 let OPENSSL_DH_MAX_MODULUS_BITS: Int32 = 10000
 let DH_MIN_MODULUS_BITS: Int32 = 512

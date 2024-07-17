@@ -2,7 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
-package symmetrycj
+package crypto4cj.symmetrycj
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(p: CPointer<Int32>): Unit

@@ -1,13 +1,13 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 //dependence:commonAes.cj
 
-from std import unittest.*
-from std import collection.*
-from std import unittest.testmacro.*
-from crypto4cj import aescj.*
-from crypto4cj import utils.*
-from encoding import hex.*
-from encoding import base64.*
+import std.unittest.*
+import std.collection.*
+import std.unittest.testmacro.*
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import encoding.base64.*
 
 @Test
 public class TestAesEcb02{

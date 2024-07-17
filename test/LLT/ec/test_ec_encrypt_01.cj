@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import eccj.*
-from crypto4cj import utils.*
+import crypto4cj.eccj.*
+import crypto4cj.utils.*
 
 main(){
     var ecprib: ECPrivateKey = EC.generateKey(CurvesId.NID_X9_62_prime192v1)

@@ -1,13 +1,13 @@
 // DEPENDENCE: commonfunc.cj
 // EXEC: cjc %import-path %L %l commonfunc.cj %f
 // EXEC: ./main
-from std import unittest.*
-from std import collection.*
-from std import unittest.testmacro.*
-from crypto4cj import aescj.*
-from crypto4cj import utils.*
-from encoding import hex.*
-from encoding import base64.*
+import std.unittest.*
+import std.collection.*
+import std.unittest.testmacro.*
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import encoding.base64.*
 
 main(){
     //未设置加密密钥

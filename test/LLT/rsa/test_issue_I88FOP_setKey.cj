@@ -3,9 +3,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import rsacj.*
-from std import os.posix.*
-from std import fs.*
+import crypto4cj.rsacj.*
+import std.os.posix.*
+import std.fs.*
 //from crypto import x509.PrivateKey
 
 main() {    

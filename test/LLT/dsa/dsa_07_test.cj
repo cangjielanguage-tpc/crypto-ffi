@@ -3,11 +3,11 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import dsacj.*
-from crypto4cj import utils.*
-from encoding import hex.*
-from std import collection.*
-from std import os.posix.*
+import crypto4cj.dsacj.*
+import crypto4cj.utils.*
+import encoding.hex.*
+import std.collection.*
+import std.os.posix.*
 
 main() {  
     let path: String = getcwd()

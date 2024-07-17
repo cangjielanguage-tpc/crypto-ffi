@@ -1,11 +1,11 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import dhcj.*
-from crypto4cj import bignumcj.*
-from encoding import base64.*
-from crypto4cj import utils.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.dhcj.*
+import crypto4cj.bignumcj.*
+import encoding.base64.*
+import crypto4cj.utils.*
 
 /**
  * 验证 密钥设置 

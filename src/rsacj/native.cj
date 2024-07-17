@@ -6,8 +6,8 @@
  * @file
  * This file is about Interoperate with c language
  */
-package rsacj
-from crypto4cj import bignumcj.*
+package crypto4cj.rsacj
+import crypto4cj.bignumcj.*
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(p: CPointer<UInt64>): Unit

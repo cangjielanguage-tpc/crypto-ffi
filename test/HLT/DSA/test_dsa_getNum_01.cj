@@ -1,11 +1,11 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import dsacj.*
-from std import os.posix.*
-from crypto4cj import utils.*
-from std import collection.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.dsacj.*
+import std.os.posix.*
+import crypto4cj.utils.*
+import std.collection.*
 
 @Test
 public class DSATest02{

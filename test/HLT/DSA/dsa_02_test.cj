@@ -2,11 +2,11 @@
 //data_file:dsa_02_test.txt
 //data_file:dsa_03_test.txt
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import dsacj.*
-from std import fs.*
-from std import os.posix.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.dsacj.*
+import std.fs.*
+import std.os.posix.*
 
 /**
  * 验证 签名和签名验证1

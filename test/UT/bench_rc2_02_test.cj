@@ -1,14 +1,14 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-from crypto4cj import rc2cj.*
-from crypto4cj import utils.*
-from encoding import base64.*
-from encoding import hex.*
-from std import collection.*
-from std import math.*
+import crypto4cj.rc2cj.*
+import crypto4cj.utils.*
+import encoding.base64.*
+import encoding.hex.*
+import std.collection.*
+import std.math.*
 
 @Test
 public class RC2BenchTest {

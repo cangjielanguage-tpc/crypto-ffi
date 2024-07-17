@@ -7,8 +7,8 @@
  * This file is aes.
  */
 
-package aescj
-from crypto4cj import utils.*
+package crypto4cj.aescj
+import crypto4cj.utils.*
 
 public let AES_ENCRYPT: Int32 = 1
 public let AES_DECRYPT: Int32 = 0

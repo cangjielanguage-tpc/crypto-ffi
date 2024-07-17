@@ -1,10 +1,10 @@
 //3rd_party_lib:crypto4cj/build/crypto4cj
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from crypto4cj import bignumcj.*
-from std import collection.*
-from crypto4cj import utils.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import crypto4cj.bignumcj.*
+import std.collection.*
+import crypto4cj.utils.*
 
 /**
  * 验证 随机数

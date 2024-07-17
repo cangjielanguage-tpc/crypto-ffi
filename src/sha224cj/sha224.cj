@@ -8,9 +8,9 @@
  * This is a class that provides sha224
  */
 
-package sha224cj
-from crypto4cj import utils.*
-from encoding import hex.*
+package crypto4cj.sha224cj
+import crypto4cj.utils.*
+import encoding.hex.*
 
 public let SHA224_DIGEST_LENGTH: Int64 = 28
 

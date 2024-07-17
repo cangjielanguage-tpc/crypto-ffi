@@ -1,13 +1,13 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from crypto4cj import md5cj.*
-from std import convert.*
-from encoding import hex.*
+import crypto4cj.md5cj.*
+import std.convert.*
+import encoding.hex.*
 
 main() {   
     var md: Array<UInt8> = Array<UInt8>(MD5_DIGEST_LENGTH, item: 0)
-    var buf: String = String(Array<Char>((MD5_DIGEST_LENGTH * 2 + 1), item: '0'))
+    var buf: String = String(Array<Rune>((MD5_DIGEST_LENGTH * 2 + 1), item: r'0'))
     var data1: Array<UInt8> = "微信运动".toArray()
     var data2: Array<UInt8> = "helloworld2".toArray()
    

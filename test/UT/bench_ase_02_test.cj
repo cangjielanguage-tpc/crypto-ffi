@@ -2,14 +2,14 @@
 
 package test
 
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-from crypto4cj import aescj.*
-from crypto4cj import utils.*
-from encoding import base64.*
-from std import collection.*
-from std import unicode.*
+import crypto4cj.aescj.*
+import crypto4cj.utils.*
+import encoding.base64.*
+import std.collection.*
+import std.unicode.*
 
 @Test
 public class AESBenchTest {
