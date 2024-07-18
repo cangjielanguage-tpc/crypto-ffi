@@ -1049,7 +1049,7 @@ c70c5f73da4e8b8b73478af54241469566f6497e16c053a03a0170fa00078283
 
 ## 开源协议
 
-Apache License 2.0
+本项目基于 [Apache License 2.0](./LICENSE)，请自由的享受和参与开源。
 
 ## 参与贡献
 
