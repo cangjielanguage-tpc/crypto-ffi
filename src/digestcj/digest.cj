@@ -46,7 +46,7 @@ public class Digest {
      */
     public func final(): Array<UInt8> {
         let outLen: Int32 = this.types.getDigestSize()
-        let outside: Array<UInt8> = Array<UInt8>(Int64(outLen), item: 0)
+        let outside: Array<UInt8> = Array<UInt8>(Int64(outLen), repeat: 0)
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         var len: UInt32 = 0
         let p2 = CPointer<UInt32>(unsafe { malloc(4) })
@@ -83,7 +83,7 @@ public class Digest {
         loadLowApi(types)
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         let outLen: Int32 = types.getDigestSize()
-        let outside: Array<UInt8> = Array<UInt8>(Int64(outLen), item: 0)
+        let outside: Array<UInt8> = Array<UInt8>(Int64(outLen), repeat: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         var len: UInt32 = 0
         let p3 = CPointer<UInt32>(unsafe { malloc(4) })

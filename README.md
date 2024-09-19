@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.54.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.55.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-90.4%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -176,8 +176,8 @@ crypto4cj 是一个安全的密码库，包括摘要算法、对称加密算法�
 import crypto4cj.md5cj.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
-    var result: String = String(Array<Char>(33, item: '0'))
+    var md: Array<UInt8> = Array<UInt8>(16, repeat: 0)
+    var result: String = String(Array<Char>(33, repeat: '0'))
     var str: String = "helloworld"
     var ret = md5(str.toArray(), md)
     result = md5HexToString(md)
@@ -208,7 +208,7 @@ main() {
     var keys: String = "1234567896465451"
     var datas: String = "helloword"
     var iv: Array<UInt8> = "53456637".toArray()
-    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var res: Array<UInt8> = Array<UInt8>(8, repeat: 0)
     rc2SetKey(rc2key, keys.toArray(), 0)
     // 编码
     var inside: Array<UInt8> = datas.toArray()
@@ -224,7 +224,7 @@ main() {
         return -1
     }
     // 解码
-    var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var deRes: Array<UInt8> = Array<UInt8>(8, repeat: 0)
     var deData = fromHexString(resultE).getOrThrow()
     var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 
@@ -269,7 +269,7 @@ main() {
 func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var indataLen: Int32 = Int32(indata.size)
     var keysLen: Int32 = Int32(keys.size)
-    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , repeat: 0)
     if(indataLen == 0 || keysLen == 0) {
         return outdata
     }
@@ -282,7 +282,7 @@ func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var indataLen: Int32 = Int32(indata.size)
     var keysLen: Int32 = Int32(keys.size)
-    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , repeat: 0)
     if(indataLen == 0 || keysLen == 0) {
         return outdata
     }
@@ -305,8 +305,8 @@ import crypto4cj.sha1cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
-    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0'))
+    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, repeat: 0)
+    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, repeat: '0'))
     var str: String = "helloworld"
     sha1(str.toArray(), md)
     result = toHexString(md)
@@ -349,7 +349,7 @@ main() {
 
 func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
     var keyRet = aesSetEncryptKey(keys, 128, key)
     var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
@@ -362,7 +362,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 
 func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
     var keyRet = aesSetDecryptKey(keys, 128, key)
     var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
@@ -391,7 +391,7 @@ main() {
     var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "test1280".toArray()
     var data: Array<UInt8> = "0123456789ABCDEF".toArray()
-    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
+    var md: Array<UInt8> = Array<UInt8>(16, repeat: 0)
     hmac(algorithm, key, data, md)
 
     if(toHexString(md) != "5539dccd74dffdb0c671cc88c930bc25") {

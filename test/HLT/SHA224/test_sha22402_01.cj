@@ -14,7 +14,7 @@ public class TestSHA22402{
         var sha224=SHA224CTX()
         var data="34fsdfsdf".toArray()
         sha224Update(sha224,data)
-        var md=Array<UInt8>(SHA224_DIGEST_LENGTH,item:15) 
+        var md=Array<UInt8>(SHA224_DIGEST_LENGTH,repeat:15) 
         sha224Final(md,sha224)
         var res=toHexString(md)
         @Assert(res,"2611a5a1ca95ea1c4cfbfe82c5c8b3a0eb18521e842a1cf68f85f20f")
@@ -43,7 +43,7 @@ public class TestSHA22402{
             data = data + i.toString()
         }
         sha224Update(sha224,data.toArray())
-        var md=Array<UInt8>(SHA224_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA224_DIGEST_LENGTH,repeat:15)
         sha224Final(md,sha224)
         var res=toHexString(md)
         @Assert(res,"79144ef92ed0ef3b49390b26ced639b890ab42cff0d049647bfe8c49")
@@ -54,7 +54,7 @@ public class TestSHA22402{
         var sha224=SHA224CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha224Update(sha224,data)
-        var md=Array<UInt8>(SHA224_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA224_DIGEST_LENGTH,repeat:15)
         sha224Final(md,sha224)
         var res=toHexString(md)
         @Assert(res,"02810e6afdf8aeaa07dbff804d71e268e5126994611d322c95e628ed")
@@ -65,7 +65,7 @@ public class TestSHA22402{
         var sha224=SHA224CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha224Update(sha224,data)
-        var md=Array<UInt8>(0,item:15)
+        var md=Array<UInt8>(0,repeat:15)
         var flag=1
         try{
             sha224Final(md,sha224)
@@ -82,7 +82,7 @@ public class TestSHA22402{
         var sha224=SHA224CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha224Update(sha224,data)
-        var md=Array<UInt8>(29,item:15)
+        var md=Array<UInt8>(29,repeat:15)
         var flag=1
         try{
             sha224Final(md,sha224)
@@ -100,7 +100,7 @@ public class TestSHA22402{
         var data="fs 43 f^&%dsf".toArray()
         sha224Update(sha224,data)
         sha224Update(sha224,data)
-        var md=Array<UInt8>(SHA224_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA224_DIGEST_LENGTH,repeat:15)
         sha224Final(md,sha224)
         var res=toHexString(md)
         @Assert(res,"baa20620b8c6f1aba8261e484a251f7641e5f4e1ee66d7859d48f9e9")

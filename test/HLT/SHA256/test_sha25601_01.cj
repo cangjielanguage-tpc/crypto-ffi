@@ -12,7 +12,7 @@ public class TestSHA25601{
     @TestCase
     public func test_sha25601_01():Unit{
         var data="34fsdfsdf"
-        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)       
+        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,repeat:15)       
         sha256(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"65e1788b934d2da6b038432fc06f95a84e2146e94254537424aa38c903429c52")      
@@ -22,7 +22,7 @@ public class TestSHA25601{
     // public func test_sha25601_02():Unit{
     //     var data=""
     //     var len=Int32(data.size)
-    //     var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)       
+    //     var md=Array<UInt8>(SHA256_DIGEST_LENGTH,repeat:15)       
     //     var flag=1
     //     try{
     //         var res_array=sha256(data.toArray(),md)
@@ -40,7 +40,7 @@ public class TestSHA25601{
         for (i in 0..1000){
             data = data + i.toString()
         }
-        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)//SHA256_DIGEST_LENGTH=32
+        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,repeat:15)//SHA256_DIGEST_LENGTH=32
         sha256(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"14e7fd93e3d8dd8d448b65a1ba7dbec9433c57e554b522831089eb2064ef1f34")
@@ -49,7 +49,7 @@ public class TestSHA25601{
     @TestCase
     public func test_sha25601_04():Unit{
         var data="fs 43 f^&%dsf"
-        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)       
+        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,repeat:15)       
         sha256(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"f594d46f5fdd164d4e512aa2bbe3bb0bdcad2cbce1a499365a3c169c941f9e4c")
@@ -58,7 +58,7 @@ public class TestSHA25601{
     @TestCase
     public func test_sha25601_05():Unit{
         var data="fs 43 f^&%dsf"
-        var md=Array<UInt8>(0,item:15)
+        var md=Array<UInt8>(0,repeat:15)
         var flag=1
         try{
             sha256(data.toArray(),md)
@@ -73,7 +73,7 @@ public class TestSHA25601{
     @TestCase
     public func test_sha25601_06():Unit{
         var data="fs 43 f^&%dsf"
-        var md=Array<UInt8>(33,item:15)
+        var md=Array<UInt8>(33,repeat:15)
         var flag=1
         try{
             sha256(data.toArray(),md)

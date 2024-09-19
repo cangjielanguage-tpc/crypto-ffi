@@ -14,7 +14,7 @@ public class TestSHA51202{
         var sha512=SHA512CTX()
         var data="34fsdfsdf".toArray()
         sha512Update(sha512,data)
-        var md=Array<UInt8>(SHA512_DIGEST_LENGTH,item:15) 
+        var md=Array<UInt8>(SHA512_DIGEST_LENGTH,repeat:15) 
         sha512Final(md,sha512)
         var res=toHexString(md)
         @Assert(res,"e81970b044d9f3b6260932848e447f89639bc8089e948684eb97bb72f2a4d8b298f3edb45270e211347b7a04f8b3d20c281e5cd6799987bdbf003c88e6c756cd")      
@@ -43,7 +43,7 @@ public class TestSHA51202{
             data = data + i.toString()
         }
         sha512Update(sha512,data.toArray())
-        var md=Array<UInt8>(SHA512_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA512_DIGEST_LENGTH,repeat:15)
         sha512Final(md,sha512)
         var res=toHexString(md)
         @Assert(res,"b8ee3a44a1f37c52ca35e3871349b75989d8ee26d39bd7d79218b591250d4003f8172e5f49eefc06a3e4789ab31584befa5e8caa5be8789dc13297b157fb4b46")
@@ -54,7 +54,7 @@ public class TestSHA51202{
         var sha512=SHA512CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha512Update(sha512,data)
-        var md=Array<UInt8>(SHA512_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA512_DIGEST_LENGTH,repeat:15)
         sha512Final(md,sha512)
         var res=toHexString(md)
         @Assert(res,"9ae6e059a25ab87db85be82b5dc982681832afcfde4df278fc035c168ef624452d29e39eb1ad01d07f2abf2b55d4b241222a42b037c211a654da55e0da0c5d2b")
@@ -65,7 +65,7 @@ public class TestSHA51202{
         var sha512=SHA512CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha512Update(sha512,data)
-        var md=Array<UInt8>(0,item:15)
+        var md=Array<UInt8>(0,repeat:15)
         var flag=1
         try{
             sha512Final(md,sha512)
@@ -82,7 +82,7 @@ public class TestSHA51202{
         var sha512=SHA512CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha512Update(sha512,data)
-        var md=Array<UInt8>(65,item:15)
+        var md=Array<UInt8>(65,repeat:15)
         var flag=1
         try{
             sha512Final(md,sha512)
@@ -100,7 +100,7 @@ public class TestSHA51202{
         var data="fs 43 f^&%dsf".toArray()
         sha512Update(sha512,data)
         sha512Update(sha512,data)
-        var md=Array<UInt8>(SHA512_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA512_DIGEST_LENGTH,repeat:15)
         sha512Final(md,sha512)
         var res=toHexString(md)
         @Assert(res,"6cee8fdb25f4578e0af8cc23a8021d235df61c06548f4318ad87ae0a17197ffca4e914b38c8c36316eb8bc82f51807aa01268839dc32e539f5bd576cd46dfc2c")

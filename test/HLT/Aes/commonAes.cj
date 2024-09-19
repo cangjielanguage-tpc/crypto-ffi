@@ -16,7 +16,7 @@ public func setDecryptKeyAes(key:AESKEY,keyStr:String,bit:Int32):Unit{
 public func cbcEn(key:AESKEY,inside: String, ivec: String,expStr:String):Int64{
     var indata=inside.toArray()
     var iv=ivec.toArray()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
     var data: ArrayList<Array<UInt8>> = arrayTo2Array(indata, Int64(AES_BLOCK_SIZE))
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
@@ -30,7 +30,7 @@ public func cbcEn(key:AESKEY,inside: String, ivec: String,expStr:String):Int64{
     return 0
 }
 public func cbcDe(key:AESKEY,inside: String, ivec: String,expStr:String):Int64{
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
     var indata=fromBase64String(inside).getOrThrow()
     var data: ArrayList<Array<UInt8>> = arrayTo2Array(indata, Int64(AES_BLOCK_SIZE))
     var iv=ivec.toArray()
@@ -48,7 +48,7 @@ public func cbcDe(key:AESKEY,inside: String, ivec: String,expStr:String):Int64{
 
 public func ecbEn(key:AESKEY,inside: String, expStr:String):Int64{
     var indata=inside.toArray()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
     var data: ArrayList<Array<UInt8>> = arrayTo2Array(indata, Int64(AES_BLOCK_SIZE))
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
@@ -63,7 +63,7 @@ public func ecbEn(key:AESKEY,inside: String, expStr:String):Int64{
 }
 public func ecbDe(key:AESKEY,inside: String,expStr:String):Int64{
     var indata=fromBase64String(inside).getOrThrow()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
     var data: ArrayList<Array<UInt8>> = arrayTo2Array(indata, Int64(AES_BLOCK_SIZE))
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {

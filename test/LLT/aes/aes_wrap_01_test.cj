@@ -14,7 +14,7 @@ main() {
     var key = AESKEY()
     aesSetEncryptKey(keys, 128, key)
 
-    var outsideWrap: Array<UInt8> = Array<UInt8>(inside.size + 8, item: 0)
+    var outsideWrap: Array<UInt8> = Array<UInt8>(inside.size + 8, repeat: 0)
     aesWrapEncrypt(key, iv, outsideWrap, inside)
     println(toBase64String(outsideWrap))
     if(toBase64String(outsideWrap) != "bJJBE9S212fdrJB/2uZym+9N5+wREBR1") {
@@ -22,7 +22,7 @@ main() {
     }
     
     aesSetDecryptKey(keys, 128, key)
-    var outsideunWrap: Array<UInt8> = Array<UInt8>(outsideWrap.size - 8, item: 0)
+    var outsideunWrap: Array<UInt8> = Array<UInt8>(outsideWrap.size - 8, repeat: 0)
     aesUnWrapEncrypt(key, iv, outsideunWrap, outsideWrap)
     println(String.fromUtf8(outsideunWrap))
     if(String.fromUtf8(outsideunWrap) != "123dkahdsdfghjkl" ) {

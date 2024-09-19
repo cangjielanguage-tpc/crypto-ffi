@@ -17,7 +17,7 @@ public class AESBenchTest {
     var inside: Array<UInt8> = "qwerasdfqwerasdf".toArray()
     var ivec: Array<UInt8> = "1234567812345678".toArray()
     
-    var encodeResult: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var encodeResult: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
     var keyEncrypt = AESKEY()
     
     public override func beforeEach(): Unit {
@@ -33,7 +33,7 @@ public class AESBenchTest {
     @TestCase
 	func testAESDecodeT500000(): Unit { 
         var keyDeCrypt = AESKEY()
-        var decodeResult: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+        var decodeResult: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
         aesSetDecryptKey(keys, 128, keyDeCrypt)
         ivec = "1234567812345678".toArray()
         aesCbcEncrypt(encodeResult, decodeResult, keyDeCrypt, ivec, AES_DECRYPT)

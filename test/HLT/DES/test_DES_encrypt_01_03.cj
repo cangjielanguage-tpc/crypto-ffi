@@ -12,7 +12,7 @@ public class TestDES0103{
     ***/
 
     let input="hello world".toArray()
-    let key=Array<UInt8>(12,item:0)
+    let key=Array<UInt8>(12,repeat:0)
     let iv="00000000".toArray()
 
     @TestCase

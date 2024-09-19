@@ -7,7 +7,7 @@ import encoding.hex.*
 
 @Test
 public class SHABenchTest {
-    var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
+    var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, repeat: 0)
     var str: Array<UInt8> = "zaqxswcde".toArray()
     var result: String = ""
 

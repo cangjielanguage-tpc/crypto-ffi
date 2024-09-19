@@ -30,7 +30,7 @@ public class AESBenchTest {
     @Bench[500000]
     @TestCase
 	func testAESEncodeT500000(): Unit { 
-        var encodeResult: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+        var encodeResult: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
         var key = AESKEY()
         aesSetEncryptKey(keys, 128, key)
         ivec = "1234567812345678".toArray()

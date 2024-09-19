@@ -14,7 +14,7 @@ public class TestSHA102{
         var sha=SHACTX()
         var data="34fsdfsdf".toArray()
         sha1Update(sha,data)
-        var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA_DIGEST_LENGTH,repeat:15)
         sha1Final(md,sha)
         var res=toHexString(md)
         @Assert(res,"b42f2f36b8bc7bcdc56879e504fc60984f04c1d2")
@@ -43,7 +43,7 @@ public class TestSHA102{
             data = data + i.toString()
         }
         sha1Update(sha,data.toArray())
-        var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA_DIGEST_LENGTH,repeat:15)
         sha1Final(md,sha)
         var res=toHexString(md)
         @Assert(res,"fcf671e89fb905364a64b6f42704b86ec1a5a3b8")
@@ -54,7 +54,7 @@ public class TestSHA102{
         var sha=SHACTX()
         var data="fs 43 f^&%dsf".toArray()
         sha1Update(sha,data)
-        var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA_DIGEST_LENGTH,repeat:15)
         sha1Final(md,sha)
         var res=toHexString(md)
         @Assert(res,"7147d3ed24069346853cca526649af49b0508420")
@@ -65,7 +65,7 @@ public class TestSHA102{
         var sha=SHACTX()
         var data="fs 43 f^&%dsf".toArray()
         sha1Update(sha,data)
-        var md=Array<UInt8>(0,item:15)
+        var md=Array<UInt8>(0,repeat:15)
         var flag=1
         try{
             sha1Final(md,sha)
@@ -84,7 +84,7 @@ public class TestSHA102{
         var data="fs 43 f^&%dsf".toArray()
         sha1Update(sha,data)
         sha1Update(sha,data)
-        var md=Array<UInt8>(21,item:15)
+        var md=Array<UInt8>(21,repeat:15)
         var flag=1
         try{
             sha1Final(md,sha)
@@ -103,7 +103,7 @@ public class TestSHA102{
         var data="fs 43 f^&%dsf".toArray()
         sha1Update(sha,data)
         sha1Update(sha,data)
-        var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
+        var md=Array<UInt8>(SHA_DIGEST_LENGTH,repeat:15)
         sha1Final(md,sha)
         var res=toHexString(md)
         @Assert(res,"cdeb2d21655ac8168e789e5cc56544652cc3dd58")

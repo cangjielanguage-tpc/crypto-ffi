@@ -6,7 +6,7 @@ import std.convert.*
 import encoding.hex.*
 
 main() {   
-    var md: Array<UInt8> = Array<UInt8>(15, item: 0)
+    var md: Array<UInt8> = Array<UInt8>(15, repeat: 0)
     var data1: Array<UInt8> = "微信运动".toArray()
    
     var c = MD5CTX()

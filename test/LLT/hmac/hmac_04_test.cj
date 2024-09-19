@@ -8,7 +8,7 @@ main() {
     var algorithm: AlgorithmType = AlgorithmType.Sha256
     var key: Array<UInt8> = "test1280".toArray()
     var data: Array<UInt8> = "0123456789ABCDEF".toArray()
-    var md: Array<UInt8> = Array<UInt8>(Int64(AlgorithmType.Sha256.getBits()), item: 0)
+    var md: Array<UInt8> = Array<UInt8>(Int64(AlgorithmType.Sha256.getBits()), repeat: 0)
 
     hmac(algorithm, key, data, md)
  

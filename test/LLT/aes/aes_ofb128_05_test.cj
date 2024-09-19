@@ -11,7 +11,7 @@ main() {
     var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssfferere".toArray()
     var ivec: Array<UInt8> = "0000000000000000".toArray()
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(inside.size, item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(inside.size, repeat: 0)
     try {
         aesOfb128Encrypt(inside, outside, key, ivec)
     }catch(e: Exception) {

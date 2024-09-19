@@ -11,7 +11,7 @@ main() {
     var keys: Array<UInt8> = "1234567812345678".toArray()
     var inside: Array<UInt8> = "skfhafahglkahglahglkahgalg".toArray()
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(55, item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(55, repeat: 0)
     aesSetEncryptKey(keys, 128, key)
     try {
         aesEcbEncrypt(inside, outside, key, AES_ENCRYPT)

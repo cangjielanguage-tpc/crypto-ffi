@@ -67,7 +67,7 @@ public class TestRC2Cbc01{
     public func test_rc2cbc01_03():Unit{
         var ievc="88888888".toArray()
         var inside="".toArray()
-        var out=Array<UInt8>(8,item:13)
+        var out=Array<UInt8>(8,repeat:13)
         var exceptionFlag=1
         try{
             rc2CbcEncrypt(inside,out,rc2de,ievc,RC2_DECRYPT)
@@ -83,7 +83,7 @@ public class TestRC2Cbc01{
     //out.size!=8
     @TestCase
     public func test_rc2cbc01_04():Unit{
-        var outside=Array<UInt8>(9,item:13)
+        var outside=Array<UInt8>(9,repeat:13)
         var exceptionFlag=1
         try{
             cbcEncrypt(rc2en,originStr,expStr,out:outside)
@@ -99,7 +99,7 @@ public class TestRC2Cbc01{
     //out.size!=8
     @TestCase
     public func test_rc2cbc01_05():Unit{
-        var outside=Array<UInt8>(7,item:13)
+        var outside=Array<UInt8>(7,repeat:13)
         var exceptionFlag=1
         try{
             cbcEncrypt(rc2en,originStr,expStr,out:outside)

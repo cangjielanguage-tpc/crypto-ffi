@@ -31,13 +31,13 @@ public class TestRC2Cfb6402{
     public func test_rc2cfb6402_01():Unit{
         var ievc="88888888".toArray()
         var inside=arrayTo2Array(originStr.toArray(), 8)
-        var out=Array<UInt8>(8,item:13)
+        var out=Array<UInt8>(8,repeat:13)
         var all=ArrayList<UInt8>()
         for (i in inside){
             rc2Cfb64Encrypt(i,out,rc2en,ievc,Int32(ievc.size-1),3)
             all.appendAll(out)
         }
-        var temp=toHexString(Array<UInt8>(all))
+        var temp=toHexString(all.toArray())
         @Assert(temp,expStr)
     }
     //ivec.size==0

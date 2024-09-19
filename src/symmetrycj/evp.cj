@@ -61,7 +61,7 @@ public class EVP {
     func encryptUpdate(input: Array<UInt8>): Unit {
         let len: Int64 = ((input.size >> 4 ) + 1) << 4
         let i: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(input) }
-        this.enbuf = Array<UInt8>(len, item: 0)
+        this.enbuf = Array<UInt8>(len, repeat: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(this.enbuf) }
         let l: Int32 = 0
         let ptr = unsafe { malloc(4) }
@@ -87,7 +87,7 @@ public class EVP {
 
     
     func encryptFinal(): Array<UInt8> {
-        var e: Array<UInt8> = Array<UInt8>(this.enbuf.size + Int64(this.enoutLen), item: 0)
+        var e: Array<UInt8> = Array<UInt8>(this.enbuf.size + Int64(this.enoutLen), repeat: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(e) }
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
@@ -127,7 +127,7 @@ public class EVP {
     func decryptUpdate(input: Array<UInt8>): Unit {
         let len: Int64 = input.size
         let i: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(input) }
-        this.debuf = Array<UInt8>(len, item: 0)
+        this.debuf = Array<UInt8>(len, repeat: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(this.debuf) }
         let l: Int32 = 0
         let ptr = unsafe { malloc(4) }
@@ -153,7 +153,7 @@ public class EVP {
 
     
     func decryptFinal(): Array<UInt8> {
-        var d: Array<UInt8> = Array<UInt8>(this.debuf.size, item: 0)
+        var d: Array<UInt8> = Array<UInt8>(this.debuf.size, repeat: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(d) }
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}

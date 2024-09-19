@@ -6,9 +6,9 @@ import encoding.hex.*
 
 main() {    
 
-    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
+    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, repeat: 0)
 
-    var result: String = String(Array<Rune>(SHA_DIGEST_LENGTH * 2 + 1, item: r'0'))
+    var result: String = String(Array<Rune>(SHA_DIGEST_LENGTH * 2 + 1, repeat: r'0'))
     
     var str: String = "helloworld"
     sha1(str.toArray(), md)

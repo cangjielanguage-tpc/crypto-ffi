@@ -15,7 +15,7 @@ main() {
     //datas = [51, 52, 102, 115, 100, 102, 115, 100, 102, 100, 115, 97, 100, 97, 115, 100, 97, 115, 100, 97, 51, 52, 51, 52]
 
     var iv: Array<UInt8> = [56, 56, 56, 56, 56, 56, 56, 56]
-    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var res: Array<UInt8> = Array<UInt8>(8, repeat: 0)
     let num: Int32 = 8
 
     rc2SetKey(rc2key, keys.toArray(), 1024)
