@@ -6,7 +6,7 @@ import encoding.hex.*
 
 //https://gitee.com/HW-PLLab/oauth4cj/issues/I6Z39A?from=project-issue
 main() {    
-//     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
+//     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, repeat: 0)
 //     var str: String = ""   
 //     try {
 //         sha256(str.toArray(), md)

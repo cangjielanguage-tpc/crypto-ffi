@@ -14,7 +14,7 @@ main() {
     var datas: String = "helloword"
     println(datas.toArray())
     var iv: Array<UInt8> = "12134567".toArray()
-    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var res: Array<UInt8> = Array<UInt8>(8, repeat: 0)
 
     rc2SetKey(rc2key, keys.toArray(), 0)
 
@@ -36,7 +36,7 @@ main() {
 
 
     // 解码
-    var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var deRes: Array<UInt8> = Array<UInt8>(8, repeat: 0)
     var deData = fromHexString(resultE).getOrThrow()
     var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 

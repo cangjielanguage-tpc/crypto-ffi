@@ -15,7 +15,7 @@ main() {
     //datas = [51, 52, 102, 115, 100, 102, 115, 100, 102, 100, 115, 97, 100, 97, 115, 100, 97, 115, 100, 97, 51, 52, 51, 52]
 
     var iv: Array<UInt8> = [56, 56, 56, 56, 56, 56, 56, 56]
-    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var res: Array<UInt8> = Array<UInt8>(8, repeat: 0)
     let num: Int32 = 0
 
     rc2SetKey(rc2key, keys.toArray(), 1024)
@@ -41,7 +41,7 @@ main() {
     var rc2de = RC2KEY()
     var keys2: String = "34fsdf34343sdf"
     rc2SetKey(rc2de, keys2.toArray(), 1024)
-    var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var deRes: Array<UInt8> = Array<UInt8>(8, repeat: 0)
     var deData = fromHexString(resultE).getOrThrow()
     var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 

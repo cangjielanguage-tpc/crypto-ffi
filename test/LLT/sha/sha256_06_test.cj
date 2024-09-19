@@ -5,7 +5,7 @@ import crypto4cj.sha256cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(19, item: 0) 
+    var md: Array<UInt8> = Array<UInt8>(19, repeat: 0) 
     var str: String = "helloworld"
     try {
         sha256(str.toArray(), md)

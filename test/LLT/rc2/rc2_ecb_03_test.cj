@@ -11,7 +11,7 @@ import std.math.*
 main() {    
     var rc2key = RC2KEY()
     var datas: String = "helloword"
-    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var res: Array<UInt8> = Array<UInt8>(8, repeat: 0)
 
     // 编码
     var inside: Array<UInt8> = datas.toArray()

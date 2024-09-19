@@ -5,7 +5,7 @@ import crypto4cj.sha1cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
+    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, repeat: 0)
     var str: String = ""   
     try {
         sha1(str.toArray(), md)

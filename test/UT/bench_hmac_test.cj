@@ -10,12 +10,12 @@ public class SHABenchTest {
     var key: Array<UInt8> = "123456789".toArray()
     var data: Array<UInt8> = "zaqxswcde".toArray()
 
-    var md5: Array<UInt8> = Array<UInt8>(16, item: 0)
-    var sha1: Array<UInt8> = Array<UInt8>(20, item: 0)
-    var sha224: Array<UInt8> = Array<UInt8>(28, item: 0)
-    var sha256: Array<UInt8> = Array<UInt8>(32, item: 0)
-    var sha384: Array<UInt8> = Array<UInt8>(48, item: 0)
-    var sha512: Array<UInt8> = Array<UInt8>(64, item: 0)
+    var md5: Array<UInt8> = Array<UInt8>(16, repeat: 0)
+    var sha1: Array<UInt8> = Array<UInt8>(20, repeat: 0)
+    var sha224: Array<UInt8> = Array<UInt8>(28, repeat: 0)
+    var sha256: Array<UInt8> = Array<UInt8>(32, repeat: 0)
+    var sha384: Array<UInt8> = Array<UInt8>(48, repeat: 0)
+    var sha512: Array<UInt8> = Array<UInt8>(64, repeat: 0)
 
     public override func beforeEach(): Unit {
        

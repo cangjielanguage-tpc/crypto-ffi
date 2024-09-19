@@ -73,7 +73,7 @@ public class SHAREMALLOC {
      */
     public init(dh: DH) {
         let len: Int64 = Int64(dhSize(dh))
-        this.str = Array<UInt8>(len, item: 0)
+        this.str = Array<UInt8>(len, repeat: 0)
     }
 
     /*

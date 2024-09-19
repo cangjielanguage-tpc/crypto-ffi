@@ -98,9 +98,9 @@ import encoding.hex.*
 
 main() {    
     //存储md5的hex结果
-    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
+    var md: Array<UInt8> = Array<UInt8>(16, repeat: 0)
     //存储hex对应的字符串结果
-    var result: String = String(Array<Char>(33, item: '0'))
+    var result: String = String(Array<Char>(33, repeat: '0'))
     var arr: Array<UInt8> = "helloworld".toArray()
     var ret = md5(arr, md)
     result = md5HexToString(md)
@@ -127,8 +127,8 @@ import encoding.hex.*
 
 main() {   
     var ret: Int32 = -1
-    var md: Array<UInt8> = Array<UInt8>(MD5_DIGEST_LENGTH, item: 0)
-    var buf: String = String(Array<Char>((MD5_DIGEST_LENGTH * 2 + 1), item: '0'))
+    var md: Array<UInt8> = Array<UInt8>(MD5_DIGEST_LENGTH, repeat: 0)
+    var buf: String = String(Array<Char>((MD5_DIGEST_LENGTH * 2 + 1), repeat: '0'))
     var data1: Array<UInt8> = "微信运动".toArray()
     var data2: Array<UInt8> = "helloworld2".toArray()
     // 初始化 
@@ -213,8 +213,8 @@ import crypto4cj.sha1cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, item: 0)
-    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, item: '0'))
+    var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, repeat: 0)
+    var result: String = String(Array<Char>(SHA_DIGEST_LENGTH * 2 + 1, repeat: '0'))
     var arr: Array<UInt8> = "helloworld".toArray()
     sha1(arr, md)
     result = toHexString(md)
@@ -297,8 +297,8 @@ import crypto4cj.sha224cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, item: 0)
-    var result: String = String(Array<Char>(SHA224_DIGEST_LENGTH * 2 + 1, item: '0'))
+    var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, repeat: 0)
+    var result: String = String(Array<Char>(SHA224_DIGEST_LENGTH * 2 + 1, repeat: '0'))
     var arr: Array<UInt8> = "helloworld".toArray()
     sha224(arr, md)
     result = toHexString(md)
@@ -372,8 +372,8 @@ import crypto4cj.sha256cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, item: 0)
-    var result: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, item: '0'))  
+    var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, repeat: 0)
+    var result: String = String(Array<Char>(SHA256_DIGEST_LENGTH * 2 + 1, repeat: '0'))  
     var arr: Array<UInt8> = "helloworld".toArray()
     sha256(arr, md)
     result = toHexString(md)
@@ -453,8 +453,8 @@ import crypto4cj.sha384cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(SHA384_DIGEST_LENGTH, item: 0)
-    var result: String = String(Array<Char>(SHA384_DIGEST_LENGTH * 2 + 1, item: '0'))
+    var md: Array<UInt8> = Array<UInt8>(SHA384_DIGEST_LENGTH, repeat: 0)
+    var result: String = String(Array<Char>(SHA384_DIGEST_LENGTH * 2 + 1, repeat: '0'))
     var arr: Array<UInt8> = "helloworld".toArray()
     sha384(arr, md)
     result = toHexString(md)
@@ -526,8 +526,8 @@ import crypto4cj.sha512cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(SHA512_DIGEST_LENGTH, item: 0)
-    var result: String = String(Array<Char>(SHA512_DIGEST_LENGTH * 2 + 1, item: '0'))
+    var md: Array<UInt8> = Array<UInt8>(SHA512_DIGEST_LENGTH, repeat: 0)
+    var result: String = String(Array<Char>(SHA512_DIGEST_LENGTH * 2 + 1, repeat: '0'))
     var arr: Array<UInt8> = "helloworld".toArray()
     sha512(arr, md)
     result = toHexString(md)
@@ -639,7 +639,7 @@ main() {
     var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "test1280".toArray()
     var data: Array<UInt8> = "0123456789ABCDEF".toArray()
-    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
+    var md: Array<UInt8> = Array<UInt8>(16, repeat: 0)
 
     hmac(algorithm, key, data, md)
 
@@ -683,7 +683,7 @@ main() {
 }
 
 func hmacFunc(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, len: Int32): String {
-    var md: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
+    var md: Array<UInt8> = Array<UInt8>(Int64(len), repeat: 0)
     let hmac = HMACCJ()
     hmac.hmacInit(key, algorithm)
     hmac.hmacUpdate(data)
@@ -825,7 +825,7 @@ main() {
     var rc2key = RC2KEY()
     var keys: String = "1234567896465451"
     var datas: String = "helloword"
-    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var res: Array<UInt8> = Array<UInt8>(8, repeat: 0)
     rc2SetKey(rc2key, keys.toArray(), 0)
 
     // 编码
@@ -843,7 +843,7 @@ main() {
     }
 
     // 解码
-    var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
+    var deRes: Array<UInt8> = Array<UInt8>(8, repeat: 0)
     var deData = fromHexString(resultE).getOrThrow()
     var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 
@@ -933,7 +933,7 @@ main() {
 func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var indataLen: Int32 = Int32(indata.size)
     var keysLen: Int32 = Int32(keys.size)
-    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , repeat: 0)
 
     if(indataLen == 0 || keysLen == 0) {
         return outdata
@@ -948,7 +948,7 @@ func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var indataLen: Int32 = Int32(indata.size)
     var keysLen: Int32 = Int32(keys.size)
-    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , repeat: 0)
 
     if(indataLen == 0 || keysLen == 0) {
         return outdata
@@ -1305,7 +1305,7 @@ main() {
 
 func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
 
     var keyRet = aesSetEncryptKey(keys, 128, key)
 
@@ -1320,7 +1320,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 
 func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
 
     var keyRet = aesSetDecryptKey(keys, 128, key)
 
@@ -1368,7 +1368,7 @@ main() {
 
 func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
 
     aesSetEncryptKey(keys, 128, key)
 
@@ -1383,7 +1383,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 
 func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
 
     aesSetDecryptKey(keys, 128, key)
 
@@ -1431,7 +1431,7 @@ main() {
 
 func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
 
     aesSetEncryptKey(keys, 128, key)
 
@@ -1446,7 +1446,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
 
 func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
 
     aesSetDecryptKey(keys, 128, key)
 
@@ -1494,7 +1494,7 @@ main() {
 
 func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), repeat: 0)
     aesSetEncryptKey(keys, 128, key)
     aesCfb1Encrypt(inside, outside, key, ivec, AES_ENCRYPT)
     return outside
@@ -1502,7 +1502,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
 
 func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), repeat: 0)
     aesSetEncryptKey(keys, 128, key)
     aesCfb1Encrypt(inside, outside, key, ivec, AES_DECRYPT) 
     return outside
@@ -1544,7 +1544,7 @@ main() {
 
 func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), repeat: 0)
     aesSetEncryptKey(keys, 128, key)
     aesCfb8Encrypt(inside, outside, key, ivec, AES_ENCRYPT)
     return outside
@@ -1552,7 +1552,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
 
 func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), repeat: 0)
     aesSetEncryptKey(keys, 128, key)
     aesCfb8Encrypt(inside, outside, key, ivec, AES_DECRYPT) 
     return outside
@@ -1594,7 +1594,7 @@ main() {
 
 func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), repeat: 0)
     aesSetEncryptKey(keys, 128, key)
     aesCfb128Encrypt(inside, outside, key, ivec, AES_ENCRYPT)
     return outside
@@ -1602,7 +1602,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
 
 func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Array<UInt8> {
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(inside.size), repeat: 0)
     aesSetEncryptKey(keys, 128, key)
     aesCfb128Encrypt(inside, outside, key, ivec, AES_DECRYPT) 
     return outside

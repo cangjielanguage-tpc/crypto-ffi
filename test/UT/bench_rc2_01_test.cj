@@ -28,7 +28,7 @@ public class RC2BenchTest {
     @TestCase
 	func testRC2EncryptT500000(): Unit { 
         var rc2key = RC2KEY()
-        var encryptResult: Array<UInt8> = Array<UInt8>(8, item: 0)
+        var encryptResult: Array<UInt8> = Array<UInt8>(8, repeat: 0)
         rc2SetKey(rc2key, keys.toArray(), 0)
         rc2EcbEncrypt(insideData, encryptResult, rc2key, RC2_ENCRYPT)
     }

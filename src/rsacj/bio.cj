@@ -83,7 +83,7 @@ public class BIO {
      * @return Array<UInt8>
      */
     public func read(): Array<UInt8> {
-        let output: Array<UInt8> = Array<UInt8>(1024*1024, item: 0)
+        let output: Array<UInt8> = Array<UInt8>(1024*1024, repeat: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(output) }
         let ret: Int32 = unsafe { BIO_read(this.bio, p.pointer, Int32(output.size)) }
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(ret))

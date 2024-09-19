@@ -14,7 +14,7 @@ public class TestAes{
     //arr.size==0
     @TestCase
     public func testArrayTo2Array01():Unit{
-       var arr01=Array<UInt8>()
+       var arr01:Array<UInt8>=[]
        var bits=10
        var res=arrayTo2Array(arr01,bits)
        var res_exp=ArrayList<Array<UInt8>>()
@@ -23,7 +23,7 @@ public class TestAes{
     //arr.size==bits
     @TestCase
     public func testArrayTo2Array02():Unit{
-       var arr01=Array<UInt8>([1,2,3,4,4,4,4,4,4,4])
+       var arr01:Array<UInt8>=[1,2,3,4,4,4,4,4,4,4]
        var bits=10
        var res=arrayTo2Array(arr01,bits)
        var res_exp=ArrayList<Array<UInt8>>([[1,2,3,4,4,4,4,4,4,4]])
@@ -32,7 +32,7 @@ public class TestAes{
     //arr.size<bits
     @TestCase
     public func testArrayTo2Array03():Unit{
-       var arr01=Array<UInt8>([1,2,3,4,4,4,4,4,4,4])
+       var arr01:Array<UInt8>=[1,2,3,4,4,4,4,4,4,4]
        var bits=20
        var res=arrayTo2Array(arr01,bits)
        var res_exp=ArrayList<Array<UInt8>>([[1,2,3,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0]])
@@ -41,7 +41,7 @@ public class TestAes{
     //arr.size>bits
     @TestCase
     public func testArrayTo2Array04():Unit{
-       var arr01=Array<UInt8>([1,2,3,4,4,4,4,4,4,4])
+       var arr01:Array<UInt8>=[1,2,3,4,4,4,4,4,4,4]
        var bits=7
        var res=arrayTo2Array(arr01,bits)
        var res_exp=ArrayList<Array<UInt8>>([[1, 2, 3, 4, 4, 4, 4], [4, 4, 4, 0, 0, 0, 0]])
@@ -50,7 +50,7 @@ public class TestAes{
     //bits=0
     @TestCase
     public func testArrayTo2Array05():Unit{
-       var arr01=Array<UInt8>([1,2,3,4,4,4,4,4,4,4])
+       var arr01:Array<UInt8>=[1,2,3,4,4,4,4,4,4,4]
        var bits=0
        try{
            arrayTo2Array(arr01,bits)
@@ -61,7 +61,7 @@ public class TestAes{
     //bits=-1
     @TestCase
     public func testArrayTo2Array06():Unit{
-       var arr01=Array<UInt8>([1,2,3,4,4,4,4,4,4,4])
+       var arr01:Array<UInt8>=([1,2,3,4,4,4,4,4,4,4])
        var bits=-2
        var flag=1
        try{
@@ -77,10 +77,10 @@ public class TestAes{
     @Skip
     @TestCase
     public func testArrayTo2Array07():Unit{
-       var arr01=Array<UInt8>([1,2,3,4,4,4,4,4,4,4])
+       var arr01: Array<UInt8>=[1,2,3,4,4,4,4,4,4,4]
        var bits=Int64.Max
        var res=arrayTo2Array(arr01,bits)
-       var res_exp_arr=Array<UInt8>(Int64(Int32.Max),item:0)
+       var res_exp_arr=Array<UInt8>(Int64(Int32.Max),repeat:0)
        for (i in 0..arr01.size){
            res_exp_arr[i]=arr01[i]
        }

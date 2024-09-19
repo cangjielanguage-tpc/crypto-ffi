@@ -27,8 +27,8 @@ public class AesOfb128EncryptTestB {
         aesSetEncryptKey(userKey, 128 ,key) // 处理加密方法的密钥, 输出到key中   
 
         /***** 一次加密一次解密  *******/
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, item:0) // 加密时的输出/解密时的输入
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出 
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) // 加密时的输出/解密时的输入
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, repeat:0) // 解密时的输出 
         offset_16 = "abcdefghijklmn12".toArray()
         aesOfb128Encrypt(password_16, outAndInA, key, offset_16) // 加密   
         offset_16 = "abcdefghijklmn12".toArray()
@@ -36,12 +36,12 @@ public class AesOfb128EncryptTestB {
         @Expect(outResultA, password_16) // 验证解密后的密码是否正确
 
         /****** 同一个key反复加密(自动识别是加密或者解密)  *****/
-        var outAndInB_1: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
-        var outResultB_1: Array<UInt8> = Array<UInt8>(outAndInB_1.size, item:0)
-        var outAndInB_2: Array<UInt8> = Array<UInt8>(outAndInB_1.size, item:0) 
-        var outResultB_2: Array<UInt8> = Array<UInt8>(outAndInB_2.size, item:0)
-        var outAndInB_3: Array<UInt8> = Array<UInt8>(outAndInB_2.size, item:0) 
-        var outResultB_3: Array<UInt8> = Array<UInt8>(outAndInB_3.size, item:0)
+        var outAndInB_1: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
+        var outResultB_1: Array<UInt8> = Array<UInt8>(outAndInB_1.size, repeat:0)
+        var outAndInB_2: Array<UInt8> = Array<UInt8>(outAndInB_1.size, repeat:0) 
+        var outResultB_2: Array<UInt8> = Array<UInt8>(outAndInB_2.size, repeat:0)
+        var outAndInB_3: Array<UInt8> = Array<UInt8>(outAndInB_2.size, repeat:0) 
+        var outResultB_3: Array<UInt8> = Array<UInt8>(outAndInB_3.size, repeat:0)
         offset_16 = "abcdefghijklmn12".toArray()
         aesOfb128Encrypt(password_16, outAndInB_1, key, offset_16)
         offset_16 = "abcdefghijklmn12".toArray()
@@ -61,11 +61,11 @@ public class AesOfb128EncryptTestB {
         @Expect(outResultB_1, password_16)
         
         /***** 不同key反复加密  *******/
-        var outAndInC_1: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
-        var outResultC_1: Array<UInt8> = Array<UInt8>(outAndInC_1.size, item:0)
-        var outAndInC_2: Array<UInt8> = Array<UInt8>(outAndInC_1.size, item:0)
-        var outAndInC_3: Array<UInt8> = Array<UInt8>(outAndInC_2.size, item:0) 
-        var outResultC_3: Array<UInt8> = Array<UInt8>(outAndInC_3.size, item:0)
+        var outAndInC_1: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
+        var outResultC_1: Array<UInt8> = Array<UInt8>(outAndInC_1.size, repeat:0)
+        var outAndInC_2: Array<UInt8> = Array<UInt8>(outAndInC_1.size, repeat:0)
+        var outAndInC_3: Array<UInt8> = Array<UInt8>(outAndInC_2.size, repeat:0) 
+        var outResultC_3: Array<UInt8> = Array<UInt8>(outAndInC_3.size, repeat:0)
         aesSetEncryptKey(userKeyA, 128 ,keyA) 
         offset_16 = "abcdefghijklmn12".toArray()
         aesOfb128Encrypt(password_16, outAndInC_1, keyA, offset_16)
@@ -87,8 +87,8 @@ public class AesOfb128EncryptTestB {
         @Expect(outResultC_1, password_16)
         
         /***** 不同key加密用错误key解密  ******/
-        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
-        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, item:0)
+        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
+        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, repeat:0)
         aesSetEncryptKey(userKeyA, 128 ,keyA) 
         aesOfb128Encrypt(password_16, outAndInD, keyA, offset_16)
         aesSetEncryptKey(userKeyB, 128, keyB)
@@ -102,8 +102,8 @@ public class AesOfb128EncryptTestB {
         aesSetEncryptKey(userKey, 128 ,key) // 处理加密方法的密钥, 输出到key中
 
         /***** 偏移量长度为16, 输入长度为16 *****/
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, item:0) // 加密时的输出/解密时的输入  
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出   
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) // 加密时的输出/解密时的输入  
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, repeat:0) // 解密时的输出   
         offset_16 = "abcdefghijklmn12".toArray()
         aesOfb128Encrypt(password_16, outAndInA, key, offset_16) // 加密   
         offset_16 = "abcdefghijklmn12".toArray()
@@ -112,8 +112,8 @@ public class AesOfb128EncryptTestB {
 
         /***** 偏移量长度为32, 输入长度为16 *****/
         var flag = false
-        var outAndInB: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
-        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, item:0)
+        var outAndInB: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
+        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, repeat:0)
         try {
             offset_16 = "abcdefghijklmn12".toArray()
             aesOfb128Encrypt(password_16, outAndInB, key, offset_32)
@@ -128,8 +128,8 @@ public class AesOfb128EncryptTestB {
 
         /***** 偏移量长度为8, 输入长度为32 *****/
         flag = false
-        var outAndInC: Array<UInt8> = Array<UInt8>(password_32.size, item:0)  
-        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, item:0)
+        var outAndInC: Array<UInt8> = Array<UInt8>(password_32.size, repeat:0)  
+        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, repeat:0)
         try {
             offset_16 = "abcdefghijklmn12".toArray()
             aesOfb128Encrypt(password_16, outAndInC, key, offset_128)
@@ -144,8 +144,8 @@ public class AesOfb128EncryptTestB {
 
         /***** 偏移量长度为0, 输入长度为16 *****/
         flag = false
-        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
-        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, item:0)
+        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
+        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, repeat:0)
         try {
             offset_16 = "abcdefghijklmn12".toArray()
             aesOfb128Encrypt(password_16, outAndInD, key, offset_0)

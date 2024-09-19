@@ -21,7 +21,7 @@ public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8
     var n = arrlist.size % bits
     
     if(n > 0) {
-        var a = Array<UInt8>((bits - n), item: 0 )
+        var a = Array<UInt8>((bits - n), repeat: 0 )
         arrlist.appendAll(a)
     }
     var inside: Array<UInt8> = arrlist.toArray()

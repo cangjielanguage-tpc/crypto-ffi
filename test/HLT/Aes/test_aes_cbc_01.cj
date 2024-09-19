@@ -249,7 +249,7 @@ public class TestAesCbc01{
         var inside ="skfhafahglkahglahglkahgalgfssffe"
         var ivec="0000000000000000"
         var iv_en=ivec.toArray()
-        var outside: Array<UInt8> = Array<UInt8>(0, item: 0)
+        var outside: Array<UInt8> = Array<UInt8>(0, repeat: 0)
         var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside.toArray(), Int64(AES_BLOCK_SIZE))
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         var exceptionFlag=1
@@ -274,7 +274,7 @@ public class TestAesCbc01{
         var iv_en="0000000000000000".toArray()
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
-        var outside: Array<UInt8> = Array<UInt8>(16, item: 0)
+        var outside: Array<UInt8> = Array<UInt8>(16, repeat: 0)
         var indata= arrayTo2Array(inside.toArray(), Int64(AES_BLOCK_SIZE))
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
@@ -293,7 +293,7 @@ public class TestAesCbc01{
         var iv_en="0000000000000000".toArray()
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
-        var outside: Array<UInt8> = Array<UInt8>(16, item: 0)
+        var outside: Array<UInt8> = Array<UInt8>(16, repeat: 0)
         var indata = arrayTo2Array(inside.toArray(), Int64(AES_BLOCK_SIZE))
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {

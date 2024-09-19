@@ -11,7 +11,7 @@ main() {
     var inside: Array<UInt8> = "123dkahdsdfghjkldadadads".toArray()
     var iv: Array<UInt8> = "12345678".toArray()
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(inside.size + 8, item: 0)
+    var outside: Array<UInt8> = Array<UInt8>(inside.size + 8, repeat: 0)
     try {
         aesWrapEncrypt(key, iv, outside, inside)
     }catch(e: Exception) {

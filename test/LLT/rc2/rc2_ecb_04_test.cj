@@ -13,7 +13,7 @@ main() {
     var keys: String = "34fsdfsdf"
 
     var datas: String = "34fsdfsdfdsadasdasda3434"
-    var res: Array<UInt8> = Array<UInt8>(9, item: 0)
+    var res: Array<UInt8> = Array<UInt8>(9, repeat: 0)
 
     rc2SetKey(rc2key, keys.toArray(), 0)
 

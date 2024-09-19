@@ -31,11 +31,11 @@ public class TestRSAPrivateKey01{
         var rsaPriKey=RSA.generateKey(1024)
         var exp_priKey=rsaPriKey.getPrivateKey()
         var fileName=DateTime.now().nanosecond.toString()+"Prikey.txt"
-        var encs=Array<CIPHER>([SM4.sm4Cbc,SM4.sm4Cfb128,SM4.sm4Ofb,SM4.sm4Ctr,
+        var encs:Array<CIPHER>=[SM4.sm4Cbc,SM4.sm4Cfb128,SM4.sm4Ofb,SM4.sm4Ctr,
                                 DES.desCbc,DES.desCfb64,DES.desCfb1,DES.desCfb8,DES.desOfb,
                                 DES.desEdeCfb64,DES.desEdeOfb,DES.desEdeCbc,
                                 DES.desEde3Cfb64,DES.desEde3Cfb1,
-                                DES.desEde3Cfb8,DES.desEde3Ofb,DES.desEde3Cbc,DES.desxCbc])
+                                DES.desEde3Cfb8,DES.desEde3Ofb,DES.desEde3Cbc,DES.desxCbc]
         for (index in 0..encs.size){
             fileName=DateTime.now().nanosecond.toString()+"Prikey.txt"
             @Assert(File.exists(fileName),false)
@@ -50,7 +50,7 @@ public class TestRSAPrivateKey01{
     public func testRSAPrivateKey01WritePriKeyToFile03():Unit{
         var rsaPriKey=RSA.generateKey(1024)
         var fileName=DateTime.now().nanosecond.toString()+"Prikey.txt"
-        var illegal_encs=Array<CIPHER>([SM4.sm4Ecb,SM4.sm4Ecb,DES.desEcb,DES.desEde,DES.desEde3Ecb,DES.desEde3,DES.desEdeEcb])
+        var illegal_encs:Array<CIPHER>=[SM4.sm4Ecb,SM4.sm4Ecb,DES.desEcb,DES.desEde,DES.desEde3Ecb,DES.desEde3,DES.desEdeEcb]
         var flag=1
         for (index in 0..illegal_encs.size){
             fileName=DateTime.now().nanosecond.toString()+"Prikey.txt"

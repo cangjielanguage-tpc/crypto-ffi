@@ -43,7 +43,7 @@ public class TestRC2Ofb6401{
     public func test_rc2ofb6401_02():Unit{
         var inside="".toArray()
         var ievc="88888888".toArray()
-        var out=Array<UInt8>(8,item:13)
+        var out=Array<UInt8>(8,repeat:13)
         var exceptionFlag=1
         try{
             rc2Ofb64Encrypt(inside,out,rc2en,ievc,7)
@@ -57,7 +57,7 @@ public class TestRC2Ofb6401{
     //out.size!=8
     @TestCase
     public func test_rc2ofb6401_03():Unit{
-        var outside=Array<UInt8>(9,item:0)
+        var outside=Array<UInt8>(9,repeat:0)
         var exceptionFlag=1
         try{
             ofb64Encrypt(rc2en,originStr,expStr,out:outside)
@@ -68,7 +68,7 @@ public class TestRC2Ofb6401{
         }
         @Assert(exceptionFlag,0)
         exceptionFlag=1
-        outside=Array<UInt8>(7,item:0)
+        outside=Array<UInt8>(7,repeat:0)
         try{
             ofb64Encrypt(rc2en,originStr,expStr,out:outside)
         }catch(e:Exception){

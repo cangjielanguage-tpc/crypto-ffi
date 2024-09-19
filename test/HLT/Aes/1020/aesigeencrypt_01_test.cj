@@ -29,8 +29,8 @@ public class AesIgeEncryptTestA {
         var flag = false
 
         /***** 输入长度为16字符串 ******/
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, item:0) // 加密时的输出/解密时的输入
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) // 加密时的输出/解密时的输入
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, repeat:0) // 解密时的输出
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_16, outAndInA, keyA, offset_32, 1) // 加密
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
@@ -38,8 +38,8 @@ public class AesIgeEncryptTestA {
         @Expect(outResultA, password_16) // 验证解密后的密码是否正确
 
         /***** 输入长度为16中文: 中文字符无法转换成16,4个字占12位,最小可用位数为48 ******/
-        var outAndInB: Array<UInt8> = Array<UInt8>(password_zh_12.size, item:0) 
-        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, item:0)
+        var outAndInB: Array<UInt8> = Array<UInt8>(password_zh_12.size, repeat:0) 
+        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, repeat:0)
         try {
             offset_32 = "123456789abcdefg987654321hijklmn".toArray()
             aesIgeEncrypt(password_zh_12, outAndInB, keyA, offset_32, 1)
@@ -53,24 +53,24 @@ public class AesIgeEncryptTestA {
         @Expect(flag)
 
         /***** 输入长度为16特殊字符 ******/
-        var outAndInC: Array<UInt8> = Array<UInt8>(password_charA_16.size, item:0) 
-        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, item:0)
+        var outAndInC: Array<UInt8> = Array<UInt8>(password_charA_16.size, repeat:0) 
+        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, repeat:0)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_charA_16, outAndInC, keyA, offset_32, 1)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(outAndInC, outResultC, keyB, offset_32, 0)
         @Expect(outResultC, password_charA_16)
 
-        var outAndInD: Array<UInt8> = Array<UInt8>(password_charB_16.size, item:0) 
-        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, item:0)
+        var outAndInD: Array<UInt8> = Array<UInt8>(password_charB_16.size, repeat:0) 
+        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, repeat:0)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_charB_16, outAndInD, keyA, offset_32, 1)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(outAndInD, outResultD, keyB, offset_32, 0)
         @Expect(outResultD, password_charB_16)
         
-        var outAndInE: Array<UInt8> = Array<UInt8>(password_charC_16.size, item:0) 
-        var outResultE: Array<UInt8> = Array<UInt8>(outAndInE.size, item:0)
+        var outAndInE: Array<UInt8> = Array<UInt8>(password_charC_16.size, repeat:0) 
+        var outResultE: Array<UInt8> = Array<UInt8>(outAndInE.size, repeat:0)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_charC_16, outAndInE, keyA, offset_32, 1)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
@@ -78,8 +78,8 @@ public class AesIgeEncryptTestA {
         @Expect(outResultE, password_charC_16)
 
         /***** 输入长度为0 ******/
-        var outAndInF: Array<UInt8> = Array<UInt8>(password_0.size, item:0) 
-        var outResultF: Array<UInt8> = Array<UInt8>(outAndInF.size, item:0)
+        var outAndInF: Array<UInt8> = Array<UInt8>(password_0.size, repeat:0) 
+        var outResultF: Array<UInt8> = Array<UInt8>(outAndInF.size, repeat:0)
         flag = false
         try {
             offset_32 = "123456789abcdefg987654321hijklmn".toArray()
@@ -102,8 +102,8 @@ public class AesIgeEncryptTestA {
         var flag = false
 
         /***** 输入长度为32字符串 ******/
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_32.size, item:0) // 加密时的输出/解密时的输入
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_32.size, repeat:0) // 加密时的输出/解密时的输入
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, repeat:0) // 解密时的输出
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_32, outAndInA, keyA, offset_32, 1) // 加密
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
@@ -111,8 +111,8 @@ public class AesIgeEncryptTestA {
         @Assert(outResultA, password_32) // 验证解密后的密码是否正确
 
         /***** 输入长度为16中文: 中文字符无法转换成16,4个字占12位,最小可用位数为48 ******/
-        var outAndInB: Array<UInt8> = Array<UInt8>(password_zh_48.size, item:0) 
-        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, item:0)
+        var outAndInB: Array<UInt8> = Array<UInt8>(password_zh_48.size, repeat:0) 
+        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, repeat:0)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_zh_48, outAndInB, keyA, offset_32, 1)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
@@ -120,16 +120,16 @@ public class AesIgeEncryptTestA {
         @Assert(outResultB, password_zh_48)
 
         /***** 输入长度为32特殊字符 ******/
-        var outAndInC: Array<UInt8> = Array<UInt8>(password_charA_32.size, item:0) 
-        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, item:0)
+        var outAndInC: Array<UInt8> = Array<UInt8>(password_charA_32.size, repeat:0) 
+        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, repeat:0)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_charA_32, outAndInC, keyA, offset_32, 1)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(outAndInC, outResultC, keyB, offset_32, 0)
         @Assert(outResultC, password_charA_32)
 
-        var outAndInD: Array<UInt8> = Array<UInt8>(password_charB_32.size, item:0) 
-        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, item:0)
+        var outAndInD: Array<UInt8> = Array<UInt8>(password_charB_32.size, repeat:0) 
+        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, repeat:0)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_charB_32, outAndInD, keyA, offset_32, 1)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
@@ -137,8 +137,8 @@ public class AesIgeEncryptTestA {
         @Assert(outResultD, password_charB_32)
 
         /***** 输入长度为15字符串 ******/
-        var outAndInE: Array<UInt8> = Array<UInt8>(password_17.size, item:0) 
-        var outResultE: Array<UInt8> = Array<UInt8>(outAndInE.size, item:0)
+        var outAndInE: Array<UInt8> = Array<UInt8>(password_17.size, repeat:0) 
+        var outResultE: Array<UInt8> = Array<UInt8>(outAndInE.size, repeat:0)
         try {
             offset_32 = "123456789abcdefg987654321hijklmn".toArray()
             aesIgeEncrypt(password_17, outAndInE, keyA, offset_32, 1)
@@ -160,8 +160,8 @@ public class AesIgeEncryptTestA {
         var flag = false
 
         /***** 加密时的输出16 输入16 ******/
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, item:0) // 加密时的输出/解密时的输入
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) // 加密时的输出/解密时的输入
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, repeat:0) // 解密时的输出
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_16, outAndInA, keyA, offset_32, 1) // 加密
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
@@ -169,8 +169,8 @@ public class AesIgeEncryptTestA {
         @Assert(outResultA, password_16) // 验证解密后的密码是否正确
 
         /***** 加密时的输出32 输入32 ******/
-        var outAndInB: Array<UInt8> = Array<UInt8>(password_32.size, item:0) 
-        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, item:0)
+        var outAndInB: Array<UInt8> = Array<UInt8>(password_32.size, repeat:0) 
+        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, repeat:0)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_32, outAndInB, keyA, offset_32, 1)
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
@@ -178,8 +178,8 @@ public class AesIgeEncryptTestA {
         @Assert(outResultB, password_32)
 
         /***** 加密时的输出32 输入16 ******/
-        var outAndInC: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
-        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size + 16, item:0)
+        var outAndInC: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
+        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size + 16, repeat:0)
         try {
             offset_32 = "123456789abcdefg987654321hijklmn".toArray()
             aesIgeEncrypt(password_16, outAndInC, keyA, offset_32, 1)
@@ -194,8 +194,8 @@ public class AesIgeEncryptTestA {
 
         /***** 加密时的输出0 输入16 ******/
         flag = false
-        var outAndInD: Array<UInt8> = Array<UInt8>(password_0.size, item:0) 
-        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, item:0)
+        var outAndInD: Array<UInt8> = Array<UInt8>(password_0.size, repeat:0) 
+        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, repeat:0)
         try {
             offset_32 = "123456789abcdefg987654321hijklmn".toArray()
             aesIgeEncrypt(password_0, outAndInD, keyA, offset_32, 1)
@@ -209,7 +209,7 @@ public class AesIgeEncryptTestA {
         @Assert(flag)
 
         /***** 加密时的输出16 输入16 输出数组不为空 ******/
-        var outAndInE: Array<UInt8> = Array<UInt8>(password_charC_16.size, item:0) 
+        var outAndInE: Array<UInt8> = Array<UInt8>(password_charC_16.size, repeat:0) 
         var outResultE: Array<UInt8> = "qwertyuiopasdfgh".toArray()
         offset_32 = "123456789abcdefg987654321hijklmn".toArray()
         aesIgeEncrypt(password_charC_16, outAndInE, keyA, offset_32, 1)

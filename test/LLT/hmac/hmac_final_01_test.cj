@@ -24,7 +24,7 @@ main() {
 }
 
 func hmacFunc(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, len: Int32): String {
-    var md: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
+    var md: Array<UInt8> = Array<UInt8>(Int64(len), repeat: 0)
     let hmac = HMACCJ()
     hmac.hmacInit(key, algorithm)
     hmac.hmacUpdate(data)
