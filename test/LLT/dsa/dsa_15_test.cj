@@ -3,7 +3,7 @@
 
 import crypto4cj.dsacj.*
 import crypto4cj.utils.*
-import std.os.posix.*
+import std.process.*
 
 main() {  
     var dsa: DSA = dsaNew()

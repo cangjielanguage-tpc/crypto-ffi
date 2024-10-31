@@ -55,7 +55,7 @@ public class TestAes{
        try{
            arrayTo2Array(arr01,bits)
        }catch(e:ArithmeticException){
-           @Assert(e.toString(),"ArithmeticException: Divided by zero !")
+           @Assert(e.toString(),"ArithmeticException: Divided by zero!")
        }       
     }
     //bits=-1

@@ -3,11 +3,11 @@
 
 import crypto4cj.rsacj.*
 import crypto4cj.utils.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 
 main() {    
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     var pass: String = "12345678"
 
     try {

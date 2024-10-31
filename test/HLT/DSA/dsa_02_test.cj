@@ -6,7 +6,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import crypto4cj.dsacj.*
 import std.fs.*
-import std.os.posix.*
+import std.process.*
 
 /**
  * 验证 签名和签名验证1
@@ -17,19 +17,13 @@ import std.os.posix.*
 @Test
 public class DSATestB {
     var flag = false
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     var input_string: Array<UInt8> = Array<UInt8>()
     // 验证: dsa 签名类型
     @TestCase
     public func dsa_test_003():Unit{
         let pathName: String = "${path}/dsa_02_test.txt"
-        var fileData: File = File(pathName, Open(true, true))
-        if (fileData.canRead()) {
-            input_string = fileData.readToEnd()
-            fileData.close()   
-        } else {
-            println("open fail")
-        }
+        input_string = File.readFrom(pathName)
 
         // 签名类型: NID_md5 | NID_sha1 | NID_sha256 | NID_sha384 | NID_sha512 | NID_md5_sha1 | NULL
         // 签名: types:NID_md5  dgst:正常文本  sig:和dsa长度一致  dsa:正常dsa
@@ -107,13 +101,7 @@ public class DSATestB {
     @TestCase
     public func dsa_test_004():Unit{
         let pathName: String = "${path}/dsa_03_test.txt"
-        var fileData: File = File(pathName, Open(true, true))
-        if (fileData.canRead()) {
-            input_string = fileData.readToEnd()
-            fileData.close()   
-        } else {
-            println("open fail")
-        }
+        input_string = File.readFrom(pathName)
 
         // 签名: types:NID_md5  dgst:空文本  sig:和dsa长度一致  dsa:正常dsa
         var dsa_01 = dsaNew()

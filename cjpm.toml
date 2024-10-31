@@ -2,7 +2,7 @@
   crypto = {path = "./lib/"}
 
 [package]
-  cjc-version = "0.55.3"
+  cjc-version = "0.56.4"
   compile-option = ""
   description = "nothing here"
   link-option = ""

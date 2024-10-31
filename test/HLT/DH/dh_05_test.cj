@@ -9,7 +9,7 @@ import crypto4cj.bignumcj.*
 import encoding.base64.*
 import crypto4cj.utils.*
 import std.fs.*
-import std.os.posix.*
+import std.process.*
 
 /**
  * 验证 从文件中读取的密钥做计算,验证准确性
@@ -18,7 +18,7 @@ import std.os.posix.*
 @Test
 public class DHTestE {
     var flag = false
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     var path_para_01 = "${path}/dh_test_017_01.pem"
     var path_para_02 = "${path}/dh_test_017_02.pem"
     

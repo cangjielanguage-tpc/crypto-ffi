@@ -68,7 +68,7 @@ public class TestAesCbc01{
         try{
             cbcDe(keyde,expStr, ivec,inside)
         }catch(e:IllegalArgumentException){
-            if(e.toString().contains("Invalid Unicode Scalar Value.")){
+            if(e.toString().contains("Invalid unicode scalar value.")){
                 exceptionFlag=0
             }
         }

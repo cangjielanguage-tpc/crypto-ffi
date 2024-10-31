@@ -2,11 +2,11 @@
 // EXEC: ./main
 
 import crypto4cj.dsacj.*
-import std.os.posix.*
+import std.process.*
 import crypto4cj.utils.*
 
 main() {  
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     var path_01_pri = "${path}/dsa_test_009_pri.pem"
     var dsa_01 = dsaNew()
    

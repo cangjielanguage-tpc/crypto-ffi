@@ -4,20 +4,14 @@
 
 import crypto4cj.dsacj.*
 import std.fs.*
-import std.os.posix.*
+import std.process.*
 
 main() { 
     var ret: Int32 = 0
     var input_string: Array<UInt8> = Array<UInt8>()
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     let pathname: String = "${path}/dsa_02_test.txt"
-    var fs: File = File(pathname, Open(true, true))
-    if (fs.canRead()) {
-        input_string = fs.readToEnd()
-        fs.close()   
-    } else {
-        println("open fail")
-    }
+    input_string = File.readFrom(pathname)
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)

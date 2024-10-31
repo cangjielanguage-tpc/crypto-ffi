@@ -8,7 +8,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import crypto4cj.dsacj.*
 import std.fs.*
-import std.os.posix.*
+import std.process.*
 
 /**
  * 验证 密钥文件生成和读取
@@ -21,7 +21,7 @@ import std.os.posix.*
 @Test
 public class BigNumTestD {
     var flag = false
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,23,54,55,56,57,48,78,89,90]
 
     // 验证: 生成和读取组合

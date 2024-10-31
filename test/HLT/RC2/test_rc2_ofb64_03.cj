@@ -42,9 +42,11 @@ public class TestRC2Ofb6401{
         try{
             ofb64Decrypt(rc2de,expStr,originStr)
         }catch(e:IllegalArgumentException){
-            if(e.toString().contains("Invalid Unicode Scalar Value.")){
+            if(e.toString().contains("Invalid unicode scalar value.")){
+                println(e.toString())
                 exceptionFlag=0
             }else{
+                println(e.toString())
                 exceptionFlag=2
             }
         }

@@ -5,10 +5,10 @@
 import crypto4cj.dhcj.*
 import crypto4cj.bignumcj.*
 import encoding.base64.*
-import std.os.posix.*
+import std.process.*
 
 main() {  
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     var d1: DH = dhNew()
     let d2: DH = dhNew()
     var size1: Int32 = 0

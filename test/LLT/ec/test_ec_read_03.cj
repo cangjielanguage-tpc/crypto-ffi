@@ -4,11 +4,11 @@
 
 import crypto4cj.eccj.*
 import crypto4cj.utils.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 
 main() {    
-    var path: String = getcwd() 
+    var path: String = Process.current.workingDirectory.toString() 
     try {
         EC.readPubKeyfromFile("${path}/ecpub2.pem")
     }catch(e: CryptoException) {

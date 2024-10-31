@@ -5,11 +5,11 @@
 
 import crypto4cj.rsacj.*
 import crypto4cj.digestcj.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 
 main() {   
-    var path: String = getcwd() 
+    var path: String = Process.current.workingDirectory.toString() 
     var pass: String = "12345678"
     var prik: RSAPrivateKey = RSA.readPriKeyfromFile("${path}/pri.pem", password: pass)
     var pubk: RSAPublicKey = RSA.readPubKeyfromFile("${path}/pub.pem")
