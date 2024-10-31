@@ -3,7 +3,7 @@
 import std.unittest.*
 import std.unittest.testmacro.*
 import crypto4cj.dsacj.*
-import std.os.posix.*
+import std.process.*
 import crypto4cj.utils.*
 import std.collection.*
 

@@ -2,12 +2,12 @@
 // EXEC: ./main
 
 import crypto4cj.rsacj.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 import crypto4cj.symmetrycj.*
 
 main() {      
-    var path: String = getcwd()  
+    var path: String = Process.current.workingDirectory.toString()  
     var rsa: RSAPrivateKey = RSA.generateKey(1024)
 
     rsa.writePubKeyToFile("${path}/pkcs1_pub.pem")

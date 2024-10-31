@@ -124,7 +124,7 @@ public class TestRC2Ecb01{
         try{
             ecbDecrypt(rc2de,expStr,originStr)
         }catch(e:IllegalArgumentException){
-            if(e.toString().contains("Invalid Unicode Scalar Value.")){
+            if(e.toString().contains("Invalid unicode scalar value.")){
                 exceptionFlag=0
             }else{
                 exceptionFlag=2

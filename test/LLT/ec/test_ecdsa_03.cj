@@ -5,11 +5,11 @@
 
 import crypto4cj.eccj.*
 import crypto4cj.digestcj.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 
 main() {    
-    var path: String = getcwd()  
+    var path: String = Process.current.workingDirectory.toString()  
     let pri = EC.readPriKeyfromFile("${path}/ecpri.pem")
     let pub = EC.readPubKeyfromFile("${path}/ecpub.pem")
     let datas: Array<UInt8> =  Digest.digest(DigestType.sha1, "1.2.0:08:00:27:2c:88:08".toArray())

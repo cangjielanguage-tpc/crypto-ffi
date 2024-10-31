@@ -3,10 +3,10 @@
 
 import crypto4cj.dhcj.*
 import crypto4cj.utils.*
-import std.os.posix.*
+import std.process.*
 
 main() {  
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     let d1: DH = dhNew()
     /* 生成d1 的密钥参数*/
     dhGenerateParameters(d1, 512, DHGENERATOR.DH_GENERATOR_2)

@@ -20,9 +20,9 @@ public class TestRSAPrivateKey01{
         var exp_priKey=toBase64String(rsaPriKey.getPrivateKey())
         var fileName=DateTime.now().nanosecond.toString()+"Prikey.txt"
         rsaPriKey.writePriKeyToFile(fileName)
-        @Assert(File.exists(fileName),true)
+        @Assert(exists(fileName),true)
         rsaPriKey.writePriKeyToFile(fileName)
-        var act_priKey=File(fileName,OpenOption.Open(true, false)).readToEnd()
+        var act_priKey=File.readFrom(fileName)
         @Assert(act_priKey.size>exp_priKey.size,true)
         rsaPriKey.free()
     }
@@ -38,7 +38,7 @@ public class TestRSAPrivateKey01{
                                 DES.desEde3Cfb8,DES.desEde3Ofb,DES.desEde3Cbc,DES.desxCbc]
         for (index in 0..encs.size){
             fileName=DateTime.now().nanosecond.toString()+"Prikey.txt"
-            @Assert(File.exists(fileName),false)
+            @Assert(exists(fileName),false)
             rsaPriKey.writePriKeyToFile(fileName,enc:encs[index],password:"mypasswd")
             let act_rsa_priKey=RSA.readPriKeyfromFile(fileName,password:"mypasswd")
             let act_priKey=act_rsa_priKey.getPrivateKey()

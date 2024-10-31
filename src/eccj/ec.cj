@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
  */
 
 package crypto4cj.eccj
@@ -71,7 +71,7 @@ public class EC {
     }
 
     public static func readPriKeyfromFile(f: String, password!: String = ""): ECPrivateKey {
-        if(!File.exists(f)) {
+        if(!exists(f)) {
             throw CryptoException("The file does not exist")
         }
         var bio: BIO = BIO.newFile(f, "rb")
@@ -94,7 +94,7 @@ public class EC {
     }
 
     public static func readPubKeyfromFile(f: String): ECPublicKey {
-        if(!File.exists(f)) {
+        if(!exists(f)) {
             throw CryptoException("The file does not exist")
         }
         var bio: BIO = BIO.newFile(f, "rb")

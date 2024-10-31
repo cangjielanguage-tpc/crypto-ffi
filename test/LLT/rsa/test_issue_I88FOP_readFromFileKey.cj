@@ -8,12 +8,12 @@
 // EXEC: ./main
 
 import crypto4cj.rsacj.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 import crypto4cj.symmetrycj.*
 
 main() {      
-    var path: String = getcwd()  
+    var path: String = Process.current.workingDirectory.toString()  
     
     let priKey1: RSAPrivateKey = RSA.readPriKeyfromFile("${path}/pkcs1_pri1.pem")
     let prik1: Array<UInt8> = priKey1.getPrivateKey()

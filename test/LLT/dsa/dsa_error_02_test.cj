@@ -3,10 +3,10 @@
 
 import crypto4cj.dsacj.*
 import crypto4cj.utils.*
-import std.os.posix.*
+import std.process.*
 
 main() {  
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)

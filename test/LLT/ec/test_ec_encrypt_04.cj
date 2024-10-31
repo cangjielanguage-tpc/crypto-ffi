@@ -4,11 +4,11 @@
 // EXEC: ./main
 
 import crypto4cj.eccj.*
-import std.os.posix.*
+import std.process.*
 import std.fs.*
 
 main() {    
-    var path: String = getcwd()  
+    var path: String = Process.current.workingDirectory.toString()  
     let pri = EC.readPriKeyfromFile("${path}/ecpri.pem")
     let pub = EC.readPubKeyfromFile("${path}/ecpub.pem")
     let data: Array<UInt8> = "hello world nihao cangjie".toArray()

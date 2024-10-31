@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
  */
 
 
@@ -213,7 +213,7 @@ public class RSA {
      * @return RSAPrivateKey - Private key
      */
     public static func readPriKeyfromFile(f: String, password!: String = ""): RSAPrivateKey {
-        if(!File.exists(f)) {
+        if(!exists(f)) {
             throw CryptoException("The file does not exist")
         }
         var bio: BIO = BIO.newFile(f, "rb")
@@ -245,7 +245,7 @@ public class RSA {
      * @return RSAPublicKey - public key
      */
     public static func readPubKeyfromFile(f: String): RSAPublicKey {
-        if(!File.exists(f)) {
+        if(!exists(f)) {
             throw CryptoException("The file does not exist")
         }
         var bio: BIO = BIO.newFile(f, "rb")
@@ -258,7 +258,7 @@ public class RSA {
     }  
 
     public static func readPkcs8PubKeyfromFile(f: String): RSAPublicKey {
-        if(!File.exists(f)) {
+        if(!exists(f)) {
             throw CryptoException("The file does not exist")
         }
         var bio: BIO = BIO.newFile(f, "rb")

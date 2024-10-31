@@ -4,7 +4,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import crypto4cj.dsacj.*
 import std.fs.*
-import std.os.posix.*
+import std.process.*
 
 /**
  * 验证 签名和签名验证2
@@ -15,7 +15,7 @@ import std.os.posix.*
 @Test
 public class BigNumTestC {
     var flag = false
-    var path: String = getcwd()
+    var path: String = Process.current.workingDirectory.toString()
     var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,23,54,55,56,57,48,78,89,90]
 
     // 验证: 签名验证时使用不同的dsa 签名类型
