@@ -67,7 +67,11 @@ public func md5(data: Array<UInt8>, md: Array<UInt8>): Unit {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     unsafe { 
-        MD5(p1.pointer, Int32(data.size), p2.pointer) 
+        let res: CPointer<UInt8> = MD5(p1.pointer, Int32(data.size), p2.pointer) 
+        if (res.isNull()) {
+            LibC.free<UInt8>(res)
+            throw CryptoException("res is a null pointer")
+        }
         releaseArrayRawData(p1)
         releaseArrayRawData(p2)
     }
@@ -89,19 +93,17 @@ public func md5HexToString(md: Array<UInt8>): String {
 func cjMd5Update(c: MD5CTX, data: Array<UInt8>, len: Int32): Unit {    
     let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let ret = unsafe { MD5_Update(c.md5ptr, p.pointer, len) }
+    unsafe { releaseArrayRawData(p) }
     if(ret != 1) {
-        unsafe { releaseArrayRawData(p) }
         throw CryptoException("md5Update error")
     }
-    unsafe { releaseArrayRawData(p) }
 }
 
 func cjMd5Final(md: Array<UInt8>, c: MD5CTX): Unit {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     var ret = unsafe { MD5_Final(p1.pointer, c.md5ptr) }
+    unsafe { releaseArrayRawData(p1) }
     if(ret != 1) {
-        unsafe { releaseArrayRawData(p1) }
         throw CryptoException("md5Final error")
     }
-    unsafe { releaseArrayRawData(p1) }
 }

@@ -104,7 +104,8 @@ public class EVP {
             padOut.append(item)
         }
         unsafe { 
-            releaseArrayRawData(o)    
+            releaseArrayRawData(o) 
+            free(outl)   
         }
         this.enoutput.appendAll(padOut)
         return this.enoutput.toArray()
@@ -173,7 +174,8 @@ public class EVP {
             padOut.append(item)
         }
         unsafe { 
-            releaseArrayRawData(o)    
+            releaseArrayRawData(o)  
+            free(outl)  
         }
         this.deoutput.appendAll(padOut)
         return this.deoutput.toArray()
