@@ -672,7 +672,7 @@ main() {
     let arr: Array<AlgorithmType> = [AlgorithmType.Sha1, AlgorithmType.Sha224, AlgorithmType.Sha256, AlgorithmType.Sha384, AlgorithmType.Sha512, AlgorithmType.Md5]
     for(i in 0..arr.size) {
        var res = hmacFunc(arr[i], key, data, arr[i].getBits()) 
-       resArr.append(res)
+       resArr.add(res)
     }
     
     let ret: Array<String> = ["e665c280cf27dacd1f1b6b053cb307f32ee32fd0", "e72c400c02606686be2a8f7b75dd30234944ba55d7ac60953e848609", "b75ddc670bb8c75296d3207bfa8549df81ba3ef33500593c9d644a03dbcc1e0d", "809f4653a5cc87ac82eaf3b95d7351406034198c13353b6c6cab8878c3ea2f1c607d5593b635e2d9718e95ba900f2939", "44f986af4ca102bfa133e7135994173e120399078e4fdbf2363c4ac975cc3ff67cbe235c7e3667a6120827118dc3ac8e54c949d7f6fdacc704cdf86b1c13a530", "5539dccd74dffdb0c671cc88c930bc25"]
@@ -835,7 +835,7 @@ main() {
     for(i in 0..insides2.size) { 
         rc2EcbEncrypt(insides2[i], res, rc2key, RC2_ENCRYPT)
         var b = res
-        a.appendAll(b)
+        a.add(all: b)
     }
     var resultE = toHexString(a.toArray())
     if(resultE != "97d61c569253660da654fb13588f9c84") {
@@ -850,7 +850,7 @@ main() {
     for(i in 0..insides3.size) { 
         rc2EcbEncrypt(insides3[i], deRes, rc2key, RC2_DECRYPT)
         var b = deRes
-        c.appendAll(b)
+        c.add(all: b)
     }
 
     var decryptRes = String.fromUtf8(c.toArray())
@@ -1313,7 +1313,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEncrypt(data[i], outside, key)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -1328,7 +1328,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesDecrypt(data[i], outside, key)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -1376,7 +1376,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEcbEncrypt(data[i], outside, key, AES_ENCRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -1391,7 +1391,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEcbEncrypt(data[i], outside, key, AES_DECRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -1439,7 +1439,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesCbcEncrypt(data[i], outside, key, ivec, AES_ENCRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -1454,7 +1454,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesCbcEncrypt(data[i], outside, key, ivec, AES_DECRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -4124,7 +4124,7 @@ func pubKeyEncrypt(datas: Array<UInt8>, pubk: RSAPublicKey, padding: PADDING): A
         } else {
             sub_str = datas.slice(pos, Int64(block_len))
         } 
-        result.appendAll(RSA.publicKeyEncrypt(sub_str, padding, pubk))
+        result.add(all: RSA.publicKeyEncrypt(sub_str, padding, pubk))
         pos += Int64(block_len)
     }
 
@@ -4138,7 +4138,7 @@ func priKeyDecrypt(datas: Array<UInt8>, prik: RSAPrivateKey, padding: PADDING): 
     var sub_str: Array<UInt8>
     while(pos < datas.size) {
         sub_str = datas.slice(pos, Int64(len))
-        result.appendAll(RSA.privateKeyDecrypt(sub_str, padding, prik))
+        result.add(all: RSA.privateKeyDecrypt(sub_str, padding, prik))
         pos += Int64(len)
     }
       

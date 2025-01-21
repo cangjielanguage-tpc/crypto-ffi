@@ -35,7 +35,7 @@ public class TestRC2Cbc02{
         var all=ArrayList<UInt8>()
         for (i in inside){
             rc2CbcEncrypt(i,out,rc2en,ievc,3)
-            all.appendAll(out)
+            all.add(all: out)
         }
         var temp=toHexString(all.toArray())
         @Assert(temp,expStr)

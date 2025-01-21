@@ -256,7 +256,7 @@ public class TestAesCbc01{
         try{
             for( i in 0..data.size ) {
                 aesCbcEncrypt(data[i], outside, key, iv_en, AES_ENCRYPT)
-                res.appendAll(outside)
+                res.add(all: outside)
             }
         }catch(e:CryptoException){
             if(e.toString().contains("outside length is 16 byte")){
@@ -279,7 +279,7 @@ public class TestAesCbc01{
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
             aesCbcEncrypt(indata[i], outside, keyen, iv_en, 2)
-            res.appendAll(outside)
+            res.add(all: outside)
         }
         var result=toBase64String(res.toArray())
         @Assert(result,expStr)
@@ -298,7 +298,7 @@ public class TestAesCbc01{
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
             aesCbcEncrypt(indata[i], outside, keyen, iv_en, -2)
-            res.appendAll(outside)
+            res.add(all: outside)
         }
         var result=toBase64String(res.toArray())
         @Assert(result,expStr)

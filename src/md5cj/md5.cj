@@ -67,11 +67,7 @@ public func md5(data: Array<UInt8>, md: Array<UInt8>): Unit {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     unsafe { 
-        let res: CPointer<UInt8> = MD5(p1.pointer, Int32(data.size), p2.pointer) 
-        if (res.isNull()) {
-            LibC.free<UInt8>(res)
-            throw CryptoException("res is a null pointer")
-        }
+        MD5(p1.pointer, Int32(data.size), p2.pointer) 
         releaseArrayRawData(p1)
         releaseArrayRawData(p2)
     }

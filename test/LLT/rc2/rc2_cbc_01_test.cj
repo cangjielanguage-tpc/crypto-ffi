@@ -26,7 +26,7 @@ main() {
     for(i in 0..insides2.size) { 
         rc2CbcEncrypt(insides2[i], res, rc2key, iv, RC2_ENCRYPT)
         var b = res
-        a.appendAll(b)
+        a.add(all: b)
     }
     var resultE = toHexString(a.toArray())
     println("encrypt: ${resultE}")
@@ -43,7 +43,7 @@ main() {
     for(i in 0..insides3.size) { 
         rc2CbcEncrypt(insides3[i], deRes, rc2key, iv, RC2_DECRYPT)
         var b = deRes
-        c.appendAll(b)
+        c.add(all: b)
     }
     println(c.toArray())
     var decryptRes = String.fromUtf8(c.toArray())

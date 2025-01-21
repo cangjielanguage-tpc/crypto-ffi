@@ -28,7 +28,7 @@ main() {
     for(i in 0..insides2.size) { 
         rc2Ofb64Encrypt(insides2[i], res, rc2key, iv, num)
         var b = res
-        a.appendAll(b)
+        a.add(all: b)
     }
     var resultE = toHexString(a.toArray())
     //println(a.toArray())
@@ -49,7 +49,7 @@ main() {
     for(i in 0..insides3.size) { 
         rc2Ofb64Encrypt(insides3[i], deRes, rc2de, iv, num)
         var b = deRes
-        c.appendAll(b)
+        c.add(all: b)
     }
     //println(c.toArray())
     if(c.toArray() != [213, 29, 156, 166, 43, 153, 161, 6, 88, 220, 192, 179, 2, 166, 53, 99, 44, 107, 27, 136, 38, 244, 199, 239]) {

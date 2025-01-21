@@ -170,11 +170,7 @@ func hmacC(algorithm: AlgorithmType, key: Array<UInt8>, key_len: Int32,
     let mdptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     unsafe {
         let md: UInt64 = unsafe { EVP_get_digestbyname(LibC.mallocCString(algorithm.toString())) }
-        let res:CPointer<UInt8> = HMAC(md, keyptr.pointer, key_len, dataptr.pointer, data_len, mdptr.pointer, CPointer<UInt32>())
-        if (res.isNull()) {
-            LibC.free<UInt8>(res)
-            throw CryptoException("res is a null pointer")
-        }
+        HMAC(md, keyptr.pointer, key_len, dataptr.pointer, data_len, mdptr.pointer, CPointer<UInt32>())
         releaseArrayRawData(keyptr)
         releaseArrayRawData(dataptr)
         releaseArrayRawData(mdptr)

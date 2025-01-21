@@ -21,7 +21,7 @@ public func cbcEn(key:AESKEY,inside: String, ivec: String,expStr:String):Int64{
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesCbcEncrypt(data[i], outside, key, iv, AES_ENCRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }
     var result=toBase64String(res.toArray())
     if(result!=expStr){
@@ -37,7 +37,7 @@ public func cbcDe(key:AESKEY,inside: String, ivec: String,expStr:String):Int64{
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesCbcEncrypt(data[i], outside, key, iv, AES_DECRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }
     var result=String.fromUtf8(res.toArray())
     if(result!=expStr){
@@ -53,7 +53,7 @@ public func ecbEn(key:AESKEY,inside: String, expStr:String):Int64{
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEcbEncrypt(data[i], outside, key,AES_ENCRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }
     var result=toBase64String(res.toArray())
     if(result!=expStr){
@@ -68,7 +68,7 @@ public func ecbDe(key:AESKEY,inside: String,expStr:String):Int64{
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEcbEncrypt(data[i], outside, key, AES_DECRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }
     var result=String.fromUtf8(res.toArray())
     if(result!=expStr){

@@ -75,14 +75,14 @@ public class EVP {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(this.enoutLen))
         for(i in 0..Int64(this.enoutLen)) {
             let item = unsafe { o.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         unsafe {
             releaseArrayRawData(i) 
             releaseArrayRawData(o)
             free(outl)
         }
-        this.enoutput.appendAll(res.toArray())
+        this.enoutput.add(all: res)
     }
 
     
@@ -101,13 +101,13 @@ public class EVP {
 
         for(i in 0..Int64(len)) {
             let item = unsafe { o.pointer.read(i) }
-            padOut.append(item)
+            padOut.add(item)
         }
         unsafe { 
             releaseArrayRawData(o) 
             free(outl)   
         }
-        this.enoutput.appendAll(padOut)
+        this.enoutput.add(all: padOut)
         return this.enoutput.toArray()
     }
 
@@ -142,14 +142,14 @@ public class EVP {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(this.deoutLen))
         for(i in 0..Int64(this.deoutLen)) {
             let item = unsafe { o.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         unsafe {
             releaseArrayRawData(i) 
             releaseArrayRawData(o)
             free(outl)
         }
-       this.deoutput.appendAll(res.toArray())
+       this.deoutput.add(all: res)
     }
 
     
@@ -171,13 +171,13 @@ public class EVP {
 
         for(i in 0..Int64(len)) {
             let item = unsafe { o.pointer.read(i) }
-            padOut.append(item)
+            padOut.add(item)
         }
         unsafe { 
             releaseArrayRawData(o)  
             free(outl)  
         }
-        this.deoutput.appendAll(padOut)
+        this.deoutput.add(all: padOut)
         return this.deoutput.toArray()
     }
 
