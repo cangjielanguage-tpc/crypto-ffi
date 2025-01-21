@@ -89,7 +89,7 @@ public class BIO {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(ret))
         for(i in 0..Int64(ret)) {
             let item: UInt8 = unsafe { p.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         if(ret <= 0) {
             throw CryptoException("Bio read error")

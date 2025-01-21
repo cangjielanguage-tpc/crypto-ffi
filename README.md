@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.56.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-90.4%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -217,7 +217,7 @@ main() {
     for(i in 0..insides2.size) { 
         rc2CbcEncrypt(insides2[i], res, rc2key, iv, RC2_ENCRYPT)
         var b = res
-        a.appendAll(b)
+        a.add(all: b)
     }
     var resultE = toHexString(a.toArray())
     if(resultE != "173e2d3a6ede8c18262920ec196a6cbd") {
@@ -232,7 +232,7 @@ main() {
     for(i in 0..insides3.size) { 
         rc2CbcEncrypt(insides3[i], deRes, rc2key, iv, RC2_DECRYPT)
         var b = deRes
-        c.appendAll(b)
+        c.add(all: b)
     }
     var decryptRes = String.fromUtf8(c.toArray())
     if(!decryptRes.contains(datas)) {
@@ -355,7 +355,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEncrypt(data[i], outside, key)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -368,7 +368,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesDecrypt(data[i], outside, key)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -745,7 +745,7 @@ func pubKeyEncrypt(datas: Array<UInt8>, pubk: RSAPublicKey, padding: PADDING): A
         } else {
             sub_str = datas.slice(pos, Int64(block_len))
         } 
-        result.appendAll(RSA.publicKeyEncrypt(sub_str, padding, pubk))
+        result.add(all: RSA.publicKeyEncrypt(sub_str, padding, pubk))
         pos += Int64(block_len)
     }
 
@@ -759,7 +759,7 @@ func priKeyDecrypt(datas: Array<UInt8>, prik: RSAPrivateKey, padding: PADDING): 
     var sub_str: Array<UInt8>
     while(pos < datas.size) {
         sub_str = datas.slice(pos, Int64(len))
-        result.appendAll(RSA.privateKeyDecrypt(sub_str, padding, prik))
+        result.add(all: RSA.privateKeyDecrypt(sub_str, padding, prik))
         pos += Int64(len)
     }
       
@@ -1045,7 +1045,7 @@ c70c5f73da4e8b8b73478af54241469566f6497e16c053a03a0170fa00078283
 
 在下述版本验证通过：
 
-    Cangjie Version: 0.53.4
+    Cangjie Version: 0.58.3
 
 ## 开源协议
 

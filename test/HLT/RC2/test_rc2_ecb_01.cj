@@ -49,7 +49,7 @@ public class TestRC2Ecb01{
         var all=ArrayList<UInt8>()
         for (i in inside){
             rc2EcbEncrypt(i,out,rc2en,1)
-            all.appendAll(out)
+            all.add(all: out)
         }
         var temp=toHexString(all.toArray())
         @Assert(temp,expStr)
@@ -62,7 +62,7 @@ public class TestRC2Ecb01{
         var all=ArrayList<UInt8>()
         for (i in inside){
             rc2EcbEncrypt(i,out,rc2de,0)
-            all.appendAll(out)
+            all.add(all: out)
         }
         var temp=String.fromUtf8(all.toArray())
         @Assert(temp,originStr)

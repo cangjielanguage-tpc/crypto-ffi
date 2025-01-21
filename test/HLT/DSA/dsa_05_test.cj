@@ -221,7 +221,7 @@ public class BigNumTestE {
 
     func createInputNull() {
         let pathName: String = "${path}/dsa_03_test.txt"
-        var fileData: File = File(pathName, Open(true, true))
+        var fileData: File = File(pathName, ReadWrite)
 
         input_file = File.readFrom(pathName)
    

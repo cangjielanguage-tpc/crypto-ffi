@@ -101,7 +101,7 @@ func priKeyEncrypt(datas: Array<UInt8>, prik: RSAPrivateKey, padding: PADDING): 
         } else {
             sub_str = datas.slice(pos, Int64(block_len))
         } 
-        result.appendAll(RSA.privateKeyEncrypt(sub_str, padding, prik))
+        result.add(all: RSA.privateKeyEncrypt(sub_str, padding, prik))
         pos += Int64(block_len)
     }
 
@@ -115,7 +115,7 @@ func pubKeyDecrypt(datas: Array<UInt8>, pubk: RSAPublicKey, padding: PADDING): A
     var sub_str: Array<UInt8>
     while(pos < datas.size) {
         sub_str = datas.slice(pos, Int64(len))
-        result.appendAll(RSA.publicKeyDecrypt(sub_str, padding, pubk))
+        result.add(all: RSA.publicKeyDecrypt(sub_str, padding, pubk))
         pos += Int64(len)
     }
       

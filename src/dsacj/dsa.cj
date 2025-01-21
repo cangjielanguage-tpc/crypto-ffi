@@ -173,7 +173,7 @@ public class SINSTR {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(size)
         for(i in 0..size) {
             let item = unsafe { this.str.getChars().read(i) }
-            res.append(item)
+            res.add(item)
         }
         return res.toArray()
     }

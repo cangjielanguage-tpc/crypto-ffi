@@ -14,22 +14,22 @@ import std.collection.*
 import encoding.hex.*
 
 public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8>> {
-    var arrlist: ArrayList<UInt8> = ArrayList<UInt8>(arr.size)
-    arrlist.appendAll(arr)
+    var arrlist: ArrayList<UInt8> = ArrayList<UInt8>.of(arr)
+
     var newArr: ArrayList<Array<UInt8>> = ArrayList<Array<UInt8>>()
     var i: Int64 = 0
     var n = arrlist.size % bits
     
     if(n > 0) {
         var a = Array<UInt8>((bits - n), repeat: 0 )
-        arrlist.appendAll(a)
+        arrlist.add(all: a)
     }
     var inside: Array<UInt8> = arrlist.toArray()
     for(_ in 0..inside.size) {
         if(i == inside.size) {
             return newArr
         }
-        newArr.append(inside.slice(i, bits))        
+        newArr.add(inside.slice(i, bits))        
         i = i + bits  
     }
 

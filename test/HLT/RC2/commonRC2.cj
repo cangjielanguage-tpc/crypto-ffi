@@ -29,7 +29,7 @@ public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Ofb64Encrypt(i,out,key,ievc,num)
-        target.appendAll(out)
+        target.add(all: out)
     }
     var tempEn=toHexString(target.toArray())
     if(expStr!=tempEn){
@@ -44,7 +44,7 @@ public func ofb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Ofb64Encrypt(i,out,key,ievc,num)
-        target.appendAll(out)
+        target.add(all: out)
     }
     var tempDe=String.fromUtf8(target.toArray())
     if(expStr!=tempDe){
@@ -69,7 +69,7 @@ public func ecbEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UIn
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2EcbEncrypt(i,out,key,RC2_ENCRYPT)
-        target.appendAll(out)
+        target.add(all: out)
     }
     var tempEn=toHexString(target.toArray())
     if(expStr!=tempEn){
@@ -82,7 +82,7 @@ public func ecbDecrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UIn
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2EcbEncrypt(i,out,key,RC2_DECRYPT)
-        target.appendAll(out)
+        target.add(all: out)
     }
     var tempDe=String.fromUtf8(target.toArray())
     if(expStr!=tempDe){
@@ -106,7 +106,7 @@ public func cbcEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UIn
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2CbcEncrypt(i,out,key,ievc,RC2_ENCRYPT)
-        target.appendAll(out)
+        target.add(all: out)
     }
     var tempEn=toHexString(target.toArray())
     if(expStr!=tempEn){
@@ -121,7 +121,7 @@ public func cbcDecrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UIn
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2CbcEncrypt(i,out,key,ievc,RC2_DECRYPT)
-        target.appendAll(out)
+        target.add(all: out)
     }
     var tempDe=String.fromUtf8(target.toArray())
     if(expStr!=tempDe){
@@ -148,7 +148,7 @@ public func cfb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Cfb64Encrypt(i,out,key,ievc,num,RC2_ENCRYPT)
-        target.appendAll(out)
+        target.add(all: out)
     }
     var tempEn=toHexString(target.toArray())
     if(expStr!=tempEn){
@@ -163,7 +163,7 @@ public func cfb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<U
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Cfb64Encrypt(i,out,key,ievc,num,RC2_DECRYPT)
-        target.appendAll(out)
+        target.add(all: out)
     }
     var tempDe=String.fromUtf8(target.toArray())
     if(expStr!=tempDe){

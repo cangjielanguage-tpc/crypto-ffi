@@ -36,7 +36,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEncrypt(data[i], outside, key)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -51,7 +51,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesDecrypt(data[i], outside, key)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }

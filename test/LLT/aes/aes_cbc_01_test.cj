@@ -36,7 +36,7 @@ func aesEncode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesCbcEncrypt(data[i], outside, key, ivec, AES_ENCRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -51,7 +51,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesCbcEncrypt(data[i], outside, key, ivec, AES_DECRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }

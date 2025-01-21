@@ -117,7 +117,7 @@ public class TestAesEcb01{
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
             aesEcbEncrypt(indata[i], outside, keyen, 2)
-            res.appendAll(outside)
+            res.add(all: outside)
         }
         var str_en=toBase64String(res.toArray())
         @Assert(str_en,str_en)
@@ -132,7 +132,7 @@ public class TestAesEcb01{
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
             aesEcbEncrypt(indata[i], outside, keyen, -2)
-            res.appendAll(outside)
+            res.add(all: outside)
         }
         var str_en=toBase64String(res.toArray())
         @Assert(str_en,str_en)
@@ -149,7 +149,7 @@ public class TestAesEcb01{
         try{
             for( i in 0..indata.size ) {
                 aesEcbEncrypt(indata[i], outside, keyen, 2)
-                res.appendAll(outside)
+                res.add(all: outside)
             }
             var str_en=toBase64String(res.toArray())
             @Assert(str_en,str_en)

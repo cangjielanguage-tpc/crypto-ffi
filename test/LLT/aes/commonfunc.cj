@@ -12,7 +12,7 @@ public func ecbEn(inside: Array<UInt8>, keys: Array<UInt8>):Array<UInt8>{
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEcbEncrypt(data[i], outside, key, AES_ENCRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }  
     return res.toArray()
 }
@@ -27,7 +27,7 @@ public func ecbDe(inside: Array<UInt8>, keys: Array<UInt8>):Array<UInt8>{
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEcbEncrypt(data[i], outside, key,AES_DECRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }  
     return res.toArray()
 }
@@ -39,7 +39,7 @@ public func ecbEnNokey(inside: Array<UInt8>, keys: Array<UInt8>):Array<UInt8>{
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEcbEncrypt(data[i], outside,key, AES_ENCRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }
@@ -51,7 +51,7 @@ public func ecbDeNoKey(inside: Array<UInt8>, keys: Array<UInt8>):Array<UInt8>{
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesEcbEncrypt(data[i], outside, key, AES_DECRYPT)
-        res.appendAll(outside)
+        res.add(all: outside)
     }   
     return res.toArray()
 }

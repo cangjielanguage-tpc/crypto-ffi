@@ -63,7 +63,7 @@ public class Digest {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(outLen))
         for(i in 0..Int64(outLen)) {
             let item = unsafe { p1.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         unsafe {
             releaseArrayRawData(p1)
@@ -100,7 +100,7 @@ public class Digest {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(outLen))
         for(i in 0..Int64(outLen)) {
             let item = unsafe { p2.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         unsafe {
             releaseArrayRawData(p1)

@@ -24,7 +24,7 @@ public class TestRSA01{
         rsaPriKey.writePriKeyToFile(fileName_Pri_passwd,enc:DES.desCbc,password:"mypasswd")
         rsaPriKey.writePubKeyToFile(fileName_Pub)
         rsaPriKey.free()
-        File(fileName_null,OpenOption.Create(true))
+        File.create(fileName_null)
     }
     @TestCase
     public func testRSA01ReadPriKeyfromFile01():Unit{

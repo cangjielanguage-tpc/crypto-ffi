@@ -298,7 +298,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
         for(i in 0..Int64(len)) {
             let item = unsafe { p2.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }  
         unsafe {
             LibC.free(p1)
@@ -337,7 +337,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(decryptLen)
         for(i in 0..decryptLen) {
             let item = unsafe { p2.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         unsafe {
             releaseArrayRawData(p1)
@@ -373,7 +373,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
         for(i in 0..Int64(len)) {
             let item = unsafe { p2.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         unsafe {
             LibC.free(p1)
@@ -411,7 +411,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(decryptLen)
         for(i in 0..decryptLen) {
             let item = unsafe { p2.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         unsafe {
             releaseArrayRawData(p1)
@@ -448,7 +448,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(sigretlen))
         for(i in 0..Int64(sigretlen)) {
             let item = unsafe { p2.pointer.read(i) }
-            res.append(item)
+            res.add(item)
         }
         unsafe { 
             releaseArrayRawData(p1)
