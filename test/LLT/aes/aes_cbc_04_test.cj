@@ -20,7 +20,7 @@ main(){
 
 public func cbcEnNokey(inside: Array<UInt8>, ivec: Array<UInt8>):Int64{
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
     try {
         aesCbcEncrypt(inside, outside,key, ivec, AES_ENCRYPT)
     }catch(e: Exception) {

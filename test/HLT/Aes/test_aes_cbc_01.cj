@@ -68,7 +68,7 @@ public class TestAesCbc01{
         try{
             cbcDe(keyde,expStr, ivec,inside)
         }catch(e:IllegalArgumentException){
-            if(e.toString().contains("Invalid unicode scalar value.")){
+            if(e.toString().contains("Invalid Unicode Scalar Value.")){
                 exceptionFlag=0
             }
         }
@@ -249,14 +249,14 @@ public class TestAesCbc01{
         var inside ="skfhafahglkahglahglkahgalgfssffe"
         var ivec="0000000000000000"
         var iv_en=ivec.toArray()
-        var outside: Array<UInt8> = Array<UInt8>(0, repeat: 0)
+        var outside: Array<UInt8> = Array<UInt8>(0, item: 0)
         var data: ArrayList<Array<UInt8>> = arrayTo2Array(inside.toArray(), Int64(AES_BLOCK_SIZE))
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         var exceptionFlag=1
         try{
             for( i in 0..data.size ) {
                 aesCbcEncrypt(data[i], outside, key, iv_en, AES_ENCRYPT)
-                res.add(all: outside)
+                res.appendAll(outside)
             }
         }catch(e:CryptoException){
             if(e.toString().contains("outside length is 16 byte")){
@@ -274,12 +274,12 @@ public class TestAesCbc01{
         var iv_en="0000000000000000".toArray()
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
-        var outside: Array<UInt8> = Array<UInt8>(16, repeat: 0)
+        var outside: Array<UInt8> = Array<UInt8>(16, item: 0)
         var indata= arrayTo2Array(inside.toArray(), Int64(AES_BLOCK_SIZE))
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
             aesCbcEncrypt(indata[i], outside, keyen, iv_en, 2)
-            res.add(all: outside)
+            res.appendAll(outside)
         }
         var result=toBase64String(res.toArray())
         @Assert(result,expStr)
@@ -293,12 +293,12 @@ public class TestAesCbc01{
         var iv_en="0000000000000000".toArray()
         var expStr="PnOERWwc1DLUmgYVxKo7OXVpuTRSL9MfPQwQWrpmYNw="
 
-        var outside: Array<UInt8> = Array<UInt8>(16, repeat: 0)
+        var outside: Array<UInt8> = Array<UInt8>(16, item: 0)
         var indata = arrayTo2Array(inside.toArray(), Int64(AES_BLOCK_SIZE))
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
             aesCbcEncrypt(indata[i], outside, keyen, iv_en, -2)
-            res.add(all: outside)
+            res.appendAll(outside)
         }
         var result=toBase64String(res.toArray())
         @Assert(result,expStr)

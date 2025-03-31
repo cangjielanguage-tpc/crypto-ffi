@@ -5,11 +5,11 @@
 // EXEC: ./main
 
 import crypto4cj.rsacj.*
-import std.process.*
+import std.os.posix.*
 import std.fs.*
 
 main() {    
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getcwd()
     var pass: String = "12345678"
     var prik: RSAPrivateKey = RSA.readPriKeyfromFile("${path}/pri.pem", password: pass)
     let priKey: Array<UInt8> = prik.getPrivateKey()

@@ -5,7 +5,7 @@ import crypto4cj.rsacj.*
 import crypto4cj.utils.*
 
 main() {  
-    let key: Array<UInt8> = [1,2,3,4,5,6]
+    let key = Array<UInt8>([1,2,3,4,5,6])
     //16384
     try {
         RSA.setPublicKey(key)

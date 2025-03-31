@@ -25,8 +25,8 @@ public class AesBilgeEncryptTestC {
     @TestCase
     public func aes_test_004():Unit{
         /***** 一次加密一次解密  *******/
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) // 加密时的输出/解密时的输入
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, repeat:0) // 解密时的输出 
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, item:0) // 加密时的输出/解密时的输入
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出 
         aesSetEncryptKey(userKey, 128 ,key) // 处理加密方法的密钥, 输出到key中   
         aesBiIgeEncrypt(password_16, outAndInA, key, offset_64, 1) // 加密   
         aesSetDecryptKey(userKey, 128, key) // 处理解密方法的密钥, 输出到key中    
@@ -34,12 +34,12 @@ public class AesBilgeEncryptTestC {
         @Assert(outResultA, password_16) // 验证解密后的密码是否正确
 
         /****** 同一个key反复加密  *****/
-        var outAndInB_1: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
-        var outResultB_1: Array<UInt8> = Array<UInt8>(outAndInB_1.size, repeat:0)
-        var outAndInB_2: Array<UInt8> = Array<UInt8>(outAndInB_1.size, repeat:0) 
-        var outResultB_2: Array<UInt8> = Array<UInt8>(outAndInB_2.size, repeat:0)
-        var outAndInB_3: Array<UInt8> = Array<UInt8>(outAndInB_2.size, repeat:0) 
-        var outResultB_3: Array<UInt8> = Array<UInt8>(outAndInB_3.size, repeat:0)
+        var outAndInB_1: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
+        var outResultB_1: Array<UInt8> = Array<UInt8>(outAndInB_1.size, item:0)
+        var outAndInB_2: Array<UInt8> = Array<UInt8>(outAndInB_1.size, item:0) 
+        var outResultB_2: Array<UInt8> = Array<UInt8>(outAndInB_2.size, item:0)
+        var outAndInB_3: Array<UInt8> = Array<UInt8>(outAndInB_2.size, item:0) 
+        var outResultB_3: Array<UInt8> = Array<UInt8>(outAndInB_3.size, item:0)
         aesSetEncryptKey(userKey, 128 ,key) 
         aesBiIgeEncrypt(password_16, outAndInB_1, key, offset_64, 1)
         aesBiIgeEncrypt(outAndInB_1, outAndInB_2, key, offset_64, 1)
@@ -51,11 +51,11 @@ public class AesBilgeEncryptTestC {
         @Assert(outResultB_1, password_16)
         
         /***** 不同key反复加密  *******/
-        var outAndInC_1: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
-        var outResultC_1: Array<UInt8> = Array<UInt8>(outAndInC_1.size, repeat:0)
-        var outAndInC_2: Array<UInt8> = Array<UInt8>(outAndInC_1.size, repeat:0)
-        var outAndInC_3: Array<UInt8> = Array<UInt8>(outAndInC_2.size, repeat:0) 
-        var outResultC_3: Array<UInt8> = Array<UInt8>(outAndInC_3.size, repeat:0)
+        var outAndInC_1: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
+        var outResultC_1: Array<UInt8> = Array<UInt8>(outAndInC_1.size, item:0)
+        var outAndInC_2: Array<UInt8> = Array<UInt8>(outAndInC_1.size, item:0)
+        var outAndInC_3: Array<UInt8> = Array<UInt8>(outAndInC_2.size, item:0) 
+        var outResultC_3: Array<UInt8> = Array<UInt8>(outAndInC_3.size, item:0)
         aesSetEncryptKey(userKeyA, 128 ,keyA) 
         aesBiIgeEncrypt(password_16, outAndInC_1, keyA, offset_64, 1)
         aesSetEncryptKey(userKeyB, 128 ,keyB) 
@@ -71,8 +71,8 @@ public class AesBilgeEncryptTestC {
         @Assert(outResultC_1, password_16)
         
         /***** 不同key加密用错误key解密  ******/
-        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
-        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, repeat:0)
+        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
+        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, item:0)
         aesSetEncryptKey(userKeyA, 128 ,keyA) 
         aesBiIgeEncrypt(password_16, outAndInD, keyA, offset_64, 1)
         aesSetDecryptKey(userKeyB, 128, keyB)
@@ -87,16 +87,16 @@ public class AesBilgeEncryptTestC {
         aesSetDecryptKey(userKey, 128, keyB) // 处理解密方法的密钥, 输出到key中
 
         /***** 偏移量长度为64, 输入长度为16 *****/
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) // 加密时的输出/解密时的输入  
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, repeat:0) // 解密时的输出   
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size, item:0) // 加密时的输出/解密时的输入  
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size, item:0) // 解密时的输出   
         aesBiIgeEncrypt(password_16, outAndInA, keyA, offset_64, 1) // 加密   
         aesBiIgeEncrypt(outAndInA, outResultA, keyB, offset_64, 0) // 解密  
         @Assert(outResultA, password_16) // 验证解密后的密码是否正确
 
         /***** 偏移量长度为32, 输入长度为16 *****/
         var flag = false
-        var outAndInB: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
-        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, repeat:0)
+        var outAndInB: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
+        var outResultB: Array<UInt8> = Array<UInt8>(outAndInB.size, item:0)
         try {
             aesBiIgeEncrypt(password_16, outAndInB, keyA, offset_32, 1)
             aesBiIgeEncrypt(outAndInB, outResultB, keyB, offset_32, 0)
@@ -109,8 +109,8 @@ public class AesBilgeEncryptTestC {
 
         /***** 偏移量长度为128, 输入长度为32 *****/
         flag = false
-        var outAndInC: Array<UInt8> = Array<UInt8>(password_32.size, repeat:0)  
-        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, repeat:0)
+        var outAndInC: Array<UInt8> = Array<UInt8>(password_32.size, item:0)  
+        var outResultC: Array<UInt8> = Array<UInt8>(outAndInC.size, item:0)
         try {
             aesBiIgeEncrypt(password_16, outAndInC, keyA, offset_128, 1)
             aesBiIgeEncrypt(outAndInC, outResultC, keyB, offset_128, 0)
@@ -123,8 +123,8 @@ public class AesBilgeEncryptTestC {
 
         /***** 偏移量长度为0, 输入长度为16 *****/
         flag = false
-        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
-        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, repeat:0)
+        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
+        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size, item:0)
         try {
             aesBiIgeEncrypt(password_16, outAndInD, keyA, offset_0, 1)
             aesBiIgeEncrypt(outAndInD, outResultD, keyB, offset_0, 0)
@@ -136,7 +136,7 @@ public class AesBilgeEncryptTestC {
         @Assert(flag)
 
         /*????没有告警**** 不加密直接解密 *******/
-        var outAndInE: Array<UInt8> = Array<UInt8>(password_16.size, repeat:0) 
+        var outAndInE: Array<UInt8> = Array<UInt8>(password_16.size, item:0) 
         aesSetEncryptKey(userKey, 128 ,key) 
         aesBiIgeEncrypt(password_16, outAndInE, key, offset_64, 0)   
         @Assert(outAndInE != password_16)

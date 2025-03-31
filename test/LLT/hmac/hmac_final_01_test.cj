@@ -12,7 +12,7 @@ main() {
     let arr: Array<AlgorithmType> = [AlgorithmType.Sha1, AlgorithmType.Sha224, AlgorithmType.Sha256, AlgorithmType.Sha384, AlgorithmType.Sha512, AlgorithmType.Md5]
     for(i in 0..arr.size) {
        var res = hmacFunc(arr[i], key, data, arr[i].getBits()) 
-       resArr.add(res)
+       resArr.append(res)
     }
     
     //println(resArr)
@@ -24,7 +24,7 @@ main() {
 }
 
 func hmacFunc(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, len: Int32): String {
-    var md: Array<UInt8> = Array<UInt8>(Int64(len), repeat: 0)
+    var md: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
     let hmac = HMACCJ()
     hmac.hmacInit(key, algorithm)
     hmac.hmacUpdate(data)

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
 /**
@@ -97,7 +97,7 @@ public func sha224(data: Array<UInt8>, md: Array<UInt8>): Unit {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
     let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(md) }
     unsafe {
-        SHA224(p1.pointer, Int32(data.size), p2.pointer) 
+        SHA224(p1.pointer,  Int32(data.size), p2.pointer)
         unsafe { releaseArrayRawData(p1) }
         unsafe { releaseArrayRawData(p2) }
     }

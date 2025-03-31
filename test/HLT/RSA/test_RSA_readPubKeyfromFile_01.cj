@@ -47,7 +47,7 @@ public class TestRSA01{
     @TestCase
     public func testRSA01ReadPubKeyfromFile03():Unit{
         var fileName_null=DateTime.now().nanosecond.toString()+"null.txt"
-        File.create(fileName_null)
+        File(fileName_null,OpenOption.Create(true))
         var flag=1
         try{
             RSA.readPubKeyfromFile(fileName_null)

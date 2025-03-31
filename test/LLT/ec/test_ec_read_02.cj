@@ -4,11 +4,11 @@
 
 import crypto4cj.eccj.*
 import crypto4cj.utils.*
-import std.process.*
+import std.os.posix.*
 import std.fs.*
 
 main() {    
-    var path: String = Process.current.workingDirectory.toString() 
+    var path: String = getcwd() 
 
     try {
         EC.readPriKeyfromFile("${path}/ecpri2.pem")

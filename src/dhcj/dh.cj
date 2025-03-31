@@ -1,5 +1,5 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+/**
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
  */
 
 /***
@@ -73,7 +73,7 @@ public class SHAREMALLOC {
      */
     public init(dh: DH) {
         let len: Int64 = Int64(dhSize(dh))
-        this.str = Array<UInt8>(len, repeat: 0)
+        this.str = Array<UInt8>(len, item: 0)
     }
 
     /*

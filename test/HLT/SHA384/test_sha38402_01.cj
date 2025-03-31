@@ -14,7 +14,7 @@ public class TestSHA38402{
         var sha384=SHA384CTX()
         var data="34fsdfsdf".toArray()
         sha384Update(sha384,data)
-        var md=Array<UInt8>(SHA384_DIGEST_LENGTH,repeat:15)
+        var md=Array<UInt8>(SHA384_DIGEST_LENGTH,item:15)
         sha384Final(md,sha384)
         var res=toHexString(md)
         @Assert(res,"37b2dbdd79009040c0286904202a7f78a9f6912a2cdbdebc24b9597cbd5885ea1883fdaa6c9b918070d0a4603303ec9f")
@@ -43,7 +43,7 @@ public class TestSHA38402{
             data = data + i.toString()
         }
         sha384Update(sha384,data.toArray())
-        var md=Array<UInt8>(SHA384_DIGEST_LENGTH,repeat:15)
+        var md=Array<UInt8>(SHA384_DIGEST_LENGTH,item:15)
         sha384Final(md,sha384)
         var res=toHexString(md)
         @Assert(res,"983326601ee43d8a8bc1b6df1694513b4dead0a7331abaff022cdd98c649af35375645f825bce3d2cbd9dabfb80f1645")
@@ -54,7 +54,7 @@ public class TestSHA38402{
         var sha384=SHA384CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha384Update(sha384,data)
-        var md=Array<UInt8>(SHA384_DIGEST_LENGTH,repeat:15)
+        var md=Array<UInt8>(SHA384_DIGEST_LENGTH,item:15)
         sha384Final(md,sha384)
         var res=toHexString(md)
         @Assert(res,"32abac67d5abce2369a96f7182a5a69766a46d788e9467cb52c29a50118f3a1b0c2baad8ca40e6f6f439f4282d749c41")
@@ -65,7 +65,7 @@ public class TestSHA38402{
         var sha384=SHA384CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha384Update(sha384,data)
-        var md=Array<UInt8>(0,repeat:15)
+        var md=Array<UInt8>(0,item:15)
         var flag=1
         try{
             sha384Final(md,sha384)
@@ -82,7 +82,7 @@ public class TestSHA38402{
         var sha384=SHA384CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha384Update(sha384,data)
-        var md=Array<UInt8>(49,repeat:15)
+        var md=Array<UInt8>(49,item:15)
         var flag=1
         try{
             sha384Final(md,sha384)
@@ -100,7 +100,7 @@ public class TestSHA38402{
         var data="fs 43 f^&%dsf".toArray()
         sha384Update(sha384,data)
         sha384Update(sha384,data)          
-        var md=Array<UInt8>(SHA384_DIGEST_LENGTH,repeat:15)        
+        var md=Array<UInt8>(SHA384_DIGEST_LENGTH,item:15)        
         sha384Final(md,sha384)
         var res=toHexString(md)
         @Assert(res,"40df6f8f2fff8b2cad41371d7bc3184b0e893b21d3f10bdb0bbca4f4d7f72f2d27b0c6e80fc201308298de941ab9f14a")

@@ -14,7 +14,7 @@ public class TestSHA25602{
         var sha256=SHA256CTX()
         var data="34fsdfsdf".toArray()
         sha256Update(sha256,data)
-        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,repeat:15) 
+        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15) 
         sha256Final(md,sha256)
         var res=toHexString(md)
         @Assert(res,"65e1788b934d2da6b038432fc06f95a84e2146e94254537424aa38c903429c52")
@@ -44,7 +44,7 @@ public class TestSHA25602{
             data = data + i.toString()
         }
         sha256Update(sha256,data.toArray())
-        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,repeat:15)        
+        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)        
         sha256Final(md,sha256)
         var res=toHexString(md)
         @Assert(res,"14e7fd93e3d8dd8d448b65a1ba7dbec9433c57e554b522831089eb2064ef1f34")
@@ -55,7 +55,7 @@ public class TestSHA25602{
         var sha256=SHA256CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha256Update(sha256,data)        
-        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,repeat:15)        
+        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)        
         sha256Final(md,sha256)
         var res=toHexString(md)
         @Assert(res,"f594d46f5fdd164d4e512aa2bbe3bb0bdcad2cbce1a499365a3c169c941f9e4c")
@@ -66,7 +66,7 @@ public class TestSHA25602{
         var sha256=SHA256CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha256Update(sha256,data)
-        var md=Array<UInt8>(0,repeat:15)
+        var md=Array<UInt8>(0,item:15)
         var flag=1
         try{
             sha256Final(md,sha256)
@@ -83,7 +83,7 @@ public class TestSHA25602{
         var sha256=SHA256CTX()
         var data="fs 43 f^&%dsf".toArray()
         sha256Update(sha256,data)
-        var md=Array<UInt8>(33,repeat:15)
+        var md=Array<UInt8>(33,item:15)
         var flag=1
         try{
             sha256Final(md,sha256)
@@ -101,7 +101,7 @@ public class TestSHA25602{
         var data="fs 43 f^&%dsf".toArray()
         sha256Update(sha256,data)
         sha256Update(sha256,data)
-        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,repeat:15)
+        var md=Array<UInt8>(SHA256_DIGEST_LENGTH,item:15)
         sha256Final(md,sha256)
         var res=toHexString(md)
         @Assert(res,"32080e82e5efe58c502a28e4ddaaac9f14b6dc8c53e16bb46ada2f58dfb91b21")

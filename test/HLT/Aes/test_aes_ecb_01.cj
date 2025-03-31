@@ -113,11 +113,11 @@ public class TestAesEcb01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var inside ="skfhafahglkahglahglkahgalgfssffe".toArray()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
-        var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
+        var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
             aesEcbEncrypt(indata[i], outside, keyen, 2)
-            res.add(all: outside)
+            res.appendAll(outside)
         }
         var str_en=toBase64String(res.toArray())
         @Assert(str_en,str_en)
@@ -128,11 +128,11 @@ public class TestAesEcb01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var inside ="skfhafahglkahglahglkahgalgfssffe".toArray()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
-        var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
+        var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         for( i in 0..indata.size ) {
             aesEcbEncrypt(indata[i], outside, keyen, -2)
-            res.add(all: outside)
+            res.appendAll(outside)
         }
         var str_en=toBase64String(res.toArray())
         @Assert(str_en,str_en)
@@ -143,13 +143,13 @@ public class TestAesEcb01{
         setEncryptKeyAes(keyen,keyStr,Int32(128))
         var inside ="skfhafahglkahglahglkahgalgfssffe".toArray()
         var indata: ArrayList<Array<UInt8>> = arrayTo2Array(inside, Int64(AES_BLOCK_SIZE))
-        var outside: Array<UInt8> = Array<UInt8>(0, repeat: 0)
+        var outside: Array<UInt8> = Array<UInt8>(0, item: 0)
         var res: ArrayList<UInt8> = ArrayList<UInt8>()
         var exceptionFlag=1
         try{
             for( i in 0..indata.size ) {
                 aesEcbEncrypt(indata[i], outside, keyen, 2)
-                res.add(all: outside)
+                res.appendAll(outside)
             }
             var str_en=toBase64String(res.toArray())
             @Assert(str_en,str_en)

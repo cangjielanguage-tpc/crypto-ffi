@@ -4,11 +4,11 @@
 
 import crypto4cj.rsacj.*
 import crypto4cj.digestcj.*
-import std.process.*
+import std.os.posix.*
 import std.fs.*
 
 main() {    
-    var path: String = Process.current.workingDirectory.toString() 
+    var path: String = getcwd() 
     let pri: Array<UInt8> =[
         48, 130, 2, 92, 2, 1, 0, 2, 129, 129, 0, 218, 135, 227, 194, 105, 61, 238, 229, 
         234, 42, 72, 144, 42, 250, 38, 137, 107, 132, 38, 111, 123, 19, 214, 35, 166, 15,
@@ -59,8 +59,9 @@ main() {
     ]
     var prik: RSAPrivateKey = RSA.setPrivateKey(pri)
     var pubk: RSAPublicKey = RSA.setPublicKey(pub)
+    let file: File = File("${path}/sign.txt", OpenOption.Open(true, false))
 
-    let datas: Array<UInt8> = File.readFrom("${path}/sign.txt")
+    let datas: Array<UInt8> = file.readToEnd()
     var digest: Array<UInt8> = Digest.digest(DigestType.sha224, datas)
 
     let sigRet: Array<UInt8> = RSA.sign(DigestType.sha224, digest, prik)

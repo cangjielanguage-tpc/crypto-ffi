@@ -13,7 +13,7 @@ main() {
     var keys: String = "1234567896465451"
 
     var datas: String = "helloword"
-    var res: Array<UInt8> = Array<UInt8>(8, repeat: 0)
+    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
 
     rc2SetKey(rc2key, keys.toArray(), 0)
 
@@ -24,7 +24,7 @@ main() {
     for(i in 0..insides2.size) { 
         rc2EcbEncrypt(insides2[i], res, rc2key, RC2_ENCRYPT)
         var b = res
-        a.add(all: b)
+        a.appendAll(b)
     }
     var resultE = toHexString(a.toArray())
     println("encrypt: ${resultE}")
@@ -33,14 +33,14 @@ main() {
     }
 
     // 解码
-    var deRes: Array<UInt8> = Array<UInt8>(8, repeat: 0)
+    var deRes: Array<UInt8> = Array<UInt8>(8, item: 0)
     var deData = fromHexString(resultE).getOrThrow()
     var insides3: ArrayList<Array<UInt8>> = arrayTo2Array(deData, 8)
     var c: ArrayList<UInt8> = ArrayList<UInt8>() 
     for(i in 0..insides3.size) { 
         rc2EcbEncrypt(insides3[i], deRes, rc2key, RC2_DECRYPT)
         var b = deRes
-        c.add(all: b)
+        c.appendAll(b)
     }
 
     var decryptRes = String.fromUtf8(c.toArray())

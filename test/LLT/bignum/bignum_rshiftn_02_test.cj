@@ -2,7 +2,7 @@
 // EXEC: ./main
 
 import crypto4cj.bignumcj.*
-import std.convert.*
+import std.format.*
 import crypto4cj.utils.*
 
 main() {    

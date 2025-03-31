@@ -13,7 +13,7 @@ main() {
     var iv: Array<UInt8> = "123456785".toArray()
     var key = AESKEY()
     aesSetDecryptKey(keys, 128, key)
-    var outside: Array<UInt8> = Array<UInt8>(inside.size - 8, repeat: 0)
+    var outside: Array<UInt8> = Array<UInt8>(inside.size - 8, item: 0)
     try {
         aesUnWrapEncrypt(key, iv, outside, inside)
     }catch(e: Exception) {

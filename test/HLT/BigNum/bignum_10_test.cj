@@ -44,7 +44,7 @@ public class BigNumTestJ {
     // 1.s为""   2.s为非数字   3.s为"123456789",len为0  4.s为"1",len为5  5.s为"123456789",len为5
     // 6.s为"123456789",len为-5  7.s为"000000000",len为5
     @TestCase
-    public func bignum_test_040():Unit{ 
+    public func bignum_test_040():Unit{
         var nullNum_ret: CPointer<BIGNUM> = bnNew()
         bnBin2bin("", 0, nullNum_ret)
         @Expect(bnGetWord(nullNum_ret), 0)
@@ -56,10 +56,10 @@ public class BigNumTestJ {
         nullNum_ret = bnNew()
         bnBin2bin("123456789", 0, nullNum_ret)
         @Expect(bnGetWord(nullNum_ret), 0)
-        
-        // nullNum_ret = bnNew()
-        // bnBin2bin("1", 5, nullNum_ret) // 对应16进制 31 00 00 00 00
-        // @Expect(bnGetWord(nullNum_ret), 210453397504)
+
+        nullNum_ret = bnNew()
+        bnBin2bin("1", 5, nullNum_ret) // 对应16进制 31 00 00 00 00
+        @Expect(bnGetWord(nullNum_ret), 210453397504)
 
         nullNum_ret= bnNew()
         bnBin2bin("123456789", 5, nullNum_ret)

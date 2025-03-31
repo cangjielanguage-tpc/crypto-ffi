@@ -5,7 +5,7 @@ import crypto4cj.sha224cj.*
 import encoding.hex.*
 
 main() {    
-    var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, repeat: 0)
+    var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, item: 0)
     var str: String = ""   
     try {
         sha224(str.toArray(), md)

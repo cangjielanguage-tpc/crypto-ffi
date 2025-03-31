@@ -21,7 +21,7 @@ main(){
 }
 public func cbcEn(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>):Array<UInt8>{
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
 
     aesSetEncryptKey(keys, 128, key)
 
@@ -29,14 +29,14 @@ public func cbcEn(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>):
     var res: ArrayList<UInt8> = ArrayList<UInt8>()
     for( i in 0..data.size ) {
         aesCbcEncrypt(data[i], outside, key, ivec, AES_ENCRYPT)
-        res.add(all: outside)
+        res.appendAll(outside)
     }   
     return res.toArray()
 }
 
 public func cbcDeNoKey(inside: Array<UInt8>, ivec: Array<UInt8>):Int64{
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
     try {
         aesCbcEncrypt(inside, outside, key, ivec, AES_DECRYPT)
     }catch(e: Exception) {

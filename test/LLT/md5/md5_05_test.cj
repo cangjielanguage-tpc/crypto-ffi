@@ -6,7 +6,7 @@ import encoding.hex.*
 
 main() { 
     // md5 加密数据为空   
-    var md: Array<UInt8> = Array<UInt8>(16, repeat: 0)
+    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
     var str: String = ""
     
     try {

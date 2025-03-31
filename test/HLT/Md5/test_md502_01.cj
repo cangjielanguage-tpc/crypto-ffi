@@ -14,7 +14,7 @@ public class TestMD502{
         var md501=MD5CTX()
         var data="34fsdfsdf".toArray()
         md5Update(md501,data)        
-        var md=Array<UInt8>(16,repeat:15)
+        var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
         @Assert(res,"d442347b93985d6f1e8533d601eb4860")      
@@ -25,7 +25,7 @@ public class TestMD502{
         var md501=MD5CTX()
         var data="34fsdfsdf".toArray()
         md5Update(md501,data)
-        var md=Array<UInt8>(32,repeat:15)
+        var md=Array<UInt8>(32,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
         @Assert(res,"d442347b93985d6f1e8533d601eb4860")
@@ -36,7 +36,7 @@ public class TestMD502{
         var md501=MD5CTX()
         var data="34fsdfsdf".toArray()
         md5Update(md501,data)
-        var md=Array<UInt8>(15,repeat:15)
+        var md=Array<UInt8>(15,item:15)
         var flag=1
         try{
             md5Final(md,md501)
@@ -54,7 +54,7 @@ public class TestMD502{
         var md501=MD5CTX()
         var data="34fsdfsdf".toArray()
         md5Update(md501,data)
-        var md=Array<UInt8>(0,repeat:15)
+        var md=Array<UInt8>(0,item:15)
         var flag=1
         try{
             md5Final(md,md501)
@@ -73,7 +73,7 @@ public class TestMD502{
         var data="34fsdfsdf".toArray()
         md5Update(md501,data)
         md5Update(md501,data)
-        var md=Array<UInt8>(32,repeat:15)
+        var md=Array<UInt8>(32,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
         @Assert(res,"8fa5c8f7540597f7115f7c98f6c3be2b")
@@ -101,7 +101,7 @@ public class TestMD502{
         var md501=MD5CTX()
         var data="gfsg %&*sdgsf  g".toArray()
         md5Update(md501,data)
-        var md=Array<UInt8>(16,repeat:15)
+        var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
         @Assert(res,"84431c59deb0dc5bec7d3876db4423a2")
@@ -116,7 +116,7 @@ public class TestMD502{
            data = data + i.toString()
         }
         md5Update(md501,data.toArray())
-        var md=Array<UInt8>(16,repeat:15)
+        var md=Array<UInt8>(16,item:15)
         md5Final(md,md501)
         var res=md5HexToString(md)
         @Assert(res,"6b21c4a111ac178feacf9ec9d0c71f17")

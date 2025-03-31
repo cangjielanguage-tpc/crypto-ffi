@@ -22,7 +22,7 @@ main() {
 func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var indataLen: Int32 = Int32(indata.size)
     var keysLen: Int32 = Int32(keys.size)
-    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , repeat: 0)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
 
     if(indataLen == 0 || keysLen == 0) {
         return outdata
@@ -37,7 +37,7 @@ func rc4Encode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
     var indataLen: Int32 = Int32(indata.size)
     var keysLen: Int32 = Int32(keys.size)
-    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , repeat: 0)
+    var outdata: Array<UInt8> = Array<UInt8>(Int64(indataLen) , item: 0)
 
     if(indataLen == 0 || keysLen == 0) {
         return outdata

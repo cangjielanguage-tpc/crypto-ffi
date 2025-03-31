@@ -23,30 +23,30 @@ function:验证加解密结果是否与预期字符串相等
     iv:偏移量
     expStr：预期加密/解密得到的字符串
 */
-public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,repeat:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=RC2_BLOCK-1):Int64{
+public func ofb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=RC2_BLOCK-1):Int64{
     var inside=arrayTo2Array(originStr.toArray(), bit)
     var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Ofb64Encrypt(i,out,key,ievc,num)
-        target.add(all: out)
+        target.appendAll(out)
     }
-    var tempEn=toHexString(target.toArray())
+    var tempEn=toHexString(Array<UInt8>(target))
     if(expStr!=tempEn){
         println(tempEn)
         return 1
     }
     return 0
 }
-public func ofb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,repeat:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=RC2_BLOCK-1):Int64{
+public func ofb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=RC2_BLOCK-1):Int64{
     var inside=arrayTo2Array(fromHexString(originStr).getOrThrow(), bit)
     var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Ofb64Encrypt(i,out,key,ievc,num)
-        target.add(all: out)
+        target.appendAll(out)
     }
-    var tempDe=String.fromUtf8(target.toArray())
+    var tempDe=String.fromUtf8(Array<UInt8>(target))
     if(expStr!=tempDe){
         println(tempDe)
         return 1
@@ -64,27 +64,27 @@ function:验证加解密结果是否与预期字符串相等
     iv:偏移量
     expStr：预期加密/解密得到的字符串
 */
-public func ecbEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,repeat:0)):Int64{
+public func ecbEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8):Int64{
     var inside=arrayTo2Array(originStr.toArray(), 8)
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2EcbEncrypt(i,out,key,RC2_ENCRYPT)
-        target.add(all: out)
+        target.appendAll(out)
     }
-    var tempEn=toHexString(target.toArray())
+    var tempEn=toHexString(Array<UInt8>(target))
     if(expStr!=tempEn){
         return 1
     }
     return 0
 }
-public func ecbDecrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,repeat:0),bit!:Int64=8):Int64{
+public func ecbDecrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8):Int64{
     var inside=arrayTo2Array(fromHexString(originStr).getOrThrow(), bit)
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2EcbEncrypt(i,out,key,RC2_DECRYPT)
-        target.add(all: out)
+        target.appendAll(out)
     }
-    var tempDe=String.fromUtf8(target.toArray())
+    var tempDe=String.fromUtf8(Array<UInt8>(target))
     if(expStr!=tempDe){
         return 1
     }
@@ -100,30 +100,30 @@ function:验证加解密结果是否与预期字符串相等
     iv:偏移量
     expStr：预期加密/解密得到的字符串
 */
-public func cbcEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,repeat:0),bit!:Int64=8,iv!:String="88888888"):Int64{
+public func cbcEncrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888"):Int64{
     var inside=arrayTo2Array(originStr.toArray(), bit)
     var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2CbcEncrypt(i,out,key,ievc,RC2_ENCRYPT)
-        target.add(all: out)
+        target.appendAll(out)
     }
-    var tempEn=toHexString(target.toArray())
+    var tempEn=toHexString(Array<UInt8>(target))
     if(expStr!=tempEn){
         println(tempEn)
         return 1
     }
     return 0
 }
-public func cbcDecrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,repeat:0),bit!:Int64=8,iv!:String="88888888"):Int64{
+public func cbcDecrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888"):Int64{
     var inside=arrayTo2Array(fromHexString(originStr).getOrThrow(), bit)
     var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2CbcEncrypt(i,out,key,ievc,RC2_DECRYPT)
-        target.add(all: out)
+        target.appendAll(out)
     }
-    var tempDe=String.fromUtf8(target.toArray())
+    var tempDe=String.fromUtf8(Array<UInt8>(target))
     if(expStr!=tempDe){
         println(tempDe)
         return 1
@@ -142,30 +142,30 @@ function:验证加解密结果是否与预期字符串相等
     num:偏移量长度
     expStr：预期加密/解密得到的字符串
 */
-public func cfb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,repeat:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=Int32(iv.size)-1):Int64{
+public func cfb64Encrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=Int32(iv.size)-1):Int64{
     var inside=arrayTo2Array(originStr.toArray(), bit)
     var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Cfb64Encrypt(i,out,key,ievc,num,RC2_ENCRYPT)
-        target.add(all: out)
+        target.appendAll(out)
     }
-    var tempEn=toHexString(target.toArray())
+    var tempEn=toHexString(Array<UInt8>(target))
     if(expStr!=tempEn){
         println(tempEn)
         return 1
     }
     return 0
 }
-public func cfb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,repeat:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=Int32(iv.size)-1):Int64{
+public func cfb64Decrypt(key:RC2KEY,originStr:String,expStr:String,out!: Array<UInt8>=Array<UInt8>(8,item:0),bit!:Int64=8,iv!:String="88888888",num!:Int32=Int32(iv.size)-1):Int64{
     var inside=arrayTo2Array(fromHexString(originStr).getOrThrow(), bit)
     var ievc=iv.toArray()
     var target=ArrayList<UInt8>()
     for (i in inside){
         rc2Cfb64Encrypt(i,out,key,ievc,num,RC2_DECRYPT)
-        target.add(all: out)
+        target.appendAll(out)
     }
-    var tempDe=String.fromUtf8(target.toArray())
+    var tempDe=String.fromUtf8(Array<UInt8>(target))
     if(expStr!=tempDe){
         println(tempDe)
         return 1

@@ -3,10 +3,10 @@
 
 import crypto4cj.dhcj.*
 import crypto4cj.bignumcj.*
-import std.process.*
+import std.os.posix.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getcwd()
     let d1: DH = dhNew()
     let d2: DH = dhNew()
     var size1: Int32 = 0

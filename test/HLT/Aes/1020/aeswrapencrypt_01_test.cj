@@ -18,8 +18,8 @@ public class AesWrapEncryptTestA {
     @TestCase
     public func aes_test_027():Unit{
         /***** 一次加密一次解密 *****/
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size + 8, repeat:0) // 加密时的输出/解密时的输入  
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size - 8, repeat:0) // 解密时的输出
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size + 8, item:0) // 加密时的输出/解密时的输入  
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size - 8, item:0) // 解密时的输出
         aesSetEncryptKey(userKey, 128 ,key) // 处理加密方法的密钥, 输出到key中 
         aesWrapEncrypt(key, offset_8, outAndInA, password_16) // 加密 
         aesSetDecryptKey(userKey, 128, key) // 处理解密方法的密钥, 输出到key中
@@ -27,26 +27,26 @@ public class AesWrapEncryptTestA {
         @Assert(outResultA, password_16) // 验证解密后的密码是否正确
 
         /****** 同一个key反复加密 *****/
-        var outAndInB_1: Array<UInt8> = Array<UInt8>(password_16.size + 8, repeat:0) 
-        var outAndInB_2: Array<UInt8> = Array<UInt8>(outAndInB_1.size + 8, repeat:0) 
-        var outAndInB_3: Array<UInt8> = Array<UInt8>(outAndInB_2.size + 8, repeat:0) 
+        var outAndInB_1: Array<UInt8> = Array<UInt8>(password_16.size + 8, item:0) 
+        var outAndInB_2: Array<UInt8> = Array<UInt8>(outAndInB_1.size + 8, item:0) 
+        var outAndInB_3: Array<UInt8> = Array<UInt8>(outAndInB_2.size + 8, item:0) 
         aesSetEncryptKey(userKey, 128 ,key) 
         aesWrapEncrypt(key, offset_8, outAndInB_1, password_16)
         aesWrapEncrypt(key, offset_8, outAndInB_2, outAndInB_1)
         aesWrapEncrypt(key, offset_8, outAndInB_3, outAndInB_2)
         aesSetDecryptKey(userKey, 128, key)
-        var outResultB_1: Array<UInt8> = Array<UInt8>(outAndInB_3.size - 8, repeat:0)
+        var outResultB_1: Array<UInt8> = Array<UInt8>(outAndInB_3.size - 8, item:0)
         aesUnWrapEncrypt(key, offset_8, outResultB_1, outAndInB_3)
-        var outResultB_2: Array<UInt8> = Array<UInt8>(outResultB_1.size - 8, repeat:0)
+        var outResultB_2: Array<UInt8> = Array<UInt8>(outResultB_1.size - 8, item:0)
         aesUnWrapEncrypt(key, offset_8, outResultB_2, outResultB_1)
-        var outResultB_3: Array<UInt8> = Array<UInt8>(outResultB_2.size - 8, repeat:0)
+        var outResultB_3: Array<UInt8> = Array<UInt8>(outResultB_2.size - 8, item:0)
         aesUnWrapEncrypt(key, offset_8, outResultB_3, outResultB_2)
         @Assert(outResultB_3, password_16)
         
         /***** 不同key反复加密 *******/
-        var outAndInC_1: Array<UInt8> = Array<UInt8>(password_16.size + 8, repeat:0) 
-        var outAndInC_2: Array<UInt8> = Array<UInt8>(outAndInC_1.size + 8, repeat:0) 
-        var outAndInC_3: Array<UInt8> = Array<UInt8>(outAndInC_2.size + 8, repeat:0) 
+        var outAndInC_1: Array<UInt8> = Array<UInt8>(password_16.size + 8, item:0) 
+        var outAndInC_2: Array<UInt8> = Array<UInt8>(outAndInC_1.size + 8, item:0) 
+        var outAndInC_3: Array<UInt8> = Array<UInt8>(outAndInC_2.size + 8, item:0) 
         aesSetEncryptKey(userKeyA, 128 ,keyA) 
         aesWrapEncrypt(keyA, offset_8, outAndInC_1, password_16)
         aesSetEncryptKey(userKeyB, 128 ,keyB) 
@@ -54,19 +54,19 @@ public class AesWrapEncryptTestA {
         aesSetEncryptKey(userKeyC, 128 ,keyC) 
         aesWrapEncrypt(keyC, offset_8, outAndInC_3, outAndInC_2)
         aesSetDecryptKey(userKeyC, 128, keyC)
-        var outResultC_1: Array<UInt8> = Array<UInt8>(outAndInC_3.size - 8, repeat:0)
+        var outResultC_1: Array<UInt8> = Array<UInt8>(outAndInC_3.size - 8, item:0)
         aesUnWrapEncrypt(keyC, offset_8, outResultC_1, outAndInC_3)
         aesSetDecryptKey(userKeyB, 128, keyB)
-        var outResultC_2: Array<UInt8> = Array<UInt8>(outResultC_1.size - 8, repeat:0)
+        var outResultC_2: Array<UInt8> = Array<UInt8>(outResultC_1.size - 8, item:0)
         aesUnWrapEncrypt(keyB, offset_8, outResultC_2, outResultC_1)
         aesSetDecryptKey(userKeyA, 128, keyA)
-        var outResultC_3: Array<UInt8> = Array<UInt8>(outResultC_2.size - 8, repeat:0)
+        var outResultC_3: Array<UInt8> = Array<UInt8>(outResultC_2.size - 8, item:0)
         aesUnWrapEncrypt(keyA, offset_8, outResultC_3, outResultC_2)
         @Assert(outResultC_3, password_16)
         
         /***** 不同key加密用错误key解密 ******/
-        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size + 8, repeat:0) 
-        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size - 8, repeat:0)
+        var outAndInD: Array<UInt8> = Array<UInt8>(password_16.size + 8, item:0) 
+        var outResultD: Array<UInt8> = Array<UInt8>(outAndInD.size - 8, item:0)
         aesSetEncryptKey(userKeyA, 128 ,keyA) 
         aesWrapEncrypt(keyA, offset_8, outAndInD, password_16)
         aesSetDecryptKey(userKeyB, 128, keyB)
@@ -77,8 +77,8 @@ public class AesWrapEncryptTestA {
     // 验证: ivec: Array<UInt8> 
     @TestCase
     public func aes_test_028():Unit{ 
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size + 8, repeat:0) // 加密时的输出/解密时的输入 
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size - 8, repeat:0) // 解密时的输出
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size + 8, item:0) // 加密时的输出/解密时的输入 
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size - 8, item:0) // 解密时的输出
 
         aesSetEncryptKey(userKey, 128 ,keyA) // 处理加密方法的密钥, 输出到key中
         aesSetDecryptKey(userKey, 128, keyB) // 处理解密方法的密钥, 输出到key中
@@ -126,9 +126,9 @@ public class AesWrapEncryptTestA {
     @TestCase
     public func aes_test_029():Unit{
         // 加密时的输出/解密时的输入
-        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size + 8, repeat:0) 
+        var outAndInA: Array<UInt8> = Array<UInt8>(password_16.size + 8, item:0) 
         // 解密时的输出
-        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size - 8, repeat:0)
+        var outResultA: Array<UInt8> = Array<UInt8>(outAndInA.size - 8, item:0)
         var flag = false
         // 处理加密方法的密钥, 输出到key中
         aesSetEncryptKey(userKey, 128 ,keyA)

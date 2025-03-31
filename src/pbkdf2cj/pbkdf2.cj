@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
 package crypto4cj.pbkdf2cj
@@ -26,7 +26,7 @@ public func pbkdf2HmacSha1(pass: Array<UInt8>, salt: Array<UInt8>, iter: Int32, 
     }
     let passptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(pass) }
     let saltptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(salt) }
-    let outPut: Array<UInt8> = Array<UInt8>(Int64(keyLen), repeat: 0)
+    let outPut: Array<UInt8> = Array<UInt8>(Int64(keyLen), item: 0)
     let outptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outPut) }
     let ret: Int32 = unsafe { PKCS5_PBKDF2_HMAC_SHA1(passptr.pointer, Int32(pass.size), saltptr.pointer, Int32(salt.size), iter, keyLen, outptr.pointer)}
     if(ret != 1) {
@@ -65,7 +65,7 @@ public func pbkdf2Hmac(pass: Array<UInt8>, salt: Array<UInt8>, iter: Int32, dige
     }
     let passptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(pass) }
     let saltptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(salt) }
-    let outPut: Array<UInt8> = Array<UInt8>(Int64(keyLen), repeat: 0)
+    let outPut: Array<UInt8> = Array<UInt8>(Int64(keyLen), item: 0)
     let outptr: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outPut) }
     let ret: Int32 = unsafe { PKCS5_PBKDF2_HMAC(passptr.pointer, Int32(pass.size), saltptr.pointer, Int32(salt.size), iter, digest.getEvpMd(), keyLen, outptr.pointer)}
     if(ret != 1) {

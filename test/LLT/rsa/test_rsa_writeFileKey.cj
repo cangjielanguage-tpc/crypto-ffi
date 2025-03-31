@@ -3,11 +3,11 @@
 
 import crypto4cj.rsacj.*
 import crypto4cj.symmetrycj.*
-import std.process.*
+import std.os.posix.*
 import std.fs.*
 
 main() {    
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getcwd()
  
     let pri: Array<UInt8> =[
         48, 130, 2, 92, 2, 1, 0, 2, 129, 129, 0, 218, 135, 227, 194, 105, 61, 238, 229, 

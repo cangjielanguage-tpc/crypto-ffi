@@ -13,7 +13,7 @@ public class TestDES0101{
 
     let input=Array<UInt8>()
     let key="00000000".toArray()
-    let iv=Array<UInt8>(4,repeat:0)
+    let iv=Array<UInt8>(4,item:0)
 
     @TestCase
     public func testDes01Encrypt0101():Unit{

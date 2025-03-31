@@ -12,7 +12,7 @@ main() {
     var inside: Array<UInt8> = "skfhafahglkahglahglkahgalgfssfferere".toArray()
     var ivec: Array<UInt8> = "".toArray()
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(inside.size, repeat: 0)
+    var outside: Array<UInt8> = Array<UInt8>(inside.size, item: 0)
     aesSetEncryptKey(keys, 128, key) 
     try {
         aesCfb128Encrypt(inside, outside, key, ivec, AES_ENCRYPT)
