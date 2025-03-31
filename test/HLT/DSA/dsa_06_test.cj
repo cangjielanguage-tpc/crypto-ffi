@@ -11,7 +11,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import crypto4cj.dsacj.*
 import std.fs.*
-import std.process.*
+import std.os.posix.*
 
 /**
  * 验证 使用密钥文件签名
@@ -21,7 +21,7 @@ import std.process.*
 @Test
 public class BigNumTestE {
     var flag = false
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getcwd()
     var input_array: Array<UInt8> = Array<UInt8>()
     var input_file: Array<UInt8> = Array<UInt8>()
     var path_01_pri = "${path}/dsa_test_012_pri.pem"

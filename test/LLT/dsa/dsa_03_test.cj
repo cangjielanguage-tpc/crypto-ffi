@@ -2,11 +2,11 @@
 // EXEC: ./main
 
 import crypto4cj.dsacj.*
-import std.process.*
+import std.os.posix.*
 import std.fs.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getcwd()
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     pemWriteDsaPara("${path}/dsa_03_test_params.pem", dsa)
@@ -14,9 +14,9 @@ main() {
     pemWriteDsaPri("${path}/dsa_03_test_pri.pem", dsa)
     pemWriteDsaPub("${path}/dsa_03_test_pub.pem", dsa)
 
-    if(!exists("${path}/dsa_03_test_params.pem") ||
-       !exists("${path}/dsa_03_test_pri.pem") ||
-       !exists("${path}/dsa_03_test_pub.pem")) {
+    if(!File.exists("${path}/dsa_03_test_params.pem") ||
+       !File.exists("${path}/dsa_03_test_pri.pem") ||
+       !File.exists("${path}/dsa_03_test_pub.pem")) {
         return -1
     }
     return 0 

@@ -64,7 +64,7 @@ public class TestRC2Cfb6401{
     public func test_rc2cfb6401_03():Unit{
         var ievc="88888888".toArray()
         var inside="".toArray()
-        var out=Array<UInt8>(8,repeat:13)
+        var out=Array<UInt8>(8,item:13)
         var exceptionFlag=1
         try{
             rc2Cfb64Encrypt(inside,out,rc2de,ievc,Int32(ievc.size-1),RC2_DECRYPT)
@@ -80,7 +80,7 @@ public class TestRC2Cfb6401{
     //out.size!=8
     @TestCase
     public func test_rc2cfb6401_04():Unit{
-        var outside=Array<UInt8>(9,repeat:13)
+        var outside=Array<UInt8>(9,item:13)
         var exceptionFlag=1
         try{
             cfb64Encrypt(rc2en,originStr,expStr,out:outside)
@@ -96,7 +96,7 @@ public class TestRC2Cfb6401{
     //out.size!=8
     @TestCase
     public func test_rc2cfb6401_05():Unit{
-        var outside=Array<UInt8>(7,repeat:13)
+        var outside=Array<UInt8>(7,item:13)
         var exceptionFlag=1
         try{
             cfb64Encrypt(rc2en,originStr,expStr,out:outside)

@@ -3,7 +3,7 @@
 import std.unittest.*
 import std.unittest.testmacro.*
 import crypto4cj.dhcj.*
-import std.process.*
+import std.os.posix.*
 import crypto4cj.utils.*
 import std.collection.*
 
@@ -15,7 +15,7 @@ public class DHTest01{
          dhGenerateParameters(dh01,Int32(800),DHGENERATOR.DH_GENERATOR_2)
          dhGenerateKey(dh01)
          var sm01=SHAREMALLOC(dh01)
-         var act=Array<UInt8>(100,repeat:UInt8(0))
+         var act=Array<UInt8>(100,item:UInt8(0))
          @Assert(sm01.getShareMalloc(),act)
     }
 }

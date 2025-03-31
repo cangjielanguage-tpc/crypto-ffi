@@ -20,7 +20,7 @@ public class TestRSAPublicKey01{
         var fileName=DateTime.now().nanosecond.toString()+"Pubkey.txt"
         pubKey.writePubKeyToFile(fileName)
         var fileinfo_pubkey=FileInfo(fileName)
-        @Assert(fileinfo_pubkey.size>0,true)
+        @Assert(fileinfo_pubkey.length>0,true)
         var act_pubkey=RSA.readPubKeyfromFile(fileName).getPublicKey()
         @Assert(pubKey_arr,act_pubkey)
     }
@@ -33,7 +33,7 @@ public class TestRSAPublicKey01{
         pubKey.writePubKeyToFile(fileName)
         pubKey.writePubKeyToFile(fileName)
         var fileinfo_pubkey=FileInfo(fileName)
-        @Assert(fileinfo_pubkey.size>0,true)
+        @Assert(fileinfo_pubkey.length>0,true)
         var act_pubkey=RSA.readPubKeyfromFile(fileName).getPublicKey()
         @Assert(pubKey_arr,act_pubkey)
     }

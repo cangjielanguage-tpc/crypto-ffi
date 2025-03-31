@@ -17,7 +17,7 @@ public class TestRSAPrivateKey01{
         var rsaPriKey=RSA.generateKey(1024)
         var exp_pubKey=rsaPriKey.getPublicKey()
         var fileName=DateTime.now().nanosecond.toString()+"Pubkey.txt"
-        @Assert(exists(fileName),false)
+        @Assert(File.exists(fileName),false)
         rsaPriKey.writePubKeyToFile(fileName)
         var act_pubKey=RSA.readPubKeyfromFile(fileName).getPublicKey()
         @Assert(act_pubKey,exp_pubKey)
@@ -29,7 +29,7 @@ public class TestRSAPrivateKey01{
         var exp_pubKey=rsaPriKey.getPublicKey()
         var fileName=DateTime.now().nanosecond.toString()+"Pubkey.txt"
         rsaPriKey.writePubKeyToFile(fileName)
-        @Assert(exists(fileName),true)
+        @Assert(File.exists(fileName),true)
         rsaPriKey.writePubKeyToFile(fileName)
         var act_pubKey=RSA.readPubKeyfromFile(fileName).getPublicKey()
         @Assert(act_pubKey,exp_pubKey)

@@ -12,7 +12,7 @@ main() {
     var rc2key = RC2KEY()
     var datas: String = "helloword"
     var iv: Array<UInt8> = "53456637".toArray()
-    var res: Array<UInt8> = Array<UInt8>(8, repeat: 0)
+    var res: Array<UInt8> = Array<UInt8>(8, item: 0)
     let num: Int32 = 0
 
     // 编码

@@ -5,10 +5,10 @@
 import crypto4cj.dsacj.*
 import crypto4cj.utils.*
 import std.collection.*
-import std.process.*
+import std.os.posix.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getcwd()
     var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     
     try {

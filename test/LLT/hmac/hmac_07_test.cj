@@ -9,7 +9,7 @@ main() {
     var algorithm: AlgorithmType = AlgorithmType.Md5
     var key: Array<UInt8> = "".toArray()
     var data: Array<UInt8> = "0123456789ABCDEF".toArray()
-    var md: Array<UInt8> = Array<UInt8>(16, repeat: 0)
+    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
 
     try {
         hmac(algorithm, key, data, md)

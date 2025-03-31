@@ -3,7 +3,7 @@
 
 import crypto4cj.bignumcj.*
 import crypto4cj.utils.*
-import std.convert.*
+import std.format.*
 
 main() {    
     var pBNa: CPointer<BIGNUM> = bnNew()

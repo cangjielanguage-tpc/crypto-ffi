@@ -11,7 +11,7 @@ public class TestMD501{
     @TestCase
     public func test_md501_01():Unit{
         var data="34fsdfsdf"
-        var md=Array<UInt8>(16,repeat:15)
+        var md=Array<UInt8>(16,item:15)
         md5(data.toArray(),md)
         var res=md5HexToString(md)
         @Assert(res,"d442347b93985d6f1e8533d601eb4860")      
@@ -20,7 +20,7 @@ public class TestMD501{
     @TestCase
     public func test_md501_02():Unit{
         var data="34fsdfsdf"
-        var md=Array<UInt8>(32,repeat:15)
+        var md=Array<UInt8>(32,item:15)
         md5(data.toArray(),md)
         var res=md5HexToString(md)
         @Assert(res,"d442347b93985d6f1e8533d601eb4860")
@@ -29,7 +29,7 @@ public class TestMD501{
     @TestCase
     public func test_md501_03():Unit{
         var data="34fsdfsdf"
-        var md=Array<UInt8>(15,repeat:15)
+        var md=Array<UInt8>(15,item:15)
         var flag=1
         try{
             md5(data.toArray(),md)
@@ -45,7 +45,7 @@ public class TestMD501{
     @TestCase
     public func test_md501_04():Unit{
         var data="34fsdfsdf"
-        var md=Array<UInt8>(0,repeat:15)
+        var md=Array<UInt8>(0,item:15)
         var flag=1
         try{
             md5(data.toArray(),md)
@@ -61,7 +61,7 @@ public class TestMD501{
     @TestCase
     public func test_md501_05():Unit{
         var data=""
-        var md=Array<UInt8>(16,repeat:15)
+        var md=Array<UInt8>(16,item:15)
         var flag=1
         try{
              md5(data.toArray(),md)
@@ -77,7 +77,7 @@ public class TestMD501{
     @TestCase
     public func test_md501_06():Unit{
         var data="gfsg %&*sdgsf  g"
-        var md=Array<UInt8>(16,repeat:15)
+        var md=Array<UInt8>(16,item:15)
         md5(data.toArray(),md)
         var res=md5HexToString(md)
         @Assert(res,"84431c59deb0dc5bec7d3876db4423a2")
@@ -89,7 +89,7 @@ public class TestMD501{
         for(i in 0..1000){
            data = data + i.toString()
         }
-        var md=Array<UInt8>(16,repeat:15)
+        var md=Array<UInt8>(16,item:15)
         md5(data.toArray(),md)
         var res=md5HexToString(md)
         @Assert(res,"6b21c4a111ac178feacf9ec9d0c71f17")

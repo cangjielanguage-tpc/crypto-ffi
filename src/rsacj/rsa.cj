@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
 
@@ -213,7 +213,7 @@ public class RSA {
      * @return RSAPrivateKey - Private key
      */
     public static func readPriKeyfromFile(f: String, password!: String = ""): RSAPrivateKey {
-        if(!exists(f)) {
+        if(!File.exists(f)) {
             throw CryptoException("The file does not exist")
         }
         var bio: BIO = BIO.newFile(f, "rb")
@@ -245,7 +245,7 @@ public class RSA {
      * @return RSAPublicKey - public key
      */
     public static func readPubKeyfromFile(f: String): RSAPublicKey {
-        if(!exists(f)) {
+        if(!File.exists(f)) {
             throw CryptoException("The file does not exist")
         }
         var bio: BIO = BIO.newFile(f, "rb")
@@ -258,7 +258,7 @@ public class RSA {
     }  
 
     public static func readPkcs8PubKeyfromFile(f: String): RSAPublicKey {
-        if(!exists(f)) {
+        if(!File.exists(f)) {
             throw CryptoException("The file does not exist")
         }
         var bio: BIO = BIO.newFile(f, "rb")
@@ -285,7 +285,7 @@ public class RSA {
     public static func publicKeyEncrypt(inside: Array<UInt8>, padding: PADDING, rsa: RSAPublicKey): Array<UInt8> {
         let p1: CString = unsafe { LibC.mallocCString(String.fromUtf8Unchecked(inside)) } 
         let flen: Int32 = padding.getFlen(rsa.getSize())
-        let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), repeat: 0)
+        let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         let len = unsafe { RSA_public_encrypt(flen, p1, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
@@ -298,7 +298,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
         for(i in 0..Int64(len)) {
             let item = unsafe { p2.pointer.read(i) }
-            res.add(item)
+            res.append(item)
         }  
         unsafe {
             LibC.free(p1)
@@ -323,7 +323,7 @@ public class RSA {
             throw CryptoException("Please provide the data that needs to be decrypted")
         }
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
-        let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), repeat: 0)
+        let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         let len = unsafe { RSA_private_decrypt(rsa.getSize(), p1.pointer, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
@@ -337,7 +337,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(decryptLen)
         for(i in 0..decryptLen) {
             let item = unsafe { p2.pointer.read(i) }
-            res.add(item)
+            res.append(item)
         }
         unsafe {
             releaseArrayRawData(p1)
@@ -360,7 +360,7 @@ public class RSA {
     public static func privateKeyEncrypt(inside: Array<UInt8>, padding: PADDING, rsa: RSAPrivateKey): Array<UInt8> {
         let p1: CString = unsafe { LibC.mallocCString(String.fromUtf8Unchecked(inside)) } 
         let flen: Int32 = padding.getFlen(rsa.getSize())
-        let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), repeat: 0)
+        let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         let len = unsafe { RSA_private_encrypt(flen, p1, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
@@ -373,7 +373,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(len))
         for(i in 0..Int64(len)) {
             let item = unsafe { p2.pointer.read(i) }
-            res.add(item)
+            res.append(item)
         }
         unsafe {
             LibC.free(p1)
@@ -397,7 +397,7 @@ public class RSA {
             throw CryptoException("Please provide the data that needs to be decrypted")
         }
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(inside) }
-        let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), repeat: 0)
+        let outside: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outside) }
         let len = unsafe { RSA_public_decrypt(rsa.getSize(), p1.pointer, p2.pointer, rsa.getNum(), padding.getPadding()) }
         if(len <= 0) {
@@ -411,7 +411,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(decryptLen)
         for(i in 0..decryptLen) {
             let item = unsafe { p2.pointer.read(i) }
-            res.add(item)
+            res.append(item)
         }
         unsafe {
             releaseArrayRawData(p1)
@@ -431,7 +431,7 @@ public class RSA {
     public static func sign(types: DigestType, data: Array<UInt8>, rsa: RSAPrivateKey): Array<UInt8> {
         Digest.loadLowApi(types)
         let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-        var sigret: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), repeat: 0)
+        var sigret: Array<UInt8> = Array<UInt8>(Int64(rsa.getSize()), item: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigret) }
         var siglen: UInt32 = 0
         let p3 = CPointer<UInt32>(unsafe { malloc(4) })
@@ -448,7 +448,7 @@ public class RSA {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(sigretlen))
         for(i in 0..Int64(sigretlen)) {
             let item = unsafe { p2.pointer.read(i) }
-            res.add(item)
+            res.append(item)
         }
         unsafe { 
             releaseArrayRawData(p1)

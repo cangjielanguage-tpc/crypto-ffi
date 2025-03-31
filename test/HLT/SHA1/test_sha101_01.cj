@@ -12,7 +12,7 @@ public class TestSHA101{
     @TestCase
     public func test_sha01_01():Unit{
         var data="34fsdfsdf"
-        var md=Array<UInt8>(SHA_DIGEST_LENGTH,repeat:15)
+        var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
         sha1(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"b42f2f36b8bc7bcdc56879e504fc60984f04c1d2")
@@ -21,7 +21,7 @@ public class TestSHA101{
     @TestCase
     public func test_sha01_02():Unit{
         var data=""
-        var md=Array<UInt8>(SHA_DIGEST_LENGTH,repeat:15)
+        var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
         var flag=1
         try{
             sha1(data.toArray(),md)
@@ -39,7 +39,7 @@ public class TestSHA101{
         for (i in 0..1000){
             data = data + i.toString()
         }
-        var md=Array<UInt8>(SHA_DIGEST_LENGTH,repeat:15)
+        var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
         sha1(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"fcf671e89fb905364a64b6f42704b86ec1a5a3b8")
@@ -48,7 +48,7 @@ public class TestSHA101{
     @TestCase
     public func test_sha01_04():Unit{
         var data="fs 43 f^&%dsf"
-        var md=Array<UInt8>(SHA_DIGEST_LENGTH,repeat:15)
+        var md=Array<UInt8>(SHA_DIGEST_LENGTH,item:15)
         sha1(data.toArray(),md)
         var res=toHexString(md)
         @Assert(res,"7147d3ed24069346853cca526649af49b0508420")
@@ -57,7 +57,7 @@ public class TestSHA101{
     @TestCase
     public func test_sha01_05():Unit{
         var data="fs 43 f^&%dsf"
-        var md=Array<UInt8>(0,repeat:15)    
+        var md=Array<UInt8>(0,item:15)    
         var flag=1
         try{
             sha1(data.toArray(),md)
@@ -72,7 +72,7 @@ public class TestSHA101{
     @TestCase
     public func test_sha01_06():Unit{
         var data="fs 43 f^&%dsf"
-        var md=Array<UInt8>(21,repeat:15)
+        var md=Array<UInt8>(21,item:15)
         var flag=1
         try{
             sha1(data.toArray(),md)

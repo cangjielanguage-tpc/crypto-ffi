@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
 package crypto4cj.rsacj
@@ -83,13 +83,13 @@ public class BIO {
      * @return Array<UInt8>
      */
     public func read(): Array<UInt8> {
-        let output: Array<UInt8> = Array<UInt8>(1024*1024, repeat: 0)
+        let output: Array<UInt8> = Array<UInt8>(1024*1024, item: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(output) }
         let ret: Int32 = unsafe { BIO_read(this.bio, p.pointer, Int32(output.size)) }
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(ret))
         for(i in 0..Int64(ret)) {
             let item: UInt8 = unsafe { p.pointer.read(i) }
-            res.add(item)
+            res.append(item)
         }
         if(ret <= 0) {
             throw CryptoException("Bio read error")

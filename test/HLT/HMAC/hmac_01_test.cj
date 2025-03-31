@@ -22,44 +22,44 @@ public class HMACTestA {
         var hmac_data: Array<UInt8> = Array<UInt8>()
 
         var hmac_md5_01 = hmacFunc(AlgorithmType.Md5, key_01, data_01, AlgorithmType.Md5.getBits())
-        hmac_data = Array<UInt8>(Int64(AlgorithmType.Md5.getBits()), repeat:0)
+        hmac_data = Array<UInt8>(Int64(AlgorithmType.Md5.getBits()), item:0)
         hmac(AlgorithmType.Md5, key_01, data_01, hmac_data)
         var hmac_md5_02 = toHexString(hmac_data)
         @Expect(hmac_md5_01, hmac_md5_02)
 
         var hmac_sha1_01 = hmacFunc(AlgorithmType.Sha1, key_01, data_01, AlgorithmType.Sha1.getBits())
-        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha1.getBits()), repeat:0)
+        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha1.getBits()), item:0)
         hmac(AlgorithmType.Sha1, key_01, data_01, hmac_data)
         var hmac_sha1_02 = toHexString(hmac_data)
         @Expect(hmac_sha1_01, hmac_sha1_02)
 
         var hmac_sha224_01 = hmacFunc(AlgorithmType.Sha224, key_01, data_01, AlgorithmType.Sha224.getBits())
-        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha224.getBits()), repeat:0)
+        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha224.getBits()), item:0)
         hmac(AlgorithmType.Sha224, key_01, data_01, hmac_data)
         var hmac_sha224_02 = toHexString(hmac_data)
         @Expect(hmac_sha224_01, hmac_sha224_02)
 
         var hmac_sha256_01 = hmacFunc(AlgorithmType.Sha256, key_01, data_01, AlgorithmType.Sha256.getBits())
-        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha256.getBits()), repeat:0)
+        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha256.getBits()), item:0)
         hmac(AlgorithmType.Sha256, key_01, data_01, hmac_data)
         var hmac_sha256_02 = toHexString(hmac_data)
         @Expect(hmac_sha256_01, hmac_sha256_02)
 
         var hmac_sha384_01 = hmacFunc(AlgorithmType.Sha384, key_01, data_01, AlgorithmType.Sha384.getBits())
-        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha384.getBits()), repeat:0)
+        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha384.getBits()), item:0)
         hmac(AlgorithmType.Sha384, key_01, data_01, hmac_data)
         var hmac_sha384_02 = toHexString(hmac_data)
         @Expect(hmac_sha384_01, hmac_sha384_02)
 
         var hmac_sha512_01 = hmacFunc(AlgorithmType.Sha512, key_01, data_01, AlgorithmType.Sha512.getBits())
-        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha512.getBits()), repeat:0)
+        hmac_data = Array<UInt8>(Int64(AlgorithmType.Sha512.getBits()), item:0)
         hmac(AlgorithmType.Sha512, key_01, data_01, hmac_data)
         var hmac_sha512_02 = toHexString(hmac_data)
         @Expect(hmac_sha512_01, hmac_sha512_02)
     }
 
     func hmacFunc(algorithm: AlgorithmType, key: Array<UInt8>, data: Array<UInt8>, len: Int32): String {
-        var md: Array<UInt8> = Array<UInt8>(Int64(len), repeat: 0)
+        var md: Array<UInt8> = Array<UInt8>(Int64(len), item: 0)
         let hmac = HMACCJ()
         hmac.hmacInit(key, algorithm)
         hmac.hmacUpdate(data)
@@ -74,8 +74,8 @@ public class HMACTestA {
         var key_02: Array<UInt8> = "".toArray()
         var data_01: Array<UInt8> = "0123456789ABCDEF".toArray()
         var data_02: Array<UInt8> = "".toArray()
-        var hmac_data_01: Array<UInt8> = Array<UInt8>(Int64(AlgorithmType.Md5.getBits()),repeat:0) 
-        var hmac_data_02: Array<UInt8> = Array<UInt8>(Int64(0),repeat:0)
+        var hmac_data_01: Array<UInt8> = Array<UInt8>(Int64(AlgorithmType.Md5.getBits()),item:0) 
+        var hmac_data_02: Array<UInt8> = Array<UInt8>(Int64(0),item:0)
         var flag = false
         var hmac_bean = HMACCJ()
         // hmacInit(key: Array<UInt8>, algorithm: AlgorithmType) key为空   

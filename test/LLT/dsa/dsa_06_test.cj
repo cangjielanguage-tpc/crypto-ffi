@@ -4,10 +4,10 @@
 // EXEC: ./main
 
 import crypto4cj.dsacj.*
-import std.process.*
+import std.os.posix.*
 
 main() {  
-    let path: String = Process.current.workingDirectory.toString()
+    let path: String = getcwd()
     var ret: Int32 = 0
     let input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     

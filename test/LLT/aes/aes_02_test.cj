@@ -11,7 +11,7 @@ main() {
     var keys: Array<UInt8> = "1234567812345678".toArray()
     var inside: Array<UInt8> = "".toArray()
     var key = AESKEY()
-    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), repeat: 0)
+    var outside: Array<UInt8> = Array<UInt8>(Int64(AES_BLOCK_SIZE), item: 0)
     aesSetEncryptKey(keys, 128, key)
     
     try {

@@ -12,7 +12,7 @@ public class TestRSA01{
 
     @TestCase
     public func testRSA01SetPublicKey01():Unit{
-        var exp_key:Array<UInt8>=[1,2,3,4,5,6]
+        var exp_key=Array<UInt8>([1,2,3,4,5,6])
         var flag=1
         try{
             RSA.setPublicKey(exp_key)

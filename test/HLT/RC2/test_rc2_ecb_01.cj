@@ -45,26 +45,26 @@ public class TestRC2Ecb01{
     @TestCase
     public func test_rc2ecb01_03():Unit{
         var inside=arrayTo2Array(originStr.toArray(), 8)
-        var out=Array<UInt8>(8,repeat:13)
+        var out=Array<UInt8>(8,item:13)
         var all=ArrayList<UInt8>()
         for (i in inside){
             rc2EcbEncrypt(i,out,rc2en,1)
-            all.add(all: out)
+            all.appendAll(out)
         }
-        var temp=toHexString(all.toArray())
+        var temp=toHexString(Array<UInt8>(all))
         @Assert(temp,expStr)
     }
     //解密：enc=0
     @TestCase
     public func test_rc2ecb01_04():Unit{
         var inside=arrayTo2Array(fromHexString(expStr).getOrThrow(), 8)
-        var out=Array<UInt8>(8,repeat:13)
+        var out=Array<UInt8>(8,item:13)
         var all=ArrayList<UInt8>()
         for (i in inside){
             rc2EcbEncrypt(i,out,rc2de,0)
-            all.add(all: out)
+            all.appendAll(out)
         }
-        var temp=String.fromUtf8(all.toArray())
+        var temp=String.fromUtf8(Array<UInt8>(all))
         @Assert(temp,originStr)
     }
     //inside.size==0
@@ -76,7 +76,7 @@ public class TestRC2Ecb01{
     //out.size!=8
     @TestCase
     public func test_rc2ecb01_06():Unit{
-        var outside=Array<UInt8>(9,repeat:0)
+        var outside=Array<UInt8>(9,item:0)
         var exceptionFlag=1
         try{
             ecbEncrypt(rc2en,originStr,expStr,out:outside)
@@ -93,7 +93,7 @@ public class TestRC2Ecb01{
     //out.size==0
     @TestCase
     public func test_rc2ecb01_07():Unit{
-        var outside=Array<UInt8>(0,repeat:0)
+        var outside=Array<UInt8>(0,item:0)
         var exceptionFlag=1
         try{
             ecbEncrypt(rc2en,originStr,expStr,out:outside)
@@ -124,7 +124,7 @@ public class TestRC2Ecb01{
         try{
             ecbDecrypt(rc2de,expStr,originStr)
         }catch(e:IllegalArgumentException){
-            if(e.toString().contains("Invalid unicode scalar value.")){
+            if(e.toString().contains("Invalid Unicode Scalar Value.")){
                 exceptionFlag=0
             }else{
                 exceptionFlag=2

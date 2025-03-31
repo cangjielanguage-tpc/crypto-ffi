@@ -1,5 +1,5 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+/**
+ * Copyright (c) Cangjie Library Team 2022-2022. All rights resvered.
  */
 
 /**
@@ -423,7 +423,7 @@ public func bnBn2bin(a: CPointer<BIGNUM>): (String, Int32) {
     var too = unsafe { LibC.mallocCString("") }
     var str: String = ""
     let res =  Int64(unsafe { BN_bn2bin(a, too) })
-    let result = Array<UInt8>(res, repeat:0)
+    let result = Array<UInt8>(res, item:0)
     var chars = too.getChars()
     unsafe {
         for(i in 0..res){
@@ -872,7 +872,7 @@ public func bnToArray(a: CPointer<BIGNUM>): Array<UInt8> {
     let len = Int64(unsafe{ bnNumBits(a) / 8 })
     var too = unsafe { LibC.mallocCString(" " * (len + 1))}
     let retLen =  Int64(unsafe { BN_bn2bin(a, too) })
-    let result = Array<UInt8>(retLen, repeat:0)
+    let result = Array<UInt8>(retLen, item:0)
     var chars = too.getChars()
     unsafe {
         for(i in 0..retLen){

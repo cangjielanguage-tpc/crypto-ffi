@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
 package crypto4cj.symmetrycj
@@ -61,7 +61,7 @@ public class EVP {
     func encryptUpdate(input: Array<UInt8>): Unit {
         let len: Int64 = ((input.size >> 4 ) + 1) << 4
         let i: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(input) }
-        this.enbuf = Array<UInt8>(len, repeat: 0)
+        this.enbuf = Array<UInt8>(len, item: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(this.enbuf) }
         let l: Int32 = 0
         let ptr = unsafe { malloc(4) }
@@ -75,19 +75,19 @@ public class EVP {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(this.enoutLen))
         for(i in 0..Int64(this.enoutLen)) {
             let item = unsafe { o.pointer.read(i) }
-            res.add(item)
+            res.append(item)
         }
         unsafe {
             releaseArrayRawData(i) 
             releaseArrayRawData(o)
             free(outl)
         }
-        this.enoutput.add(all: res)
+        this.enoutput.appendAll(res.toArray())
     }
 
     
     func encryptFinal(): Array<UInt8> {
-        var e: Array<UInt8> = Array<UInt8>(this.enbuf.size + Int64(this.enoutLen), repeat: 0)
+        var e: Array<UInt8> = Array<UInt8>(this.enbuf.size + Int64(this.enoutLen), item: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(e) }
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
@@ -101,13 +101,12 @@ public class EVP {
 
         for(i in 0..Int64(len)) {
             let item = unsafe { o.pointer.read(i) }
-            padOut.add(item)
+            padOut.append(item)
         }
         unsafe { 
-            releaseArrayRawData(o) 
-            free(outl)   
+            releaseArrayRawData(o)    
         }
-        this.enoutput.add(all: padOut)
+        this.enoutput.appendAll(padOut)
         return this.enoutput.toArray()
     }
 
@@ -128,7 +127,7 @@ public class EVP {
     func decryptUpdate(input: Array<UInt8>): Unit {
         let len: Int64 = input.size
         let i: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(input) }
-        this.debuf = Array<UInt8>(len, repeat: 0)
+        this.debuf = Array<UInt8>(len, item: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(this.debuf) }
         let l: Int32 = 0
         let ptr = unsafe { malloc(4) }
@@ -142,19 +141,19 @@ public class EVP {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(Int64(this.deoutLen))
         for(i in 0..Int64(this.deoutLen)) {
             let item = unsafe { o.pointer.read(i) }
-            res.add(item)
+            res.append(item)
         }
         unsafe {
             releaseArrayRawData(i) 
             releaseArrayRawData(o)
             free(outl)
         }
-       this.deoutput.add(all: res)
+       this.deoutput.appendAll(res.toArray())
     }
 
     
     func decryptFinal(): Array<UInt8> {
-        var d: Array<UInt8> = Array<UInt8>(this.debuf.size, repeat: 0)
+        var d: Array<UInt8> = Array<UInt8>(this.debuf.size, item: 0)
         let o: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(d) }
         let ptr = unsafe { malloc(4) }
         let outl = unsafe {CPointer<Int32>(ptr)}
@@ -171,13 +170,12 @@ public class EVP {
 
         for(i in 0..Int64(len)) {
             let item = unsafe { o.pointer.read(i) }
-            padOut.add(item)
+            padOut.append(item)
         }
         unsafe { 
-            releaseArrayRawData(o)  
-            free(outl)  
+            releaseArrayRawData(o)    
         }
-        this.deoutput.add(all: padOut)
+        this.deoutput.appendAll(padOut)
         return this.deoutput.toArray()
     }
 

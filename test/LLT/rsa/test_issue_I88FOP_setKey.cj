@@ -4,12 +4,12 @@
 // EXEC: ./main
 
 import crypto4cj.rsacj.*
-import std.process.*
+import std.os.posix.*
 import std.fs.*
 //from crypto import x509.PrivateKey
 
 main() {    
-    // var path: String = Process.current.workingDirectory.toString()
+    // var path: String = getcwd()
     // var prik: RSAPrivateKey = RSA.readPriKeyfromFile("${path}/pri2.pem")
     // let priKey: Array<UInt8> = prik.getPrivateKey()
     // var prik1: RSAPrivateKey = RSA.setPrivateKey(priKey)

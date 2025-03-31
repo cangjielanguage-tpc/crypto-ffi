@@ -8,7 +8,7 @@ main() {
     var algorithm: AlgorithmType = AlgorithmType.Sha384
     var key: Array<UInt8> = "test1280".toArray()
     var data: Array<UInt8> = "0123456789ABCDEF".toArray()
-    var md: Array<UInt8> = Array<UInt8>(48, repeat: 0)
+    var md: Array<UInt8> = Array<UInt8>(48, item: 0)
   
     hmac(algorithm, key, data, md)
 

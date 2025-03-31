@@ -6,9 +6,9 @@ import encoding.hex.*
 
 main() {    
     //存储md5的hex结果
-    var md: Array<UInt8> = Array<UInt8>(16, repeat: 0)
+    var md: Array<UInt8> = Array<UInt8>(16, item: 0)
     //存储hex对应的字符串结果
-    var result: String = String(Array<Rune>(33, repeat: r'0'))
+    var result: String = String(Array<Rune>(33, item: r'0'))
     
     var str: String = "helloworld"
     md5(str.toArray(), md)

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
+ * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights resvered.
  */
 
 /**
@@ -173,7 +173,7 @@ public class SINSTR {
         var res: ArrayList<UInt8> = ArrayList<UInt8>(size)
         for(i in 0..size) {
             let item = unsafe { this.str.getChars().read(i) }
-            res.add(item)
+            res.append(item)
         }
         return res.toArray()
     }

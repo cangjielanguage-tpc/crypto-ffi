@@ -4,11 +4,11 @@
 // EXEC: ./main
 
 import crypto4cj.dsacj.*
-import std.process.*
+import std.os.posix.*
 
 main() {  
     var ret: Int32 = 0
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getcwd()
     var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     let dsaSin: DSASIG = dsaDoSign(input_string, "${path}/dsa_04_test_pri.pem")
     ret = dsaDoVerify(input_string, dsaSin, "${path}/dsa_04_test_pub.pem")

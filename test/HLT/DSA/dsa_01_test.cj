@@ -3,7 +3,7 @@
 import std.unittest.*
 import std.unittest.testmacro.*
 import crypto4cj.dsacj.*
-import std.process.*
+import std.os.posix.*
 
 /**
  * 验证 生成密钥和获取密钥信息
