@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.dsacj.*
+import crypto_ffi.dsacj.*
 import std.process.*
-import crypto4cj.utils.*
+import crypto_ffi.utils.*
 
 main() {  
     var path: String = Process.current.workingDirectory.toString()

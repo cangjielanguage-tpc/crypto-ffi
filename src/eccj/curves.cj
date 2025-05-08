@@ -2,7 +2,7 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
  */
 
-package crypto4cj.eccj
+package crypto_ffi.eccj
 
 public enum CurvesId <: ToString {
     | NID_secp112r1

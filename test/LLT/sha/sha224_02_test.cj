@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.sha224cj.*
+import crypto_ffi.sha224cj.*
 import std.convert.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {   
     var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, repeat: 0)

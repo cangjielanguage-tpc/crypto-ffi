@@ -6,7 +6,7 @@
  * @file
  * This file is about Interoperate with c language
  */
-package crypto4cj.sha384cj
+package crypto_ffi.sha384cj
 @C
 public struct SHA512_CTX {
     var sha384_h_0: UInt64 = 0

@@ -7,7 +7,7 @@
  * This file is about Interoperate with c language
  */
 
-package crypto4cj.aescj
+package crypto_ffi.aescj
 
 @C
 public struct AES_KEY {

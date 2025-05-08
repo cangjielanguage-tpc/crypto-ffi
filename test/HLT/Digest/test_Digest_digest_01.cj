@@ -1,7 +1,7 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
-//3rd_party_lib_ohos:crypto4cj/build/aarch64-linux-ohos/crypto4cj
-import encoding.hex.*
-import crypto4cj.digestcj.*
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
+//3rd_party_lib_ohos:crypto_ffi/build/aarch64-linux-ohos/crypto_ffi
+import stdx.encoding.hex.*
+import crypto_ffi.digestcj.*
 @Test
 public class TestDigest03{
     /***

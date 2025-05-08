@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.digestcj.*
-import encoding.hex.*
+import crypto_ffi.digestcj.*
+import stdx.encoding.hex.*
 import std.unittest.*
 import std.unittest.testmacro.*
 

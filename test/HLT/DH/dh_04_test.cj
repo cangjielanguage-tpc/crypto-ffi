@@ -1,11 +1,11 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import crypto4cj.dhcj.*
-import crypto4cj.bignumcj.*
-import encoding.base64.*
-import crypto4cj.utils.*
+import crypto_ffi.dhcj.*
+import crypto_ffi.bignumcj.*
+import stdx.encoding.base64.*
+import crypto_ffi.utils.*
 
 /**
  * 验证 共享密钥计算

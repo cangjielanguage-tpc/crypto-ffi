@@ -15,9 +15,9 @@ if [ ! -f "${crypto4cj_path}/lib/libcrypto.dll" ];then
     exit 1
 fi
 
-# crypto4cj
+# crypto_ffi
 cd  ${crypto4cj_path}/
-echo start build crypto4cj
+echo start build crypto_ffi
 cjpm build -V
-cp ${crypto4cj_path}/lib/*.dll ${crypto4cj_path}/target/release/crypto4cj/
-echo end build crypto4cj
+cp ${crypto4cj_path}/lib/*.dll ${crypto4cj_path}/target/release/crypto_ffi/
+echo end build crypto_ffi

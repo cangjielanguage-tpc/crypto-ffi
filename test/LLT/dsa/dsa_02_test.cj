@@ -2,7 +2,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.dsacj.*
+import crypto_ffi.dsacj.*
 import std.fs.*
 import std.process.*
 

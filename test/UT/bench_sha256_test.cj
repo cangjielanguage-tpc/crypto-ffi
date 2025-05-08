@@ -1,9 +1,9 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import crypto4cj.sha256cj.*
-import encoding.hex.*
+import crypto_ffi.sha256cj.*
+import stdx.encoding.hex.*
 
 @Test
 public class SHABenchTest {

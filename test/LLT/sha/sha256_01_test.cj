@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.sha256cj.*
-import encoding.hex.*
+import crypto_ffi.sha256cj.*
+import stdx.encoding.hex.*
 
 main() {    
 

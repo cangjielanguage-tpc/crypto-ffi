@@ -8,10 +8,10 @@
  * This is a class that provides sha256
  */
 
-package crypto4cj.sha256cj
-import crypto4cj.sha224cj.*
-import crypto4cj.utils.*
-import encoding.hex.*
+package crypto_ffi.sha256cj
+import crypto_ffi.sha224cj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
 
 public let SHA256_DIGEST_LENGTH: Int64 = 32
 

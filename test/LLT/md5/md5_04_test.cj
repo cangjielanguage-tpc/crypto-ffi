@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.md5cj.*
-import encoding.hex.*
+import crypto_ffi.md5cj.*
+import stdx.encoding.hex.*
 
 main() {
     // md5Update 加密数据为空

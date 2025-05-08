@@ -6,10 +6,10 @@
  * @file
  * This file is dsa.
  */
-package crypto4cj.dsacj
+package crypto_ffi.dsacj
 
-import crypto4cj.utils.*
-import crypto4cj.rsacj.*
+import crypto_ffi.utils.*
+import crypto_ffi.rsacj.*
 import std.collection.*
 
 /**
@@ -480,7 +480,7 @@ public func dsaDoVerify(dgst: Array<UInt8>, sig: DSASIG, pub_key_fn: String): In
 
 func cjDsaSign(types: Int32, dgst: Array<UInt8>, sig: CString, siglen: Int32, dsa: UInt64): (Int32, CString, UInt32) {
     let p1: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(dgst) }
-    let p2 = unsafe {CPointer<UInt32>(LibC.malloc(count: 4))}
+    let p2 = unsafe {CPointer<UInt32>(LibC.malloc<UInt32>(count: 4))}
     unsafe { p2.write(UInt32(siglen))}
     var ret = unsafe { DSA_sign(types, p1.pointer, Int32(dgst.size), sig, p2, dsa) }
     var len = unsafe {p2.read()}

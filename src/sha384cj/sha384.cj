@@ -8,9 +8,9 @@
  * This is a class that provides sha384
  */
 
-package crypto4cj.sha384cj
-import crypto4cj.utils.*
-import encoding.hex.*
+package crypto_ffi.sha384cj
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
 
 public let SHA384_DIGEST_LENGTH: Int64 = 48
 

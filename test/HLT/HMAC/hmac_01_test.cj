@@ -1,9 +1,9 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import crypto4cj.hmaccj.*
-import encoding.hex.*
+import crypto_ffi.hmaccj.*
+import stdx.encoding.hex.*
 
 /**
  * 验证 hmac加密

@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.rsacj.*
-import crypto4cj.digestcj.*
+import crypto_ffi.rsacj.*
+import crypto_ffi.digestcj.*
 
 main() {    
     let pri: Array<UInt8> =[

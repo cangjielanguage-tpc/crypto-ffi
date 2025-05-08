@@ -7,7 +7,7 @@
  * This file is about Interoperate with c language
  */
 
-package crypto4cj.bignumcj
+package crypto_ffi.bignumcj
 
 @C
 public struct BIGNUM {

@@ -7,7 +7,7 @@
  * This file is about Interoperate with c language
  */
 
-package crypto4cj.hmaccj
+package crypto_ffi.hmaccj
 
 foreign func HMAC_CTX_new(): UInt64
 

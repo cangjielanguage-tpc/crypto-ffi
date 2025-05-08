@@ -1,10 +1,10 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 import secodeFuzz.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.collection.ArrayList
-import crypto4cj.dsacj.*
+import crypto_ffi.dsacj.*
 
 func call_fuzz(input:UInt64){
     try{

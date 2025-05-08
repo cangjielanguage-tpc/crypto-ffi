@@ -1,13 +1,13 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 //dependence:commonAes.cj
 
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.collection.*
-import crypto4cj.aescj.*
-import crypto4cj.utils.*
-import encoding.hex.*
-import encoding.base64.*
+import crypto_ffi.aescj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
+import stdx.encoding.base64.*
 
 @Test
 public class TestSetAesKey{

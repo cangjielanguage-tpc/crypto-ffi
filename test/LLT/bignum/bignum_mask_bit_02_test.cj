@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.bignumcj.*
+import crypto_ffi.bignumcj.*
 import std.collection.*
 import std.convert.*
 

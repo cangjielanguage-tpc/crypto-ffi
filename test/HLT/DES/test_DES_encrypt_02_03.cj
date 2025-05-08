@@ -1,7 +1,7 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
-//3rd_party_lib_ohos:crypto4cj/build/aarch64-linux-ohos/crypto4cj
-import crypto4cj.symmetrycj.*
-import encoding.hex.*
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
+//3rd_party_lib_ohos:crypto_ffi/build/aarch64-linux-ohos/crypto_ffi
+import crypto_ffi.symmetrycj.*
+import stdx.encoding.hex.*
 @Test
 public class TestDES0203{
     /***

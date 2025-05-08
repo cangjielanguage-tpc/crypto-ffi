@@ -1,10 +1,10 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 //data_file:dsa_02_test.txt
 //data_file:dsa_03_test.txt
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import crypto4cj.dsacj.*
+import crypto_ffi.dsacj.*
 import std.fs.*
 import std.process.*
 

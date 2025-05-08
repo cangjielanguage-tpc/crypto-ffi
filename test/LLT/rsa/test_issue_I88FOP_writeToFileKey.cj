@@ -1,10 +1,10 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.rsacj.*
+import crypto_ffi.rsacj.*
 import std.process.*
 import std.fs.*
-import crypto4cj.symmetrycj.*
+import crypto_ffi.symmetrycj.*
 
 main() {      
     var path: String = Process.current.workingDirectory.toString()  

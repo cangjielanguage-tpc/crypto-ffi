@@ -1,8 +1,8 @@
 import std.collection.*
-import crypto4cj.rc2cj.*
-import crypto4cj.utils.*
-import encoding.hex.*
-import encoding.base64.*
+import crypto_ffi.rc2cj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
+import stdx.encoding.base64.*
 /*
 ******************public func rc2SetKey(key: RC2KEY, data: Array<UInt8>, bits: Int32): Unit*******************
 function:设置RC2秘钥

@@ -2,10 +2,10 @@
 // EXEC: ./main
 
 import std.collection.*
-import crypto4cj.aescj.*
-import crypto4cj.utils.*
-import encoding.hex.*
-import encoding.base64.*
+import crypto_ffi.aescj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
+import stdx.encoding.base64.*
 
 main(){
     //加密密钥数组为空

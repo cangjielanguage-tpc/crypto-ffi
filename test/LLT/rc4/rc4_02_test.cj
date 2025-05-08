@@ -4,10 +4,10 @@
 import std.unittest.*
 import std.collection.*
 import std.unittest.testmacro.*
-import crypto4cj.rc4cj.*
-import crypto4cj.utils.*
-import encoding.hex.*
-import encoding.base64.*
+import crypto_ffi.rc4cj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
+import stdx.encoding.base64.*
 //data.size==0
 main(){
     var rc401_en=RC4KEY()
