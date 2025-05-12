@@ -8,10 +8,10 @@
  * This is a util
  */
 
-package crypto4cj.utils
+package crypto_ffi.utils
 
 import std.collection.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 public func arrayTo2Array(arr: Array<UInt8>, bits: Int64): ArrayList<Array<UInt8>> {
     var arrlist: ArrayList<UInt8> = ArrayList<UInt8>.of(arr)

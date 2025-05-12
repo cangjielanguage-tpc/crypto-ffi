@@ -1,13 +1,13 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 package test
 
 import std.unittest.*
 import std.unittest.testmacro.*
 
-import crypto4cj.aescj.*
-import crypto4cj.utils.*
-import encoding.base64.*
+import crypto_ffi.aescj.*
+import crypto_ffi.utils.*
+import stdx.encoding.base64.*
 import std.collection.*
 import std.unicode.*
 

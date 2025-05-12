@@ -1,10 +1,10 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 import std.unittest.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 import std.unittest.testmacro.*
-import crypto4cj.sha224cj.*
-import crypto4cj.utils.*
+import crypto_ffi.sha224cj.*
+import crypto_ffi.utils.*
 
 @Test
 public class TestSHA22402{

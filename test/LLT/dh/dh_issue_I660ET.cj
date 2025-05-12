@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.dhcj.*
-import crypto4cj.bignumcj.*
-import encoding.base64.*
+import crypto_ffi.dhcj.*
+import crypto_ffi.bignumcj.*
+import stdx.encoding.base64.*
 main() {  
     var dh_A: DH = dhNew()
     dhGenerateParameters(dh_A, 512, DH_GENERATOR_5)

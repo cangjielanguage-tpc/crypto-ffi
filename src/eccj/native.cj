@@ -7,8 +7,8 @@
  * This file is about Interoperate with c language
  */
 
-package crypto4cj.eccj
-import crypto4cj.bignumcj.*
+package crypto_ffi.eccj
+import crypto_ffi.bignumcj.*
 
 foreign func EC_POINT_get_Jprojective_coordinates_GFp(group: UInt64, p: UInt64, x: CPointer<BIGNUM>, y: CPointer<BIGNUM>, z: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
 foreign func EC_GROUP_get_curve_GFp(group: UInt64, p: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32

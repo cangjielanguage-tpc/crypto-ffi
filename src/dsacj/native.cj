@@ -7,7 +7,7 @@
  * This file is about Interoperate with c language
  */
 
-package crypto4cj.dsacj
+package crypto_ffi.dsacj
 
 foreign func DSA_new(): UInt64
 

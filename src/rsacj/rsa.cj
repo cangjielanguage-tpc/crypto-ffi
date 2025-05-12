@@ -3,12 +3,12 @@
  */
 
 
-package crypto4cj.rsacj
+package crypto_ffi.rsacj
 
-import crypto4cj.utils.*
-import crypto4cj.digestcj.*
-import crypto4cj.bignumcj.*
-import crypto4cj.symmetrycj.*
+import crypto_ffi.utils.*
+import crypto_ffi.digestcj.*
+import crypto_ffi.bignumcj.*
+import crypto_ffi.symmetrycj.*
 import std.collection.*
 import std.fs.*
 

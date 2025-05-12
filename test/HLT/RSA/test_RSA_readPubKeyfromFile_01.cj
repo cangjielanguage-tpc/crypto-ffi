@@ -1,8 +1,8 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
-//3rd_party_lib_ohos:crypto4cj/build/aarch64-linux-ohos/crypto4cj
-import encoding.hex.*
-import crypto4cj.rsacj.*
-import crypto4cj.symmetrycj.*
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
+//3rd_party_lib_ohos:crypto_ffi/build/aarch64-linux-ohos/crypto_ffi
+import stdx.encoding.hex.*
+import crypto_ffi.rsacj.*
+import crypto_ffi.symmetrycj.*
 import std.time.*
 import std.fs.*
 import std.math.*

@@ -1,12 +1,12 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 //dependence:commonRC2.cj
 import std.unittest.*
 import std.collection.*
 import std.unittest.testmacro.*
-import crypto4cj.rc2cj.*
-import crypto4cj.utils.*
-import encoding.hex.*
-import encoding.base64.*
+import crypto_ffi.rc2cj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
+import stdx.encoding.base64.*
 import std.math.*
 /**************public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: RC2KEY, ivec: Array<UInt8>): Unit***********/
 @Test

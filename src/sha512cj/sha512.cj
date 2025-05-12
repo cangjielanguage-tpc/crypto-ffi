@@ -8,10 +8,10 @@
  * This is a class that provides sha512
  */
 
-package crypto4cj.sha512cj
-import crypto4cj.sha384cj.*
-import crypto4cj.utils.*
-import encoding.hex.*
+package crypto_ffi.sha512cj
+import crypto_ffi.sha384cj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
 
 public let SHA512_DIGEST_LENGTH: Int64 = 64
 

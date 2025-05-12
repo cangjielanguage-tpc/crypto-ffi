@@ -1,9 +1,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.md5cj.*
+import crypto_ffi.md5cj.*
 import std.convert.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {   
     var md: Array<UInt8> = Array<UInt8>(15, repeat: 0)

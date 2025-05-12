@@ -2,12 +2,12 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
  */
 
-package crypto4cj.eccj
-import crypto4cj.utils.*
-import crypto4cj.bignumcj.*
-import crypto4cj.symmetrycj.*
-import crypto4cj.rsacj.*
-import crypto4cj.digestcj.*
+package crypto_ffi.eccj
+import crypto_ffi.utils.*
+import crypto_ffi.bignumcj.*
+import crypto_ffi.symmetrycj.*
+import crypto_ffi.rsacj.*
+import crypto_ffi.digestcj.*
 import std.collection.*
 import std.fs.*
 
@@ -34,7 +34,7 @@ public class EC {
 
     public static func setPrivateKeyDER(key: Array<UInt8>): ECPrivateKey {
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
         unsafe { pp.write(p.pointer) }
         let ret: UInt64 = unsafe { d2i_ECPrivateKey(CPointer<CPointer<UInt64>>(), pp, key.size) }
         unsafe {
@@ -49,14 +49,14 @@ public class EC {
 
     public static func setPublicKeyDER(curveId: CurvesId, key: Array<UInt8>): ECPublicKey {
         let eckey_pub: UInt64 = unsafe { EC_KEY_new_by_curve_name(curveId.getCurveId())}    
-        let cp_pub1 = CPointer<UInt64>(LibC.malloc(count: 8))
+        let cp_pub1 = CPointer<UInt64>(LibC.malloc<UInt64>(count: 8))
         unsafe { 
             cp_pub1.write(eckey_pub) 
             EC_KEY_set_asn1_flag(eckey_pub, OPENSSL_EC_NAMED_CURVE)
         }
 
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
         unsafe { pp.write(p.pointer) }
         let pubkey: UInt64 = unsafe { o2i_ECPublicKey(cp_pub1, pp, key.size) }
         unsafe {
@@ -112,7 +112,7 @@ public class EC {
         var sigret: Array<UInt8> = Array<UInt8>(Int64(key.getSize()), repeat: 0)
         let p2: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(sigret) }
         var siglen: Int32 = 0
-        let p3 = CPointer<Int32>(unsafe { LibC.malloc(count: 4) })
+        let p3 = CPointer<Int32>(unsafe { LibC.malloc<Int32>(count: 4) })
         unsafe { p3.write(siglen)}
 
         let ret = unsafe { ECDSA_sign(0, p1.pointer, Int32(data.size), p2.pointer, p3, key.getNum()) }
@@ -181,7 +181,7 @@ public class EC {
             throw CryptoException("EVP_PKEY_encrypt_init error")
         }
         let outp: CPointer<UInt8> = CPointer<UInt8>()
-        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 4))
+        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc<Int32>(count: 4))
         unsafe { outlen.write(0) }
         let inbuf: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         ret = unsafe { EVP_PKEY_encrypt(ctx, outp, outlen, inbuf.pointer, Int32(data.size))}
@@ -234,7 +234,7 @@ public class EC {
             throw CryptoException("EVP_PKEY_decrypt_init error")
         }
         let outp: CPointer<UInt8> = CPointer<UInt8>()
-        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 1))
+        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc<Int32>(count: 1))
         unsafe { outlen.write(0) }
         let inbuf: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
         ret = unsafe { EVP_PKEY_decrypt(ctx, outp, outlen, inbuf.pointer, Int32(data.size))}
@@ -301,7 +301,7 @@ public class ECPrivateKey {
         var ret: Int32 = unsafe { i2d_ECPrivateKey(this.eckey, CPointer<CPointer<UInt8>>())}
         let out: Array<UInt8> = Array<UInt8>(Int64(ret), repeat: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2d_ECPrivateKey(this.eckey, pp)}
         unsafe {
@@ -320,7 +320,7 @@ public class ECPrivateKey {
         var ret: Int32 = unsafe { i2o_ECPublicKey(this.eckey, CPointer<CPointer<UInt8>>())}
         let out: Array<UInt8> = Array<UInt8>(Int64(ret), repeat: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2o_ECPublicKey(this.eckey, pp)}
         unsafe {
@@ -491,7 +491,7 @@ public class ECPublicKey {
         var ret: Int32 = unsafe { i2o_ECPublicKey(this.pubkey, CPointer<CPointer<UInt8>>())}
         let out: Array<UInt8> = Array<UInt8>(Int64(ret), repeat: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2o_ECPublicKey(this.pubkey, pp)}
         unsafe {

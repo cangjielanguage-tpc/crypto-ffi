@@ -2,9 +2,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.dhcj.*
-import crypto4cj.bignumcj.*
-import encoding.base64.*
+import crypto_ffi.dhcj.*
+import crypto_ffi.bignumcj.*
+import stdx.encoding.base64.*
 import std.process.*
 
 main() {  

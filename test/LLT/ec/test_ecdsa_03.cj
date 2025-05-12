@@ -3,8 +3,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.eccj.*
-import crypto4cj.digestcj.*
+import crypto_ffi.eccj.*
+import crypto_ffi.digestcj.*
 import std.process.*
 import std.fs.*
 

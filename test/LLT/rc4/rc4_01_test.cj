@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.rc4cj.*
-import encoding.base64.*
+import crypto_ffi.rc4cj.*
+import stdx.encoding.base64.*
 import std.collection.*
 import std.math.*
 

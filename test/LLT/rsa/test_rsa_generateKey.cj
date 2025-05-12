@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.rsacj.*
+import crypto_ffi.rsacj.*
 
 main() {        
     var rsa: RSAPrivateKey = RSA.generateKey(1024) //随机生成密钥

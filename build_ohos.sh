@@ -21,9 +21,9 @@ fi
 --target=aarch64-linux-ohos --cflags="-I/usr1/ohos/llvm/include/aarch64-linux-ohos"
 make
 
-# crypto4cj
+# crypto_ffi
 cd  ${crypto4cj_path}/
-echo start build crypto4cj
+echo start build crypto_ffi
 cjpm build -V
-cp ${crypto4cj_path}/lib/*.so ${crypto4cj_path}/target/release/crypto4cj/
-echo end build crypto4cj
+cp ${crypto4cj_path}/lib/*.so ${crypto4cj_path}/target/release/crypto_ffi/
+echo end build crypto_ffi

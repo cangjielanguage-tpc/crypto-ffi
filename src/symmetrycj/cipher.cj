@@ -2,9 +2,9 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2022-2024. All rights reserved.
  */
 
-package crypto4cj.symmetrycj
+package crypto_ffi.symmetrycj
 
-import crypto4cj.utils.*
+import crypto_ffi.utils.*
 
 public class CIPHER {
     var cipher: UInt64 = 0

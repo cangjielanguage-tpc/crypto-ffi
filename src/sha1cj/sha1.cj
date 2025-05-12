@@ -8,9 +8,9 @@
  * This is a class that provides sha1
  */
 
-package crypto4cj.sha1cj
-import crypto4cj.utils.*
-import encoding.hex.*
+package crypto_ffi.sha1cj
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
 
 public let SHA_DIGEST_LENGTH: Int64 = 20
 

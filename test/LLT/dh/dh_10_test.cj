@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.dhcj.*
-import crypto4cj.utils.*
+import crypto_ffi.dhcj.*
+import crypto_ffi.utils.*
 import std.process.*
 
 main() {  

@@ -1,9 +1,9 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
-//3rd_party_lib_ohos:crypto4cj/build/aarch64-linux-ohos/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
+//3rd_party_lib_ohos:crypto_ffi/build/aarch64-linux-ohos/crypto_ffi
 
-import crypto4cj.rsacj.*
-import crypto4cj.digestcj.*
-import crypto4cj.symmetrycj.*
+import crypto_ffi.rsacj.*
+import crypto_ffi.digestcj.*
+import crypto_ffi.symmetrycj.*
 
 @Test
 public class TestRSA01{

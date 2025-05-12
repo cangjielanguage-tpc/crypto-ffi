@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.eccj.*
+import crypto_ffi.eccj.*
 main() {    
     var ecprib1: ECPrivateKey = EC.generateKey(CurvesId.NID_secp224k1)
     let ecpubder1: Array<UInt8> = ecprib1.getPublicKeyDER()

@@ -1,11 +1,11 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import crypto4cj.rc4cj.*
-import crypto4cj.utils.*
-import encoding.hex.*
-import encoding.base64.*
+import crypto_ffi.rc4cj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
+import stdx.encoding.base64.*
 //dependence:commonRC4.cj
 
 /********public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit***/

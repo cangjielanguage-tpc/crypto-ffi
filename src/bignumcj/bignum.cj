@@ -6,9 +6,9 @@
  * @file
  * This file is bignum.
  */
-package crypto4cj.bignumcj
+package crypto_ffi.bignumcj
 
-import crypto4cj.utils.*
+import crypto_ffi.utils.*
 import std.io.*
 
 /**

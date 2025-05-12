@@ -6,11 +6,11 @@
  * @file
  * This file is dh.
  */
-package crypto4cj.dhcj
+package crypto_ffi.dhcj
 
-import crypto4cj.utils.*
-import crypto4cj.bignumcj.*
-import crypto4cj.rsacj.*
+import crypto_ffi.utils.*
+import crypto_ffi.bignumcj.*
+import crypto_ffi.rsacj.*
 
 let OPENSSL_DH_MAX_MODULUS_BITS: Int32 = 10000
 let DH_MIN_MODULUS_BITS: Int32 = 512
@@ -165,7 +165,7 @@ public func dhGenerateParameters(dh: DH, prime_len: Int32, generator: DHGENERATO
  * @return Unit
  */
 public func dhCheck(dh: DH): Unit {
-    let codes: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 4))
+    let codes: CPointer<Int32> = CPointer<Int32>(LibC.malloc<Int32>(count: 4))
     unsafe { codes.write(0) } 
     let ret = unsafe { DH_check(dh.getDh(), codes)}
     if(ret != 1) {
@@ -199,7 +199,7 @@ public func dhCheckPubKey(dh: DH, pub_key: CPointer<BIGNUM>): Unit {
     if(pub_key.isNull()) {
         throw CryptoException("Pub key too small.")
     }
-    let codes: CPointer<Int32> = CPointer<Int32>(LibC.malloc(count: 4))
+    let codes: CPointer<Int32> = CPointer<Int32>(LibC.malloc<Int32>(count: 4))
     unsafe { codes.write(0) } 
     let ret = unsafe { DH_check_pub_key(dh.getDh(), pub_key, codes) }
     if(ret != 1) {

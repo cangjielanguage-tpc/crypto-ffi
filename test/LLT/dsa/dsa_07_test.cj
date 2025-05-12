@@ -3,9 +3,9 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.dsacj.*
-import crypto4cj.utils.*
-import encoding.hex.*
+import crypto_ffi.dsacj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
 import std.collection.*
 import std.process.*
 

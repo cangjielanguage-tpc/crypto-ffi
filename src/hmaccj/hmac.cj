@@ -6,9 +6,9 @@
  * @file
  * This file is HMAC.
  */
-package crypto4cj.hmaccj
+package crypto_ffi.hmaccj
 
-import crypto4cj.utils.*
+import crypto_ffi.utils.*
 
 /**
  * Summary Type

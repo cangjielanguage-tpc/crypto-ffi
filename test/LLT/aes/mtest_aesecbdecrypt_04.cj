@@ -4,10 +4,10 @@
 import std.unittest.*
 import std.collection.*
 import std.unittest.testmacro.*
-import crypto4cj.aescj.*
-import crypto4cj.utils.*
-import encoding.hex.*
-import encoding.base64.*
+import crypto_ffi.aescj.*
+import crypto_ffi.utils.*
+import stdx.encoding.hex.*
+import stdx.encoding.base64.*
 
 main(){
     //未设置解密密钥

@@ -1,10 +1,10 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import crypto4cj.dhcj.*
+import crypto_ffi.dhcj.*
 import std.process.*
-import crypto4cj.utils.*
+import crypto_ffi.utils.*
 import std.collection.*
 
 @Test

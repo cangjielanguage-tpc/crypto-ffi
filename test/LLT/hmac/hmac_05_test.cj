@@ -1,8 +1,8 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-import crypto4cj.hmaccj.*
-import encoding.hex.*
+import crypto_ffi.hmaccj.*
+import stdx.encoding.hex.*
 
 main() { 
     var algorithm: AlgorithmType = AlgorithmType.Sha384

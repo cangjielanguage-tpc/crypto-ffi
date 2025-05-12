@@ -1,9 +1,9 @@
-//3rd_party_lib:crypto4cj/build/crypto4cj
+//3rd_party_lib:crypto-ffi/build/crypto_ffi
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import crypto4cj.md5cj.*
-import crypto4cj.utils.*
+import crypto_ffi.md5cj.*
+import crypto_ffi.utils.*
 
 @Test
 public class TestMD502{
