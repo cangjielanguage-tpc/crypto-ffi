@@ -9,7 +9,7 @@ import crypto_ffi.bignumcj.*
 import stdx.encoding.base64.*
 import crypto_ffi.utils.*
 import std.fs.*
-import std.process.*
+import std.env.*
 
 /**
  * 验证 从文件中读取的密钥做计算,验证准确性
@@ -18,7 +18,7 @@ import std.process.*
 @Test
 public class DHTestE {
     var flag = false
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     var path_para_01 = "${path}/dh_test_017_01.pem"
     var path_para_02 = "${path}/dh_test_017_02.pem"
     

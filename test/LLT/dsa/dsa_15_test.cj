@@ -3,7 +3,7 @@
 
 import crypto_ffi.dsacj.*
 import crypto_ffi.utils.*
-import std.process.*
+import std.env.*
 
 main() {  
     var dsa: DSA = dsaNew()

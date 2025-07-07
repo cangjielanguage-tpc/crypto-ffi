@@ -29,15 +29,15 @@ var deFlag: Int32 = 0
  */
 public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
     enFlag = 1
-    var userSetDecryptKey: CPointerHandle<UInt8> = CPointerHandle<UInt8>()
     var ret: Int32 = 0
     if(userKey.size == 0) {
         ret = unsafe { AES_set_encrypt_key(CPointer<UInt8>(), bits, key.ptr) }
     } else {
-        userSetDecryptKey = unsafe { acquireArrayRawData(userKey) }
+        var userSetDecryptKey = unsafe { acquireArrayRawData(userKey) }
         ret = unsafe { AES_set_encrypt_key(userSetDecryptKey.pointer, bits, key.ptr) }
+        unsafe { releaseArrayRawData(userSetDecryptKey) }
     }
-    unsafe { releaseArrayRawData(userSetDecryptKey) }
+    
     if(ret == -1) {
         throw CryptoException("The userKey cannot be empty.")
     }
@@ -58,15 +58,15 @@ public func aesSetEncryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): U
  */
 public func aesSetDecryptKey(userKey: Array<UInt8>, bits: Int32, key: AESKEY): Unit {
     deFlag = 1
-    var userSetDecryptKey: CPointerHandle<UInt8> = CPointerHandle<UInt8>()
     var ret: Int32 = 0
     if(userKey.size == 0) {
         ret = unsafe { AES_set_decrypt_key(CPointer<UInt8>(), bits, key.ptr) }
     } else {
-        userSetDecryptKey = unsafe { acquireArrayRawData(userKey) }
+        var userSetDecryptKey = unsafe { acquireArrayRawData(userKey) }
         ret = unsafe { AES_set_decrypt_key(userSetDecryptKey.pointer, bits, key.ptr) }
+        unsafe { releaseArrayRawData(userSetDecryptKey) }
     } 
-    unsafe { releaseArrayRawData(userSetDecryptKey) }
+    
     if(ret == -1) {
         throw CryptoException("The userKey cannot be empty.")
     }

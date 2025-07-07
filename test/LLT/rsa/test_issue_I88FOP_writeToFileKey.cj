@@ -2,12 +2,12 @@
 // EXEC: ./main
 
 import crypto_ffi.rsacj.*
-import std.process.*
+import std.env.*
 import std.fs.*
 import crypto_ffi.symmetrycj.*
 
 main() {      
-    var path: String = Process.current.workingDirectory.toString()  
+    var path: String = getWorkingDirectory().toString()  
     var rsa: RSAPrivateKey = RSA.generateKey(1024)
 
     rsa.writePubKeyToFile("${path}/pkcs1_pub.pem")

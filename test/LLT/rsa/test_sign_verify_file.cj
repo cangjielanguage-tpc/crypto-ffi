@@ -4,11 +4,11 @@
 
 import crypto_ffi.rsacj.*
 import crypto_ffi.digestcj.*
-import std.process.*
+import std.env.*
 import std.fs.*
 
 main() {    
-    var path: String = Process.current.workingDirectory.toString() 
+    var path: String = getWorkingDirectory().toString() 
     let pri: Array<UInt8> =[
         48, 130, 2, 92, 2, 1, 0, 2, 129, 129, 0, 218, 135, 227, 194, 105, 61, 238, 229, 
         234, 42, 72, 144, 42, 250, 38, 137, 107, 132, 38, 111, 123, 19, 214, 35, 166, 15,

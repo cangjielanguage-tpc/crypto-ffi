@@ -4,11 +4,11 @@
 // EXEC: ./main
 
 import crypto_ffi.dsacj.*
-import std.process.*
+import std.env.*
 
 main() {  
     var ret: Int32 = 0
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     let dsaSin: DSASIG = dsaDoSign(input_string, "${path}/dsa_04_test_pri.pem")
     ret = dsaDoVerify(input_string, dsaSin, "${path}/dsa_04_test_pub.pem")

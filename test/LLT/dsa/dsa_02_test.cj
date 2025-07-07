@@ -4,12 +4,12 @@
 
 import crypto_ffi.dsacj.*
 import std.fs.*
-import std.process.*
+import std.env.*
 
 main() { 
     var ret: Int32 = 0
     var input_string: Array<UInt8> = Array<UInt8>()
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     let pathname: String = "${path}/dsa_02_test.txt"
     input_string = File.readFrom(pathname)
     let dsa = dsaNew()

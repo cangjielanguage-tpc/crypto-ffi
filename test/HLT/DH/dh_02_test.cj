@@ -14,7 +14,7 @@ import crypto_ffi.bignumcj.*
 import stdx.encoding.base64.*
 import crypto_ffi.utils.*
 import std.fs.*
-import std.process.*
+import std.env.*
 
 /**
  * 验证 密钥文件读写
@@ -25,7 +25,7 @@ import std.process.*
 @Test
 public class DHTestB {
     var flag = false
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
 
     // 验证: public func pemWriteDHparams(params_fn: String, x: DH): Unit 将密钥参数输出到 pem 文件
     // 验证: public func pemReadDHparams(params_fn: String, x: UInt64): DH 从文件读取密钥参数

@@ -2,11 +2,11 @@
 // EXEC: ./main
 
 import crypto_ffi.dsacj.*
-import std.process.*
+import std.env.*
 import std.fs.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     pemWriteDsaPara("${path}/dsa_03_test_params.pem", dsa)
