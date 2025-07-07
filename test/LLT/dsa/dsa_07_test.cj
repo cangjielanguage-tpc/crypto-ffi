@@ -7,10 +7,10 @@ import crypto_ffi.dsacj.*
 import crypto_ffi.utils.*
 import stdx.encoding.hex.*
 import std.collection.*
-import std.process.*
+import std.env.*
 
 main() {  
-    let path: String = Process.current.workingDirectory.toString()
+    let path: String = getWorkingDirectory().toString()
     let input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]
     
     let pri: DSA = pemReadDsaPri("${path}/dsa_07_test_pri.pem")

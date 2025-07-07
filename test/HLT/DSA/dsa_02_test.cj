@@ -6,7 +6,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import crypto_ffi.dsacj.*
 import std.fs.*
-import std.process.*
+import std.env.*
 
 /**
  * 验证 签名和签名验证1
@@ -17,7 +17,7 @@ import std.process.*
 @Test
 public class DSATestB {
     var flag = false
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     var input_string: Array<UInt8> = Array<UInt8>()
     // 验证: dsa 签名类型
     @TestCase

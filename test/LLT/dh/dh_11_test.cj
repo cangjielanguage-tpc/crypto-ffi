@@ -3,10 +3,10 @@
 
 import crypto_ffi.dhcj.*
 import crypto_ffi.utils.*
-import std.process.*
+import std.env.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     let d1: DH = dhNew()
     /* 生成d1 的密钥参数*/
     dhGenerateParameters(d1, 512, DHGENERATOR.DH_GENERATOR_2)

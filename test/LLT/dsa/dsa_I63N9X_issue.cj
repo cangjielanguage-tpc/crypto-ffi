@@ -3,7 +3,7 @@
 
 import crypto_ffi.dsacj.*
 import crypto_ffi.utils.*
-import std.process.*
+import std.env.*
 
 main() {  
     var input_string: Array<UInt8> = [49,50,51,52,53,54,55,56,57,48,49,50,51,52,53,54,55,56,57,48,78,89,90]

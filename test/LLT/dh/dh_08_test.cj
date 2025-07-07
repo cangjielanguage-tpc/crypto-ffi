@@ -5,10 +5,10 @@
 import crypto_ffi.dhcj.*
 import crypto_ffi.utils.*
 import stdx.encoding.base64.*
-import std.process.*
+import std.env.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     var d1: DH = dhNew()
     
     try {

@@ -3,10 +3,10 @@
 
 import crypto_ffi.dsacj.*
 import crypto_ffi.utils.*
-import std.process.*
+import std.env.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     let dsa = dsaNew()
     dsaGenerateParameters(dsa, 1024)
     dsaGenerateKey(dsa)

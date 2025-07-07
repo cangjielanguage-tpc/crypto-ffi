@@ -3,10 +3,10 @@
 
 import crypto_ffi.dhcj.*
 import crypto_ffi.bignumcj.*
-import std.process.*
+import std.env.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     let d1: DH = dhNew()
     let d2: DH = dhNew()
     var size1: Int32 = 0

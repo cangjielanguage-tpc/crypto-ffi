@@ -2,11 +2,11 @@
 // EXEC: ./main
 
 import crypto_ffi.dsacj.*
-import std.process.*
+import std.env.*
 import crypto_ffi.utils.*
 
 main() {  
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     var path_01_pri = "${path}/dsa_test_009_pri.pem"
     var dsa_01 = dsaNew()
    

@@ -3,9 +3,9 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.4-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.60.5-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-90.4%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -78,7 +78,7 @@ crypto-ffi 是一个安全的密码库，包括摘要算法、对称加密算法
 ├── LICENSE.txt
 ├── module.json
 ├── README.md
-├── README.OpenSource
+└── README.OpenSource
 ```
 
 - `doc` 存放库的设计文档、使用文档、LLT 用例覆盖报告
@@ -1052,7 +1052,7 @@ c70c5f73da4e8b8b73478af54241469566f6497e16c053a03a0170fa00078283
 
 在下述版本验证通过：
 
-    Cangjie Version: 0.59.6
+    Cangjie Version: 1.0.0
 
 ## 开源协议
 

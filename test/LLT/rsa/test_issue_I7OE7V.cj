@@ -3,11 +3,11 @@
 
 import crypto_ffi.rsacj.*
 import crypto_ffi.utils.*
-import std.process.*
+import std.env.*
 import std.fs.*
 
 main() {    
-    var path: String = Process.current.workingDirectory.toString()
+    var path: String = getWorkingDirectory().toString()
     var pass: String = "12345678"
 
     try {
