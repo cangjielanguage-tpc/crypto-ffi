@@ -97,7 +97,7 @@ crypto-ffi 是一个安全的密码库，包括摘要算法、对称加密算法
 
 前提：参考 https://github.com/openssl/openssl 官网安装 `openssl`,版本为 `OpenSSL 3.0.7`。
 
-本项目提供 `libcrypto.so` 直接获取地址 https://gitee.com/HW-PLLab/ci_lib/tree/lib_crypto4cj，若没有权限获取需自行编译，方式参考如下：
+本项目提供 `libcrypto.so` 直接获取地址 https://gitcode.com/Cangjie-TPC/ci_lib/tree/lib_crypto_ffi，若没有权限获取需自行编译，方式参考如下：
 
 #### **openssl编译**
 
@@ -207,7 +207,7 @@ main() {
 ```
 import crypto_ffi.rc2cj.*
 import crypto_ffi.utils.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 import std.collection.*
 
 main() {    
@@ -259,7 +259,7 @@ main() {
 
 ```
 import crypto_ffi.rc4cj.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 import std.collection.*
 
 main() {    
@@ -309,7 +309,7 @@ func rc4Decode(indata: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 
 ```
 import crypto_ffi.sha1cj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, repeat: 0)
@@ -336,7 +336,7 @@ main() {
 ```
 import crypto_ffi.aescj.*
 import crypto_ffi.utils.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 import std.collection.*
 import std.unicode.*
 
@@ -392,7 +392,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 
 ```
 import crypto_ffi.hmaccj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() { 
     var algorithm: AlgorithmType = AlgorithmType.Md5
@@ -451,7 +451,7 @@ main() {
 ```
 import crypto_ffi.dhcj.*
 import crypto_ffi.bignumcj.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 main() {  
     let d1: DH = dhNew()
     let d2: DH = dhNew()
@@ -952,7 +952,7 @@ dhkey2：[176, 206, 118, 73, 21, 118, 19, 97, 211, 87, 42, 145, 119, 90, 47, 194
 
 ```
 import crypto_ffi.symmetrycj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {   
     let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
@@ -993,7 +993,7 @@ public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
 
 ```
 import crypto_ffi.symmetrycj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {   
     let input: Array<UInt8> = "hellowolrtyhjhyu".toArray()    
@@ -1034,7 +1034,7 @@ public func decrypt(c: CIPHER, input: Array<UInt8>): Array<UInt8> {
 
 ```
 import crypto_ffi.digestcj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {
     var str: Array<UInt8> = "helloworld".toArray()
