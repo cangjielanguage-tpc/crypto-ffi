@@ -94,7 +94,7 @@ public func md5HexToString(md: Array<UInt8>): String
 
 ```cangjie
 import crypto_ffi.md5cj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {    
     //存储md5的hex结果
@@ -123,7 +123,7 @@ main() {
 ```cangjie
 import crypto_ffi.md5cj.*
 import std.convert.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {   
     var ret: Int32 = -1
@@ -210,7 +210,7 @@ public func sha1(data: Array<UInt8>, md: Array<UInt8>): Unit
 
 ```
 import crypto_ffi.sha1cj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(SHA_DIGEST_LENGTH, repeat: 0)
@@ -294,7 +294,7 @@ public struct SHA256_CTX
 
 ```
 import crypto_ffi.sha224cj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(SHA224_DIGEST_LENGTH, repeat: 0)
@@ -369,7 +369,7 @@ public func sha256(data: Array<UInt8>, md: Array<UInt8>): Unit
 
 ```
 import crypto_ffi.sha256cj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(SHA256_DIGEST_LENGTH, repeat: 0)
@@ -450,7 +450,7 @@ public struct SHA512_CTX
 
 ```
 import crypto_ffi.sha384cj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(SHA384_DIGEST_LENGTH, repeat: 0)
@@ -523,7 +523,7 @@ public func sha512(data: Array<UInt8>, md: Array<UInt8>): Unit
 
 ```
 import crypto_ffi.sha512cj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {    
     var md: Array<UInt8> = Array<UInt8>(SHA512_DIGEST_LENGTH, repeat: 0)
@@ -633,7 +633,7 @@ public class HMACCJ {
 
 ```cangjie
 import crypto_ffi.hmaccj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() { 
     var algorithm: AlgorithmType = AlgorithmType.Md5
@@ -661,7 +661,7 @@ main() {
 
 ```cangjie
 import crypto_ffi.hmaccj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 import std.collection.*
 
 main() { 
@@ -816,8 +816,8 @@ public func rc2Ofb64Encrypt(inside: Array<UInt8>, out: Array<UInt8>, schedule: R
 ```
 import crypto_ffi.rc2cj.*
 import crypto_ffi.utils.*
-import encoding.base64.*
-import encoding.hex.*
+import stdx.encoding.base64.*
+import stdx.encoding.hex.*
 import std.collection.*
 import std.math.*
 
@@ -915,7 +915,7 @@ public func rc4(key: RC4KEY, indata: Array<UInt8>, outdata: Array<UInt8>): Unit
 
 ```
 import crypto_ffi.rc4cj.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 import std.collection.*
 import std.math.*
 
@@ -1284,7 +1284,7 @@ public func aesUnWrapEncrypt(key: AESKEY, ivec: Array<UInt8>, outside: Array<UIn
 ```
 import crypto_ffi.aescj.*
 import crypto_ffi.utils.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 import std.collection.*
 import std.unicode.*
 
@@ -1344,7 +1344,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ```
 import crypto_ffi.aescj.*
 import crypto_ffi.utils.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 import std.collection.*
 import std.unicode.*
 
@@ -1406,7 +1406,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>): Array<UInt8> {
 ```
 import crypto_ffi.aescj.*
 import crypto_ffi.utils.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 import std.collection.*
 import std.unicode.*
 
@@ -1469,7 +1469,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
 ```
 import crypto_ffi.aescj.*
 import crypto_ffi.utils.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 import std.collection.*
 import std.unicode.*
 
@@ -1519,7 +1519,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
 ```
 import crypto_ffi.aescj.*
 import crypto_ffi.utils.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 import std.collection.*
 import std.unicode.*
 
@@ -1569,7 +1569,7 @@ func aesDecode(inside: Array<UInt8>, keys: Array<UInt8>, ivec: Array<UInt8>): Ar
 ```
 import crypto_ffi.aescj.*
 import crypto_ffi.utils.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 import std.collection.*
 import std.unicode.*
 
@@ -2097,7 +2097,7 @@ public func bnAddWord(a: CPointer<BIGNUM>, w: UInt64): Unit
 public func bnSubWord(a: CPointer<BIGNUM>, w: UInt64): Unit
 
 /*
- * 大数 a 乘以 w，值储存在 a 中，a = a * w 
+ * 大数 a 乘以 w，值储存在 a 中，a = a * w 
  * 
  * 参数 a: CPointer<BIGNUM> - large numbers
  * 参数 w: UInt64          
@@ -2192,7 +2192,7 @@ public func bnModAdd(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNU
 public func bnModSub(r: CPointer<BIGNUM>, a: CPointer<BIGNUM>, b: CPointer<BIGNUM>, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Unit
 
 /*
- * 计算a与b的积，再模m，值储存在r中,  r =(a * b) % m
+ * 计算a与b的积，再模m，值储存在r中,  r =(a * b) % m
  * 
  * 参数 r - value
  * 参数 a - bignum
@@ -3001,7 +3001,7 @@ public func pemReadDHparams(params_fn: String): DH
 ```cangjie
 import crypto_ffi.dhcj.*
 import crypto_ffi.bignumcj.*
-import encoding.base64.*
+import stdx.encoding.base64.*
 main() {  
     let d1: DH = dhNew()
     let d2: DH = dhNew()
@@ -3157,7 +3157,7 @@ public class DES {
 
 ```
 import crypto_ffi.symmetrycj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {   
     desEcb() 
@@ -3281,7 +3281,7 @@ public class SM4 {
 
 ```
 import crypto_ffi.symmetrycj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {   
     sm4Ecb() 
@@ -3431,7 +3431,7 @@ public class Digest {
 
 ```
 import crypto_ffi.digestcj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {
     var str: Array<UInt8> = "helloworld".toArray()
@@ -3454,7 +3454,7 @@ main() {
 
 ```
 import crypto_ffi.digestcj.*
-import encoding.hex.*
+import stdx.encoding.hex.*
 
 main() {
     var str1: Array<UInt8> = "helloworld".toArray()
