@@ -9,7 +9,7 @@ import crypto_ffi.sha384cj.*
 func call_fuzz(input:String){
     try{
         let sh384=SHA384CTX()
-        sha384Update(sh384,input)
+        sha384Update(sh384,input.toArray())
     }catch(e:Exception){}
     return
 }

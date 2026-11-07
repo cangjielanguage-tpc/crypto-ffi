@@ -9,7 +9,7 @@ import crypto_ffi.sha512cj.*
 func call_fuzz(input:String){
     try{
         let sh512=SHA512CTX()
-        sha512Update(sh512,input)
+        sha512Update(sh512,input.toArray())
     }catch(e:Exception){}
     return
 }

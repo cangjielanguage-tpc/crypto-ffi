@@ -13,6 +13,299 @@ import std.fs.*
 
 let OPENSSL_EC_NAMED_CURVE: Int32 = 1
 
+/* ====================================================================================
+ * SM2 pure Cangjie implementation (fallback path)
+ *
+ * Background: On some platforms the libcrypto dynamic library has a defect in the SM2 encryption
+ * path (ossl_sm2_encrypt internally reports malloc failure, causing EVP_PKEY_encrypt to fail), while the underlying
+ * primitives (EC point multiplication, BIGNUM, SM3) work normally. Therefore, when the EVP path fails, the following
+ * pure Cangjie implementation is used to complete SM2 encryption/decryption.
+ *
+ * The ciphertext format stays fully consistent with OpenSSL 3.x EVP output (can decrypt each other):
+ *   SEQUENCE { INTEGER x1, INTEGER y1, OCTET STRING C3, OCTET STRING C2 }
+ * ==================================================================================== */
+
+let SM2_FIELD_SIZE: Int64 = 32   /* The SM2 curve is 256-bit, field elements are fixed-length 32 bytes */
+
+/* Append one TLV to out */
+func derAppendTLV(out: ArrayList<UInt8>, tag: UInt8, content: Array<UInt8>): Unit {
+    out.add(tag)
+    let n = content.size
+    if (n < 0x80) {
+        out.add(UInt8(n))
+    } else {
+        var numLenBytes: Int64 = 1
+        var v = n >> 8
+        while (v > 0) {
+            numLenBytes += 1
+            v = v >> 8
+        }
+        out.add(UInt8(0x80 | numLenBytes))
+        for (i in 0..numLenBytes) {
+            out.add(UInt8((n >> ((numLenBytes - 1 - i) * 8)) & 0xFF))
+        }
+    }
+    out.add(all: content)
+}
+
+/* Fixed-length big-endian integer -> DER INTEGER minimal encoding (sign-bit zero padding, consistent with OpenSSL) */
+func derEncodeInteger(b: Array<UInt8>): Array<UInt8> {
+    var start = 0
+    while (start < b.size - 1 && b[start] == 0) {
+        start += 1
+    }
+    var content = b.slice(start, b.size - start)
+    if ((content[0] & 0x80) != 0) {
+        var withSign = ArrayList<UInt8>()
+        withSign.add(0)
+        withSign.add(all: content)
+        content = withSign.toArray()
+    }
+    var out = ArrayList<UInt8>()
+    derAppendTLV(out, 0x02, content)
+    return out.toArray()
+}
+
+/* Parse the DER length field, returns (length, number of bytes consumed) */
+func derReadLength(buf: Array<UInt8>, pos: Int64): (Int64, Int64) {
+    if (pos >= buf.size) {
+        throw CryptoException("Invalid SM2 ciphertext DER")
+    }
+    let first = buf[pos]
+    if ((first & 0x80) == 0) {
+        return (Int64(first), 1)
+    }
+    let numBytes = Int64(first & 0x7F)
+    if (numBytes == 0 || numBytes > 8 || pos + 1 + numBytes > buf.size) {
+        throw CryptoException("Invalid SM2 ciphertext DER")
+    }
+    var len: Int64 = 0
+    for (i in 0..numBytes) {
+        len = (len << 8) | Int64(buf[pos + 1 + i])
+    }
+    if (len < 0) {
+        throw CryptoException("Invalid SM2 ciphertext DER")
+    }
+    return (len, 1 + numBytes)
+}
+
+/* Read one element starting at pos (validates tag), returns (content, total bytes of the element) */
+func derReadElement(buf: Array<UInt8>, pos: Int64, expectTag: UInt8): (Array<UInt8>, Int64) {
+    if (pos + 1 >= buf.size || buf[pos] != expectTag) {
+        throw CryptoException("Invalid SM2 ciphertext DER")
+    }
+    let (len, lenBytes) = derReadLength(buf, pos + 1)
+    let contentStart = pos + 1 + lenBytes
+    if (contentStart + len > buf.size) {
+        throw CryptoException("Invalid SM2 ciphertext DER")
+    }
+    return (buf.slice(contentStart, len), 1 + lenBytes + len)
+}
+
+/* X9.63 KDF (SM3), consistent with ossl_ecdh_kdf_X9_63 */
+func sm2Kdf(z: Array<UInt8>, outLen: Int64): Array<UInt8> {
+    var t = ArrayList<UInt8>()
+    var ct: Int64 = 1
+    let rounds = (outLen + 31) / 32
+    for (_ in 0..rounds) {
+        var input = ArrayList<UInt8>()
+        input.add(all: z)
+        input.add(UInt8((ct >> 24) & 0xFF))
+        input.add(UInt8((ct >> 16) & 0xFF))
+        input.add(UInt8((ct >> 8) & 0xFF))
+        input.add(UInt8(ct & 0xFF))
+        t.add(all: Digest.digest(DigestType.sm3, input.toArray()))
+        ct += 1
+    }
+    return t.toArray().slice(0, outLen)
+}
+
+/* C3 = SM3(x2 || M || y2) */
+func sm2Hash(x2y2: Array<UInt8>, msg: Array<UInt8>): Array<UInt8> {
+    var input = ArrayList<UInt8>()
+    input.add(all: x2y2.slice(0, SM2_FIELD_SIZE))
+    input.add(all: msg)
+    input.add(all: x2y2.slice(SM2_FIELD_SIZE, SM2_FIELD_SIZE))
+    return Digest.digest(DigestType.sm3, input.toArray())
+}
+
+/* BIGNUM -> fixed-length big-endian byte array */
+func bnToFixedBytes(bn: CPointer<BIGNUM>, size: Int64): Array<UInt8> {
+    let buf = Array<UInt8>(size, repeat: 0)
+    let p = unsafe { acquireArrayRawData(buf) }
+    let ret = unsafe { BN_bn2binpad(bn, p.pointer, Int32(size)) }
+    unsafe { releaseArrayRawData(p) }
+    if (ret != Int32(size)) {
+        throw CryptoException("SM2 bn2binpad error")
+    }
+    return buf
+}
+
+func sm2ConcatX2Y2(x2: CPointer<BIGNUM>, y2: CPointer<BIGNUM>): Array<UInt8> {
+    let x2y2 = Array<UInt8>(SM2_FIELD_SIZE * 2, repeat: 0)
+    let x2b = bnToFixedBytes(x2, SM2_FIELD_SIZE)
+    let y2b = bnToFixedBytes(y2, SM2_FIELD_SIZE)
+    for (i in 0..SM2_FIELD_SIZE * 2) {
+        x2y2[i] = if (i < SM2_FIELD_SIZE) { x2b[i] } else { y2b[i - SM2_FIELD_SIZE] }
+    }
+    return x2y2
+}
+
+/*
+ * SM2 encryption (pure Cangjie implementation):
+ *   1. Randomly select k in [1, n-1]
+ *   2. C1 = k*G, (x2, y2) = k*P
+ *   3. t = KDF(x2||y2, msgLen); C2 = M XOR t
+ *   4. C3 = SM3(x2 || M || y2)
+ *   5. Output DER: SEQUENCE { INTEGER x1, INTEGER y1, OCTETSTRING C3, OCTETSTRING C2 }
+ */
+func sm2EncryptCj(msg: Array<UInt8>, ecKey: UInt64): Array<UInt8> {
+    let group = unsafe { EC_KEY_get0_group(ecKey) }
+    let pub = unsafe { EC_KEY_get0_public_key(ecKey) }
+    let order = unsafe { EC_GROUP_get0_order(group) }
+    let ctx = bnCtxNew()
+
+    let k = bnNew()
+    let c1 = unsafe { EC_POINT_new(group) }
+    let kp = unsafe { EC_POINT_new(group) }
+    let x1 = bnNew()
+    let y1 = bnNew()
+    let x2 = bnNew()
+    let y2 = bnNew()
+    try {
+        bnRandRange(k, order)
+        if (bnIsZero(k)) {
+            throw CryptoException("SM2 random k generation error")
+        }
+        /* C1 = k*G */
+        if (unsafe { EC_POINT_mul(group, c1, k, 0, CPointer<BIGNUM>(), ctx) } != 1) {
+            throw CryptoException("SM2 compute C1 error")
+        }
+        /* (x2, y2) = k*P */
+        if (unsafe { EC_POINT_mul(group, kp, CPointer<BIGNUM>(), pub, k, ctx) } != 1) {
+            throw CryptoException("SM2 compute kP error")
+        }
+        if (unsafe { EC_POINT_get_affine_coordinates(group, c1, x1, y1, ctx) } != 1) {
+            throw CryptoException("SM2 get C1 coordinates error")
+        }
+        if (unsafe { EC_POINT_get_affine_coordinates(group, kp, x2, y2, ctx) } != 1) {
+            throw CryptoException("SM2 get kP coordinates error")
+        }
+
+        let x2y2 = sm2ConcatX2Y2(x2, y2)
+        /* C2 = M XOR KDF(x2||y2, msgLen) */
+        let mask = sm2Kdf(x2y2, msg.size)
+        let c2 = Array<UInt8>(msg.size, repeat: 0)
+        for (i in 0..msg.size) {
+            c2[i] = msg[i] ^ mask[i]
+        }
+        /* C3 = SM3(x2 || M || y2) */
+        let c3 = sm2Hash(x2y2, msg)
+
+        let seq = ArrayList<UInt8>()
+        seq.add(all: derEncodeInteger(bnToFixedBytes(x1, SM2_FIELD_SIZE)))
+        seq.add(all: derEncodeInteger(bnToFixedBytes(y1, SM2_FIELD_SIZE)))
+        derAppendTLV(seq, 0x04, c3)
+        derAppendTLV(seq, 0x04, c2)
+        let out = ArrayList<UInt8>()
+        derAppendTLV(out, 0x30, seq.toArray())
+        return out.toArray()
+    } finally {
+        bnFree(k)
+        bnFree(x1)
+        bnFree(y1)
+        bnFree(x2)
+        bnFree(y2)
+        unsafe {
+            EC_POINT_free(c1)
+            EC_POINT_free(kp)
+        }
+        bnCtxFree(ctx)
+    }
+}
+
+/*
+ * SM2 decryption (pure Cangjie implementation):
+ *   1. Parse DER to get x1, y1, C3, C2
+ *   2. (x2, y2) = d*C1
+ *   3. M = C2 XOR KDF(x2||y2, C2Len)
+ *   4. Verify SM3(x2 || M || y2) == C3
+ */
+func sm2DecryptCj(ct: Array<UInt8>, ecKey: UInt64): Array<UInt8> {
+    if (ct.size < 2 || ct[0] != 0x30) {
+        throw CryptoException("Invalid SM2 ciphertext DER")
+    }
+    let (seqLen, seqHdr) = derReadLength(ct, 1)
+    if (1 + seqHdr + seqLen != ct.size) {
+        throw CryptoException("Invalid SM2 ciphertext DER")
+    }
+    var pos = 1 + seqHdr
+    let (x1Bytes, n1) = derReadElement(ct, pos, 0x02)
+    pos += n1
+    let (y1Bytes, n2) = derReadElement(ct, pos, 0x02)
+    pos += n2
+    let (c3, n3) = derReadElement(ct, pos, 0x04)
+    pos += n3
+    let (c2, n4) = derReadElement(ct, pos, 0x04)
+    pos += n4
+    if (pos != ct.size || c3.size != 32) {
+        throw CryptoException("Invalid SM2 ciphertext DER")
+    }
+
+    let group = unsafe { EC_KEY_get0_group(ecKey) }
+    let d = unsafe { EC_KEY_get0_private_key(ecKey) }
+    let ctx = bnCtxNew()
+
+    let x1 = bnNew()
+    let y1 = bnNew()
+    let x2 = bnNew()
+    let y2 = bnNew()
+    let c1 = unsafe { EC_POINT_new(group) }
+    let p2 = unsafe { EC_POINT_new(group) }
+    let px1 = unsafe { acquireArrayRawData(x1Bytes) }
+    let py1 = unsafe { acquireArrayRawData(y1Bytes) }
+    try {
+        unsafe { BN_bin2bn(px1.pointer, Int32(x1Bytes.size), x1) }
+        unsafe { BN_bin2bn(py1.pointer, Int32(y1Bytes.size), y1) }
+        if (unsafe { EC_POINT_set_affine_coordinates(group, c1, x1, y1, ctx) } != 1) {
+            throw CryptoException("SM2 set C1 coordinates error")
+        }
+        /* (x2, y2) = d*C1 */
+        if (unsafe { EC_POINT_mul(group, p2, CPointer<BIGNUM>(), c1, d, ctx) } != 1) {
+            throw CryptoException("SM2 compute dC1 error")
+        }
+        if (unsafe { EC_POINT_get_affine_coordinates(group, p2, x2, y2, ctx) } != 1) {
+            throw CryptoException("SM2 get dC1 coordinates error")
+        }
+
+        let x2y2 = sm2ConcatX2Y2(x2, y2)
+        let mask = sm2Kdf(x2y2, c2.size)
+        let msg = Array<UInt8>(c2.size, repeat: 0)
+        for (i in 0..c2.size) {
+            msg[i] = c2[i] ^ mask[i]
+        }
+        if (sm2Hash(x2y2, msg) != c3) {
+            throw CryptoException("SM2 C3 verify failed")
+        }
+        return msg
+    } finally {
+        unsafe {
+            releaseArrayRawData(px1)
+            releaseArrayRawData(py1)
+        }
+        bnFree(x1)
+        bnFree(y1)
+        bnFree(x2)
+        bnFree(y2)
+        unsafe {
+            EC_POINT_free(c1)
+            EC_POINT_free(p2)
+        }
+        bnCtxFree(ctx)
+    }
+}
+
+
 public class EC {
 
     public static func generateKey(curveId: CurvesId): ECPrivateKey {
@@ -34,7 +327,7 @@ public class EC {
 
     public static func setPrivateKeyDER(key: Array<UInt8>): ECPrivateKey {
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt64>(count: 1))
         unsafe { pp.write(p.pointer) }
         let ret: UInt64 = unsafe { d2i_ECPrivateKey(CPointer<CPointer<UInt64>>(), pp, key.size) }
         unsafe {
@@ -56,7 +349,7 @@ public class EC {
         }
 
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(key) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt64>(count: 1))
         unsafe { pp.write(p.pointer) }
         let pubkey: UInt64 = unsafe { o2i_ECPublicKey(cp_pub1, pp, key.size) }
         unsafe {
@@ -159,111 +452,105 @@ public class EC {
         }
     }
 
+    /*
+     * SM2 public key encryption.
+     * First goes through the OpenSSL EVP native path; if that fails (some platforms' libcrypto has a defect in the SM2
+     * encryption path), falls back to the pure Cangjie implementation (output format is consistent with OpenSSL).
+     */
     public static func encrypt(data: Array<UInt8>, key: ECPublicKey): Array<UInt8> {
         if(key.getCurveName().toString() != "NID_sm2") {
             throw CryptoException("The elliptical curve should be NID_sm2")
         }
+        if (let Some(ct) <- tryEvpEncrypt(data, key)) {
+            return ct
+        }
+        return sm2EncryptCj(data, key.getNum())
+    }
+
+    /* OpenSSL EVP encryption path, returns None on failure (does not free the caller's key) */
+    static func tryEvpEncrypt(data: Array<UInt8>, key: ECPublicKey): ?Array<UInt8> {
         let evppkey: UInt64 = unsafe { EVP_PKEY_new() }
-        var ret: Int32 = unsafe { EVP_PKEY_set1_EC_KEY(evppkey, key.getNum()) }
-        if(ret != 1) {
-            key.free()
+        if (unsafe { EVP_PKEY_set1_EC_KEY(evppkey, key.getNum()) } != 1) {
             unsafe { EVP_PKEY_free(evppkey) }
-            throw CryptoException("EVP_PKEY_set1_EC_KEY error")
+            return None
         }
-        let ctx: UInt64 = unsafe { EVP_PKEY_CTX_new(evppkey, 0)}
-        ret = unsafe {EVP_PKEY_encrypt_init(ctx) }
-        if(ret != 1) {
-            unsafe { 
-                EVP_PKEY_free(evppkey)
-                EVP_PKEY_CTX_free(ctx)
+        let ctx: UInt64 = unsafe { EVP_PKEY_CTX_new(evppkey, 0) }
+        var result: ?Array<UInt8> = None
+        if (unsafe { EVP_PKEY_encrypt_init(ctx) } == 1) {
+            let outlen = CPointer<UInt64>(LibC.malloc<UInt64>(count: 1))
+            unsafe { outlen.write(0) }
+            let inbuf = unsafe { acquireArrayRawData(data) }
+            /* First call: query the output length */
+            if (unsafe { EVP_PKEY_encrypt(ctx, CPointer<UInt8>(), outlen, inbuf.pointer, UInt64(data.size)) } == 1) {
+                let outbufLen = unsafe { outlen.read() }
+                let outbuf = Array<UInt8>(Int64(outbufLen), repeat: 0)
+                let outbufP = unsafe { acquireArrayRawData(outbuf) }
+                let ret = unsafe { EVP_PKEY_encrypt(ctx, outbufP.pointer, outlen, inbuf.pointer, UInt64(data.size)) }
+                unsafe { releaseArrayRawData(outbufP) }
+                if (ret == 1) {
+                    result = Some(outbuf)
+                }
             }
-            key.free()
-            throw CryptoException("EVP_PKEY_encrypt_init error")
-        }
-        let outp: CPointer<UInt8> = CPointer<UInt8>()
-        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc<Int32>(count: 4))
-        unsafe { outlen.write(0) }
-        let inbuf: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-        ret = unsafe { EVP_PKEY_encrypt(ctx, outp, outlen, inbuf.pointer, Int32(data.size))}
-        if(ret != 1) {
-            unsafe { 
-                EVP_PKEY_free(evppkey)
-                EVP_PKEY_CTX_free(ctx)
+            unsafe {
+                releaseArrayRawData(inbuf)
                 LibC.free(outlen)
             }
-            key.free()
-            throw CryptoException("EVP_PKEY_encrypt error")
         }
-        let outbufLen: Int32 = unsafe { outlen.read() }
-        var outbuf: Array<UInt8> = Array<UInt8>(Int64(outbufLen), repeat: 0)
-        let outbufP: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbuf) }
-        ret = unsafe { EVP_PKEY_encrypt(ctx, outbufP.pointer, outlen, inbuf.pointer, Int32(data.size))}
-        unsafe { 
+        unsafe {
             EVP_PKEY_free(evppkey)
             EVP_PKEY_CTX_free(ctx)
-            releaseArrayRawData(outbufP)
-            LibC.free(outlen)
         }
-        if(ret != 1) {
-            key.free()
-            throw CryptoException("EVP_PKEY_encrypt error")
-        }
-        return outbuf.slice(0, Int64(outbufLen))
+        return result
     }
-    
+
+    /*
+     * SM2 private key decryption.
+     * First goes through the OpenSSL EVP native path; if that fails, falls back to the pure Cangjie implementation.
+     */
     public static func decrypt(data: Array<UInt8>, key: ECPrivateKey): Array<UInt8> {
         if(key.getCurveName().toString() != "NID_sm2") {
             throw CryptoException("The elliptical curve should be NID_sm2")
         }
-        let evppkey: UInt64 = unsafe { EVP_PKEY_new() }
-        var ret: Int32 = unsafe { EVP_PKEY_set1_EC_KEY(evppkey, key.getNum()) }
-        if(ret != 1) {
-            unsafe { EVP_PKEY_free(evppkey) }
-            key.free()
-            throw CryptoException("EVP_PKEY_set1_EC_KEY error")
+        if (let Some(pt) <- tryEvpDecrypt(data, key)) {
+            return pt
         }
+        return sm2DecryptCj(data, key.getNum())
+    }
 
-        let ctx: UInt64 = unsafe { EVP_PKEY_CTX_new(evppkey, 0)}
-        ret = unsafe {EVP_PKEY_decrypt_init(ctx) }
-        if(ret != 1) {
-            unsafe { 
-                EVP_PKEY_free(evppkey)
-                EVP_PKEY_CTX_free(ctx)
-            }
-            key.free()
-            throw CryptoException("EVP_PKEY_decrypt_init error")
+    /* OpenSSL EVP decryption path, returns None on failure (does not free the caller's key) */
+    static func tryEvpDecrypt(data: Array<UInt8>, key: ECPrivateKey): ?Array<UInt8> {
+        let evppkey: UInt64 = unsafe { EVP_PKEY_new() }
+        if (unsafe { EVP_PKEY_set1_EC_KEY(evppkey, key.getNum()) } != 1) {
+            unsafe { EVP_PKEY_free(evppkey) }
+            return None
         }
-        let outp: CPointer<UInt8> = CPointer<UInt8>()
-        var outlen: CPointer<Int32> = CPointer<Int32>(LibC.malloc<Int32>(count: 1))
-        unsafe { outlen.write(0) }
-        let inbuf: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(data) }
-        ret = unsafe { EVP_PKEY_decrypt(ctx, outp, outlen, inbuf.pointer, Int32(data.size))}
-        if(ret != 1) {
-            unsafe { 
-                EVP_PKEY_free(evppkey)
-                EVP_PKEY_CTX_free(ctx)
-                LibC.free(outlen)
+        let ctx: UInt64 = unsafe { EVP_PKEY_CTX_new(evppkey, 0) }
+        var result: ?Array<UInt8> = None
+        if (unsafe { EVP_PKEY_decrypt_init(ctx) } == 1) {
+            let outlen = CPointer<UInt64>(LibC.malloc<UInt64>(count: 1))
+            unsafe { outlen.write(0) }
+            let inbuf = unsafe { acquireArrayRawData(data) }
+            /* First call: query the output length */
+            if (unsafe { EVP_PKEY_decrypt(ctx, CPointer<UInt8>(), outlen, inbuf.pointer, UInt64(data.size)) } == 1) {
+                let outbufLen = unsafe { outlen.read() }
+                let outbuf = Array<UInt8>(Int64(outbufLen), repeat: 0)
+                let outbufP = unsafe { acquireArrayRawData(outbuf) }
+                let ret = unsafe { EVP_PKEY_decrypt(ctx, outbufP.pointer, outlen, inbuf.pointer, UInt64(data.size)) }
+                unsafe { releaseArrayRawData(outbufP) }
+                if (ret == 1) {
+                    result = Some(outbuf)
+                }
+            }
+            unsafe {
                 releaseArrayRawData(inbuf)
+                LibC.free(outlen)
             }
-            key.free()
-            throw CryptoException("EVP_PKEY_decrypt error")
         }
-        let outbufLen: Int32 = unsafe { outlen.read() }
-        var outbuf: Array<UInt8> = Array<UInt8>(Int64(outbufLen), repeat: 0)
-        let outbufP: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(outbuf) }
-        ret = unsafe { EVP_PKEY_decrypt(ctx, outbufP.pointer, outlen, inbuf.pointer, Int32(data.size))}
-        unsafe { 
+        unsafe {
             EVP_PKEY_free(evppkey)
             EVP_PKEY_CTX_free(ctx)
-            LibC.free(outlen)
-            releaseArrayRawData(inbuf)
-            releaseArrayRawData(outbufP)
-        } 
-        if(ret != 1) {
-            key.free()
-            throw CryptoException("EVP_PKEY_decrypt error")
         }
-        return outbuf.slice(0, Int64(outbufLen))
+        return result
     }
 
     public static func dhComputeKey(privateKey: ECPrivateKey, publicKey: ECPublicKey): Array<UInt8> {
@@ -301,7 +588,7 @@ public class ECPrivateKey {
         var ret: Int32 = unsafe { i2d_ECPrivateKey(this.eckey, CPointer<CPointer<UInt8>>())}
         let out: Array<UInt8> = Array<UInt8>(Int64(ret), repeat: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt64>(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2d_ECPrivateKey(this.eckey, pp)}
         unsafe {
@@ -320,7 +607,7 @@ public class ECPrivateKey {
         var ret: Int32 = unsafe { i2o_ECPublicKey(this.eckey, CPointer<CPointer<UInt8>>())}
         let out: Array<UInt8> = Array<UInt8>(Int64(ret), repeat: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt64>(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2o_ECPublicKey(this.eckey, pp)}
         unsafe {
@@ -491,7 +778,7 @@ public class ECPublicKey {
         var ret: Int32 = unsafe { i2o_ECPublicKey(this.pubkey, CPointer<CPointer<UInt8>>())}
         let out: Array<UInt8> = Array<UInt8>(Int64(ret), repeat: 0)
         let p: CPointerHandle<UInt8> = unsafe { acquireArrayRawData(out) }
-        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt8>(count: 1))
+        let pp = CPointer<CPointer<UInt8>>(LibC.malloc<UInt64>(count: 1))
         unsafe { pp.write(p.pointer) }
         ret = unsafe { i2o_ECPublicKey(this.pubkey, pp)}
         unsafe {
