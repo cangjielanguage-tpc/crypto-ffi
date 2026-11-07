@@ -9,7 +9,7 @@ import crypto_ffi.md5cj.*
 func call_fuzz(input:String){
     let md5=MD5CTX()
     try{
-        md5Update(md5,input)
+        md5Update(md5,input.toArray())
     }catch(e:Exception){}
     return
 }

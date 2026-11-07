@@ -6,9 +6,27 @@ import std.unittest.testmacro.*
 import std.collection.ArrayList
 import crypto_ffi.eccj.*
 
+// 原 fuzz 目标 EC_KEY(input) 在 ecc 重构 (a5279ad) 中已移除。
+// 等价目标: 用 fuzz 输入派生变长字节流, 经 EC.setPrivateKeyDER 触发
+// d2i_ECPrivateKey 私钥解析路径 (非法 DER 抛异常被捕获)。
+func nextFuzz64(state: UInt64): UInt64 {
+    var x = state
+    x = x ^ (x << 13)
+    x = x ^ (x >> 7)
+    x = x ^ (x << 17)
+    return x
+}
+
 func call_fuzz(input:UInt64){
     try{
-        EC_KEY(input)
+        var st = input ^ 0x5A5A5A5A5A5A5A5A
+        let len: Int64 = Int64(st % 160) + 8
+        let bytes = Array<UInt8>(len, repeat: 0)
+        for (i in 0..len) {
+            st = nextFuzz64(st)
+            bytes[i] = UInt8(Int64(st & 0xFF))
+        }
+        EC.setPrivateKeyDER(bytes)
     }catch(e:Exception){}
     return
 }

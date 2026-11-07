@@ -2,7 +2,7 @@
   crypto = {path = "./lib/"}
 
 [package]
-  cjc-version = "1.0.0"
+  cjc-version = "1.2.0"
   compile-option = ""
   description = "nothing here"
   link-option = ""
@@ -10,7 +10,7 @@
   output-type = "dynamic"
   src-dir = "src"
   target-dir = ""
-  version = "1.0.4"
+  version = "1.0.5"
   package-configuration = {}
   scripts = {}
 

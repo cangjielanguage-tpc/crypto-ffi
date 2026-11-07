@@ -20,16 +20,26 @@ foreign func EVP_PKEY_CTX_new(pkey: UInt64, e: UInt64): UInt64
 foreign func EVP_PKEY_CTX_free(ctx: UInt64): Unit
 foreign func EVP_PKEY_encrypt_init(ctx: UInt64): Int32
 foreign func EVP_PKEY_encrypt(ctx: UInt64,
-                              out: CPointer<UInt8>, 
-                              outlen: CPointer<Int32>,
-                              `in`: CPointer<UInt8>, 
-                              inlen: Int32): Int32
+                              out: CPointer<UInt8>,
+                              outlen: CPointer<UInt64>,
+                              `in`: CPointer<UInt8>,
+                              inlen: UInt64): Int32
 foreign func EVP_PKEY_decrypt_init(ctx: UInt64): Int32
 foreign func EVP_PKEY_decrypt(ctx: UInt64,
-                              out: CPointer<UInt8>, 
-                              outlen: CPointer<Int32>,
-                              `in`: CPointer<UInt8>, 
-                              inlen: Int32): Int32
+                              out: CPointer<UInt8>,
+                              outlen: CPointer<UInt64>,
+                              `in`: CPointer<UInt8>,
+                              inlen: UInt64): Int32
+
+/* SM2 纯仓颉实现所需的底层原语 (EVP 路径失败时的降级路径) */
+foreign func EC_GROUP_get0_order(group: UInt64): CPointer<BIGNUM>
+foreign func EC_POINT_new(group: UInt64): UInt64
+foreign func EC_POINT_free(point: UInt64): Unit
+foreign func EC_POINT_mul(group: UInt64, r: UInt64, n: CPointer<BIGNUM>, q: UInt64, m: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+foreign func EC_POINT_get_affine_coordinates(group: UInt64, p: UInt64, x: CPointer<BIGNUM>, y: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+foreign func EC_POINT_set_affine_coordinates(group: UInt64, p: UInt64, x: CPointer<BIGNUM>, y: CPointer<BIGNUM>, ctx: CPointer<BN_CTX>): Int32
+foreign func BN_bn2binpad(a: CPointer<BIGNUM>, to: CPointer<UInt8>, tolen: Int32): Int32
+foreign func BN_bin2bn(s: CPointer<UInt8>, len: Int32, ret: CPointer<BIGNUM>): CPointer<BIGNUM>
 
 foreign func PEM_write_bio_ECPrivateKey(out: UInt64, 
                                       x: UInt64, 
